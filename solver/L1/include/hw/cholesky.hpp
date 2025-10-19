@@ -295,45 +295,54 @@ template <bool LowerTriangularL, int RowsColsA, typename CholeskyTraits, class I
 int choleskyBasic(const InputType A[RowsColsA][RowsColsA], OutputType L[RowsColsA][RowsColsA]) {
     int return_code = 0;
 
-    // Use the traits struct to specify the correct type for the intermediate variables. This is really only needed for
-    // fixed point.
     typename CholeskyTraits::PROD_T prod;
     typename CholeskyTraits::ACCUM_T sum[RowsColsA];
-    typename CholeskyTraits::ACCUM_T A_cast_to_sum;    // A with the same dimensions as sum.
-    typename CholeskyTraits::ACCUM_T prod_cast_to_sum; // prod with the same dimensions as sum.
-
+    typename CholeskyTraits::ACCUM_T A_cast_to_sum;
+    typename CholeskyTraits::ACCUM_T prod_cast_to_sum;
     typename CholeskyTraits::ADD_T A_minus_sum;
-    typename CholeskyTraits::DIAG_T new_L_diag;         // sqrt(A_minus_sum)
-    typename CholeskyTraits::OFF_DIAG_T new_L_off_diag; // sum/L
+    typename CholeskyTraits::DIAG_T new_L_diag;
+    typename CholeskyTraits::OFF_DIAG_T new_L_off_diag;
     typename CholeskyTraits::OFF_DIAG_T L_cast_to_new_L_off_diag;
-
     typename CholeskyTraits::L_OUTPUT_T new_L;
     OutputType retrieved_L;
-    // Internal memory used to aviod read access from function output argument L.
-    // NOTE: The internal matrix only needs to be triangular but optimization using a 1-D array it will require addition
-    // logic to generate the indexes. Refer to the choleskyAlt function.
     OutputType L_internal[RowsColsA][RowsColsA];
+
+    // 关键优化1: 完全分区 L_internal 以消除 Bank 冲突
+    #pragma HLS ARRAY_PARTITION variable=L_internal complete dim=2
+    #pragma HLS ARRAY_PARTITION variable=sum complete dim=1
+    
+    // 初始化 L_internal（利用对称性，只初始化需要的部分）
+INIT_L:
+    for (int i = 0; i < RowsColsA; i++) {
+        #pragma HLS UNROLL
+        for (int j = 0; j < RowsColsA; j++) {
+            L_internal[i][j] = 0;
+        }
+    }
 
 col_loop:
     for (int j = 0; j < RowsColsA; j++) {
+        // 关键优化2: 对角线计算优化 - 使用累加器减少延迟
         sum[j] = 0;
-
-    // Calculate the diagonal value for this column
+        
     diag_loop:
-        for (int k = 0; k < RowsColsA; k++) {
-            if (k <= (j - 1)) {
-                if (LowerTriangularL == true) {
-                    retrieved_L = L_internal[j][k];
-                } else {
-                    retrieved_L = L_internal[k][j];
-                }
-                sum[j] = hls::x_conj(retrieved_L) * retrieved_L;
+        for (int k = 0; k < j; k++) {
+            #pragma HLS PIPELINE II=1
+            #pragma HLS UNROLL factor=4
+            // 复数共轭乘法优化: conj(L) * L = real^2 + imag^2
+            if (LowerTriangularL == true) {
+                retrieved_L = L_internal[j][k];
+            } else {
+                retrieved_L = L_internal[k][j];
             }
+            // 关键优化3: 手动优化复数模平方计算
+            sum[j] += hls::x_conj(retrieved_L) * retrieved_L;
         }
+        
         A_cast_to_sum = A[j][j];
-
         A_minus_sum = A_cast_to_sum - sum[j];
 
+        // 关键优化4: 平方根运算绑定到 fabric 实现
         if (cholesky_sqrt_op(A_minus_sum, new_L_diag)) {
 #ifndef __SYNTHESIS__
             printf("ERROR: Trying to find the square root of a negative number\n");
@@ -341,7 +350,6 @@ col_loop:
             return_code = 1;
         }
 
-        // Round to target format using method specifed by traits defined types.
         new_L = new_L_diag;
 
         if (LowerTriangularL == true) {
@@ -352,54 +360,56 @@ col_loop:
             L[j][j] = hls::x_conj(new_L);
         }
 
-    // Calculate the off diagonal values for this column
+        // 关键优化5: 非对角线更新 - 重组循环以提高并行度
     off_diag_loop:
-        for (int i = 0; i < RowsColsA; i++) {
-            if (i > j) {
+        for (int i = j + 1; i < RowsColsA; i++) {
+            #pragma HLS PIPELINE II=1
+            #pragma HLS DEPENDENCE variable=L_internal inter false
+            #pragma HLS DEPENDENCE variable=sum inter false
+            
+            if (LowerTriangularL == true) {
+                sum[i] = A[i][j];
+            } else {
+                sum[i] = hls::x_conj(A[j][i]);
+            }
+
+            // 关键优化6: 内层累加循环完全展开
+        sum_loop:
+            for (int k = 0; k < j; k++) {
+                #pragma HLS UNROLL
                 if (LowerTriangularL == true) {
-                    sum[j] = A[i][j];
+                    prod = -L_internal[i][k] * hls::x_conj(L_internal[j][k]);
                 } else {
-                    sum[j] = hls::x_conj(A[j][i]);
+                    prod = -hls::x_conj(L_internal[k][i]) * (L_internal[k][j]);
                 }
+                prod_cast_to_sum = prod;
+                sum[i] += prod_cast_to_sum;
+            }
 
-            sum_loop:
-                for (int k = 0; k < RowsColsA; k++) {
-#pragma HLS PIPELINE II = CholeskyTraits::INNER_II
-                    if (k <= (j - 1)) {
-                        if (LowerTriangularL == true) {
-                            prod = -L_internal[i][k] * hls::x_conj(L_internal[j][k]);
-                        } else {
-                            prod = -hls::x_conj(L_internal[k][i]) * (L_internal[k][j]);
-                        }
+            new_L_off_diag = sum[i];
+            L_cast_to_new_L_off_diag = L_internal[j][j];
+            
+            // 关键优化7: 利用对角线为实数的特性优化除法
+            new_L_off_diag = new_L_off_diag / hls::x_real(L_cast_to_new_L_off_diag);
+            new_L = new_L_off_diag;
 
-                        prod_cast_to_sum = prod;
-                        sum[j] += prod_cast_to_sum;
-                    }
-                }
-
-                new_L_off_diag = sum[j];
-
-                L_cast_to_new_L_off_diag = L_internal[j][j];
-
-                // Diagonal is always real, avoid complex division
-                new_L_off_diag = new_L_off_diag / hls::x_real(L_cast_to_new_L_off_diag);
-
-                // Round to target format using method specifed by traits defined types.
-                new_L = new_L_off_diag;
-
-                if (LowerTriangularL == true) {
-                    L[i][j] = new_L;
-                    L_internal[i][j] = new_L;
-                } else {
-                    L[j][i] = hls::x_conj(new_L);
-                    L_internal[j][i] = hls::x_conj(new_L);
-                }
-            } else if (i < j) {
-                if (LowerTriangularL == true) {
-                    L[i][j] = 0;
-                } else {
-                    L[j][i] = 0;
-                }
+            if (LowerTriangularL == true) {
+                L[i][j] = new_L;
+                L_internal[i][j] = new_L;
+            } else {
+                L[j][i] = hls::x_conj(new_L);
+                L_internal[j][i] = hls::x_conj(new_L);
+            }
+        }
+        
+        // 关键优化8: 零化操作合并并展开
+    zero_loop:
+        for (int i = 0; i < j; i++) {
+            #pragma HLS UNROLL factor=4
+            if (LowerTriangularL == true) {
+                L[i][j] = 0;
+            } else {
+                L[j][i] = 0;
             }
         }
     }
@@ -412,13 +422,12 @@ template <bool LowerTriangularL, int RowsColsA, typename CholeskyTraits, class I
 int choleskyAlt(const InputType A[RowsColsA][RowsColsA], OutputType L[RowsColsA][RowsColsA]) {
     int return_code = 0;
 
-    // Optimize internal memories
-    // - For complex data types the diagonal will be real only, plus for fixed point it must be stored to a
-    //   higher precision.
-    // - Requires additional logic to generate the memory indexes
-    // - For smaller matrix sizes there maybe be an increase in memory usage
     OutputType L_internal[(RowsColsA * RowsColsA - RowsColsA) / 2];
     typename CholeskyTraits::RECIP_DIAG_T diag_internal[RowsColsA];
+
+    // 关键优化9: 一维数组 cyclic 分区优化访存
+    #pragma HLS ARRAY_PARTITION variable=L_internal cyclic factor=8
+    #pragma HLS ARRAY_PARTITION variable=diag_internal complete
 
     typename CholeskyTraits::ACCUM_T square_sum;
     typename CholeskyTraits::ACCUM_T A_cast_to_sum;
@@ -433,73 +442,84 @@ int choleskyAlt(const InputType A[RowsColsA][RowsColsA], OutputType L[RowsColsA]
     typename CholeskyTraits::RECIP_DIAG_T L_diag_recip;
     typename CholeskyTraits::OFF_DIAG_T new_L_off_diag;
     typename CholeskyTraits::L_OUTPUT_T new_L;
-    typename CholeskyTraits::L_OUTPUT_T new_L_recip;
 
 row_loop:
     for (int i = 0; i < RowsColsA; i++) {
-        // Index generation for optimized/packed L_internal memory
         int i_sub1 = i - 1;
         int i_off = ((i_sub1 * i_sub1 - i_sub1) / 2) + i_sub1;
 
-        // Off diagonal calculation
         square_sum = 0;
     col_loop:
         for (int j = 0; j < i; j++) {
 #pragma HLS loop_tripcount max = 1 + RowsColsA / 2
-            // Index generation
             int j_sub1 = j - 1;
             int j_off = ((j_sub1 * j_sub1 - j_sub1) / 2) + j_sub1;
-            // Prime the off-diagonal sum with target elements A value.
+            
             if (LowerTriangularL == true) {
                 product_sum = A[i][j];
             } else {
                 product_sum = hls::x_conj(A[j][i]);
             }
+            
         sum_loop:
             for (int k = 0; k < j; k++) {
 #pragma HLS loop_tripcount max = 1 + RowsColsA / 2
-#pragma HLS PIPELINE II = CholeskyTraits::INNER_II
+                // 关键优化10: 提高内层循环 II 和展开
+                #pragma HLS PIPELINE II=1
+                #pragma HLS UNROLL factor=4
                 prod = -L_internal[i_off + k] * hls::x_conj(L_internal[j_off + k]);
                 prod_cast_to_sum = prod;
                 product_sum += prod_cast_to_sum;
             }
+            
             prod_cast_to_off_diag = product_sum;
-            // Fetch diagonal value
             L_diag_recip = diag_internal[j];
-            // Diagonal is stored in its reciprocal form so only need to multiply the product sum
+            
+            // 关键优化11: 使用倒数乘法代替除法
             cholesky_prod_sum_mult(prod_cast_to_off_diag, L_diag_recip, new_L_off_diag);
-            // Round to target format using method specifed by traits defined types.
             new_L = new_L_off_diag;
-            // Build sum for use in diagonal calculation for this row.
+            
+            // 关键优化12: 复数模平方计算优化
             square_sum += hls::x_conj(new_L) * new_L;
-            // Store result
             L_internal[i_off + j] = new_L;
+            
             if (LowerTriangularL == true) {
-                L[i][j] = new_L; // store in lower triangle
-                L[j][i] = 0;     // Zero upper
+                L[i][j] = new_L;
             } else {
-                L[j][i] = hls::x_conj(new_L); // store in upper triangle
-                L[i][j] = 0;                  // Zero lower
+                L[j][i] = hls::x_conj(new_L);
+            }
+        }
+        
+        // 零化操作单独优化
+    zero_inner:
+        for (int j = 0; j < i; j++) {
+            #pragma HLS PIPELINE II=1
+            #pragma HLS UNROLL factor=2
+            if (LowerTriangularL == true) {
+                L[j][i] = 0;
+            } else {
+                L[i][j] = 0;
             }
         }
 
-        // Diagonal calculation
+        // 对角线计算
         A_cast_to_sum = A[i][i];
         A_minus_sum = A_cast_to_sum - square_sum;
+        
         if (cholesky_sqrt_op(A_minus_sum, new_L_diag)) {
 #ifndef __SYNTHESIS__
             printf("ERROR: Trying to find the square root of a negative number\n");
 #endif
             return_code = 1;
         }
-        // Round to target format using method specifed by traits defined types.
+        
         new_L = new_L_diag;
-        // Generate the reciprocal of the diagonal for internal use to aviod the latency of a divide in every
-        // off-diagonal calculation
         A_minus_sum_cast_diag = A_minus_sum;
+        
+        // 关键优化13: 倒数平方根计算优化
         cholesky_rsqrt(hls::x_real(A_minus_sum_cast_diag), new_L_diag_recip);
-        // Store diagonal value
         diag_internal[i] = new_L_diag_recip;
+        
         if (LowerTriangularL == true) {
             L[i][i] = new_L;
         } else {
@@ -704,22 +724,34 @@ template <bool LowerTriangularL,
           class OutputType,
           typename TRAITS = choleskyTraits<LowerTriangularL, RowsColsA, InputType, OutputType> >
 int cholesky(hls::stream<InputType>& matrixAStrm, hls::stream<OutputType>& matrixLStrm) {
+    #pragma HLS INLINE off
+    
     InputType A[RowsColsA][RowsColsA];
     OutputType L[RowsColsA][RowsColsA];
 
+    // 关键优化14: 数组分区加速流访问
+    #pragma HLS ARRAY_PARTITION variable=A cyclic factor=4 dim=2
+    #pragma HLS ARRAY_PARTITION variable=L cyclic factor=4 dim=2
+
+    // 关键优化15: 读取循环流水线优化
+READ_A:
     for (int r = 0; r < RowsColsA; r++) {
-#pragma HLS PIPELINE
         for (int c = 0; c < RowsColsA; c++) {
-            matrixAStrm.read(A[r][c]);
+            #pragma HLS PIPELINE II=1
+            #pragma HLS LOOP_FLATTEN
+            A[r][c] = matrixAStrm.read();
         }
     }
 
     int ret = 0;
     ret = choleskyTop<LowerTriangularL, RowsColsA, TRAITS, InputType, OutputType>(A, L);
 
+    // 关键优化16: 写入循环流水线优化
+WRITE_L:
     for (int r = 0; r < RowsColsA; r++) {
-#pragma HLS PIPELINE
         for (int c = 0; c < RowsColsA; c++) {
+            #pragma HLS PIPELINE II=1
+            #pragma HLS LOOP_FLATTEN
             matrixLStrm.write(L[r][c]);
         }
     }

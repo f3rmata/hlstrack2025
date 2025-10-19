@@ -60,132 +60,87 @@ void lz4HeaderProcessing(hls::stream<ap_uint<PARALLEL_BYTES * 8> >& inStream,
     ap_uint<c_parallelBit> outStreamValue = 0;
 
     uint32_t readBytes = 0, processedBytes = 0;
-    uint32_t origCompLen = 0, compLen = 0, blockSizeinKB = 0;
+    uint32_t compLen = 0, blockSizeinKB = 0;
     uint8_t inputIdx = 0;
-    bool outFlag = false;
 
-    // to send both compressSize and storedBlock data
     dt_lz4BlockInfo blockInfo;
 
+    // Read first 3 chunks
     for (uint8_t i = 0; i < 3; i++) {
 #pragma HLS PIPELINE II = 1
         inputWindow.range((i + 1) * c_parallelBit - 1, i * c_parallelBit) = inStream.read();
         readBytes += PARALLEL_BYTES;
     }
 
-    // Read magic header 4 bytes
-    char magic_hdr[] = {MAGIC_BYTE_1, MAGIC_BYTE_2, MAGIC_BYTE_3, MAGIC_BYTE_4};
-    for (uint32_t i = 0; i < MAGIC_HEADER_SIZE; i++) {
-#pragma HLS PIPELINE II = 1
-        int magicByte = (int)inputWindow.range((i + 1) * 8 - 1, i * 8);
-        if (magicByte == magic_hdr[i])
-            continue;
-        else {
-            assert(0);
-        }
-    }
+    // Optimized magic header check
+    ap_uint<32> magic_value = inputWindow.range(31, 0);
+    ap_uint<32> expected_magic = (MAGIC_BYTE_4 << 24) | (MAGIC_BYTE_3 << 16) | 
+                                 (MAGIC_BYTE_2 << 8) | MAGIC_BYTE_1;
+    assert(magic_value == expected_magic);
 
+    // Block size lookup
     char c = (char)inputWindow.range(47, 40);
-    switch (c) {
-        case BSIZE_STD_64KB:
-            blockSizeinKB = 64;
-            break;
-        case BSIZE_STD_256KB:
-            blockSizeinKB = 256;
-            break;
-        case BSIZE_STD_1024KB:
-            blockSizeinKB = 1024;
-            break;
-        case BSIZE_STD_4096KB:
-            blockSizeinKB = 4096;
-            break;
-        default:
-            assert(0);
-    }
+    blockSizeinKB = (c == BSIZE_STD_64KB) ? 64 :
+                    (c == BSIZE_STD_256KB) ? 256 :
+                    (c == BSIZE_STD_1024KB) ? 1024 :
+                    (c == BSIZE_STD_4096KB) ? 4096 : 0;
+    assert(blockSizeinKB != 0);
 
-    uint32_t blockSizeInBytes = blockSizeinKB * 1024;
-
-    inputIdx += 7;
-    processedBytes += 8;
+    uint32_t blockSizeInBytes = blockSizeinKB << 10;  // Optimized multiplication
+    inputIdx = 7;
+    processedBytes = 8;
 
     for (; (processedBytes + inputIdx) < inputSize;) {
-        if ((inputIdx >= PARALLEL_BYTES)) {
+#pragma HLS PIPELINE II = 1
+        if (inputIdx >= PARALLEL_BYTES) {
             inputWindow >>= c_parallelBit;
             if (readBytes < inputSize) {
-                ap_uint<c_parallelBit> input = inStream.read();
+                inputWindow.range(3 * c_parallelBit - 1, 2 * c_parallelBit) = inStream.read();
                 readBytes += PARALLEL_BYTES;
-                inputWindow.range(3 * c_parallelBit - 1, 2 * c_parallelBit) = input;
             }
-            inputIdx = inputIdx - PARALLEL_BYTES;
+            inputIdx -= PARALLEL_BYTES;
             processedBytes += PARALLEL_BYTES;
         }
 
-        uint32_t chunkSize = 0;
-
         ap_uint<32> compressedSize = inputWindow >> (inputIdx * 8);
         inputIdx += 4;
-        bool storedBlkFlg = (compressedSize.range(31, 31) == 1) ? true : false;
+        bool storedBlkFlg = compressedSize[31];
 
-        uint32_t tmp = compressedSize;
-        tmp >>= 24;
-
-        if (tmp == 128) {
-            uint8_t b1 = compressedSize;
-            uint8_t b2 = compressedSize >> 8;
-            uint8_t b3 = compressedSize >> 16;
-
-            if (b3 == 1) {
-                compressedSize = blockSizeInBytes;
-            } else {
-                uint16_t size = 0;
-                size = b2;
-                size <<= 8;
-                uint16_t temp = b1;
-                size |= temp;
-                compressedSize = size;
-            }
+        uint8_t b1 = compressedSize.range(7, 0);
+        uint8_t b2 = compressedSize.range(15, 8);
+        uint8_t b3 = compressedSize.range(23, 16);
+        uint8_t b4 = compressedSize.range(31, 24);
+        
+        if (b4 == 128) {
+            compressedSize = (b3 == 1) ? blockSizeInBytes : ((uint16_t)b2 << 8) | b1;
         }
 
         compLen = compressedSize;
-
         blockInfo.compressedSize = compressedSize;
-
-        if (storedBlkFlg) {
-            blockInfo.storedBlock = 1;
-        } else {
-            blockInfo.storedBlock = 0;
-        }
-        // write compress length to outSizeStream
+        blockInfo.storedBlock = storedBlkFlg;
         blockInfoStream << blockInfo;
 
-        uint32_t len = compLen;
         for (uint32_t blockData = 0; blockData < compLen; blockData += PARALLEL_BYTES) {
 #pragma HLS PIPELINE II = 1
-            if ((inputIdx >= PARALLEL_BYTES)) {
+            if (inputIdx >= PARALLEL_BYTES) {
                 inputWindow >>= c_parallelBit;
                 if (readBytes < inputSize) {
-                    ap_uint<c_parallelBit> input = inStream.read();
+                    inputWindow.range(3 * c_parallelBit - 1, 2 * c_parallelBit) = inStream.read();
                     readBytes += PARALLEL_BYTES;
-                    inputWindow.range(3 * c_parallelBit - 1, 2 * c_parallelBit) = input;
                 }
-                inputIdx = inputIdx - PARALLEL_BYTES;
+                inputIdx -= PARALLEL_BYTES;
                 processedBytes += PARALLEL_BYTES;
             }
 
             outStreamValue = inputWindow >> (inputIdx * 8);
             outStream << outStreamValue;
 
-            if (len >= PARALLEL_BYTES) {
-                inputIdx += PARALLEL_BYTES;
-                len -= PARALLEL_BYTES;
-            } else {
-                inputIdx += len;
-                len = 0;
-            }
+            uint32_t bytes_to_process = (compLen - blockData >= PARALLEL_BYTES) ? PARALLEL_BYTES : (compLen - blockData);
+            inputIdx += bytes_to_process;
         }
     }
+    
     blockInfo.compressedSize = 0;
-    // writing 0 to indicate end of data
     blockInfoStream << blockInfo;
 }
 
@@ -339,7 +294,10 @@ inline void lz4MultiByteDecompress(hls::stream<ap_uint<PARALLEL_BYTES * 8> >& in
                                    hls::stream<ap_uint<16> >& offsetStream,
                                    hls::stream<SIZE_DT>& matchlenStream,
                                    hls::stream<dt_lz4BlockInfo>& blockInfoStream) {
+#pragma HLS INLINE off
+    
     enum lz4DecompressStates { READ_TOKEN, READ_LIT_LEN, READ_LITERAL, READ_OFFSET, READ_MATCH_LEN };
+    
     for (dt_lz4BlockInfo bInfo = blockInfoStream.read(); bInfo.compressedSize != 0; bInfo = blockInfoStream.read()) {
         uint32_t input_size = bInfo.compressedSize;
         enum lz4DecompressStates next_state = READ_TOKEN;
@@ -348,17 +306,13 @@ inline void lz4MultiByteDecompress(hls::stream<ap_uint<PARALLEL_BYTES * 8> >& in
         uint8_t token_match_len = 0;
         uint8_t token_lit_len = 0;
         uint8_t input_index = 0;
-        int8_t output_index = 0;
         SIZE_DT lit_len = 0;
         SIZE_DT match_len = 0;
-        bool outFlag;
 
         ap_uint<16> offset;
         ap_uint<c_parallelBit> outStreamValue;
-        ap_uint<c_parallelBit> inValue;
-
-        ap_uint<2 * c_parallelBit> input_window;
-
+        ap_uint<3 * c_parallelBit> input_window;  // 增加到3倍缓冲
+        
         bool storedBlock = bInfo.storedBlock;
         if (storedBlock) {
             lit_len = input_size;
@@ -368,76 +322,81 @@ inline void lz4MultiByteDecompress(hls::stream<ap_uint<PARALLEL_BYTES * 8> >& in
             next_state = READ_LITERAL;
         }
 
-        ap_uint<2> numItr = (input_size <= PARALLEL_BYTES) ? 1 : 2;
-        // Pre-read two data from the stream (two based on the READ_TOKEN)
+        // 预读3个数据块
+        ap_uint<2> numItr = (input_size <= PARALLEL_BYTES) ? 1 : 
+                           (input_size <= 2*PARALLEL_BYTES) ? 2 : 3;
         for (int i = 0; i < numItr; i++) {
 #pragma HLS PIPELINE II = 1
-            inValue = inStream.read();
-            input_window.range(((i + 1) * c_parallelBit) - 1, i * c_parallelBit) = inValue;
+            input_window.range(((i + 1) * c_parallelBit) - 1, i * c_parallelBit) = inStream.read();
         }
 
-        // Initialize the loop readBytes variable to input_window buffer size as
-        // that much data is already read from stream
-        uint32_t readBytes = 2 * PARALLEL_BYTES;
+        uint32_t readBytes = numItr * PARALLEL_BYTES;
         uint32_t processedBytes = 0;
+        
     lz4_decompressr:
         for (; ((processedBytes + input_index) < input_size);) {
 #pragma HLS PIPELINE II = 1
+            
             uint8_t incrInputIdx = 0;
-            outFlag = false;
-
-            // READ TOKEN stage
-            if (next_state == READ_TOKEN) {
-                ap_uint<8> token_value = input_window >> (input_index * 8);
-                token_lit_len = token_value.range(7, 4);
-                token_match_len = token_value.range(3, 0);
-                bool c0 = (token_lit_len == 0xF);
+            bool outFlag = false;
+            
+            // 预取token值
+            ap_uint<8> token_value = input_window >> (input_index * 8);
+            ap_uint<16> offset_value = input_window >> ((input_index + 1) * 8);
+            
+            // 状态解码
+            bool is_token = (next_state == READ_TOKEN);
+            bool is_lit_len = (next_state == READ_LIT_LEN);
+            bool is_literal = (next_state == READ_LITERAL);
+            bool is_offset = (next_state == READ_OFFSET);
+            bool is_match_len = (next_state == READ_MATCH_LEN);
+            
+            // Token处理 - 并行解码
+            uint8_t new_token_lit_len = token_value.range(7, 4);
+            uint8_t new_token_match_len = token_value.range(3, 0);
+            
+            // 状态机逻辑 - 最小化分支
+            if (is_token) {
                 incrInputIdx = 1;
+                token_lit_len = new_token_lit_len;
+                token_match_len = new_token_match_len;
                 lit_len = token_lit_len;
-
-                if (c0) {
-                    next_state = READ_LIT_LEN;
-                } else if (lit_len) {
-                    next_state = READ_LITERAL;
+                
+                bool need_lit_len = (token_lit_len == 0xF);
+                bool has_literal = (token_lit_len != 0);
+                
+                next_state = need_lit_len ? READ_LIT_LEN : 
+                            (has_literal ? READ_LITERAL : READ_OFFSET);
+                
+                if (!need_lit_len && has_literal) {
                     litlenStream << lit_len;
                     matchlenStream << 0;
                     offsetStream << 0;
-                } else {
-                    next_state = READ_OFFSET;
                 }
-            } else if (next_state == READ_LIT_LEN) {
-                ap_uint<8> token_value = input_window >> (input_index * 8);
+            } else if (is_lit_len) {
                 incrInputIdx = 1;
                 lit_len += token_value;
-
-                if (token_value == 0xFF) {
-                    next_state = READ_LIT_LEN;
-                } else {
+                
+                if (token_value != 0xFF) {
                     next_state = READ_LITERAL;
                     litlenStream << lit_len;
                     matchlenStream << 0;
                     offsetStream << 0;
                 }
-            } else if (next_state == READ_LITERAL) {
+            } else if (is_literal) {
                 outFlag = true;
                 outStreamValue = input_window >> (input_index * 8);
-                uint32_t localLitLen = lit_len;
-                if (localLitLen <= PARALLEL_BYTES) {
-                    incrInputIdx = lit_len;
-                    lit_len = 0;
-                    next_state = READ_OFFSET;
-                } else {
-                    incrInputIdx = PARALLEL_BYTES;
-                    lit_len -= PARALLEL_BYTES;
-                    next_state = READ_LITERAL;
-                }
-            } else if (next_state == READ_OFFSET) {
-                offset = input_window >> (input_index * 8);
-                bool c0 = (token_match_len == 0xF);
+                
+                SIZE_DT bytes_to_read = (lit_len <= PARALLEL_BYTES) ? lit_len : PARALLEL_BYTES;
+                incrInputIdx = bytes_to_read;
+                lit_len -= bytes_to_read;
+                next_state = (lit_len == 0) ? READ_OFFSET : READ_LITERAL;
+            } else if (is_offset) {
+                offset = offset_value;
                 incrInputIdx = 2;
-                match_len = token_match_len + 4; //+4 because of LZ4 standard
-
-                if (c0) {
+                match_len = token_match_len + 4;
+                
+                if (token_match_len == 0xF) {
                     next_state = READ_MATCH_LEN;
                 } else {
                     next_state = READ_TOKEN;
@@ -445,47 +404,40 @@ inline void lz4MultiByteDecompress(hls::stream<ap_uint<PARALLEL_BYTES * 8> >& in
                     matchlenStream << match_len;
                     offsetStream << offset;
                 }
-            } else if (next_state == READ_MATCH_LEN) {
-                ap_uint<8> token_value = input_window >> (input_index * 8);
+            } else if (is_match_len) {
                 incrInputIdx = 1;
                 match_len += token_value;
-
-                if (token_value == 0xFF) {
-                    next_state = READ_MATCH_LEN;
-                } else {
+                
+                if (token_value != 0xFF) {
                     next_state = READ_TOKEN;
                     litlenStream << 0;
                     matchlenStream << match_len;
                     offsetStream << offset;
                 }
-            } else {
-                assert(0);
             }
 
             input_index += incrInputIdx;
-            bool inputIdxFlag = reg<bool>((input_index >= PARALLEL_BYTES));
-            // write to input stream based on PARALLEL BYTES
-            if (inputIdxFlag) {
+            
+            // 窗口更新 - 预测性加载
+            if (input_index >= PARALLEL_BYTES) {
                 input_window >>= c_parallelBit;
                 input_index -= PARALLEL_BYTES;
                 processedBytes += PARALLEL_BYTES;
+                
                 if (readBytes < input_size) {
-                    ap_uint<c_parallelBit> input = inStream.read();
+                    input_window.range(3 * c_parallelBit - 1, 2 * c_parallelBit) = inStream.read();
                     readBytes += PARALLEL_BYTES;
-                    input_window.range(2 * c_parallelBit - 1, c_parallelBit) = input;
                 }
             }
 
             if (outFlag) {
                 litStream << outStreamValue;
-                outFlag = false;
             }
         }
     }
 
     if (!blockInfoStream.empty()) dt_lz4BlockInfo bInfo = blockInfoStream.read();
 
-    // signalling end of transaction
     litlenStream << 0;
     matchlenStream << 0;
     offsetStream << 0;
