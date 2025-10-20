@@ -26,22 +26,22 @@ module test_hmac_sha256_sha256Digest_256_Pipeline_LOOP_SHA256_UPDATE_64_ROUNDS (
         c,
         d,
         e,
-        add_ln7698_out,
-        add_ln7698_out_ap_vld,
-        add_ln7707_out,
-        add_ln7707_out_ap_vld,
-        add_ln7716_out,
-        add_ln7716_out_ap_vld,
-        add_ln7725_out,
-        add_ln7725_out_ap_vld,
-        add_ln7734_out,
-        add_ln7734_out_ap_vld,
-        add_ln7743_out,
-        add_ln7743_out_ap_vld,
-        add_ln7752_out,
-        add_ln7752_out_ap_vld,
-        add_ln7761_out,
-        add_ln7761_out_ap_vld
+        add_ln7828_out,
+        add_ln7828_out_ap_vld,
+        add_ln7837_out,
+        add_ln7837_out_ap_vld,
+        add_ln7846_out,
+        add_ln7846_out_ap_vld,
+        add_ln7855_out,
+        add_ln7855_out_ap_vld,
+        add_ln7864_out,
+        add_ln7864_out_ap_vld,
+        add_ln7873_out,
+        add_ln7873_out_ap_vld,
+        add_ln7882_out,
+        add_ln7882_out_ap_vld,
+        add_ln7891_out,
+        add_ln7891_out_ap_vld
 );
 
 parameter    ap_ST_fsm_pp0_stage0 = 1'd1;
@@ -65,33 +65,33 @@ input  [31:0] b;
 input  [31:0] c;
 input  [31:0] d;
 input  [31:0] e;
-output  [31:0] add_ln7698_out;
-output   add_ln7698_out_ap_vld;
-output  [31:0] add_ln7707_out;
-output   add_ln7707_out_ap_vld;
-output  [31:0] add_ln7716_out;
-output   add_ln7716_out_ap_vld;
-output  [31:0] add_ln7725_out;
-output   add_ln7725_out_ap_vld;
-output  [31:0] add_ln7734_out;
-output   add_ln7734_out_ap_vld;
-output  [31:0] add_ln7743_out;
-output   add_ln7743_out_ap_vld;
-output  [31:0] add_ln7752_out;
-output   add_ln7752_out_ap_vld;
-output  [31:0] add_ln7761_out;
-output   add_ln7761_out_ap_vld;
+output  [31:0] add_ln7828_out;
+output   add_ln7828_out_ap_vld;
+output  [31:0] add_ln7837_out;
+output   add_ln7837_out_ap_vld;
+output  [31:0] add_ln7846_out;
+output   add_ln7846_out_ap_vld;
+output  [31:0] add_ln7855_out;
+output   add_ln7855_out_ap_vld;
+output  [31:0] add_ln7864_out;
+output   add_ln7864_out_ap_vld;
+output  [31:0] add_ln7873_out;
+output   add_ln7873_out_ap_vld;
+output  [31:0] add_ln7882_out;
+output   add_ln7882_out_ap_vld;
+output  [31:0] add_ln7891_out;
+output   add_ln7891_out_ap_vld;
 
 reg ap_idle;
 reg w_quad_strm_read;
-reg add_ln7698_out_ap_vld;
-reg add_ln7707_out_ap_vld;
-reg add_ln7716_out_ap_vld;
-reg add_ln7725_out_ap_vld;
-reg add_ln7734_out_ap_vld;
-reg add_ln7743_out_ap_vld;
-reg add_ln7752_out_ap_vld;
-reg add_ln7761_out_ap_vld;
+reg add_ln7828_out_ap_vld;
+reg add_ln7837_out_ap_vld;
+reg add_ln7846_out_ap_vld;
+reg add_ln7855_out_ap_vld;
+reg add_ln7864_out_ap_vld;
+reg add_ln7873_out_ap_vld;
+reg add_ln7882_out_ap_vld;
+reg add_ln7891_out_ap_vld;
 
 (* fsm_encoding = "none" *) reg   [0:0] ap_CS_fsm;
 wire    ap_CS_fsm_pp0_stage0;
@@ -114,8 +114,8 @@ reg    ap_block_pp0_stage0_11001_grp1;
 reg   [0:0] tmp_reg_2155;
 reg    ap_block_pp0_stage0_11001;
 reg   [0:0] tmp_reg_2155_pp0_iter1_reg;
-wire   [5:0] trunc_ln753_fu_520_p1;
-reg   [5:0] trunc_ln753_reg_2159;
+wire   [5:0] trunc_ln766_fu_520_p1;
+reg   [5:0] trunc_ln766_reg_2159;
 wire   [31:0] new_e_fu_892_p2;
 reg   [31:0] new_e_reg_2172;
 wire   [31:0] new_a_fu_904_p2;
@@ -124,11 +124,11 @@ wire   [31:0] new_e_1_fu_1209_p2;
 reg   [31:0] new_e_1_reg_2183;
 wire   [31:0] new_a_1_fu_1221_p2;
 reg   [31:0] new_a_1_reg_2188;
-wire   [31:0] and_ln651_5_fu_1466_p2;
-reg   [31:0] and_ln651_5_reg_2194;
+wire   [31:0] and_ln664_5_fu_1466_p2;
+reg   [31:0] and_ln664_5_reg_2194;
 wire   [31:0] new_e_2_fu_1526_p2;
 reg   [31:0] new_e_2_reg_2204;
-wire   [31:0] add_ln663_4_fu_1532_p2;
+wire   [31:0] add_ln676_4_fu_1532_p2;
 wire   [31:0] T1_3_fu_1735_p2;
 reg   [31:0] T1_3_reg_2214;
 wire   [31:0] grp_fu_1538_p2;
@@ -147,179 +147,179 @@ reg   [31:0] ap_sig_allocacmp_d_4_load;
 reg   [31:0] h_4_fu_310;
 reg   [31:0] h_1_fu_314;
 reg   [6:0] t_fu_318;
-wire   [6:0] add_ln753_fu_524_p2;
+wire   [6:0] add_ln766_fu_524_p2;
 reg   [6:0] ap_sig_allocacmp_t_1;
 wire    ap_block_pp0_stage0;
-reg   [31:0] add_ln7761_fu_322;
+reg   [31:0] add_ln7891_fu_322;
 wire   [31:0] grp_fu_1913_p2;
 wire    ap_block_pp0_stage0_grp0;
 reg    ap_loop_exit_ready_pp0_iter1_reg;
 reg    ap_loop_exit_ready_pp0_iter2_reg;
-reg   [31:0] add_ln7752_fu_326;
+reg   [31:0] add_ln7882_fu_326;
 wire   [31:0] grp_fu_1909_p2;
-reg   [31:0] add_ln7743_fu_330;
+reg   [31:0] add_ln7873_fu_330;
 wire   [31:0] grp_fu_1905_p2;
-reg   [31:0] add_ln7734_fu_334;
+reg   [31:0] add_ln7864_fu_334;
 wire   [31:0] grp_fu_1900_p2;
-reg   [31:0] add_ln7725_fu_338;
+reg   [31:0] add_ln7855_fu_338;
 wire   [31:0] grp_fu_1896_p2;
-reg   [31:0] add_ln7716_fu_342;
+reg   [31:0] add_ln7846_fu_342;
 wire   [31:0] grp_fu_1892_p2;
-reg   [31:0] add_ln7707_fu_346;
+reg   [31:0] add_ln7837_fu_346;
 wire   [31:0] grp_fu_1887_p2;
-reg   [31:0] add_ln7698_fu_350;
+reg   [31:0] add_ln7828_fu_350;
 wire   [31:0] grp_fu_1882_p2;
 reg    ap_block_pp0_stage0_01001_grp1;
 wire    ap_block_pp0_stage0_01001_grp0;
 wire   [31:0] Kt_assign_fu_587_p33;
-wire   [31:0] xor_ln648_fu_700_p2;
-wire   [5:0] trunc_ln646_fu_668_p1;
+wire   [31:0] xor_ln661_fu_700_p2;
+wire   [5:0] trunc_ln659_fu_668_p1;
 wire   [25:0] lshr_ln_fu_658_p4;
-wire   [10:0] trunc_ln646_1_fu_682_p1;
-wire   [20:0] lshr_ln646_1_fu_672_p4;
-wire   [31:0] and_ln648_fu_706_p2;
-wire   [31:0] and_ln648_1_fu_712_p2;
-wire   [24:0] trunc_ln646_2_fu_696_p1;
-wire   [6:0] lshr_ln646_2_fu_686_p4;
-wire   [31:0] or_ln648_1_fu_726_p3;
+wire   [10:0] trunc_ln659_1_fu_682_p1;
+wire   [20:0] lshr_ln659_1_fu_672_p4;
+wire   [31:0] and_ln661_fu_706_p2;
+wire   [31:0] and_ln661_1_fu_712_p2;
+wire   [24:0] trunc_ln659_2_fu_696_p1;
+wire   [6:0] lshr_ln659_2_fu_686_p4;
+wire   [31:0] or_ln661_1_fu_726_p3;
 wire   [31:0] or_ln_fu_718_p3;
-wire   [31:0] xor_ln648_2_fu_748_p2;
-wire   [31:0] or_ln648_2_fu_740_p3;
-wire   [31:0] add_ln648_1_fu_760_p0;
+wire   [31:0] xor_ln661_2_fu_748_p2;
+wire   [31:0] or_ln661_2_fu_740_p3;
+wire   [31:0] add_ln661_1_fu_760_p0;
 wire   [31:0] Kt_assign_fu_587_p35;
-wire   [31:0] add_ln648_1_fu_760_p2;
-wire   [31:0] add_ln648_fu_772_p0;
-wire   [31:0] add_ln648_fu_772_p1;
-wire   [31:0] add_ln648_fu_772_p2;
-wire   [31:0] add_ln648_2_fu_766_p2;
-wire   [1:0] trunc_ln651_fu_794_p1;
+wire   [31:0] add_ln661_1_fu_760_p2;
+wire   [31:0] add_ln661_fu_772_p0;
+wire   [31:0] add_ln661_fu_772_p1;
+wire   [31:0] add_ln661_fu_772_p2;
+wire   [31:0] add_ln661_2_fu_766_p2;
+wire   [1:0] trunc_ln664_fu_794_p1;
 wire   [29:0] lshr_ln1_fu_784_p4;
-wire   [12:0] trunc_ln651_1_fu_808_p1;
-wire   [18:0] lshr_ln651_1_fu_798_p4;
-wire   [21:0] trunc_ln651_2_fu_822_p1;
-wire   [9:0] lshr_ln651_2_fu_812_p4;
-wire   [31:0] or_ln651_1_fu_840_p3;
-wire   [31:0] or_ln651_2_fu_854_p3;
-wire   [31:0] xor_ln651_fu_868_p2;
+wire   [12:0] trunc_ln664_1_fu_808_p1;
+wire   [18:0] lshr_ln664_1_fu_798_p4;
+wire   [21:0] trunc_ln664_2_fu_822_p1;
+wire   [9:0] lshr_ln664_2_fu_812_p4;
+wire   [31:0] or_ln664_1_fu_840_p3;
+wire   [31:0] or_ln664_2_fu_854_p3;
+wire   [31:0] xor_ln664_fu_868_p2;
 wire   [31:0] or_ln1_fu_832_p3;
-wire   [31:0] and_ln651_fu_826_p2;
-wire   [31:0] and_ln651_2_fu_862_p2;
-wire   [31:0] xor_ln651_2_fu_880_p2;
-wire   [31:0] and_ln651_1_fu_848_p2;
+wire   [31:0] and_ln664_fu_826_p2;
+wire   [31:0] and_ln664_2_fu_862_p2;
+wire   [31:0] xor_ln664_2_fu_880_p2;
+wire   [31:0] and_ln664_1_fu_848_p2;
 wire   [31:0] T1_fu_778_p2;
-wire   [31:0] add_ln663_fu_898_p0;
-wire   [31:0] add_ln663_fu_898_p2;
+wire   [31:0] add_ln676_fu_898_p0;
+wire   [31:0] add_ln676_fu_898_p2;
 wire   [31:0] new_a_fu_904_p1;
 wire   [31:0] Kt_assign_1_fu_910_p33;
-wire   [31:0] xor_ln648_4_fu_1023_p2;
-wire   [5:0] trunc_ln646_3_fu_991_p1;
-wire   [25:0] lshr_ln646_3_fu_981_p4;
-wire   [10:0] trunc_ln646_4_fu_1005_p1;
-wire   [20:0] lshr_ln646_4_fu_995_p4;
-wire   [31:0] and_ln648_2_fu_1029_p2;
-wire   [31:0] and_ln648_3_fu_1035_p2;
-wire   [24:0] trunc_ln646_5_fu_1019_p1;
-wire   [6:0] lshr_ln646_5_fu_1009_p4;
-wire   [31:0] or_ln648_4_fu_1049_p3;
-wire   [31:0] or_ln648_3_fu_1041_p3;
-wire   [31:0] xor_ln648_6_fu_1071_p2;
-wire   [31:0] or_ln648_5_fu_1063_p3;
+wire   [31:0] xor_ln661_4_fu_1023_p2;
+wire   [5:0] trunc_ln659_3_fu_991_p1;
+wire   [25:0] lshr_ln659_3_fu_981_p4;
+wire   [10:0] trunc_ln659_4_fu_1005_p1;
+wire   [20:0] lshr_ln659_4_fu_995_p4;
+wire   [31:0] and_ln661_2_fu_1029_p2;
+wire   [31:0] and_ln661_3_fu_1035_p2;
+wire   [24:0] trunc_ln659_5_fu_1019_p1;
+wire   [6:0] lshr_ln659_5_fu_1009_p4;
+wire   [31:0] or_ln661_4_fu_1049_p3;
+wire   [31:0] or_ln661_3_fu_1041_p3;
+wire   [31:0] xor_ln661_6_fu_1071_p2;
+wire   [31:0] or_ln661_5_fu_1063_p3;
 wire   [31:0] Kt_assign_1_fu_910_p35;
-wire   [31:0] add_ln648_4_fu_1083_p1;
-wire   [31:0] add_ln648_4_fu_1083_p2;
-wire   [31:0] add_ln648_5_fu_1095_p0;
-wire   [31:0] add_ln648_5_fu_1095_p1;
-wire   [31:0] add_ln648_5_fu_1095_p2;
-wire   [31:0] add_ln648_6_fu_1089_p2;
-wire   [1:0] trunc_ln651_3_fu_1117_p1;
-wire   [29:0] lshr_ln651_3_fu_1107_p4;
-wire   [12:0] trunc_ln651_4_fu_1131_p1;
-wire   [18:0] lshr_ln651_4_fu_1121_p4;
-wire   [21:0] trunc_ln651_5_fu_1145_p1;
-wire   [9:0] lshr_ln651_5_fu_1135_p4;
-wire   [31:0] or_ln651_4_fu_1163_p3;
-wire   [31:0] or_ln651_5_fu_1177_p3;
-wire   [31:0] xor_ln651_4_fu_1185_p2;
-wire   [31:0] or_ln651_3_fu_1155_p3;
-wire   [31:0] and_ln651_3_fu_1149_p2;
-wire   [31:0] xor_ln651_6_fu_1197_p2;
-wire   [31:0] and_ln651_4_fu_1171_p2;
+wire   [31:0] add_ln661_4_fu_1083_p1;
+wire   [31:0] add_ln661_4_fu_1083_p2;
+wire   [31:0] add_ln661_5_fu_1095_p0;
+wire   [31:0] add_ln661_5_fu_1095_p1;
+wire   [31:0] add_ln661_5_fu_1095_p2;
+wire   [31:0] add_ln661_6_fu_1089_p2;
+wire   [1:0] trunc_ln664_3_fu_1117_p1;
+wire   [29:0] lshr_ln664_3_fu_1107_p4;
+wire   [12:0] trunc_ln664_4_fu_1131_p1;
+wire   [18:0] lshr_ln664_4_fu_1121_p4;
+wire   [21:0] trunc_ln664_5_fu_1145_p1;
+wire   [9:0] lshr_ln664_5_fu_1135_p4;
+wire   [31:0] or_ln664_4_fu_1163_p3;
+wire   [31:0] or_ln664_5_fu_1177_p3;
+wire   [31:0] xor_ln664_4_fu_1185_p2;
+wire   [31:0] or_ln664_3_fu_1155_p3;
+wire   [31:0] and_ln664_3_fu_1149_p2;
+wire   [31:0] xor_ln664_6_fu_1197_p2;
+wire   [31:0] and_ln664_4_fu_1171_p2;
 wire   [31:0] T1_1_fu_1101_p2;
-wire   [31:0] add_ln663_2_fu_1215_p0;
-wire   [31:0] add_ln663_2_fu_1215_p2;
+wire   [31:0] add_ln676_2_fu_1215_p0;
+wire   [31:0] add_ln676_2_fu_1215_p2;
 wire   [31:0] new_a_1_fu_1221_p1;
 wire   [31:0] Kt_assign_2_fu_1227_p33;
-wire   [31:0] xor_ln648_8_fu_1346_p2;
-wire   [5:0] trunc_ln646_6_fu_1308_p1;
-wire   [25:0] lshr_ln646_6_fu_1298_p4;
-wire   [10:0] trunc_ln646_7_fu_1322_p1;
-wire   [20:0] lshr_ln646_7_fu_1312_p4;
-wire   [31:0] and_ln648_4_fu_1340_p2;
-wire   [31:0] and_ln648_5_fu_1352_p2;
-wire   [24:0] trunc_ln646_8_fu_1336_p1;
-wire   [6:0] lshr_ln646_8_fu_1326_p4;
-wire   [31:0] or_ln648_7_fu_1366_p3;
-wire   [31:0] or_ln648_6_fu_1358_p3;
-wire   [31:0] xor_ln648_10_fu_1388_p2;
-wire   [31:0] or_ln648_8_fu_1380_p3;
+wire   [31:0] xor_ln661_8_fu_1346_p2;
+wire   [5:0] trunc_ln659_6_fu_1308_p1;
+wire   [25:0] lshr_ln659_6_fu_1298_p4;
+wire   [10:0] trunc_ln659_7_fu_1322_p1;
+wire   [20:0] lshr_ln659_7_fu_1312_p4;
+wire   [31:0] and_ln661_4_fu_1340_p2;
+wire   [31:0] and_ln661_5_fu_1352_p2;
+wire   [24:0] trunc_ln659_8_fu_1336_p1;
+wire   [6:0] lshr_ln659_8_fu_1326_p4;
+wire   [31:0] or_ln661_7_fu_1366_p3;
+wire   [31:0] or_ln661_6_fu_1358_p3;
+wire   [31:0] xor_ln661_10_fu_1388_p2;
+wire   [31:0] or_ln661_8_fu_1380_p3;
 wire   [31:0] Kt_assign_2_fu_1227_p35;
-wire   [31:0] add_ln648_8_fu_1400_p1;
-wire   [31:0] add_ln648_8_fu_1400_p2;
-wire   [31:0] add_ln648_9_fu_1412_p0;
-wire   [31:0] add_ln648_9_fu_1412_p1;
-wire   [31:0] add_ln648_9_fu_1412_p2;
-wire   [31:0] add_ln648_10_fu_1406_p2;
-wire   [1:0] trunc_ln651_6_fu_1434_p1;
-wire   [29:0] lshr_ln651_6_fu_1424_p4;
-wire   [12:0] trunc_ln651_7_fu_1448_p1;
-wire   [18:0] lshr_ln651_7_fu_1438_p4;
-wire   [21:0] trunc_ln651_8_fu_1462_p1;
-wire   [9:0] lshr_ln651_8_fu_1452_p4;
-wire   [31:0] or_ln651_7_fu_1480_p3;
-wire   [31:0] or_ln651_8_fu_1494_p3;
-wire   [31:0] xor_ln651_8_fu_1502_p2;
-wire   [31:0] or_ln651_6_fu_1472_p3;
-wire   [31:0] xor_ln651_10_fu_1514_p2;
-wire   [31:0] and_ln651_6_fu_1488_p2;
+wire   [31:0] add_ln661_8_fu_1400_p1;
+wire   [31:0] add_ln661_8_fu_1400_p2;
+wire   [31:0] add_ln661_9_fu_1412_p0;
+wire   [31:0] add_ln661_9_fu_1412_p1;
+wire   [31:0] add_ln661_9_fu_1412_p2;
+wire   [31:0] add_ln661_10_fu_1406_p2;
+wire   [1:0] trunc_ln664_6_fu_1434_p1;
+wire   [29:0] lshr_ln664_6_fu_1424_p4;
+wire   [12:0] trunc_ln664_7_fu_1448_p1;
+wire   [18:0] lshr_ln664_7_fu_1438_p4;
+wire   [21:0] trunc_ln664_8_fu_1462_p1;
+wire   [9:0] lshr_ln664_8_fu_1452_p4;
+wire   [31:0] or_ln664_7_fu_1480_p3;
+wire   [31:0] or_ln664_8_fu_1494_p3;
+wire   [31:0] xor_ln664_8_fu_1502_p2;
+wire   [31:0] or_ln664_6_fu_1472_p3;
+wire   [31:0] xor_ln664_10_fu_1514_p2;
+wire   [31:0] and_ln664_6_fu_1488_p2;
 wire   [31:0] T1_2_fu_1418_p2;
-wire   [31:0] add_ln663_4_fu_1532_p0;
+wire   [31:0] add_ln676_4_fu_1532_p0;
 wire   [31:0] grp_fu_1538_p1;
 wire   [31:0] Kt_assign_3_fu_1544_p33;
-wire   [31:0] xor_ln648_12_fu_1663_p2;
-wire   [5:0] trunc_ln646_9_fu_1625_p1;
-wire   [25:0] lshr_ln646_9_fu_1615_p4;
-wire   [10:0] trunc_ln646_10_fu_1639_p1;
-wire   [20:0] lshr_ln646_s_fu_1629_p4;
-wire   [31:0] and_ln648_6_fu_1657_p2;
-wire   [31:0] and_ln648_7_fu_1669_p2;
-wire   [24:0] trunc_ln646_11_fu_1653_p1;
-wire   [6:0] lshr_ln646_10_fu_1643_p4;
-wire   [31:0] or_ln648_s_fu_1683_p3;
-wire   [31:0] or_ln648_9_fu_1675_p3;
-wire   [31:0] xor_ln648_14_fu_1705_p2;
-wire   [31:0] or_ln648_10_fu_1697_p3;
-wire   [31:0] add_ln648_14_fu_1717_p0;
-wire   [31:0] add_ln648_14_fu_1717_p2;
+wire   [31:0] xor_ln661_12_fu_1663_p2;
+wire   [5:0] trunc_ln659_9_fu_1625_p1;
+wire   [25:0] lshr_ln659_9_fu_1615_p4;
+wire   [10:0] trunc_ln659_10_fu_1639_p1;
+wire   [20:0] lshr_ln659_s_fu_1629_p4;
+wire   [31:0] and_ln661_6_fu_1657_p2;
+wire   [31:0] and_ln661_7_fu_1669_p2;
+wire   [24:0] trunc_ln659_11_fu_1653_p1;
+wire   [6:0] lshr_ln659_10_fu_1643_p4;
+wire   [31:0] or_ln661_s_fu_1683_p3;
+wire   [31:0] or_ln661_9_fu_1675_p3;
+wire   [31:0] xor_ln661_14_fu_1705_p2;
+wire   [31:0] or_ln661_10_fu_1697_p3;
+wire   [31:0] add_ln661_14_fu_1717_p0;
+wire   [31:0] add_ln661_14_fu_1717_p2;
 wire   [31:0] Kt_assign_3_fu_1544_p35;
-wire   [31:0] add_ln648_12_fu_1723_p2;
-wire   [31:0] add_ln648_13_fu_1729_p1;
-wire   [31:0] add_ln648_13_fu_1729_p2;
+wire   [31:0] add_ln661_12_fu_1723_p2;
+wire   [31:0] add_ln661_13_fu_1729_p1;
+wire   [31:0] add_ln661_13_fu_1729_p2;
 wire   [31:0] T1_3_fu_1735_p1;
-wire   [1:0] trunc_ln651_9_fu_1782_p1;
-wire   [29:0] lshr_ln651_9_fu_1772_p4;
-wire   [12:0] trunc_ln651_10_fu_1796_p1;
-wire   [18:0] lshr_ln651_s_fu_1786_p4;
-wire   [21:0] trunc_ln651_11_fu_1810_p1;
-wire   [9:0] lshr_ln651_10_fu_1800_p4;
-wire   [31:0] or_ln662_1_fu_1832_p3;
-wire   [31:0] or_ln662_2_fu_1840_p3;
-wire   [31:0] xor_ln662_fu_1848_p2;
+wire   [1:0] trunc_ln664_9_fu_1782_p1;
+wire   [29:0] lshr_ln664_9_fu_1772_p4;
+wire   [12:0] trunc_ln664_10_fu_1796_p1;
+wire   [18:0] lshr_ln664_s_fu_1786_p4;
+wire   [21:0] trunc_ln664_11_fu_1810_p1;
+wire   [9:0] lshr_ln664_10_fu_1800_p4;
+wire   [31:0] or_ln675_1_fu_1832_p3;
+wire   [31:0] or_ln675_2_fu_1840_p3;
+wire   [31:0] xor_ln675_fu_1848_p2;
 wire   [31:0] or_ln2_fu_1824_p3;
-wire   [31:0] and_ln651_7_fu_1814_p2;
-wire   [31:0] xor_ln662_2_fu_1860_p2;
-wire   [31:0] and_ln651_8_fu_1819_p2;
-wire   [31:0] add_ln662_fu_1871_p0;
-wire   [31:0] add_ln662_fu_1871_p2;
+wire   [31:0] and_ln664_7_fu_1814_p2;
+wire   [31:0] xor_ln675_2_fu_1860_p2;
+wire   [31:0] and_ln664_8_fu_1819_p2;
+wire   [31:0] add_ln675_fu_1871_p0;
+wire   [31:0] add_ln675_fu_1871_p2;
 wire   [31:0] new_a_3_fu_1876_p1;
 reg    grp_fu_1538_ce;
 reg    grp_fu_1741_ce;
@@ -421,14 +421,14 @@ initial begin
 #0 h_4_fu_310 = 32'd0;
 #0 h_1_fu_314 = 32'd0;
 #0 t_fu_318 = 7'd0;
-#0 add_ln7761_fu_322 = 32'd0;
-#0 add_ln7752_fu_326 = 32'd0;
-#0 add_ln7743_fu_330 = 32'd0;
-#0 add_ln7734_fu_334 = 32'd0;
-#0 add_ln7725_fu_338 = 32'd0;
-#0 add_ln7716_fu_342 = 32'd0;
-#0 add_ln7707_fu_346 = 32'd0;
-#0 add_ln7698_fu_350 = 32'd0;
+#0 add_ln7891_fu_322 = 32'd0;
+#0 add_ln7882_fu_326 = 32'd0;
+#0 add_ln7873_fu_330 = 32'd0;
+#0 add_ln7864_fu_334 = 32'd0;
+#0 add_ln7855_fu_338 = 32'd0;
+#0 add_ln7846_fu_342 = 32'd0;
+#0 add_ln7837_fu_346 = 32'd0;
+#0 add_ln7828_fu_350 = 32'd0;
 #0 ap_done_reg = 1'b0;
 end
 
@@ -470,7 +470,7 @@ end
     .def_WIDTH( 32 ),
     .sel_WIDTH( 6 ),
     .dout_WIDTH( 32 ))
-sparsemux_33_6_32_1_1_U227(
+sparsemux_33_6_32_1_1_U228(
     .din0(32'd1116352408),
     .din1(32'd961987163),
     .din2(32'd3624381080),
@@ -488,7 +488,7 @@ sparsemux_33_6_32_1_1_U227(
     .din14(32'd1955562222),
     .din15(32'd2428436474),
     .def(Kt_assign_fu_587_p33),
-    .sel(trunc_ln753_reg_2159),
+    .sel(trunc_ln766_reg_2159),
     .dout(Kt_assign_fu_587_p35)
 );
 
@@ -498,22 +498,10 @@ test_hmac_sha256_add_32ns_32ns_32_1_1 #(
     .din0_WIDTH( 32 ),
     .din1_WIDTH( 32 ),
     .dout_WIDTH( 32 ))
-add_32ns_32ns_32_1_1_U228(
-    .din0(add_ln648_1_fu_760_p0),
-    .din1(Kt_assign_fu_587_p35),
-    .dout(add_ln648_1_fu_760_p2)
-);
-
-test_hmac_sha256_add_32ns_32ns_32_1_1 #(
-    .ID( 1 ),
-    .NUM_STAGE( 1 ),
-    .din0_WIDTH( 32 ),
-    .din1_WIDTH( 32 ),
-    .dout_WIDTH( 32 ))
 add_32ns_32ns_32_1_1_U229(
-    .din0(add_ln648_1_fu_760_p2),
-    .din1(h_1_fu_314),
-    .dout(add_ln648_2_fu_766_p2)
+    .din0(add_ln661_1_fu_760_p0),
+    .din1(Kt_assign_fu_587_p35),
+    .dout(add_ln661_1_fu_760_p2)
 );
 
 test_hmac_sha256_add_32ns_32ns_32_1_1 #(
@@ -523,9 +511,9 @@ test_hmac_sha256_add_32ns_32ns_32_1_1 #(
     .din1_WIDTH( 32 ),
     .dout_WIDTH( 32 ))
 add_32ns_32ns_32_1_1_U230(
-    .din0(add_ln648_fu_772_p0),
-    .din1(add_ln648_fu_772_p1),
-    .dout(add_ln648_fu_772_p2)
+    .din0(add_ln661_1_fu_760_p2),
+    .din1(h_1_fu_314),
+    .dout(add_ln661_2_fu_766_p2)
 );
 
 test_hmac_sha256_add_32ns_32ns_32_1_1 #(
@@ -535,9 +523,9 @@ test_hmac_sha256_add_32ns_32ns_32_1_1 #(
     .din1_WIDTH( 32 ),
     .dout_WIDTH( 32 ))
 add_32ns_32ns_32_1_1_U231(
-    .din0(add_ln648_fu_772_p2),
-    .din1(add_ln648_2_fu_766_p2),
-    .dout(T1_fu_778_p2)
+    .din0(add_ln661_fu_772_p0),
+    .din1(add_ln661_fu_772_p1),
+    .dout(add_ln661_fu_772_p2)
 );
 
 test_hmac_sha256_add_32ns_32ns_32_1_1 #(
@@ -547,6 +535,18 @@ test_hmac_sha256_add_32ns_32ns_32_1_1 #(
     .din1_WIDTH( 32 ),
     .dout_WIDTH( 32 ))
 add_32ns_32ns_32_1_1_U232(
+    .din0(add_ln661_fu_772_p2),
+    .din1(add_ln661_2_fu_766_p2),
+    .dout(T1_fu_778_p2)
+);
+
+test_hmac_sha256_add_32ns_32ns_32_1_1 #(
+    .ID( 1 ),
+    .NUM_STAGE( 1 ),
+    .din0_WIDTH( 32 ),
+    .din1_WIDTH( 32 ),
+    .dout_WIDTH( 32 ))
+add_32ns_32ns_32_1_1_U233(
     .din0(T1_fu_778_p2),
     .din1(d_1_fu_286),
     .dout(new_e_fu_892_p2)
@@ -558,10 +558,10 @@ test_hmac_sha256_add_32ns_32ns_32_1_1 #(
     .din0_WIDTH( 32 ),
     .din1_WIDTH( 32 ),
     .dout_WIDTH( 32 ))
-add_32ns_32ns_32_1_1_U233(
-    .din0(add_ln663_fu_898_p0),
+add_32ns_32ns_32_1_1_U234(
+    .din0(add_ln676_fu_898_p0),
     .din1(T1_fu_778_p2),
-    .dout(add_ln663_fu_898_p2)
+    .dout(add_ln676_fu_898_p2)
 );
 
 test_hmac_sha256_add_32ns_32ns_32_1_1 #(
@@ -570,8 +570,8 @@ test_hmac_sha256_add_32ns_32ns_32_1_1 #(
     .din0_WIDTH( 32 ),
     .din1_WIDTH( 32 ),
     .dout_WIDTH( 32 ))
-add_32ns_32ns_32_1_1_U234(
-    .din0(add_ln663_fu_898_p2),
+add_32ns_32ns_32_1_1_U235(
+    .din0(add_ln676_fu_898_p2),
     .din1(new_a_fu_904_p1),
     .dout(new_a_fu_904_p2)
 );
@@ -614,7 +614,7 @@ add_32ns_32ns_32_1_1_U234(
     .def_WIDTH( 32 ),
     .sel_WIDTH( 6 ),
     .dout_WIDTH( 32 ))
-sparsemux_33_6_32_1_1_U235(
+sparsemux_33_6_32_1_1_U236(
     .din0(32'd1899447441),
     .din1(32'd1508970993),
     .din2(32'd310598401),
@@ -632,7 +632,7 @@ sparsemux_33_6_32_1_1_U235(
     .din14(32'd2024104815),
     .din15(32'd2756734187),
     .def(Kt_assign_1_fu_910_p33),
-    .sel(trunc_ln753_reg_2159),
+    .sel(trunc_ln766_reg_2159),
     .dout(Kt_assign_1_fu_910_p35)
 );
 
@@ -642,22 +642,10 @@ test_hmac_sha256_add_32ns_32ns_32_1_1 #(
     .din0_WIDTH( 32 ),
     .din1_WIDTH( 32 ),
     .dout_WIDTH( 32 ))
-add_32ns_32ns_32_1_1_U236(
-    .din0(Kt_assign_1_fu_910_p35),
-    .din1(add_ln648_4_fu_1083_p1),
-    .dout(add_ln648_4_fu_1083_p2)
-);
-
-test_hmac_sha256_add_32ns_32ns_32_1_1 #(
-    .ID( 1 ),
-    .NUM_STAGE( 1 ),
-    .din0_WIDTH( 32 ),
-    .din1_WIDTH( 32 ),
-    .dout_WIDTH( 32 ))
 add_32ns_32ns_32_1_1_U237(
-    .din0(add_ln648_4_fu_1083_p2),
-    .din1(h_4_fu_310),
-    .dout(add_ln648_6_fu_1089_p2)
+    .din0(Kt_assign_1_fu_910_p35),
+    .din1(add_ln661_4_fu_1083_p1),
+    .dout(add_ln661_4_fu_1083_p2)
 );
 
 test_hmac_sha256_add_32ns_32ns_32_1_1 #(
@@ -667,9 +655,9 @@ test_hmac_sha256_add_32ns_32ns_32_1_1 #(
     .din1_WIDTH( 32 ),
     .dout_WIDTH( 32 ))
 add_32ns_32ns_32_1_1_U238(
-    .din0(add_ln648_5_fu_1095_p0),
-    .din1(add_ln648_5_fu_1095_p1),
-    .dout(add_ln648_5_fu_1095_p2)
+    .din0(add_ln661_4_fu_1083_p2),
+    .din1(h_4_fu_310),
+    .dout(add_ln661_6_fu_1089_p2)
 );
 
 test_hmac_sha256_add_32ns_32ns_32_1_1 #(
@@ -679,9 +667,9 @@ test_hmac_sha256_add_32ns_32ns_32_1_1 #(
     .din1_WIDTH( 32 ),
     .dout_WIDTH( 32 ))
 add_32ns_32ns_32_1_1_U239(
-    .din0(add_ln648_5_fu_1095_p2),
-    .din1(add_ln648_6_fu_1089_p2),
-    .dout(T1_1_fu_1101_p2)
+    .din0(add_ln661_5_fu_1095_p0),
+    .din1(add_ln661_5_fu_1095_p1),
+    .dout(add_ln661_5_fu_1095_p2)
 );
 
 test_hmac_sha256_add_32ns_32ns_32_1_1 #(
@@ -691,6 +679,18 @@ test_hmac_sha256_add_32ns_32ns_32_1_1 #(
     .din1_WIDTH( 32 ),
     .dout_WIDTH( 32 ))
 add_32ns_32ns_32_1_1_U240(
+    .din0(add_ln661_5_fu_1095_p2),
+    .din1(add_ln661_6_fu_1089_p2),
+    .dout(T1_1_fu_1101_p2)
+);
+
+test_hmac_sha256_add_32ns_32ns_32_1_1 #(
+    .ID( 1 ),
+    .NUM_STAGE( 1 ),
+    .din0_WIDTH( 32 ),
+    .din1_WIDTH( 32 ),
+    .dout_WIDTH( 32 ))
+add_32ns_32ns_32_1_1_U241(
     .din0(T1_1_fu_1101_p2),
     .din1(d_3_fu_294),
     .dout(new_e_1_fu_1209_p2)
@@ -702,10 +702,10 @@ test_hmac_sha256_add_32ns_32ns_32_1_1 #(
     .din0_WIDTH( 32 ),
     .din1_WIDTH( 32 ),
     .dout_WIDTH( 32 ))
-add_32ns_32ns_32_1_1_U241(
-    .din0(add_ln663_2_fu_1215_p0),
+add_32ns_32ns_32_1_1_U242(
+    .din0(add_ln676_2_fu_1215_p0),
     .din1(T1_1_fu_1101_p2),
-    .dout(add_ln663_2_fu_1215_p2)
+    .dout(add_ln676_2_fu_1215_p2)
 );
 
 test_hmac_sha256_add_32ns_32ns_32_1_1 #(
@@ -714,8 +714,8 @@ test_hmac_sha256_add_32ns_32ns_32_1_1 #(
     .din0_WIDTH( 32 ),
     .din1_WIDTH( 32 ),
     .dout_WIDTH( 32 ))
-add_32ns_32ns_32_1_1_U242(
-    .din0(add_ln663_2_fu_1215_p2),
+add_32ns_32ns_32_1_1_U243(
+    .din0(add_ln676_2_fu_1215_p2),
     .din1(new_a_1_fu_1221_p1),
     .dout(new_a_1_fu_1221_p2)
 );
@@ -758,7 +758,7 @@ add_32ns_32ns_32_1_1_U242(
     .def_WIDTH( 32 ),
     .sel_WIDTH( 6 ),
     .dout_WIDTH( 32 ))
-sparsemux_33_6_32_1_1_U243(
+sparsemux_33_6_32_1_1_U244(
     .din0(32'd3049323471),
     .din1(32'd2453635748),
     .din2(32'd607225278),
@@ -776,7 +776,7 @@ sparsemux_33_6_32_1_1_U243(
     .din14(32'd2227730452),
     .din15(32'd3204031479),
     .def(Kt_assign_2_fu_1227_p33),
-    .sel(trunc_ln753_reg_2159),
+    .sel(trunc_ln766_reg_2159),
     .dout(Kt_assign_2_fu_1227_p35)
 );
 
@@ -786,22 +786,10 @@ test_hmac_sha256_add_32ns_32ns_32_1_1 #(
     .din0_WIDTH( 32 ),
     .din1_WIDTH( 32 ),
     .dout_WIDTH( 32 ))
-add_32ns_32ns_32_1_1_U244(
-    .din0(Kt_assign_2_fu_1227_p35),
-    .din1(add_ln648_8_fu_1400_p1),
-    .dout(add_ln648_8_fu_1400_p2)
-);
-
-test_hmac_sha256_add_32ns_32ns_32_1_1 #(
-    .ID( 1 ),
-    .NUM_STAGE( 1 ),
-    .din0_WIDTH( 32 ),
-    .din1_WIDTH( 32 ),
-    .dout_WIDTH( 32 ))
 add_32ns_32ns_32_1_1_U245(
-    .din0(add_ln648_8_fu_1400_p2),
-    .din1(h_3_fu_302),
-    .dout(add_ln648_10_fu_1406_p2)
+    .din0(Kt_assign_2_fu_1227_p35),
+    .din1(add_ln661_8_fu_1400_p1),
+    .dout(add_ln661_8_fu_1400_p2)
 );
 
 test_hmac_sha256_add_32ns_32ns_32_1_1 #(
@@ -811,9 +799,9 @@ test_hmac_sha256_add_32ns_32ns_32_1_1 #(
     .din1_WIDTH( 32 ),
     .dout_WIDTH( 32 ))
 add_32ns_32ns_32_1_1_U246(
-    .din0(add_ln648_9_fu_1412_p0),
-    .din1(add_ln648_9_fu_1412_p1),
-    .dout(add_ln648_9_fu_1412_p2)
+    .din0(add_ln661_8_fu_1400_p2),
+    .din1(h_3_fu_302),
+    .dout(add_ln661_10_fu_1406_p2)
 );
 
 test_hmac_sha256_add_32ns_32ns_32_1_1 #(
@@ -823,9 +811,9 @@ test_hmac_sha256_add_32ns_32ns_32_1_1 #(
     .din1_WIDTH( 32 ),
     .dout_WIDTH( 32 ))
 add_32ns_32ns_32_1_1_U247(
-    .din0(add_ln648_9_fu_1412_p2),
-    .din1(add_ln648_10_fu_1406_p2),
-    .dout(T1_2_fu_1418_p2)
+    .din0(add_ln661_9_fu_1412_p0),
+    .din1(add_ln661_9_fu_1412_p1),
+    .dout(add_ln661_9_fu_1412_p2)
 );
 
 test_hmac_sha256_add_32ns_32ns_32_1_1 #(
@@ -835,6 +823,18 @@ test_hmac_sha256_add_32ns_32ns_32_1_1 #(
     .din1_WIDTH( 32 ),
     .dout_WIDTH( 32 ))
 add_32ns_32ns_32_1_1_U248(
+    .din0(add_ln661_9_fu_1412_p2),
+    .din1(add_ln661_10_fu_1406_p2),
+    .dout(T1_2_fu_1418_p2)
+);
+
+test_hmac_sha256_add_32ns_32ns_32_1_1 #(
+    .ID( 1 ),
+    .NUM_STAGE( 1 ),
+    .din0_WIDTH( 32 ),
+    .din1_WIDTH( 32 ),
+    .dout_WIDTH( 32 ))
+add_32ns_32ns_32_1_1_U249(
     .din0(T1_2_fu_1418_p2),
     .din1(ap_sig_allocacmp_d_4_load),
     .dout(new_e_2_fu_1526_p2)
@@ -846,10 +846,10 @@ test_hmac_sha256_add_32ns_32ns_32_1_1 #(
     .din0_WIDTH( 32 ),
     .din1_WIDTH( 32 ),
     .dout_WIDTH( 32 ))
-add_32ns_32ns_32_1_1_U249(
-    .din0(add_ln663_4_fu_1532_p0),
+add_32ns_32ns_32_1_1_U250(
+    .din0(add_ln676_4_fu_1532_p0),
     .din1(T1_2_fu_1418_p2),
-    .dout(add_ln663_4_fu_1532_p2)
+    .dout(add_ln676_4_fu_1532_p2)
 );
 
 test_hmac_sha256_add_32ns_32ns_32_2_1 #(
@@ -858,10 +858,10 @@ test_hmac_sha256_add_32ns_32ns_32_2_1 #(
     .din0_WIDTH( 32 ),
     .din1_WIDTH( 32 ),
     .dout_WIDTH( 32 ))
-add_32ns_32ns_32_2_1_U250(
+add_32ns_32ns_32_2_1_U251(
     .clk(ap_clk),
     .reset(ap_rst),
-    .din0(add_ln663_4_fu_1532_p2),
+    .din0(add_ln676_4_fu_1532_p2),
     .din1(grp_fu_1538_p1),
     .ce(grp_fu_1538_ce),
     .dout(grp_fu_1538_p2)
@@ -905,7 +905,7 @@ add_32ns_32ns_32_2_1_U250(
     .def_WIDTH( 32 ),
     .sel_WIDTH( 6 ),
     .dout_WIDTH( 32 ))
-sparsemux_33_6_32_1_1_U251(
+sparsemux_33_6_32_1_1_U252(
     .din0(32'd3921009573),
     .din1(32'd2870763221),
     .din2(32'd1426881987),
@@ -923,7 +923,7 @@ sparsemux_33_6_32_1_1_U251(
     .din14(32'd2361852424),
     .din15(32'd3329325298),
     .def(Kt_assign_3_fu_1544_p33),
-    .sel(trunc_ln753_reg_2159),
+    .sel(trunc_ln766_reg_2159),
     .dout(Kt_assign_3_fu_1544_p35)
 );
 
@@ -933,22 +933,10 @@ test_hmac_sha256_add_32ns_32ns_32_1_1 #(
     .din0_WIDTH( 32 ),
     .din1_WIDTH( 32 ),
     .dout_WIDTH( 32 ))
-add_32ns_32ns_32_1_1_U252(
-    .din0(add_ln648_14_fu_1717_p0),
-    .din1(ap_sig_allocacmp_h_2_load),
-    .dout(add_ln648_14_fu_1717_p2)
-);
-
-test_hmac_sha256_add_32ns_32ns_32_1_1 #(
-    .ID( 1 ),
-    .NUM_STAGE( 1 ),
-    .din0_WIDTH( 32 ),
-    .din1_WIDTH( 32 ),
-    .dout_WIDTH( 32 ))
 add_32ns_32ns_32_1_1_U253(
-    .din0(add_ln648_14_fu_1717_p2),
-    .din1(Kt_assign_3_fu_1544_p35),
-    .dout(add_ln648_12_fu_1723_p2)
+    .din0(add_ln661_14_fu_1717_p0),
+    .din1(ap_sig_allocacmp_h_2_load),
+    .dout(add_ln661_14_fu_1717_p2)
 );
 
 test_hmac_sha256_add_32ns_32ns_32_1_1 #(
@@ -958,9 +946,9 @@ test_hmac_sha256_add_32ns_32ns_32_1_1 #(
     .din1_WIDTH( 32 ),
     .dout_WIDTH( 32 ))
 add_32ns_32ns_32_1_1_U254(
-    .din0(add_ln648_12_fu_1723_p2),
-    .din1(add_ln648_13_fu_1729_p1),
-    .dout(add_ln648_13_fu_1729_p2)
+    .din0(add_ln661_14_fu_1717_p2),
+    .din1(Kt_assign_3_fu_1544_p35),
+    .dout(add_ln661_12_fu_1723_p2)
 );
 
 test_hmac_sha256_add_32ns_32ns_32_1_1 #(
@@ -970,7 +958,19 @@ test_hmac_sha256_add_32ns_32ns_32_1_1 #(
     .din1_WIDTH( 32 ),
     .dout_WIDTH( 32 ))
 add_32ns_32ns_32_1_1_U255(
-    .din0(add_ln648_13_fu_1729_p2),
+    .din0(add_ln661_12_fu_1723_p2),
+    .din1(add_ln661_13_fu_1729_p1),
+    .dout(add_ln661_13_fu_1729_p2)
+);
+
+test_hmac_sha256_add_32ns_32ns_32_1_1 #(
+    .ID( 1 ),
+    .NUM_STAGE( 1 ),
+    .din0_WIDTH( 32 ),
+    .din1_WIDTH( 32 ),
+    .dout_WIDTH( 32 ))
+add_32ns_32ns_32_1_1_U256(
+    .din0(add_ln661_13_fu_1729_p2),
     .din1(T1_3_fu_1735_p1),
     .dout(T1_3_fu_1735_p2)
 );
@@ -981,7 +981,7 @@ test_hmac_sha256_add_32ns_32ns_32_2_1 #(
     .din0_WIDTH( 32 ),
     .din1_WIDTH( 32 ),
     .dout_WIDTH( 32 ))
-add_32ns_32ns_32_2_1_U256(
+add_32ns_32ns_32_2_1_U257(
     .clk(ap_clk),
     .reset(ap_rst),
     .din0(T1_3_fu_1735_p2),
@@ -996,10 +996,10 @@ test_hmac_sha256_add_32ns_32ns_32_1_1 #(
     .din0_WIDTH( 32 ),
     .din1_WIDTH( 32 ),
     .dout_WIDTH( 32 ))
-add_32ns_32ns_32_1_1_U257(
-    .din0(add_ln662_fu_1871_p0),
+add_32ns_32ns_32_1_1_U258(
+    .din0(add_ln675_fu_1871_p0),
     .din1(T1_3_reg_2214),
-    .dout(add_ln662_fu_1871_p2)
+    .dout(add_ln675_fu_1871_p2)
 );
 
 test_hmac_sha256_add_32ns_32ns_32_1_1 #(
@@ -1008,8 +1008,8 @@ test_hmac_sha256_add_32ns_32ns_32_1_1 #(
     .din0_WIDTH( 32 ),
     .din1_WIDTH( 32 ),
     .dout_WIDTH( 32 ))
-add_32ns_32ns_32_1_1_U258(
-    .din0(add_ln662_fu_1871_p2),
+add_32ns_32ns_32_1_1_U259(
+    .din0(add_ln675_fu_1871_p2),
     .din1(new_a_3_fu_1876_p1),
     .dout(new_a_3_fu_1876_p2)
 );
@@ -1020,7 +1020,7 @@ test_hmac_sha256_add_32ns_32ns_32_2_1 #(
     .din0_WIDTH( 32 ),
     .din1_WIDTH( 32 ),
     .dout_WIDTH( 32 ))
-add_32ns_32ns_32_2_1_U259(
+add_32ns_32ns_32_2_1_U260(
     .clk(ap_clk),
     .reset(ap_rst),
     .din0(new_a_3_fu_1876_p2),
@@ -1035,7 +1035,7 @@ test_hmac_sha256_add_32ns_32ns_32_2_1 #(
     .din0_WIDTH( 32 ),
     .din1_WIDTH( 32 ),
     .dout_WIDTH( 32 ))
-add_32ns_32ns_32_2_1_U260(
+add_32ns_32ns_32_2_1_U261(
     .clk(ap_clk),
     .reset(ap_rst),
     .din0(grp_fu_1538_p2),
@@ -1050,7 +1050,7 @@ test_hmac_sha256_add_32ns_32ns_32_2_1 #(
     .din0_WIDTH( 32 ),
     .din1_WIDTH( 32 ),
     .dout_WIDTH( 32 ))
-add_32ns_32ns_32_2_1_U261(
+add_32ns_32ns_32_2_1_U262(
     .clk(ap_clk),
     .reset(ap_rst),
     .din0(new_a_1_reg_2188),
@@ -1065,7 +1065,7 @@ test_hmac_sha256_add_32ns_32ns_32_2_1 #(
     .din0_WIDTH( 32 ),
     .din1_WIDTH( 32 ),
     .dout_WIDTH( 32 ))
-add_32ns_32ns_32_2_1_U262(
+add_32ns_32ns_32_2_1_U263(
     .clk(ap_clk),
     .reset(ap_rst),
     .din0(new_a_reg_2177),
@@ -1080,7 +1080,7 @@ test_hmac_sha256_add_32ns_32ns_32_2_1 #(
     .din0_WIDTH( 32 ),
     .din1_WIDTH( 32 ),
     .dout_WIDTH( 32 ))
-add_32ns_32ns_32_2_1_U263(
+add_32ns_32ns_32_2_1_U264(
     .clk(ap_clk),
     .reset(ap_rst),
     .din0(grp_fu_1741_p2),
@@ -1095,7 +1095,7 @@ test_hmac_sha256_add_32ns_32ns_32_2_1 #(
     .din0_WIDTH( 32 ),
     .din1_WIDTH( 32 ),
     .dout_WIDTH( 32 ))
-add_32ns_32ns_32_2_1_U264(
+add_32ns_32ns_32_2_1_U265(
     .clk(ap_clk),
     .reset(ap_rst),
     .din0(new_e_2_reg_2204),
@@ -1110,7 +1110,7 @@ test_hmac_sha256_add_32ns_32ns_32_2_1 #(
     .din0_WIDTH( 32 ),
     .din1_WIDTH( 32 ),
     .dout_WIDTH( 32 ))
-add_32ns_32ns_32_2_1_U265(
+add_32ns_32ns_32_2_1_U266(
     .clk(ap_clk),
     .reset(ap_rst),
     .din0(new_e_1_reg_2183),
@@ -1125,7 +1125,7 @@ test_hmac_sha256_add_32ns_32ns_32_2_1 #(
     .din0_WIDTH( 32 ),
     .din1_WIDTH( 32 ),
     .dout_WIDTH( 32 ))
-add_32ns_32ns_32_2_1_U266(
+add_32ns_32ns_32_2_1_U267(
     .clk(ap_clk),
     .reset(ap_rst),
     .din0(new_e_reg_2172),
@@ -1296,7 +1296,7 @@ end
 always @ (posedge ap_clk) begin
     if (((1'b0 == ap_block_pp0_stage0_11001) & (1'b1 == ap_CS_fsm_pp0_stage0))) begin
         if (((tmp_fu_512_p3 == 1'd0) & (ap_enable_reg_pp0_iter0 == 1'b1))) begin
-            t_fu_318 <= add_ln753_fu_524_p2;
+            t_fu_318 <= add_ln766_fu_524_p2;
         end else if ((ap_loop_init == 1'b1)) begin
             t_fu_318 <= 7'd0;
         end
@@ -1306,7 +1306,7 @@ end
 always @ (posedge ap_clk) begin
     if (((1'b0 == ap_block_pp0_stage0_11001_grp1) & (1'b1 == ap_CS_fsm_pp0_stage0))) begin
         T1_3_reg_2214 <= T1_3_fu_1735_p2;
-        and_ln651_5_reg_2194 <= and_ln651_5_fu_1466_p2;
+        and_ln664_5_reg_2194 <= and_ln664_5_fu_1466_p2;
         new_a_1_reg_2188 <= new_a_1_fu_1221_p2;
         new_a_reg_2177 <= new_a_fu_904_p2;
         new_e_1_reg_2183 <= new_e_1_fu_1209_p2;
@@ -1317,19 +1317,19 @@ end
 
 always @ (posedge ap_clk) begin
     if (((1'b0 == ap_block_pp0_stage0_11001_grp1) & (ap_enable_reg_pp0_iter3 == 1'b1))) begin
-        add_ln7698_fu_350 <= grp_fu_1882_p2;
-        add_ln7707_fu_346 <= grp_fu_1887_p2;
-        add_ln7734_fu_334 <= grp_fu_1900_p2;
+        add_ln7828_fu_350 <= grp_fu_1882_p2;
+        add_ln7837_fu_346 <= grp_fu_1887_p2;
+        add_ln7864_fu_334 <= grp_fu_1900_p2;
     end
 end
 
 always @ (posedge ap_clk) begin
     if (((1'b0 == ap_block_pp0_stage0_subdone_grp0_done_reg) & (1'b0 == ap_block_pp0_stage0_11001_grp0) & (ap_enable_reg_pp0_iter3 == 1'b1))) begin
-        add_ln7716_fu_342 <= grp_fu_1892_p2;
-        add_ln7725_fu_338 <= grp_fu_1896_p2;
-        add_ln7743_fu_330 <= grp_fu_1905_p2;
-        add_ln7752_fu_326 <= grp_fu_1909_p2;
-        add_ln7761_fu_322 <= grp_fu_1913_p2;
+        add_ln7846_fu_342 <= grp_fu_1892_p2;
+        add_ln7855_fu_338 <= grp_fu_1896_p2;
+        add_ln7873_fu_330 <= grp_fu_1905_p2;
+        add_ln7882_fu_326 <= grp_fu_1909_p2;
+        add_ln7891_fu_322 <= grp_fu_1913_p2;
     end
 end
 
@@ -1339,71 +1339,71 @@ always @ (posedge ap_clk) begin
         ap_loop_exit_ready_pp0_iter2_reg <= ap_loop_exit_ready_pp0_iter1_reg;
         tmp_reg_2155 <= ap_sig_allocacmp_t_1[32'd6];
         tmp_reg_2155_pp0_iter1_reg <= tmp_reg_2155;
-        trunc_ln753_reg_2159 <= trunc_ln753_fu_520_p1;
+        trunc_ln766_reg_2159 <= trunc_ln766_fu_520_p1;
     end
 end
 
 always @ (*) begin
     if (((1'b0 == ap_block_pp0_stage0_11001_grp1) & (ap_loop_exit_ready_pp0_iter2_reg == 1'b1) & (tmp_reg_2155_pp0_iter1_reg == 1'd1))) begin
-        add_ln7698_out_ap_vld = 1'b1;
+        add_ln7828_out_ap_vld = 1'b1;
     end else begin
-        add_ln7698_out_ap_vld = 1'b0;
+        add_ln7828_out_ap_vld = 1'b0;
     end
 end
 
 always @ (*) begin
     if (((1'b0 == ap_block_pp0_stage0_11001_grp1) & (ap_loop_exit_ready_pp0_iter2_reg == 1'b1) & (tmp_reg_2155_pp0_iter1_reg == 1'd1))) begin
-        add_ln7707_out_ap_vld = 1'b1;
+        add_ln7837_out_ap_vld = 1'b1;
     end else begin
-        add_ln7707_out_ap_vld = 1'b0;
+        add_ln7837_out_ap_vld = 1'b0;
     end
 end
 
 always @ (*) begin
     if (((1'b0 == ap_block_pp0_stage0_subdone_grp0_done_reg) & (1'b0 == ap_block_pp0_stage0_11001_grp0) & (ap_loop_exit_ready_pp0_iter2_reg == 1'b1) & (tmp_reg_2155_pp0_iter1_reg == 1'd1))) begin
-        add_ln7716_out_ap_vld = 1'b1;
+        add_ln7846_out_ap_vld = 1'b1;
     end else begin
-        add_ln7716_out_ap_vld = 1'b0;
+        add_ln7846_out_ap_vld = 1'b0;
     end
 end
 
 always @ (*) begin
     if (((1'b0 == ap_block_pp0_stage0_subdone_grp0_done_reg) & (1'b0 == ap_block_pp0_stage0_11001_grp0) & (ap_loop_exit_ready_pp0_iter2_reg == 1'b1) & (tmp_reg_2155_pp0_iter1_reg == 1'd1))) begin
-        add_ln7725_out_ap_vld = 1'b1;
+        add_ln7855_out_ap_vld = 1'b1;
     end else begin
-        add_ln7725_out_ap_vld = 1'b0;
+        add_ln7855_out_ap_vld = 1'b0;
     end
 end
 
 always @ (*) begin
     if (((1'b0 == ap_block_pp0_stage0_11001_grp1) & (ap_loop_exit_ready_pp0_iter2_reg == 1'b1) & (tmp_reg_2155_pp0_iter1_reg == 1'd1))) begin
-        add_ln7734_out_ap_vld = 1'b1;
+        add_ln7864_out_ap_vld = 1'b1;
     end else begin
-        add_ln7734_out_ap_vld = 1'b0;
+        add_ln7864_out_ap_vld = 1'b0;
     end
 end
 
 always @ (*) begin
     if (((1'b0 == ap_block_pp0_stage0_subdone_grp0_done_reg) & (1'b0 == ap_block_pp0_stage0_11001_grp0) & (ap_loop_exit_ready_pp0_iter2_reg == 1'b1) & (tmp_reg_2155_pp0_iter1_reg == 1'd1))) begin
-        add_ln7743_out_ap_vld = 1'b1;
+        add_ln7873_out_ap_vld = 1'b1;
     end else begin
-        add_ln7743_out_ap_vld = 1'b0;
+        add_ln7873_out_ap_vld = 1'b0;
     end
 end
 
 always @ (*) begin
     if (((1'b0 == ap_block_pp0_stage0_subdone_grp0_done_reg) & (1'b0 == ap_block_pp0_stage0_11001_grp0) & (ap_loop_exit_ready_pp0_iter2_reg == 1'b1) & (tmp_reg_2155_pp0_iter1_reg == 1'd1))) begin
-        add_ln7752_out_ap_vld = 1'b1;
+        add_ln7882_out_ap_vld = 1'b1;
     end else begin
-        add_ln7752_out_ap_vld = 1'b0;
+        add_ln7882_out_ap_vld = 1'b0;
     end
 end
 
 always @ (*) begin
     if (((1'b0 == ap_block_pp0_stage0_subdone_grp0_done_reg) & (1'b0 == ap_block_pp0_stage0_11001_grp0) & (ap_loop_exit_ready_pp0_iter2_reg == 1'b1) & (tmp_reg_2155_pp0_iter1_reg == 1'd1))) begin
-        add_ln7761_out_ap_vld = 1'b1;
+        add_ln7891_out_ap_vld = 1'b1;
     end else begin
-        add_ln7761_out_ap_vld = 1'b0;
+        add_ln7891_out_ap_vld = 1'b0;
     end
 end
 
@@ -1594,89 +1594,89 @@ assign Kt_assign_3_fu_1544_p33 = 'bx;
 
 assign Kt_assign_fu_587_p33 = 'bx;
 
-assign T1_3_fu_1735_p1 = (xor_ln648_14_fu_1705_p2 ^ or_ln648_10_fu_1697_p3);
+assign T1_3_fu_1735_p1 = (xor_ln661_14_fu_1705_p2 ^ or_ln661_10_fu_1697_p3);
 
-assign add_ln648_13_fu_1729_p1 = (and_ln648_7_fu_1669_p2 ^ and_ln648_6_fu_1657_p2);
+assign add_ln661_13_fu_1729_p1 = (and_ln661_7_fu_1669_p2 ^ and_ln661_6_fu_1657_p2);
 
-assign add_ln648_14_fu_1717_p0 = {{w_quad_strm_dout[127:96]}};
+assign add_ln661_14_fu_1717_p0 = {{w_quad_strm_dout[127:96]}};
 
-assign add_ln648_1_fu_760_p0 = (and_ln648_fu_706_p2 ^ and_ln648_1_fu_712_p2);
+assign add_ln661_1_fu_760_p0 = (and_ln661_fu_706_p2 ^ and_ln661_1_fu_712_p2);
 
-assign add_ln648_4_fu_1083_p1 = (and_ln648_3_fu_1035_p2 ^ and_ln648_2_fu_1029_p2);
+assign add_ln661_4_fu_1083_p1 = (and_ln661_3_fu_1035_p2 ^ and_ln661_2_fu_1029_p2);
 
-assign add_ln648_5_fu_1095_p0 = (xor_ln648_6_fu_1071_p2 ^ or_ln648_5_fu_1063_p3);
+assign add_ln661_5_fu_1095_p0 = (xor_ln661_6_fu_1071_p2 ^ or_ln661_5_fu_1063_p3);
 
-assign add_ln648_5_fu_1095_p1 = {{w_quad_strm_dout[63:32]}};
+assign add_ln661_5_fu_1095_p1 = {{w_quad_strm_dout[63:32]}};
 
-assign add_ln648_8_fu_1400_p1 = (and_ln648_5_fu_1352_p2 ^ and_ln648_4_fu_1340_p2);
+assign add_ln661_8_fu_1400_p1 = (and_ln661_5_fu_1352_p2 ^ and_ln661_4_fu_1340_p2);
 
-assign add_ln648_9_fu_1412_p0 = (xor_ln648_10_fu_1388_p2 ^ or_ln648_8_fu_1380_p3);
+assign add_ln661_9_fu_1412_p0 = (xor_ln661_10_fu_1388_p2 ^ or_ln661_8_fu_1380_p3);
 
-assign add_ln648_9_fu_1412_p1 = {{w_quad_strm_dout[95:64]}};
+assign add_ln661_9_fu_1412_p1 = {{w_quad_strm_dout[95:64]}};
 
-assign add_ln648_fu_772_p0 = (xor_ln648_2_fu_748_p2 ^ or_ln648_2_fu_740_p3);
+assign add_ln661_fu_772_p0 = (xor_ln661_2_fu_748_p2 ^ or_ln661_2_fu_740_p3);
 
-assign add_ln648_fu_772_p1 = w_quad_strm_dout[31:0];
+assign add_ln661_fu_772_p1 = w_quad_strm_dout[31:0];
 
-assign add_ln662_fu_1871_p0 = (xor_ln662_2_fu_1860_p2 ^ and_ln651_8_fu_1819_p2);
+assign add_ln675_fu_1871_p0 = (xor_ln675_2_fu_1860_p2 ^ and_ln664_8_fu_1819_p2);
 
-assign add_ln663_2_fu_1215_p0 = (xor_ln651_6_fu_1197_p2 ^ and_ln651_4_fu_1171_p2);
+assign add_ln676_2_fu_1215_p0 = (xor_ln664_6_fu_1197_p2 ^ and_ln664_4_fu_1171_p2);
 
-assign add_ln663_4_fu_1532_p0 = (xor_ln651_10_fu_1514_p2 ^ and_ln651_6_fu_1488_p2);
+assign add_ln676_4_fu_1532_p0 = (xor_ln664_10_fu_1514_p2 ^ and_ln664_6_fu_1488_p2);
 
-assign add_ln663_fu_898_p0 = (xor_ln651_fu_868_p2 ^ or_ln1_fu_832_p3);
+assign add_ln676_fu_898_p0 = (xor_ln664_fu_868_p2 ^ or_ln1_fu_832_p3);
 
-assign add_ln753_fu_524_p2 = (ap_sig_allocacmp_t_1 + 7'd4);
+assign add_ln766_fu_524_p2 = (ap_sig_allocacmp_t_1 + 7'd4);
 
-assign add_ln7698_out = add_ln7698_fu_350;
+assign add_ln7828_out = add_ln7828_fu_350;
 
-assign add_ln7707_out = add_ln7707_fu_346;
+assign add_ln7837_out = add_ln7837_fu_346;
 
-assign add_ln7716_out = add_ln7716_fu_342;
+assign add_ln7846_out = add_ln7846_fu_342;
 
-assign add_ln7725_out = add_ln7725_fu_338;
+assign add_ln7855_out = add_ln7855_fu_338;
 
-assign add_ln7734_out = add_ln7734_fu_334;
+assign add_ln7864_out = add_ln7864_fu_334;
 
-assign add_ln7743_out = add_ln7743_fu_330;
+assign add_ln7873_out = add_ln7873_fu_330;
 
-assign add_ln7752_out = add_ln7752_fu_326;
+assign add_ln7882_out = add_ln7882_fu_326;
 
-assign add_ln7761_out = add_ln7761_fu_322;
+assign add_ln7891_out = add_ln7891_fu_322;
 
-assign and_ln648_1_fu_712_p2 = (xor_ln648_fu_700_p2 & h_4_fu_310);
+assign and_ln661_1_fu_712_p2 = (xor_ln661_fu_700_p2 & h_4_fu_310);
 
-assign and_ln648_2_fu_1029_p2 = (new_e_fu_892_p2 & ap_sig_allocacmp_h_2_load);
+assign and_ln661_2_fu_1029_p2 = (new_e_fu_892_p2 & ap_sig_allocacmp_h_2_load);
 
-assign and_ln648_3_fu_1035_p2 = (xor_ln648_4_fu_1023_p2 & h_3_fu_302);
+assign and_ln661_3_fu_1035_p2 = (xor_ln661_4_fu_1023_p2 & h_3_fu_302);
 
-assign and_ln648_4_fu_1340_p2 = (new_e_fu_892_p2 & new_e_1_fu_1209_p2);
+assign and_ln661_4_fu_1340_p2 = (new_e_fu_892_p2 & new_e_1_fu_1209_p2);
 
-assign and_ln648_5_fu_1352_p2 = (xor_ln648_8_fu_1346_p2 & ap_sig_allocacmp_h_2_load);
+assign and_ln661_5_fu_1352_p2 = (xor_ln661_8_fu_1346_p2 & ap_sig_allocacmp_h_2_load);
 
-assign and_ln648_6_fu_1657_p2 = (new_e_2_fu_1526_p2 & new_e_1_fu_1209_p2);
+assign and_ln661_6_fu_1657_p2 = (new_e_2_fu_1526_p2 & new_e_1_fu_1209_p2);
 
-assign and_ln648_7_fu_1669_p2 = (xor_ln648_12_fu_1663_p2 & new_e_fu_892_p2);
+assign and_ln661_7_fu_1669_p2 = (xor_ln661_12_fu_1663_p2 & new_e_fu_892_p2);
 
-assign and_ln648_fu_706_p2 = (h_3_fu_302 & ap_sig_allocacmp_h_2_load);
+assign and_ln661_fu_706_p2 = (h_3_fu_302 & ap_sig_allocacmp_h_2_load);
 
-assign and_ln651_1_fu_848_p2 = (d_3_fu_294 & ap_sig_allocacmp_d_2_load);
+assign and_ln664_1_fu_848_p2 = (d_3_fu_294 & ap_sig_allocacmp_d_2_load);
 
-assign and_ln651_2_fu_862_p2 = (d_3_fu_294 & ap_sig_allocacmp_d_4_load);
+assign and_ln664_2_fu_862_p2 = (d_3_fu_294 & ap_sig_allocacmp_d_4_load);
 
-assign and_ln651_3_fu_1149_p2 = (new_a_fu_904_p2 & ap_sig_allocacmp_d_2_load);
+assign and_ln664_3_fu_1149_p2 = (new_a_fu_904_p2 & ap_sig_allocacmp_d_2_load);
 
-assign and_ln651_4_fu_1171_p2 = (new_a_fu_904_p2 & ap_sig_allocacmp_d_4_load);
+assign and_ln664_4_fu_1171_p2 = (new_a_fu_904_p2 & ap_sig_allocacmp_d_4_load);
 
-assign and_ln651_5_fu_1466_p2 = (new_a_fu_904_p2 & new_a_1_fu_1221_p2);
+assign and_ln664_5_fu_1466_p2 = (new_a_fu_904_p2 & new_a_1_fu_1221_p2);
 
-assign and_ln651_6_fu_1488_p2 = (new_a_1_fu_1221_p2 & ap_sig_allocacmp_d_2_load);
+assign and_ln664_6_fu_1488_p2 = (new_a_1_fu_1221_p2 & ap_sig_allocacmp_d_2_load);
 
-assign and_ln651_7_fu_1814_p2 = (new_a_1_reg_2188 & grp_fu_1538_p2);
+assign and_ln664_7_fu_1814_p2 = (new_a_1_reg_2188 & grp_fu_1538_p2);
 
-assign and_ln651_8_fu_1819_p2 = (new_a_reg_2177 & grp_fu_1538_p2);
+assign and_ln664_8_fu_1819_p2 = (new_a_reg_2177 & grp_fu_1538_p2);
 
-assign and_ln651_fu_826_p2 = (ap_sig_allocacmp_d_4_load & ap_sig_allocacmp_d_2_load);
+assign and_ln664_fu_826_p2 = (ap_sig_allocacmp_d_4_load & ap_sig_allocacmp_d_2_load);
 
 assign ap_CS_fsm_pp0_stage0 = ap_CS_fsm[32'd0];
 
@@ -1718,192 +1718,192 @@ assign ap_loop_exit_ready = ap_condition_exit_pp0_iter0_stage0;
 
 assign ap_ready = ap_ready_sig;
 
-assign grp_fu_1538_p1 = (xor_ln651_8_fu_1502_p2 ^ or_ln651_6_fu_1472_p3);
+assign grp_fu_1538_p1 = (xor_ln664_8_fu_1502_p2 ^ or_ln664_6_fu_1472_p3);
 
 assign lshr_ln1_fu_784_p4 = {{ap_sig_allocacmp_d_2_load[31:2]}};
 
-assign lshr_ln646_10_fu_1643_p4 = {{new_e_2_fu_1526_p2[31:25]}};
+assign lshr_ln659_10_fu_1643_p4 = {{new_e_2_fu_1526_p2[31:25]}};
 
-assign lshr_ln646_1_fu_672_p4 = {{ap_sig_allocacmp_h_2_load[31:11]}};
+assign lshr_ln659_1_fu_672_p4 = {{ap_sig_allocacmp_h_2_load[31:11]}};
 
-assign lshr_ln646_2_fu_686_p4 = {{ap_sig_allocacmp_h_2_load[31:25]}};
+assign lshr_ln659_2_fu_686_p4 = {{ap_sig_allocacmp_h_2_load[31:25]}};
 
-assign lshr_ln646_3_fu_981_p4 = {{new_e_fu_892_p2[31:6]}};
+assign lshr_ln659_3_fu_981_p4 = {{new_e_fu_892_p2[31:6]}};
 
-assign lshr_ln646_4_fu_995_p4 = {{new_e_fu_892_p2[31:11]}};
+assign lshr_ln659_4_fu_995_p4 = {{new_e_fu_892_p2[31:11]}};
 
-assign lshr_ln646_5_fu_1009_p4 = {{new_e_fu_892_p2[31:25]}};
+assign lshr_ln659_5_fu_1009_p4 = {{new_e_fu_892_p2[31:25]}};
 
-assign lshr_ln646_6_fu_1298_p4 = {{new_e_1_fu_1209_p2[31:6]}};
+assign lshr_ln659_6_fu_1298_p4 = {{new_e_1_fu_1209_p2[31:6]}};
 
-assign lshr_ln646_7_fu_1312_p4 = {{new_e_1_fu_1209_p2[31:11]}};
+assign lshr_ln659_7_fu_1312_p4 = {{new_e_1_fu_1209_p2[31:11]}};
 
-assign lshr_ln646_8_fu_1326_p4 = {{new_e_1_fu_1209_p2[31:25]}};
+assign lshr_ln659_8_fu_1326_p4 = {{new_e_1_fu_1209_p2[31:25]}};
 
-assign lshr_ln646_9_fu_1615_p4 = {{new_e_2_fu_1526_p2[31:6]}};
+assign lshr_ln659_9_fu_1615_p4 = {{new_e_2_fu_1526_p2[31:6]}};
 
-assign lshr_ln646_s_fu_1629_p4 = {{new_e_2_fu_1526_p2[31:11]}};
+assign lshr_ln659_s_fu_1629_p4 = {{new_e_2_fu_1526_p2[31:11]}};
 
-assign lshr_ln651_10_fu_1800_p4 = {{grp_fu_1538_p2[31:22]}};
+assign lshr_ln664_10_fu_1800_p4 = {{grp_fu_1538_p2[31:22]}};
 
-assign lshr_ln651_1_fu_798_p4 = {{ap_sig_allocacmp_d_2_load[31:13]}};
+assign lshr_ln664_1_fu_798_p4 = {{ap_sig_allocacmp_d_2_load[31:13]}};
 
-assign lshr_ln651_2_fu_812_p4 = {{ap_sig_allocacmp_d_2_load[31:22]}};
+assign lshr_ln664_2_fu_812_p4 = {{ap_sig_allocacmp_d_2_load[31:22]}};
 
-assign lshr_ln651_3_fu_1107_p4 = {{new_a_fu_904_p2[31:2]}};
+assign lshr_ln664_3_fu_1107_p4 = {{new_a_fu_904_p2[31:2]}};
 
-assign lshr_ln651_4_fu_1121_p4 = {{new_a_fu_904_p2[31:13]}};
+assign lshr_ln664_4_fu_1121_p4 = {{new_a_fu_904_p2[31:13]}};
 
-assign lshr_ln651_5_fu_1135_p4 = {{new_a_fu_904_p2[31:22]}};
+assign lshr_ln664_5_fu_1135_p4 = {{new_a_fu_904_p2[31:22]}};
 
-assign lshr_ln651_6_fu_1424_p4 = {{new_a_1_fu_1221_p2[31:2]}};
+assign lshr_ln664_6_fu_1424_p4 = {{new_a_1_fu_1221_p2[31:2]}};
 
-assign lshr_ln651_7_fu_1438_p4 = {{new_a_1_fu_1221_p2[31:13]}};
+assign lshr_ln664_7_fu_1438_p4 = {{new_a_1_fu_1221_p2[31:13]}};
 
-assign lshr_ln651_8_fu_1452_p4 = {{new_a_1_fu_1221_p2[31:22]}};
+assign lshr_ln664_8_fu_1452_p4 = {{new_a_1_fu_1221_p2[31:22]}};
 
-assign lshr_ln651_9_fu_1772_p4 = {{grp_fu_1538_p2[31:2]}};
+assign lshr_ln664_9_fu_1772_p4 = {{grp_fu_1538_p2[31:2]}};
 
-assign lshr_ln651_s_fu_1786_p4 = {{grp_fu_1538_p2[31:13]}};
+assign lshr_ln664_s_fu_1786_p4 = {{grp_fu_1538_p2[31:13]}};
 
 assign lshr_ln_fu_658_p4 = {{ap_sig_allocacmp_h_2_load[31:6]}};
 
-assign new_a_1_fu_1221_p1 = (xor_ln651_4_fu_1185_p2 ^ or_ln651_3_fu_1155_p3);
+assign new_a_1_fu_1221_p1 = (xor_ln664_4_fu_1185_p2 ^ or_ln664_3_fu_1155_p3);
 
-assign new_a_3_fu_1876_p1 = (xor_ln662_fu_1848_p2 ^ or_ln2_fu_1824_p3);
+assign new_a_3_fu_1876_p1 = (xor_ln675_fu_1848_p2 ^ or_ln2_fu_1824_p3);
 
-assign new_a_fu_904_p1 = (xor_ln651_2_fu_880_p2 ^ and_ln651_1_fu_848_p2);
+assign new_a_fu_904_p1 = (xor_ln664_2_fu_880_p2 ^ and_ln664_1_fu_848_p2);
 
-assign or_ln1_fu_832_p3 = {{trunc_ln651_fu_794_p1}, {lshr_ln1_fu_784_p4}};
+assign or_ln1_fu_832_p3 = {{trunc_ln664_fu_794_p1}, {lshr_ln1_fu_784_p4}};
 
-assign or_ln2_fu_1824_p3 = {{trunc_ln651_9_fu_1782_p1}, {lshr_ln651_9_fu_1772_p4}};
+assign or_ln2_fu_1824_p3 = {{trunc_ln664_9_fu_1782_p1}, {lshr_ln664_9_fu_1772_p4}};
 
-assign or_ln648_10_fu_1697_p3 = {{trunc_ln646_11_fu_1653_p1}, {lshr_ln646_10_fu_1643_p4}};
+assign or_ln661_10_fu_1697_p3 = {{trunc_ln659_11_fu_1653_p1}, {lshr_ln659_10_fu_1643_p4}};
 
-assign or_ln648_1_fu_726_p3 = {{trunc_ln646_1_fu_682_p1}, {lshr_ln646_1_fu_672_p4}};
+assign or_ln661_1_fu_726_p3 = {{trunc_ln659_1_fu_682_p1}, {lshr_ln659_1_fu_672_p4}};
 
-assign or_ln648_2_fu_740_p3 = {{trunc_ln646_2_fu_696_p1}, {lshr_ln646_2_fu_686_p4}};
+assign or_ln661_2_fu_740_p3 = {{trunc_ln659_2_fu_696_p1}, {lshr_ln659_2_fu_686_p4}};
 
-assign or_ln648_3_fu_1041_p3 = {{trunc_ln646_3_fu_991_p1}, {lshr_ln646_3_fu_981_p4}};
+assign or_ln661_3_fu_1041_p3 = {{trunc_ln659_3_fu_991_p1}, {lshr_ln659_3_fu_981_p4}};
 
-assign or_ln648_4_fu_1049_p3 = {{trunc_ln646_4_fu_1005_p1}, {lshr_ln646_4_fu_995_p4}};
+assign or_ln661_4_fu_1049_p3 = {{trunc_ln659_4_fu_1005_p1}, {lshr_ln659_4_fu_995_p4}};
 
-assign or_ln648_5_fu_1063_p3 = {{trunc_ln646_5_fu_1019_p1}, {lshr_ln646_5_fu_1009_p4}};
+assign or_ln661_5_fu_1063_p3 = {{trunc_ln659_5_fu_1019_p1}, {lshr_ln659_5_fu_1009_p4}};
 
-assign or_ln648_6_fu_1358_p3 = {{trunc_ln646_6_fu_1308_p1}, {lshr_ln646_6_fu_1298_p4}};
+assign or_ln661_6_fu_1358_p3 = {{trunc_ln659_6_fu_1308_p1}, {lshr_ln659_6_fu_1298_p4}};
 
-assign or_ln648_7_fu_1366_p3 = {{trunc_ln646_7_fu_1322_p1}, {lshr_ln646_7_fu_1312_p4}};
+assign or_ln661_7_fu_1366_p3 = {{trunc_ln659_7_fu_1322_p1}, {lshr_ln659_7_fu_1312_p4}};
 
-assign or_ln648_8_fu_1380_p3 = {{trunc_ln646_8_fu_1336_p1}, {lshr_ln646_8_fu_1326_p4}};
+assign or_ln661_8_fu_1380_p3 = {{trunc_ln659_8_fu_1336_p1}, {lshr_ln659_8_fu_1326_p4}};
 
-assign or_ln648_9_fu_1675_p3 = {{trunc_ln646_9_fu_1625_p1}, {lshr_ln646_9_fu_1615_p4}};
+assign or_ln661_9_fu_1675_p3 = {{trunc_ln659_9_fu_1625_p1}, {lshr_ln659_9_fu_1615_p4}};
 
-assign or_ln648_s_fu_1683_p3 = {{trunc_ln646_10_fu_1639_p1}, {lshr_ln646_s_fu_1629_p4}};
+assign or_ln661_s_fu_1683_p3 = {{trunc_ln659_10_fu_1639_p1}, {lshr_ln659_s_fu_1629_p4}};
 
-assign or_ln651_1_fu_840_p3 = {{trunc_ln651_1_fu_808_p1}, {lshr_ln651_1_fu_798_p4}};
+assign or_ln664_1_fu_840_p3 = {{trunc_ln664_1_fu_808_p1}, {lshr_ln664_1_fu_798_p4}};
 
-assign or_ln651_2_fu_854_p3 = {{trunc_ln651_2_fu_822_p1}, {lshr_ln651_2_fu_812_p4}};
+assign or_ln664_2_fu_854_p3 = {{trunc_ln664_2_fu_822_p1}, {lshr_ln664_2_fu_812_p4}};
 
-assign or_ln651_3_fu_1155_p3 = {{trunc_ln651_3_fu_1117_p1}, {lshr_ln651_3_fu_1107_p4}};
+assign or_ln664_3_fu_1155_p3 = {{trunc_ln664_3_fu_1117_p1}, {lshr_ln664_3_fu_1107_p4}};
 
-assign or_ln651_4_fu_1163_p3 = {{trunc_ln651_4_fu_1131_p1}, {lshr_ln651_4_fu_1121_p4}};
+assign or_ln664_4_fu_1163_p3 = {{trunc_ln664_4_fu_1131_p1}, {lshr_ln664_4_fu_1121_p4}};
 
-assign or_ln651_5_fu_1177_p3 = {{trunc_ln651_5_fu_1145_p1}, {lshr_ln651_5_fu_1135_p4}};
+assign or_ln664_5_fu_1177_p3 = {{trunc_ln664_5_fu_1145_p1}, {lshr_ln664_5_fu_1135_p4}};
 
-assign or_ln651_6_fu_1472_p3 = {{trunc_ln651_6_fu_1434_p1}, {lshr_ln651_6_fu_1424_p4}};
+assign or_ln664_6_fu_1472_p3 = {{trunc_ln664_6_fu_1434_p1}, {lshr_ln664_6_fu_1424_p4}};
 
-assign or_ln651_7_fu_1480_p3 = {{trunc_ln651_7_fu_1448_p1}, {lshr_ln651_7_fu_1438_p4}};
+assign or_ln664_7_fu_1480_p3 = {{trunc_ln664_7_fu_1448_p1}, {lshr_ln664_7_fu_1438_p4}};
 
-assign or_ln651_8_fu_1494_p3 = {{trunc_ln651_8_fu_1462_p1}, {lshr_ln651_8_fu_1452_p4}};
+assign or_ln664_8_fu_1494_p3 = {{trunc_ln664_8_fu_1462_p1}, {lshr_ln664_8_fu_1452_p4}};
 
-assign or_ln662_1_fu_1832_p3 = {{trunc_ln651_10_fu_1796_p1}, {lshr_ln651_s_fu_1786_p4}};
+assign or_ln675_1_fu_1832_p3 = {{trunc_ln664_10_fu_1796_p1}, {lshr_ln664_s_fu_1786_p4}};
 
-assign or_ln662_2_fu_1840_p3 = {{trunc_ln651_11_fu_1810_p1}, {lshr_ln651_10_fu_1800_p4}};
+assign or_ln675_2_fu_1840_p3 = {{trunc_ln664_11_fu_1810_p1}, {lshr_ln664_10_fu_1800_p4}};
 
-assign or_ln_fu_718_p3 = {{trunc_ln646_fu_668_p1}, {lshr_ln_fu_658_p4}};
+assign or_ln_fu_718_p3 = {{trunc_ln659_fu_668_p1}, {lshr_ln_fu_658_p4}};
 
 assign tmp_fu_512_p3 = ap_sig_allocacmp_t_1[32'd6];
 
-assign trunc_ln646_10_fu_1639_p1 = new_e_2_fu_1526_p2[10:0];
+assign trunc_ln659_10_fu_1639_p1 = new_e_2_fu_1526_p2[10:0];
 
-assign trunc_ln646_11_fu_1653_p1 = new_e_2_fu_1526_p2[24:0];
+assign trunc_ln659_11_fu_1653_p1 = new_e_2_fu_1526_p2[24:0];
 
-assign trunc_ln646_1_fu_682_p1 = ap_sig_allocacmp_h_2_load[10:0];
+assign trunc_ln659_1_fu_682_p1 = ap_sig_allocacmp_h_2_load[10:0];
 
-assign trunc_ln646_2_fu_696_p1 = ap_sig_allocacmp_h_2_load[24:0];
+assign trunc_ln659_2_fu_696_p1 = ap_sig_allocacmp_h_2_load[24:0];
 
-assign trunc_ln646_3_fu_991_p1 = new_e_fu_892_p2[5:0];
+assign trunc_ln659_3_fu_991_p1 = new_e_fu_892_p2[5:0];
 
-assign trunc_ln646_4_fu_1005_p1 = new_e_fu_892_p2[10:0];
+assign trunc_ln659_4_fu_1005_p1 = new_e_fu_892_p2[10:0];
 
-assign trunc_ln646_5_fu_1019_p1 = new_e_fu_892_p2[24:0];
+assign trunc_ln659_5_fu_1019_p1 = new_e_fu_892_p2[24:0];
 
-assign trunc_ln646_6_fu_1308_p1 = new_e_1_fu_1209_p2[5:0];
+assign trunc_ln659_6_fu_1308_p1 = new_e_1_fu_1209_p2[5:0];
 
-assign trunc_ln646_7_fu_1322_p1 = new_e_1_fu_1209_p2[10:0];
+assign trunc_ln659_7_fu_1322_p1 = new_e_1_fu_1209_p2[10:0];
 
-assign trunc_ln646_8_fu_1336_p1 = new_e_1_fu_1209_p2[24:0];
+assign trunc_ln659_8_fu_1336_p1 = new_e_1_fu_1209_p2[24:0];
 
-assign trunc_ln646_9_fu_1625_p1 = new_e_2_fu_1526_p2[5:0];
+assign trunc_ln659_9_fu_1625_p1 = new_e_2_fu_1526_p2[5:0];
 
-assign trunc_ln646_fu_668_p1 = ap_sig_allocacmp_h_2_load[5:0];
+assign trunc_ln659_fu_668_p1 = ap_sig_allocacmp_h_2_load[5:0];
 
-assign trunc_ln651_10_fu_1796_p1 = grp_fu_1538_p2[12:0];
+assign trunc_ln664_10_fu_1796_p1 = grp_fu_1538_p2[12:0];
 
-assign trunc_ln651_11_fu_1810_p1 = grp_fu_1538_p2[21:0];
+assign trunc_ln664_11_fu_1810_p1 = grp_fu_1538_p2[21:0];
 
-assign trunc_ln651_1_fu_808_p1 = ap_sig_allocacmp_d_2_load[12:0];
+assign trunc_ln664_1_fu_808_p1 = ap_sig_allocacmp_d_2_load[12:0];
 
-assign trunc_ln651_2_fu_822_p1 = ap_sig_allocacmp_d_2_load[21:0];
+assign trunc_ln664_2_fu_822_p1 = ap_sig_allocacmp_d_2_load[21:0];
 
-assign trunc_ln651_3_fu_1117_p1 = new_a_fu_904_p2[1:0];
+assign trunc_ln664_3_fu_1117_p1 = new_a_fu_904_p2[1:0];
 
-assign trunc_ln651_4_fu_1131_p1 = new_a_fu_904_p2[12:0];
+assign trunc_ln664_4_fu_1131_p1 = new_a_fu_904_p2[12:0];
 
-assign trunc_ln651_5_fu_1145_p1 = new_a_fu_904_p2[21:0];
+assign trunc_ln664_5_fu_1145_p1 = new_a_fu_904_p2[21:0];
 
-assign trunc_ln651_6_fu_1434_p1 = new_a_1_fu_1221_p2[1:0];
+assign trunc_ln664_6_fu_1434_p1 = new_a_1_fu_1221_p2[1:0];
 
-assign trunc_ln651_7_fu_1448_p1 = new_a_1_fu_1221_p2[12:0];
+assign trunc_ln664_7_fu_1448_p1 = new_a_1_fu_1221_p2[12:0];
 
-assign trunc_ln651_8_fu_1462_p1 = new_a_1_fu_1221_p2[21:0];
+assign trunc_ln664_8_fu_1462_p1 = new_a_1_fu_1221_p2[21:0];
 
-assign trunc_ln651_9_fu_1782_p1 = grp_fu_1538_p2[1:0];
+assign trunc_ln664_9_fu_1782_p1 = grp_fu_1538_p2[1:0];
 
-assign trunc_ln651_fu_794_p1 = ap_sig_allocacmp_d_2_load[1:0];
+assign trunc_ln664_fu_794_p1 = ap_sig_allocacmp_d_2_load[1:0];
 
-assign trunc_ln753_fu_520_p1 = ap_sig_allocacmp_t_1[5:0];
+assign trunc_ln766_fu_520_p1 = ap_sig_allocacmp_t_1[5:0];
 
-assign xor_ln648_10_fu_1388_p2 = (or_ln648_7_fu_1366_p3 ^ or_ln648_6_fu_1358_p3);
+assign xor_ln661_10_fu_1388_p2 = (or_ln661_7_fu_1366_p3 ^ or_ln661_6_fu_1358_p3);
 
-assign xor_ln648_12_fu_1663_p2 = (new_e_2_fu_1526_p2 ^ 32'd4294967295);
+assign xor_ln661_12_fu_1663_p2 = (new_e_2_fu_1526_p2 ^ 32'd4294967295);
 
-assign xor_ln648_14_fu_1705_p2 = (or_ln648_s_fu_1683_p3 ^ or_ln648_9_fu_1675_p3);
+assign xor_ln661_14_fu_1705_p2 = (or_ln661_s_fu_1683_p3 ^ or_ln661_9_fu_1675_p3);
 
-assign xor_ln648_2_fu_748_p2 = (or_ln_fu_718_p3 ^ or_ln648_1_fu_726_p3);
+assign xor_ln661_2_fu_748_p2 = (or_ln_fu_718_p3 ^ or_ln661_1_fu_726_p3);
 
-assign xor_ln648_4_fu_1023_p2 = (new_e_fu_892_p2 ^ 32'd4294967295);
+assign xor_ln661_4_fu_1023_p2 = (new_e_fu_892_p2 ^ 32'd4294967295);
 
-assign xor_ln648_6_fu_1071_p2 = (or_ln648_4_fu_1049_p3 ^ or_ln648_3_fu_1041_p3);
+assign xor_ln661_6_fu_1071_p2 = (or_ln661_4_fu_1049_p3 ^ or_ln661_3_fu_1041_p3);
 
-assign xor_ln648_8_fu_1346_p2 = (new_e_1_fu_1209_p2 ^ 32'd4294967295);
+assign xor_ln661_8_fu_1346_p2 = (new_e_1_fu_1209_p2 ^ 32'd4294967295);
 
-assign xor_ln648_fu_700_p2 = (ap_sig_allocacmp_h_2_load ^ 32'd4294967295);
+assign xor_ln661_fu_700_p2 = (ap_sig_allocacmp_h_2_load ^ 32'd4294967295);
 
-assign xor_ln651_10_fu_1514_p2 = (and_ln651_5_fu_1466_p2 ^ and_ln651_3_fu_1149_p2);
+assign xor_ln664_10_fu_1514_p2 = (and_ln664_5_fu_1466_p2 ^ and_ln664_3_fu_1149_p2);
 
-assign xor_ln651_2_fu_880_p2 = (and_ln651_fu_826_p2 ^ and_ln651_2_fu_862_p2);
+assign xor_ln664_2_fu_880_p2 = (and_ln664_fu_826_p2 ^ and_ln664_2_fu_862_p2);
 
-assign xor_ln651_4_fu_1185_p2 = (or_ln651_5_fu_1177_p3 ^ or_ln651_4_fu_1163_p3);
+assign xor_ln664_4_fu_1185_p2 = (or_ln664_5_fu_1177_p3 ^ or_ln664_4_fu_1163_p3);
 
-assign xor_ln651_6_fu_1197_p2 = (and_ln651_fu_826_p2 ^ and_ln651_3_fu_1149_p2);
+assign xor_ln664_6_fu_1197_p2 = (and_ln664_fu_826_p2 ^ and_ln664_3_fu_1149_p2);
 
-assign xor_ln651_8_fu_1502_p2 = (or_ln651_8_fu_1494_p3 ^ or_ln651_7_fu_1480_p3);
+assign xor_ln664_8_fu_1502_p2 = (or_ln664_8_fu_1494_p3 ^ or_ln664_7_fu_1480_p3);
 
-assign xor_ln651_fu_868_p2 = (or_ln651_2_fu_854_p3 ^ or_ln651_1_fu_840_p3);
+assign xor_ln664_fu_868_p2 = (or_ln664_2_fu_854_p3 ^ or_ln664_1_fu_840_p3);
 
-assign xor_ln662_2_fu_1860_p2 = (and_ln651_7_fu_1814_p2 ^ and_ln651_5_reg_2194);
+assign xor_ln675_2_fu_1860_p2 = (and_ln664_7_fu_1814_p2 ^ and_ln664_5_reg_2194);
 
-assign xor_ln662_fu_1848_p2 = (or_ln662_2_fu_1840_p3 ^ or_ln662_1_fu_1832_p3);
+assign xor_ln675_fu_1848_p2 = (or_ln675_2_fu_1840_p3 ^ or_ln675_1_fu_1832_p3);
 
 endmodule //test_hmac_sha256_sha256Digest_256_Pipeline_LOOP_SHA256_UPDATE_64_ROUNDS

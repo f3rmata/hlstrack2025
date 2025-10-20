@@ -47,28 +47,28 @@
     <msg msg_groups="PRAGMA_INVALID" msg_id="207-5538" msg_severity="WARNING" msg_loc="/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/hmac.hpp:329:9" msg_body="'Resource pragma' is deprecated, use 'bind_op/bind_storage pragma' instead">
         <args ClangWarningOption="ignored-hls-pragmas"/>
     </msg>
-    <msg msg_groups="PRAGMA_INVALID" msg_id="207-5538" msg_severity="WARNING" msg_loc="/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp:837:9" msg_body="'Resource pragma' is deprecated, use 'bind_op/bind_storage pragma' instead">
+    <msg msg_groups="PRAGMA_INVALID" msg_id="207-5538" msg_severity="WARNING" msg_loc="/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp:850:9" msg_body="'Resource pragma' is deprecated, use 'bind_op/bind_storage pragma' instead">
         <args ClangWarningOption="ignored-hls-pragmas"/>
     </msg>
-    <msg msg_groups="PRAGMA_INVALID" msg_id="207-5538" msg_severity="WARNING" msg_loc="/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp:842:9" msg_body="'Resource pragma' is deprecated, use 'bind_op/bind_storage pragma' instead">
+    <msg msg_groups="PRAGMA_INVALID" msg_id="207-5538" msg_severity="WARNING" msg_loc="/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp:855:9" msg_body="'Resource pragma' is deprecated, use 'bind_op/bind_storage pragma' instead">
         <args ClangWarningOption="ignored-hls-pragmas"/>
     </msg>
-    <msg msg_groups="PRAGMA_INVALID" msg_id="207-5538" msg_severity="WARNING" msg_loc="/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp:845:9" msg_body="'Resource pragma' is deprecated, use 'bind_op/bind_storage pragma' instead">
+    <msg msg_groups="PRAGMA_INVALID" msg_id="207-5538" msg_severity="WARNING" msg_loc="/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp:858:9" msg_body="'Resource pragma' is deprecated, use 'bind_op/bind_storage pragma' instead">
         <args ClangWarningOption="ignored-hls-pragmas"/>
     </msg>
-    <msg msg_groups="PRAGMA_INVALID" msg_id="207-5538" msg_severity="WARNING" msg_loc="/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp:848:9" msg_body="'Resource pragma' is deprecated, use 'bind_op/bind_storage pragma' instead">
+    <msg msg_groups="PRAGMA_INVALID" msg_id="207-5538" msg_severity="WARNING" msg_loc="/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp:861:9" msg_body="'Resource pragma' is deprecated, use 'bind_op/bind_storage pragma' instead">
         <args ClangWarningOption="ignored-hls-pragmas"/>
     </msg>
-    <msg msg_groups="PRAGMA_INVALID" msg_id="207-5538" msg_severity="WARNING" msg_loc="/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp:853:9" msg_body="'Resource pragma' is deprecated, use 'bind_op/bind_storage pragma' instead">
+    <msg msg_groups="PRAGMA_INVALID" msg_id="207-5538" msg_severity="WARNING" msg_loc="/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp:866:9" msg_body="'Resource pragma' is deprecated, use 'bind_op/bind_storage pragma' instead">
         <args ClangWarningOption="ignored-hls-pragmas"/>
     </msg>
-    <msg msg_groups="PRAGMA_INVALID" msg_id="207-5538" msg_severity="WARNING" msg_loc="/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp:856:9" msg_body="'Resource pragma' is deprecated, use 'bind_op/bind_storage pragma' instead">
+    <msg msg_groups="PRAGMA_INVALID" msg_id="207-5538" msg_severity="WARNING" msg_loc="/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp:869:9" msg_body="'Resource pragma' is deprecated, use 'bind_op/bind_storage pragma' instead">
         <args ClangWarningOption="ignored-hls-pragmas"/>
     </msg>
-    <msg msg_groups="PRAGMA_INVALID" msg_id="207-5538" msg_severity="WARNING" msg_loc="/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp:859:9" msg_body="'Resource pragma' is deprecated, use 'bind_op/bind_storage pragma' instead">
+    <msg msg_groups="PRAGMA_INVALID" msg_id="207-5538" msg_severity="WARNING" msg_loc="/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp:872:9" msg_body="'Resource pragma' is deprecated, use 'bind_op/bind_storage pragma' instead">
         <args ClangWarningOption="ignored-hls-pragmas"/>
     </msg>
-    <msg msg_groups="PRAGMA_INVALID" msg_id="207-5538" msg_severity="WARNING" msg_loc="/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp:864:9" msg_body="'Resource pragma' is deprecated, use 'bind_op/bind_storage pragma' instead">
+    <msg msg_groups="PRAGMA_INVALID" msg_id="207-5538" msg_severity="WARNING" msg_loc="/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp:877:9" msg_body="'Resource pragma' is deprecated, use 'bind_op/bind_storage pragma' instead">
         <args ClangWarningOption="ignored-hls-pragmas"/>
     </msg>
     <msg msg_groups="PRAGMA_VERBOSE_DUMP" msg_id="207-5471" msg_severity="WARNING" msg_loc="/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/hmac.hpp:58:9" msg_body="HLS pragma dump">
@@ -311,97 +311,103 @@
     <msg msg_groups="PRAGMA_VERBOSE_DUMP" msg_id="207-5471" msg_severity="WARNING" msg_loc="/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp:545:9" msg_body="HLS pragma dump">
         <args ARG_PragmaFunction="generateMsgSchedule" ARG_PragmaIsValid="1" ARG_PragmaOptions="variable = W complete" ARG_PragmaType="array_partition" ClangWarningOption="dump-hls-pragmas"/>
     </msg>
+    <msg msg_groups="PRAGMA_VERBOSE_DUMP" msg_id="207-5471" msg_severity="WARNING" msg_loc="/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp:547:9" msg_body="HLS pragma dump">
+        <args ARG_PragmaFunction="generateMsgSchedule" ARG_PragmaIsValid="1" ARG_PragmaOptions="variable = sig0_cache complete" ARG_PragmaType="array_partition" ClangWarningOption="dump-hls-pragmas"/>
+    </msg>
     <msg msg_groups="PRAGMA_VERBOSE_DUMP" msg_id="207-5471" msg_severity="WARNING" msg_loc="/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp:549:9" msg_body="HLS pragma dump">
+        <args ARG_PragmaFunction="generateMsgSchedule" ARG_PragmaIsValid="1" ARG_PragmaOptions="variable = sig1_cache complete" ARG_PragmaType="array_partition" ClangWarningOption="dump-hls-pragmas"/>
+    </msg>
+    <msg msg_groups="PRAGMA_VERBOSE_DUMP" msg_id="207-5471" msg_severity="WARNING" msg_loc="/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp:553:9" msg_body="HLS pragma dump">
+        <args ARG_PragmaFunction="generateMsgSchedule" ARG_PragmaIsValid="1" ARG_PragmaType="unroll" ClangWarningOption="dump-hls-pragmas"/>
+    </msg>
+    <msg msg_groups="PRAGMA_VERBOSE_DUMP" msg_id="207-5471" msg_severity="WARNING" msg_loc="/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp:563:9" msg_body="HLS pragma dump">
         <args ARG_PragmaFunction="generateMsgSchedule" ARG_PragmaIsValid="1" ARG_PragmaOptions="II = 1" ARG_PragmaType="pipeline" ClangWarningOption="dump-hls-pragmas"/>
     </msg>
-    <msg msg_groups="PRAGMA_VERBOSE_DUMP" msg_id="207-5471" msg_severity="WARNING" msg_loc="/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp:558:9" msg_body="HLS pragma dump">
+    <msg msg_groups="PRAGMA_VERBOSE_DUMP" msg_id="207-5471" msg_severity="WARNING" msg_loc="/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp:574:9" msg_body="HLS pragma dump">
         <args ARG_PragmaFunction="generateMsgSchedule" ARG_PragmaIsValid="1" ARG_PragmaOptions="II = 1" ARG_PragmaType="pipeline" ClangWarningOption="dump-hls-pragmas"/>
     </msg>
-    <msg msg_groups="PRAGMA_VERBOSE_DUMP" msg_id="207-5471" msg_severity="WARNING" msg_loc="/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp:569:9" msg_body="HLS pragma dump">
-        <args ARG_PragmaFunction="generateMsgSchedule" ARG_PragmaIsValid="1" ARG_PragmaOptions="II = 1" ARG_PragmaType="pipeline" ClangWarningOption="dump-hls-pragmas"/>
-    </msg>
-    <msg msg_groups="PRAGMA_VERBOSE_DUMP" msg_id="207-5471" msg_severity="WARNING" msg_loc="/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp:570:9" msg_body="HLS pragma dump">
+    <msg msg_groups="PRAGMA_VERBOSE_DUMP" msg_id="207-5471" msg_severity="WARNING" msg_loc="/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp:575:9" msg_body="HLS pragma dump">
         <args ARG_PragmaFunction="generateMsgSchedule" ARG_PragmaIsValid="1" ARG_PragmaOptions="min = 12 max = 12" ARG_PragmaType="loop_tripcount" ClangWarningOption="dump-hls-pragmas"/>
     </msg>
-    <msg msg_groups="PRAGMA_VERBOSE_DUMP" msg_id="207-5471" msg_severity="WARNING" msg_loc="/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp:572:9" msg_body="HLS pragma dump">
+    <msg msg_groups="PRAGMA_VERBOSE_DUMP" msg_id="207-5471" msg_severity="WARNING" msg_loc="/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp:577:9" msg_body="HLS pragma dump">
         <args ARG_PragmaFunction="generateMsgSchedule" ARG_PragmaIsValid="1" ARG_PragmaOptions="variable = W_vals complete" ARG_PragmaType="array_partition" ClangWarningOption="dump-hls-pragmas"/>
     </msg>
-    <msg msg_groups="PRAGMA_VERBOSE_DUMP" msg_id="207-5471" msg_severity="WARNING" msg_loc="/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp:644:9" msg_body="HLS pragma dump">
+    <msg msg_groups="PRAGMA_VERBOSE_DUMP" msg_id="207-5471" msg_severity="WARNING" msg_loc="/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp:657:9" msg_body="HLS pragma dump">
         <args ARG_PragmaFunction="sha256_round" ARG_PragmaIsValid="1" ARG_PragmaType="inline" ClangWarningOption="dump-hls-pragmas"/>
     </msg>
-    <msg msg_groups="PRAGMA_VERBOSE_DUMP" msg_id="207-5471" msg_severity="WARNING" msg_loc="/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp:701:9" msg_body="HLS pragma dump">
+    <msg msg_groups="PRAGMA_VERBOSE_DUMP" msg_id="207-5471" msg_severity="WARNING" msg_loc="/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp:714:9" msg_body="HLS pragma dump">
         <args ARG_PragmaFunction="sha256Digest" ARG_PragmaIsValid="1" ARG_PragmaOptions="variable = K complete" ARG_PragmaType="array_partition" ClangWarningOption="dump-hls-pragmas"/>
     </msg>
-    <msg msg_groups="PRAGMA_VERBOSE_DUMP" msg_id="207-5471" msg_severity="WARNING" msg_loc="/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp:711:9" msg_body="HLS pragma dump">
+    <msg msg_groups="PRAGMA_VERBOSE_DUMP" msg_id="207-5471" msg_severity="WARNING" msg_loc="/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp:724:9" msg_body="HLS pragma dump">
         <args ARG_PragmaFunction="sha256Digest" ARG_PragmaIsValid="1" ARG_PragmaOptions="variable = H complete" ARG_PragmaType="array_partition" ClangWarningOption="dump-hls-pragmas"/>
     </msg>
-    <msg msg_groups="PRAGMA_VERBOSE_DUMP" msg_id="207-5471" msg_severity="WARNING" msg_loc="/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp:736:9" msg_body="HLS pragma dump">
+    <msg msg_groups="PRAGMA_VERBOSE_DUMP" msg_id="207-5471" msg_severity="WARNING" msg_loc="/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp:749:9" msg_body="HLS pragma dump">
         <args ARG_PragmaFunction="sha256Digest" ARG_PragmaIsValid="1" ARG_PragmaOptions="min = 1 max = 1" ARG_PragmaType="loop_tripcount" ClangWarningOption="dump-hls-pragmas"/>
     </msg>
-    <msg msg_groups="PRAGMA_VERBOSE_DUMP" msg_id="207-5471" msg_severity="WARNING" msg_loc="/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp:737:9" msg_body="HLS pragma dump">
+    <msg msg_groups="PRAGMA_VERBOSE_DUMP" msg_id="207-5471" msg_severity="WARNING" msg_loc="/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp:750:9" msg_body="HLS pragma dump">
         <args ARG_PragmaFunction="sha256Digest" ARG_PragmaIsValid="1" ARG_PragmaOptions="max = 65" ARG_PragmaType="latency" ClangWarningOption="dump-hls-pragmas"/>
     </msg>
-    <msg msg_groups="PRAGMA_VERBOSE_DUMP" msg_id="207-5471" msg_severity="WARNING" msg_loc="/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp:754:9" msg_body="HLS pragma dump">
+    <msg msg_groups="PRAGMA_VERBOSE_DUMP" msg_id="207-5471" msg_severity="WARNING" msg_loc="/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp:767:9" msg_body="HLS pragma dump">
         <args ARG_PragmaFunction="sha256Digest" ARG_PragmaIsValid="1" ARG_PragmaOptions="II = 1" ARG_PragmaType="pipeline" ClangWarningOption="dump-hls-pragmas"/>
     </msg>
-    <msg msg_groups="PRAGMA_VERBOSE_DUMP" msg_id="207-5471" msg_severity="WARNING" msg_loc="/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp:755:9" msg_body="HLS pragma dump">
+    <msg msg_groups="PRAGMA_VERBOSE_DUMP" msg_id="207-5471" msg_severity="WARNING" msg_loc="/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp:768:9" msg_body="HLS pragma dump">
         <args ARG_PragmaFunction="sha256Digest" ARG_PragmaIsValid="1" ARG_PragmaOptions="min = 16 max = 16" ARG_PragmaType="loop_tripcount" ClangWarningOption="dump-hls-pragmas"/>
     </msg>
-    <msg msg_groups="PRAGMA_VERBOSE_DUMP" msg_id="207-5471" msg_severity="WARNING" msg_loc="/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp:784:9" msg_body="HLS pragma dump">
+    <msg msg_groups="PRAGMA_VERBOSE_DUMP" msg_id="207-5471" msg_severity="WARNING" msg_loc="/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp:797:9" msg_body="HLS pragma dump">
         <args ARG_PragmaFunction="sha256Digest" ARG_PragmaIsValid="1" ARG_PragmaType="unroll" ClangWarningOption="dump-hls-pragmas"/>
     </msg>
-    <msg msg_groups="PRAGMA_VERBOSE_DUMP" msg_id="207-5471" msg_severity="WARNING" msg_loc="/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp:800:9" msg_body="HLS pragma dump">
+    <msg msg_groups="PRAGMA_VERBOSE_DUMP" msg_id="207-5471" msg_severity="WARNING" msg_loc="/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp:813:9" msg_body="HLS pragma dump">
         <args ARG_PragmaFunction="sha256Digest" ARG_PragmaIsValid="1" ARG_PragmaType="unroll" ClangWarningOption="dump-hls-pragmas"/>
     </msg>
-    <msg msg_groups="PRAGMA_VERBOSE_DUMP" msg_id="207-5471" msg_severity="WARNING" msg_loc="/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp:833:9" msg_body="HLS pragma dump">
+    <msg msg_groups="PRAGMA_VERBOSE_DUMP" msg_id="207-5471" msg_severity="WARNING" msg_loc="/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp:846:9" msg_body="HLS pragma dump">
         <args ARG_PragmaFunction="sha256_top" ARG_PragmaIsValid="1" ARG_PragmaType="dataflow" ClangWarningOption="dump-hls-pragmas"/>
     </msg>
-    <msg msg_groups="PRAGMA_VERBOSE_DUMP" msg_id="207-5471" msg_severity="WARNING" msg_loc="/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp:836:9" msg_body="HLS pragma dump">
+    <msg msg_groups="PRAGMA_VERBOSE_DUMP" msg_id="207-5471" msg_severity="WARNING" msg_loc="/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp:849:9" msg_body="HLS pragma dump">
         <args ARG_PragmaFunction="sha256_top" ARG_PragmaIsValid="1" ARG_PragmaOptions="variable = blk_strm depth = 32" ARG_PragmaType="stream" ClangWarningOption="dump-hls-pragmas"/>
     </msg>
-    <msg msg_groups="PRAGMA_VERBOSE_DUMP" msg_id="207-5471" msg_severity="WARNING" msg_loc="/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp:837:9" msg_body="HLS pragma dump">
+    <msg msg_groups="PRAGMA_VERBOSE_DUMP" msg_id="207-5471" msg_severity="WARNING" msg_loc="/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp:850:9" msg_body="HLS pragma dump">
         <args ARG_PragmaFunction="sha256_top" ARG_PragmaIsValid="1" ARG_PragmaOptions="variable = blk_strm core = FIFO_LUTRAM" ARG_PragmaType="resource" ClangWarningOption="dump-hls-pragmas"/>
     </msg>
-    <msg msg_groups="PRAGMA_VERBOSE_DUMP" msg_id="207-5471" msg_severity="WARNING" msg_loc="/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp:841:9" msg_body="HLS pragma dump">
+    <msg msg_groups="PRAGMA_VERBOSE_DUMP" msg_id="207-5471" msg_severity="WARNING" msg_loc="/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp:854:9" msg_body="HLS pragma dump">
         <args ARG_PragmaFunction="sha256_top" ARG_PragmaIsValid="1" ARG_PragmaOptions="variable = nblk_strm depth = 32" ARG_PragmaType="stream" ClangWarningOption="dump-hls-pragmas"/>
     </msg>
-    <msg msg_groups="PRAGMA_VERBOSE_DUMP" msg_id="207-5471" msg_severity="WARNING" msg_loc="/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp:842:9" msg_body="HLS pragma dump">
+    <msg msg_groups="PRAGMA_VERBOSE_DUMP" msg_id="207-5471" msg_severity="WARNING" msg_loc="/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp:855:9" msg_body="HLS pragma dump">
         <args ARG_PragmaFunction="sha256_top" ARG_PragmaIsValid="1" ARG_PragmaOptions="variable = nblk_strm core = FIFO_LUTRAM" ARG_PragmaType="resource" ClangWarningOption="dump-hls-pragmas"/>
     </msg>
-    <msg msg_groups="PRAGMA_VERBOSE_DUMP" msg_id="207-5471" msg_severity="WARNING" msg_loc="/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp:844:9" msg_body="HLS pragma dump">
+    <msg msg_groups="PRAGMA_VERBOSE_DUMP" msg_id="207-5471" msg_severity="WARNING" msg_loc="/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp:857:9" msg_body="HLS pragma dump">
         <args ARG_PragmaFunction="sha256_top" ARG_PragmaIsValid="1" ARG_PragmaOptions="variable = nblk_strm_schedule depth = 32" ARG_PragmaType="stream" ClangWarningOption="dump-hls-pragmas"/>
     </msg>
-    <msg msg_groups="PRAGMA_VERBOSE_DUMP" msg_id="207-5471" msg_severity="WARNING" msg_loc="/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp:845:9" msg_body="HLS pragma dump">
+    <msg msg_groups="PRAGMA_VERBOSE_DUMP" msg_id="207-5471" msg_severity="WARNING" msg_loc="/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp:858:9" msg_body="HLS pragma dump">
         <args ARG_PragmaFunction="sha256_top" ARG_PragmaIsValid="1" ARG_PragmaOptions="variable = nblk_strm_schedule core = FIFO_LUTRAM" ARG_PragmaType="resource" ClangWarningOption="dump-hls-pragmas"/>
     </msg>
-    <msg msg_groups="PRAGMA_VERBOSE_DUMP" msg_id="207-5471" msg_severity="WARNING" msg_loc="/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp:847:9" msg_body="HLS pragma dump">
+    <msg msg_groups="PRAGMA_VERBOSE_DUMP" msg_id="207-5471" msg_severity="WARNING" msg_loc="/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp:860:9" msg_body="HLS pragma dump">
         <args ARG_PragmaFunction="sha256_top" ARG_PragmaIsValid="1" ARG_PragmaOptions="variable = nblk_strm_digest depth = 32" ARG_PragmaType="stream" ClangWarningOption="dump-hls-pragmas"/>
     </msg>
-    <msg msg_groups="PRAGMA_VERBOSE_DUMP" msg_id="207-5471" msg_severity="WARNING" msg_loc="/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp:848:9" msg_body="HLS pragma dump">
+    <msg msg_groups="PRAGMA_VERBOSE_DUMP" msg_id="207-5471" msg_severity="WARNING" msg_loc="/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp:861:9" msg_body="HLS pragma dump">
         <args ARG_PragmaFunction="sha256_top" ARG_PragmaIsValid="1" ARG_PragmaOptions="variable = nblk_strm_digest core = FIFO_LUTRAM" ARG_PragmaType="resource" ClangWarningOption="dump-hls-pragmas"/>
     </msg>
-    <msg msg_groups="PRAGMA_VERBOSE_DUMP" msg_id="207-5471" msg_severity="WARNING" msg_loc="/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp:852:9" msg_body="HLS pragma dump">
+    <msg msg_groups="PRAGMA_VERBOSE_DUMP" msg_id="207-5471" msg_severity="WARNING" msg_loc="/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp:865:9" msg_body="HLS pragma dump">
         <args ARG_PragmaFunction="sha256_top" ARG_PragmaIsValid="1" ARG_PragmaOptions="variable = end_nblk_strm depth = 32" ARG_PragmaType="stream" ClangWarningOption="dump-hls-pragmas"/>
     </msg>
-    <msg msg_groups="PRAGMA_VERBOSE_DUMP" msg_id="207-5471" msg_severity="WARNING" msg_loc="/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp:853:9" msg_body="HLS pragma dump">
+    <msg msg_groups="PRAGMA_VERBOSE_DUMP" msg_id="207-5471" msg_severity="WARNING" msg_loc="/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp:866:9" msg_body="HLS pragma dump">
         <args ARG_PragmaFunction="sha256_top" ARG_PragmaIsValid="1" ARG_PragmaOptions="variable = end_nblk_strm core = FIFO_LUTRAM" ARG_PragmaType="resource" ClangWarningOption="dump-hls-pragmas"/>
     </msg>
-    <msg msg_groups="PRAGMA_VERBOSE_DUMP" msg_id="207-5471" msg_severity="WARNING" msg_loc="/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp:855:9" msg_body="HLS pragma dump">
+    <msg msg_groups="PRAGMA_VERBOSE_DUMP" msg_id="207-5471" msg_severity="WARNING" msg_loc="/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp:868:9" msg_body="HLS pragma dump">
         <args ARG_PragmaFunction="sha256_top" ARG_PragmaIsValid="1" ARG_PragmaOptions="variable = end_nblk_strm_schedule depth = 32" ARG_PragmaType="stream" ClangWarningOption="dump-hls-pragmas"/>
     </msg>
-    <msg msg_groups="PRAGMA_VERBOSE_DUMP" msg_id="207-5471" msg_severity="WARNING" msg_loc="/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp:856:9" msg_body="HLS pragma dump">
+    <msg msg_groups="PRAGMA_VERBOSE_DUMP" msg_id="207-5471" msg_severity="WARNING" msg_loc="/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp:869:9" msg_body="HLS pragma dump">
         <args ARG_PragmaFunction="sha256_top" ARG_PragmaIsValid="1" ARG_PragmaOptions="variable = end_nblk_strm_schedule core = FIFO_LUTRAM" ARG_PragmaType="resource" ClangWarningOption="dump-hls-pragmas"/>
     </msg>
-    <msg msg_groups="PRAGMA_VERBOSE_DUMP" msg_id="207-5471" msg_severity="WARNING" msg_loc="/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp:858:9" msg_body="HLS pragma dump">
+    <msg msg_groups="PRAGMA_VERBOSE_DUMP" msg_id="207-5471" msg_severity="WARNING" msg_loc="/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp:871:9" msg_body="HLS pragma dump">
         <args ARG_PragmaFunction="sha256_top" ARG_PragmaIsValid="1" ARG_PragmaOptions="variable = end_nblk_strm_digest depth = 32" ARG_PragmaType="stream" ClangWarningOption="dump-hls-pragmas"/>
     </msg>
-    <msg msg_groups="PRAGMA_VERBOSE_DUMP" msg_id="207-5471" msg_severity="WARNING" msg_loc="/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp:859:9" msg_body="HLS pragma dump">
+    <msg msg_groups="PRAGMA_VERBOSE_DUMP" msg_id="207-5471" msg_severity="WARNING" msg_loc="/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp:872:9" msg_body="HLS pragma dump">
         <args ARG_PragmaFunction="sha256_top" ARG_PragmaIsValid="1" ARG_PragmaOptions="variable = end_nblk_strm_digest core = FIFO_LUTRAM" ARG_PragmaType="resource" ClangWarningOption="dump-hls-pragmas"/>
     </msg>
-    <msg msg_groups="PRAGMA_VERBOSE_DUMP" msg_id="207-5471" msg_severity="WARNING" msg_loc="/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp:863:9" msg_body="HLS pragma dump">
+    <msg msg_groups="PRAGMA_VERBOSE_DUMP" msg_id="207-5471" msg_severity="WARNING" msg_loc="/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp:876:9" msg_body="HLS pragma dump">
         <args ARG_PragmaFunction="sha256_top" ARG_PragmaIsValid="1" ARG_PragmaOptions="variable = w_quad_strm depth = 64" ARG_PragmaType="stream" ClangWarningOption="dump-hls-pragmas"/>
     </msg>
-    <msg msg_groups="PRAGMA_VERBOSE_DUMP" msg_id="207-5471" msg_severity="WARNING" msg_loc="/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp:864:9" msg_body="HLS pragma dump">
+    <msg msg_groups="PRAGMA_VERBOSE_DUMP" msg_id="207-5471" msg_severity="WARNING" msg_loc="/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp:877:9" msg_body="HLS pragma dump">
         <args ARG_PragmaFunction="sha256_top" ARG_PragmaIsValid="1" ARG_PragmaOptions="variable = w_quad_strm core = FIFO_LUTRAM" ARG_PragmaType="resource" ClangWarningOption="dump-hls-pragmas"/>
     </msg>
     <msg msg_groups="PRAGMA_VERBOSE_DUMP" msg_id="207-5471" msg_severity="WARNING" msg_loc="directive:1:9" msg_body="HLS pragma dump">
@@ -428,8 +434,8 @@
     <msg msg_groups="PRAGMA_VERBOSE_DUMP" msg_id="207-5471" msg_severity="WARNING" msg_loc="test.cpp:226:9" msg_body="HLS pragma dump">
         <args ARG_PragmaFunction="main" ARG_PragmaIsValid="1" ARG_PragmaOptions="variable = endHshStrm depth = 128" ARG_PragmaType="stream" ClangWarningOption="dump-hls-pragmas"/>
     </msg>
-    <msg msg_groups="CODE_UNSUPPORTED" msg_id="214-131" msg_severity="INFO" msg_loc="/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp:765:17" msg_body="Inlining function 'xf::security::internal::sha256_round(unsigned int&amp;, unsigned int&amp;, unsigned int&amp;, unsigned int&amp;, unsigned int&amp;, unsigned int&amp;, unsigned int&amp;, unsigned int&amp;, unsigned int, unsigned int)' into 'void xf::security::internal::sha256Digest&lt;256&gt;(hls::stream&lt;unsigned long, 0&gt;&amp;, hls::stream&lt;bool, 0&gt;&amp;, hls::stream&lt;ap_uint&lt;128&gt;, 0&gt;&amp;, hls::stream&lt;ap_uint&lt;256&gt;, 0&gt;&amp;, hls::stream&lt;bool, 0&gt;&amp;)'">
-        <args Callee="xf::security::internal::sha256_round(unsigned int&amp;, unsigned int&amp;, unsigned int&amp;, unsigned int&amp;, unsigned int&amp;, unsigned int&amp;, unsigned int&amp;, unsigned int&amp;, unsigned int, unsigned int)" Callee-DebugLoc="File /home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp Line 643 Column 0" Caller="void xf::security::internal::sha256Digest&lt;256&gt;(hls::stream&lt;unsigned long, 0&gt;&amp;, hls::stream&lt;bool, 0&gt;&amp;, hls::stream&lt;ap_uint&lt;128&gt;, 0&gt;&amp;, hls::stream&lt;ap_uint&lt;256&gt;, 0&gt;&amp;, hls::stream&lt;bool, 0&gt;&amp;)" Caller-DebugLoc="File /home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp Line 686 Column 0"/>
+    <msg msg_groups="CODE_UNSUPPORTED" msg_id="214-131" msg_severity="INFO" msg_loc="/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp:778:17" msg_body="Inlining function 'xf::security::internal::sha256_round(unsigned int&amp;, unsigned int&amp;, unsigned int&amp;, unsigned int&amp;, unsigned int&amp;, unsigned int&amp;, unsigned int&amp;, unsigned int&amp;, unsigned int, unsigned int)' into 'void xf::security::internal::sha256Digest&lt;256&gt;(hls::stream&lt;unsigned long, 0&gt;&amp;, hls::stream&lt;bool, 0&gt;&amp;, hls::stream&lt;ap_uint&lt;128&gt;, 0&gt;&amp;, hls::stream&lt;ap_uint&lt;256&gt;, 0&gt;&amp;, hls::stream&lt;bool, 0&gt;&amp;)'">
+        <args Callee="xf::security::internal::sha256_round(unsigned int&amp;, unsigned int&amp;, unsigned int&amp;, unsigned int&amp;, unsigned int&amp;, unsigned int&amp;, unsigned int&amp;, unsigned int&amp;, unsigned int, unsigned int)" Callee-DebugLoc="File /home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp Line 656 Column 0" Caller="void xf::security::internal::sha256Digest&lt;256&gt;(hls::stream&lt;unsigned long, 0&gt;&amp;, hls::stream&lt;bool, 0&gt;&amp;, hls::stream&lt;ap_uint&lt;128&gt;, 0&gt;&amp;, hls::stream&lt;ap_uint&lt;256&gt;, 0&gt;&amp;, hls::stream&lt;bool, 0&gt;&amp;)" Caller-DebugLoc="File /home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp Line 699 Column 0"/>
     </msg>
     <msg msg_groups="PRAGMA_DISAGGREGATE" msg_id="214-377" msg_severity="INFO" msg_loc="/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp:262:9" msg_body="Adding 'b1' into disaggregation list because there's array-partition pragma applied on the struct field">
         <args Name="b1"/>
@@ -476,8 +482,11 @@
     <msg msg_groups="PRAGMA_UNROLL" msg_id="214-186" msg_severity="INFO" msg_loc="/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/hmac.hpp:230:0" msg_body="Unrolling loop 'LOOP_MERGE_KOPAD_HASH_SPLIT' (/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/hmac.hpp:262:9) in function 'xf::security::internal::mergeKopad&lt;32, 64, 256, 32, 64&gt;' completely with a factor of 8">
         <args Factor="8" LoopLoc="/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/hmac.hpp:262:9" LoopName="LOOP_MERGE_KOPAD_HASH_SPLIT"/>
     </msg>
-    <msg msg_groups="PRAGMA_UNROLL" msg_id="214-186" msg_severity="INFO" msg_loc="/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp:686:0" msg_body="Unrolling loop 'LOOP_SHA256_EMIT_H256' (/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp:799:13) in function 'xf::security::internal::sha256Digest&lt;256&gt;' completely with a factor of 8">
-        <args Factor="8" LoopLoc="/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp:799:13" LoopName="LOOP_SHA256_EMIT_H256"/>
+    <msg msg_groups="PRAGMA_UNROLL" msg_id="214-186" msg_severity="INFO" msg_loc="/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp:699:0" msg_body="Unrolling loop 'LOOP_SHA256_EMIT_H256' (/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp:812:13) in function 'xf::security::internal::sha256Digest&lt;256&gt;' completely with a factor of 8">
+        <args Factor="8" LoopLoc="/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp:812:13" LoopName="LOOP_SHA256_EMIT_H256"/>
+    </msg>
+    <msg msg_groups="PRAGMA_UNROLL" msg_id="214-186" msg_severity="INFO" msg_loc="/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp:533:0" msg_body="Unrolling loop 'LOOP_SHA256_INIT_STORE' (/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp:552:13) in function 'xf::security::internal::generateMsgSchedule' completely with a factor of 16">
+        <args Factor="16" LoopLoc="/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp:552:13" LoopName="LOOP_SHA256_INIT_STORE"/>
     </msg>
     <msg msg_groups="PRAGMA_UNROLL" msg_id="214-186" msg_severity="INFO" msg_loc="/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp:87:0" msg_body="Unrolling loop 'LOOP_SHA256_GEN_ONE_FULL_BLK' (/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp:109:13) in function 'xf::security::internal::preProcessing' completely with a factor of 16">
         <args Factor="16" LoopLoc="/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp:109:13" LoopName="LOOP_SHA256_GEN_ONE_FULL_BLK"/>
@@ -498,12 +507,12 @@
         <args Factor="64" LoopLoc="/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/hmac.hpp:129:31" LoopName="VITIS_LOOP_129_3"/>
     </msg>
     <msg msg_groups="PRAGMA_INLINE" msg_id="214-178" msg_severity="INFO" msg_loc="test.cpp:60:0" msg_body="Inlining function 'void xf::security::sha256&lt;32&gt;(hls::stream&lt;ap_uint&lt;32&gt;, 0&gt;&amp;, hls::stream&lt;ap_uint&lt;64&gt;, 0&gt;&amp;, hls::stream&lt;bool, 0&gt;&amp;, hls::stream&lt;ap_uint&lt;256&gt;, 0&gt;&amp;, hls::stream&lt;bool, 0&gt;&amp;) (.20.34.46.68.81)' into 'sha256_wrapper&lt;32, 64, 256&gt;::hash(hls::stream&lt;ap_uint&lt;32&gt;, 0&gt;&amp;, hls::stream&lt;ap_uint&lt;64&gt;, 0&gt;&amp;, hls::stream&lt;bool, 0&gt;&amp;, hls::stream&lt;ap_uint&lt;256&gt;, 0&gt;&amp;, hls::stream&lt;bool, 0&gt;&amp;)'">
-        <args Callee="void xf::security::sha256&lt;32&gt;(hls::stream&lt;ap_uint&lt;32&gt;, 0&gt;&amp;, hls::stream&lt;ap_uint&lt;64&gt;, 0&gt;&amp;, hls::stream&lt;bool, 0&gt;&amp;, hls::stream&lt;ap_uint&lt;256&gt;, 0&gt;&amp;, hls::stream&lt;bool, 0&gt;&amp;) (.20.34.46.68.81)" Callee-DebugLoc="File /home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp Line 913 Column 0" Caller="sha256_wrapper&lt;32, 64, 256&gt;::hash(hls::stream&lt;ap_uint&lt;32&gt;, 0&gt;&amp;, hls::stream&lt;ap_uint&lt;64&gt;, 0&gt;&amp;, hls::stream&lt;bool, 0&gt;&amp;, hls::stream&lt;ap_uint&lt;256&gt;, 0&gt;&amp;, hls::stream&lt;bool, 0&gt;&amp;)" Caller-DebugLoc="File test.cpp Line 60 Column 0"/>
+        <args Callee="void xf::security::sha256&lt;32&gt;(hls::stream&lt;ap_uint&lt;32&gt;, 0&gt;&amp;, hls::stream&lt;ap_uint&lt;64&gt;, 0&gt;&amp;, hls::stream&lt;bool, 0&gt;&amp;, hls::stream&lt;ap_uint&lt;256&gt;, 0&gt;&amp;, hls::stream&lt;bool, 0&gt;&amp;) (.20.34.46.68.81)" Callee-DebugLoc="File /home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp Line 926 Column 0" Caller="sha256_wrapper&lt;32, 64, 256&gt;::hash(hls::stream&lt;ap_uint&lt;32&gt;, 0&gt;&amp;, hls::stream&lt;ap_uint&lt;64&gt;, 0&gt;&amp;, hls::stream&lt;bool, 0&gt;&amp;, hls::stream&lt;ap_uint&lt;256&gt;, 0&gt;&amp;, hls::stream&lt;bool, 0&gt;&amp;)" Caller-DebugLoc="File test.cpp Line 60 Column 0"/>
     </msg>
     <msg msg_groups="PRAGMA_INLINE" msg_id="214-178" msg_severity="INFO" msg_loc="test.cpp:70:0" msg_body="Inlining function 'void xf::security::hmac&lt;32, 64, 256, 32, 64, sha256_wrapper&gt;(hls::stream&lt;ap_uint&lt;32&gt;, 0&gt;&amp;, hls::stream&lt;ap_uint&lt;32&gt;, 0&gt;&amp;, hls::stream&lt;ap_uint&lt;64&gt;, 0&gt;&amp;, hls::stream&lt;bool, 0&gt;&amp;, hls::stream&lt;ap_uint&lt;256&gt;, 0&gt;&amp;, hls::stream&lt;bool, 0&gt;&amp;)' into 'test_hmac_sha256(hls::stream&lt;ap_uint&lt;32&gt;, 0&gt;&amp;, hls::stream&lt;ap_uint&lt;32&gt;, 0&gt;&amp;, hls::stream&lt;ap_uint&lt;64&gt;, 0&gt;&amp;, hls::stream&lt;bool, 0&gt;&amp;, hls::stream&lt;ap_uint&lt;256&gt;, 0&gt;&amp;, hls::stream&lt;bool, 0&gt;&amp;)'">
         <args Callee="void xf::security::hmac&lt;32, 64, 256, 32, 64, sha256_wrapper&gt;(hls::stream&lt;ap_uint&lt;32&gt;, 0&gt;&amp;, hls::stream&lt;ap_uint&lt;32&gt;, 0&gt;&amp;, hls::stream&lt;ap_uint&lt;64&gt;, 0&gt;&amp;, hls::stream&lt;bool, 0&gt;&amp;, hls::stream&lt;ap_uint&lt;256&gt;, 0&gt;&amp;, hls::stream&lt;bool, 0&gt;&amp;)" Callee-DebugLoc="File /home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/hmac.hpp Line 388 Column 0" Caller="test_hmac_sha256(hls::stream&lt;ap_uint&lt;32&gt;, 0&gt;&amp;, hls::stream&lt;ap_uint&lt;32&gt;, 0&gt;&amp;, hls::stream&lt;ap_uint&lt;64&gt;, 0&gt;&amp;, hls::stream&lt;bool, 0&gt;&amp;, hls::stream&lt;ap_uint&lt;256&gt;, 0&gt;&amp;, hls::stream&lt;bool, 0&gt;&amp;)" Caller-DebugLoc="File test.cpp Line 70 Column 0"/>
     </msg>
-    <msg msg_groups="PRAGMA_MISC" msg_id="214-248" msg_severity="INFO" msg_loc="/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp:692:0" msg_body="Applying array_partition to '_ZZN2xf8security8internal12sha256DigestILi256EEEvRN3hls6streamImLi0EEERNS4_IbLi0EEERNS4_I7ap_uintILi128EELi0EEERNS4_IS9_IXT_EELi0EEES8_E1K': Complete partitioning on dimension 1.">
+    <msg msg_groups="PRAGMA_MISC" msg_id="214-248" msg_severity="INFO" msg_loc="/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp:705:0" msg_body="Applying array_partition to '_ZZN2xf8security8internal12sha256DigestILi256EEEvRN3hls6streamImLi0EEERNS4_IbLi0EEERNS4_I7ap_uintILi128EELi0EEERNS4_IS9_IXT_EELi0EEES8_E1K': Complete partitioning on dimension 1.">
         <args Dim="1" Mode="Complete" UOName="_ZZN2xf8security8internal12sha256DigestILi256EEEvRN3hls6streamImLi0EEERNS4_IbLi0EEERNS4_I7ap_uintILi128EELi0EEERNS4_IS9_IXT_EELi0EEES8_E1K"/>
     </msg>
     <msg msg_groups="PRAGMA_MISC" msg_id="214-248" msg_severity="INFO" msg_loc="/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/hmac.hpp:167:24" msg_body="Applying array_partition to 'kipad_words': Complete partitioning on dimension 1.">
@@ -515,24 +524,27 @@
     <msg msg_groups="PRAGMA_MISC" msg_id="214-248" msg_severity="INFO" msg_loc="/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp:162:22" msg_body="Applying array_partition to 'full_words': Complete partitioning on dimension 1.">
         <args Dim="1" Mode="Complete" UOName="full_words"/>
     </msg>
-    <msg msg_groups="PRAGMA_MISC" msg_id="214-248" msg_severity="INFO" msg_loc="/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp:540:14" msg_body="Applying array_partition to 'blk': Complete partitioning on dimension 1.">
-        <args Dim="1" Mode="Complete" UOName="blk"/>
-    </msg>
     <msg msg_groups="PRAGMA_MISC" msg_id="214-248" msg_severity="INFO" msg_loc="/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp:544:11" msg_body="Applying array_partition to 'W': Complete partitioning on dimension 1.">
         <args Dim="1" Mode="Complete" UOName="W"/>
     </msg>
-    <msg msg_groups="PRAGMA_MISC" msg_id="214-358" msg_severity="WARNING" msg_loc="/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp:578:52" msg_body="Array transformation on index using bit extension logic may lead to poor performance. Please use int or long for array index computation to benefit from optimizations."/>
-    <msg msg_groups="PRAGMA_MISC" msg_id="214-358" msg_severity="WARNING" msg_loc="/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp:578:192" msg_body="Array transformation on index using bit extension logic may lead to poor performance. Please use int or long for array index computation to benefit from optimizations."/>
-    <msg msg_groups="PRAGMA_MISC" msg_id="214-358" msg_severity="WARNING" msg_loc="/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp:579:52" msg_body="Array transformation on index using bit extension logic may lead to poor performance. Please use int or long for array index computation to benefit from optimizations."/>
-    <msg msg_groups="PRAGMA_MISC" msg_id="214-358" msg_severity="WARNING" msg_loc="/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp:579:184" msg_body="Array transformation on index using bit extension logic may lead to poor performance. Please use int or long for array index computation to benefit from optimizations."/>
-    <msg msg_groups="PRAGMA_MISC" msg_id="214-358" msg_severity="WARNING" msg_loc="/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp:590:52" msg_body="Array transformation on index using bit extension logic may lead to poor performance. Please use int or long for array index computation to benefit from optimizations."/>
-    <msg msg_groups="PRAGMA_MISC" msg_id="214-358" msg_severity="WARNING" msg_loc="/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp:590:192" msg_body="Array transformation on index using bit extension logic may lead to poor performance. Please use int or long for array index computation to benefit from optimizations."/>
-    <msg msg_groups="PRAGMA_MISC" msg_id="214-358" msg_severity="WARNING" msg_loc="/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp:591:52" msg_body="Array transformation on index using bit extension logic may lead to poor performance. Please use int or long for array index computation to benefit from optimizations."/>
-    <msg msg_groups="PRAGMA_MISC" msg_id="214-358" msg_severity="WARNING" msg_loc="/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp:602:192" msg_body="Array transformation on index using bit extension logic may lead to poor performance. Please use int or long for array index computation to benefit from optimizations."/>
-    <msg msg_groups="PRAGMA_MISC" msg_id="214-358" msg_severity="WARNING" msg_loc="/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp:603:52" msg_body="Array transformation on index using bit extension logic may lead to poor performance. Please use int or long for array index computation to benefit from optimizations."/>
-    <msg msg_groups="PRAGMA_MISC" msg_id="214-358" msg_severity="WARNING" msg_loc="/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp:614:192" msg_body="Array transformation on index using bit extension logic may lead to poor performance. Please use int or long for array index computation to benefit from optimizations."/>
-    <msg msg_groups="PRAGMA_MISC" msg_id="214-358" msg_severity="WARNING" msg_loc="/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp:615:52" msg_body="Array transformation on index using bit extension logic may lead to poor performance. Please use int or long for array index computation to benefit from optimizations."/>
-    <msg msg_groups="PRAGMA_MISC" msg_id="214-248" msg_severity="INFO" msg_loc="/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp:710:18" msg_body="Applying array_partition to 'H': Complete partitioning on dimension 1.">
+    <msg msg_groups="PRAGMA_MISC" msg_id="214-248" msg_severity="INFO" msg_loc="/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp:546:11" msg_body="Applying array_partition to 'sig0_cache': Complete partitioning on dimension 1.">
+        <args Dim="1" Mode="Complete" UOName="sig0_cache"/>
+    </msg>
+    <msg msg_groups="PRAGMA_MISC" msg_id="214-248" msg_severity="INFO" msg_loc="/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp:548:11" msg_body="Applying array_partition to 'sig1_cache': Complete partitioning on dimension 1.">
+        <args Dim="1" Mode="Complete" UOName="sig1_cache"/>
+    </msg>
+    <msg msg_groups="PRAGMA_MISC" msg_id="214-358" msg_severity="WARNING" msg_loc="/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp:583:49" msg_body="Array transformation on index using bit extension logic may lead to poor performance. Please use int or long for array index computation to benefit from optimizations."/>
+    <msg msg_groups="PRAGMA_MISC" msg_id="214-358" msg_severity="WARNING" msg_loc="/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp:583:85" msg_body="Array transformation on index using bit extension logic may lead to poor performance. Please use int or long for array index computation to benefit from optimizations."/>
+    <msg msg_groups="PRAGMA_MISC" msg_id="214-358" msg_severity="WARNING" msg_loc="/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp:584:49" msg_body="Array transformation on index using bit extension logic may lead to poor performance. Please use int or long for array index computation to benefit from optimizations."/>
+    <msg msg_groups="PRAGMA_MISC" msg_id="214-358" msg_severity="WARNING" msg_loc="/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp:584:84" msg_body="Array transformation on index using bit extension logic may lead to poor performance. Please use int or long for array index computation to benefit from optimizations."/>
+    <msg msg_groups="PRAGMA_MISC" msg_id="214-358" msg_severity="WARNING" msg_loc="/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp:597:49" msg_body="Array transformation on index using bit extension logic may lead to poor performance. Please use int or long for array index computation to benefit from optimizations."/>
+    <msg msg_groups="PRAGMA_MISC" msg_id="214-358" msg_severity="WARNING" msg_loc="/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp:597:85" msg_body="Array transformation on index using bit extension logic may lead to poor performance. Please use int or long for array index computation to benefit from optimizations."/>
+    <msg msg_groups="PRAGMA_MISC" msg_id="214-358" msg_severity="WARNING" msg_loc="/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp:598:49" msg_body="Array transformation on index using bit extension logic may lead to poor performance. Please use int or long for array index computation to benefit from optimizations."/>
+    <msg msg_groups="PRAGMA_MISC" msg_id="214-358" msg_severity="WARNING" msg_loc="/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp:611:85" msg_body="Array transformation on index using bit extension logic may lead to poor performance. Please use int or long for array index computation to benefit from optimizations."/>
+    <msg msg_groups="PRAGMA_MISC" msg_id="214-358" msg_severity="WARNING" msg_loc="/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp:612:49" msg_body="Array transformation on index using bit extension logic may lead to poor performance. Please use int or long for array index computation to benefit from optimizations."/>
+    <msg msg_groups="PRAGMA_MISC" msg_id="214-358" msg_severity="WARNING" msg_loc="/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp:625:85" msg_body="Array transformation on index using bit extension logic may lead to poor performance. Please use int or long for array index computation to benefit from optimizations."/>
+    <msg msg_groups="PRAGMA_MISC" msg_id="214-358" msg_severity="WARNING" msg_loc="/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp:626:49" msg_body="Array transformation on index using bit extension logic may lead to poor performance. Please use int or long for array index computation to benefit from optimizations."/>
+    <msg msg_groups="PRAGMA_MISC" msg_id="214-248" msg_severity="INFO" msg_loc="/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp:723:18" msg_body="Applying array_partition to 'H': Complete partitioning on dimension 1.">
         <args Dim="1" Mode="Complete" UOName="H"/>
     </msg>
     <msg msg_groups="PRAGMA_MISC" msg_id="214-248" msg_severity="INFO" msg_loc="/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/hmac.hpp:243:24" msg_body="Applying array_partition to 'kopad_words': Complete partitioning on dimension 1.">
@@ -541,14 +553,14 @@
     <msg msg_groups="PRAGMA_MISC" msg_id="214-248" msg_severity="INFO" msg_loc="/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/hmac.hpp:259:24" msg_body="Applying array_partition to 'hash_words': Complete partitioning on dimension 1.">
         <args Dim="1" Mode="Complete" UOName="hash_words"/>
     </msg>
-    <msg msg_groups="PRAGMA_AGGREGATE" msg_id="214-241" msg_severity="INFO" msg_loc="/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp:835:27" msg_body="Aggregating fifo (hls::stream) variable 'blk_strm' with compact=bit mode in 512-bits">
+    <msg msg_groups="PRAGMA_AGGREGATE" msg_id="214-241" msg_severity="INFO" msg_loc="/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp:848:27" msg_body="Aggregating fifo (hls::stream) variable 'blk_strm' with compact=bit mode in 512-bits">
         <args AggregateTypeName="compact=bit" Bitwidth="512" HwTyName="fifo (hls::stream)" Name="blk_strm"/>
     </msg>
-    <msg msg_groups="AUTOMATION PRAGMA_MISC" msg_id="214-437" msg_severity="INFO" msg_loc="/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp:704:5" msg_body="Automatically disabling loop flattening for loop 'LOOP_SHA256_DIGEST_MAIN'.">
+    <msg msg_groups="AUTOMATION PRAGMA_MISC" msg_id="214-437" msg_severity="INFO" msg_loc="/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp:717:5" msg_body="Automatically disabling loop flattening for loop 'LOOP_SHA256_DIGEST_MAIN'.">
         <args LoopName="LOOP_SHA256_DIGEST_MAIN"/>
     </msg>
-    <msg msg_groups="AUTOMATION_VERBOSE_PASSED" msg_id="214-335" msg_severity="INFO" msg_loc="/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp:704:5" msg_body="loop_flatten 0 1 xf::security::internal::sha256Digest&lt;256&gt; /home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp:704:5LOOP_SHA256_DIGEST_MAIN /home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp:704:5">
-        <args LoopLoc="/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp:704:5" LoopLoc-DebugLoc="File /home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp Line 704 Column 5" LoopName="LOOP_SHA256_DIGEST_MAIN" PragmaFunction="xf::security::internal::sha256Digest&lt;256&gt;" PragmaIsAuto="1" PragmaOptions="0" PragmaSrcLoc="/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp:704:5" PragmaSrcLoc-DebugLoc="File /home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp Line 704 Column 5" PragmaType="loop_flatten"/>
+    <msg msg_groups="AUTOMATION_VERBOSE_PASSED" msg_id="214-335" msg_severity="INFO" msg_loc="/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp:717:5" msg_body="loop_flatten 0 1 xf::security::internal::sha256Digest&lt;256&gt; /home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp:717:5LOOP_SHA256_DIGEST_MAIN /home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp:717:5">
+        <args LoopLoc="/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp:717:5" LoopLoc-DebugLoc="File /home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp Line 717 Column 5" LoopName="LOOP_SHA256_DIGEST_MAIN" PragmaFunction="xf::security::internal::sha256Digest&lt;256&gt;" PragmaIsAuto="1" PragmaOptions="0" PragmaSrcLoc="/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp:717:5" PragmaSrcLoc-DebugLoc="File /home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp Line 717 Column 5" PragmaType="loop_flatten"/>
     </msg>
 </xilinx:hls_fe_msgs>
 

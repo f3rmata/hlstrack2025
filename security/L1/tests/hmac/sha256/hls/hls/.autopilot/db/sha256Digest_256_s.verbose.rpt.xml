@@ -1,7 +1,7 @@
 <profile>
 
 <section name = "Vitis HLS Report for 'sha256Digest_256_s'" level="0">
-<item name = "Date">Mon Oct 20 14:43:58 2025
+<item name = "Date">Mon Oct 20 17:57:19 2025
 </item>
 <item name = "Version">2024.2 (Build 5238294 on Nov  8 2024)</item>
 <item name = "Project">hls</item>
@@ -64,8 +64,8 @@
 <section name = "" level="1">
 <item name = "Instance"><table name="" hasTotal="1">
 <keys size="7">Instance, Module, BRAM_18K, DSP, FF, LUT, URAM</keys>
-<column name="add_64ns_64ns_64_3_1_U289">add_64ns_64ns_64_3_1, 0, 0, 389, 66, 0</column>
-<column name="icmp_64ns_64ns_1_3_1_U288">icmp_64ns_64ns_1_3_1, 0, 0, 389, 66, 0</column>
+<column name="add_64ns_64ns_64_3_1_U290">add_64ns_64ns_64_3_1, 0, 0, 389, 66, 0</column>
+<column name="icmp_64ns_64ns_1_3_1_U289">icmp_64ns_64ns_1_3_1, 0, 0, 389, 66, 0</column>
 <column name="grp_sha256Digest_256_Pipeline_LOOP_SHA256_UPDATE_64_ROUNDS_fu_273">sha256Digest_256_Pipeline_LOOP_SHA256_UPDATE_64_ROUNDS, 0, 26, 2239, 2350, 0</column>
 </table>
 </item>
@@ -125,7 +125,7 @@
 <column name="g_reg_189">32, 0, 32, 0</column>
 <column name="grp_sha256Digest_256_Pipeline_LOOP_SHA256_UPDATE_64_ROUNDS_fu_273_ap_start_reg">1, 0, 1, 0</column>
 <column name="h_reg_177">32, 0, 32, 0</column>
-<column name="icmp_ln735_reg_737">1, 0, 1, 0</column>
+<column name="icmp_ln748_reg_737">1, 0, 1, 0</column>
 <column name="n_1_reg_741">64, 0, 64, 0</column>
 <column name="n_reg_165">64, 0, 64, 0</column>
 </table>

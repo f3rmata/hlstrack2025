@@ -3,7 +3,7 @@
 ================================================================
 == Vitis HLS Report for 'generateMsgSchedule_Pipeline_LOOP_SHA256_EMIT_INIT_QUADS'
 ================================================================
-* Date:           Mon Oct 20 14:43:58 2025
+* Date:           Mon Oct 20 17:57:19 2025
 
 * Version:        2024.2 (Build 5238294 on Nov  8 2024)
 * Project:        hls
@@ -73,10 +73,10 @@
     +---------------------------+----------------------+---------+----+---+----+-----+
     |          Instance         |        Module        | BRAM_18K| DSP| FF| LUT| URAM|
     +---------------------------+----------------------+---------+----+---+----+-----+
-    |sparsemux_9_4_32_1_1_U154  |sparsemux_9_4_32_1_1  |        0|   0|  0|  20|    0|
-    |sparsemux_9_4_32_1_1_U155  |sparsemux_9_4_32_1_1  |        0|   0|  0|  20|    0|
-    |sparsemux_9_4_32_1_1_U156  |sparsemux_9_4_32_1_1  |        0|   0|  0|  20|    0|
-    |sparsemux_9_4_32_1_1_U157  |sparsemux_9_4_32_1_1  |        0|   0|  0|  20|    0|
+    |sparsemux_9_4_32_1_1_U121  |sparsemux_9_4_32_1_1  |        0|   0|  0|  20|    0|
+    |sparsemux_9_4_32_1_1_U122  |sparsemux_9_4_32_1_1  |        0|   0|  0|  20|    0|
+    |sparsemux_9_4_32_1_1_U123  |sparsemux_9_4_32_1_1  |        0|   0|  0|  20|    0|
+    |sparsemux_9_4_32_1_1_U124  |sparsemux_9_4_32_1_1  |        0|   0|  0|  20|    0|
     +---------------------------+----------------------+---------+----+---+----+-----+
     |Total                      |                      |        0|   0|  0|  80|    0|
     +---------------------------+----------------------+---------+----+---+----+-----+
@@ -94,7 +94,7 @@
     +--------------------------------+----------+----+---+----+------------+------------+
     |          Variable Name         | Operation| DSP| FF| LUT| Bitwidth P0| Bitwidth P1|
     +--------------------------------+----------+----+---+----+------------+------------+
-    |add_ln557_fu_217_p2             |         +|   0|  0|  13|           5|           3|
+    |add_ln562_fu_217_p2             |         +|   0|  0|  13|           5|           3|
     |ap_block_pp0_stage0_01001_grp1  |       and|   0|  0|   2|           1|           1|
     |ap_enable_pp0                   |       xor|   0|  0|   2|           1|           2|
     +--------------------------------+----------+----+---+----+------------+------------+
@@ -107,8 +107,8 @@
     +-------------------------+----+-----------+-----+-----------+
     |ap_done_int              |   9|          2|    1|          2|
     |ap_enable_reg_pp0_iter1  |   9|          2|    1|          2|
-    |ap_sig_allocacmp_t       |   9|          2|    5|         10|
-    |t_1_fu_90                |   9|          2|    5|         10|
+    |ap_sig_allocacmp_t_3     |   9|          2|    5|         10|
+    |t_fu_90                  |   9|          2|    5|         10|
     |w_quad_strm_blk_n        |   9|          2|    1|          2|
     +-------------------------+----+-----------+-----+-----------+
     |Total                    |  45|         10|   13|         26|
@@ -121,8 +121,8 @@
     |ap_CS_fsm                |  1|   0|    1|          0|
     |ap_done_reg              |  1|   0|    1|          0|
     |ap_enable_reg_pp0_iter1  |  1|   0|    1|          0|
-    |t_1_fu_90                |  5|   0|    5|          0|
-    |trunc_ln557_reg_407      |  4|   0|    4|          0|
+    |t_fu_90                  |  5|   0|    5|          0|
+    |trunc_ln562_reg_407      |  4|   0|    4|          0|
     +-------------------------+---+----+-----+-----------+
     |Total                    | 12|   0|   12|          0|
     +-------------------------+---+----+-----+-----------+
@@ -147,21 +147,21 @@
 |w_quad_strm_write           |  out|    1|     ap_fifo|                                               w_quad_strm|       pointer|
 |w_quad_strm_num_data_valid  |   in|   32|     ap_fifo|                                               w_quad_strm|       pointer|
 |w_quad_strm_fifo_cap        |   in|   32|     ap_fifo|                                               w_quad_strm|       pointer|
-|W_15_reload                 |   in|   32|     ap_none|                                               W_15_reload|        scalar|
-|W_11_reload                 |   in|   32|     ap_none|                                               W_11_reload|        scalar|
-|W_7_reload                  |   in|   32|     ap_none|                                                W_7_reload|        scalar|
-|W_3_reload                  |   in|   32|     ap_none|                                                W_3_reload|        scalar|
-|W_14_reload                 |   in|   32|     ap_none|                                               W_14_reload|        scalar|
-|W_10_reload                 |   in|   32|     ap_none|                                               W_10_reload|        scalar|
-|W_6_reload                  |   in|   32|     ap_none|                                                W_6_reload|        scalar|
-|W_2_reload                  |   in|   32|     ap_none|                                                W_2_reload|        scalar|
-|W_13_reload                 |   in|   32|     ap_none|                                               W_13_reload|        scalar|
-|W_9_reload                  |   in|   32|     ap_none|                                                W_9_reload|        scalar|
-|W_5_reload                  |   in|   32|     ap_none|                                                W_5_reload|        scalar|
-|W_1_reload                  |   in|   32|     ap_none|                                                W_1_reload|        scalar|
-|W_12_reload                 |   in|   32|     ap_none|                                               W_12_reload|        scalar|
-|W_8_reload                  |   in|   32|     ap_none|                                                W_8_reload|        scalar|
-|W_4_reload                  |   in|   32|     ap_none|                                                W_4_reload|        scalar|
-|W_reload                    |   in|   32|     ap_none|                                                  W_reload|        scalar|
+|empty                       |   in|   32|     ap_none|                                                     empty|        scalar|
+|W_4                         |   in|   32|     ap_none|                                                       W_4|        scalar|
+|W_8                         |   in|   32|     ap_none|                                                       W_8|        scalar|
+|W_11                        |   in|   32|     ap_none|                                                      W_11|        scalar|
+|W_1                         |   in|   32|     ap_none|                                                       W_1|        scalar|
+|W_5                         |   in|   32|     ap_none|                                                       W_5|        scalar|
+|W_9                         |   in|   32|     ap_none|                                                       W_9|        scalar|
+|W_12                        |   in|   32|     ap_none|                                                      W_12|        scalar|
+|W_2                         |   in|   32|     ap_none|                                                       W_2|        scalar|
+|W_6                         |   in|   32|     ap_none|                                                       W_6|        scalar|
+|W_15                        |   in|   32|     ap_none|                                                      W_15|        scalar|
+|W_13                        |   in|   32|     ap_none|                                                      W_13|        scalar|
+|W_3                         |   in|   32|     ap_none|                                                       W_3|        scalar|
+|W_7                         |   in|   32|     ap_none|                                                       W_7|        scalar|
+|W_10                        |   in|   32|     ap_none|                                                      W_10|        scalar|
+|W_14                        |   in|   32|     ap_none|                                                      W_14|        scalar|
 +----------------------------+-----+-----+------------+----------------------------------------------------------+--------------+
 

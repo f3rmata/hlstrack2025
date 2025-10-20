@@ -1,7 +1,7 @@
 <profile>
 
 <section name = "Vitis HLS Report for 'sha256_top_32_256_s'" level="0">
-<item name = "Date">Mon Oct 20 14:43:59 2025
+<item name = "Date">Mon Oct 20 17:57:19 2025
 </item>
 <item name = "Version">2024.2 (Build 5238294 on Nov  8 2024)</item>
 <item name = "Project">hls</item>
@@ -53,12 +53,12 @@
 <column name="DSP">-, -, -, -, -</column>
 <column name="Expression">-, -, 0, 4, -</column>
 <column name="FIFO">-, -, 792, 714, -</column>
-<column name="Instance">-, 33, 10802, 6559, -</column>
+<column name="Instance">-, 34, 12306, 9076, -</column>
 <column name="Memory">-, -, -, -, -</column>
 <column name="Multiplexer">-, -, -, -, -</column>
 <column name="Register">-, -, -, -, -</column>
 <specialColumn name="Available">280, 220, 106400, 53200, 0</specialColumn>
-<specialColumn name="Utilization (%)">0, 15, 10, 13, 0</specialColumn>
+<specialColumn name="Utilization (%)">0, 15, 12, 18, 0</specialColumn>
 </table>
 </item>
 <item name = "Detail">
@@ -66,7 +66,7 @@
 <item name = "Instance"><table name="" hasTotal="1">
 <keys size="7">Instance, Module, BRAM_18K, DSP, FF, LUT, URAM</keys>
 <column name="dup_strm_U0">dup_strm, 0, 0, 15, 249, 0</column>
-<column name="generateMsgSchedule_U0">generateMsgSchedule, 0, 7, 3612, 2244, 0</column>
+<column name="generateMsgSchedule_U0">generateMsgSchedule, 0, 8, 5116, 4761, 0</column>
 <column name="preProcessing_U0">preProcessing, 0, 0, 3696, 1376, 0</column>
 <column name="sha256Digest_256_U0">sha256Digest_256_s, 0, 26, 3479, 2690, 0</column>
 </table>

@@ -867,7 +867,7 @@ for.inc114.split:0 %specpipeline_ln167 = specpipeline void @_ssdm_op_SpecPipelin
 
 <Node id="43" bw="0" op_0_bw="0" op_1_bw="0">
 <![CDATA[
-for.inc114.split:1 %specloopname_ln166 = specloopname void @_ssdm_op_SpecLoopName, void @empty_24
+for.inc114.split:1 %specloopname_ln166 = specloopname void @_ssdm_op_SpecLoopName, void @empty_12
 
 ]]></Node>
 <StgValue><ssdm name="specloopname_ln166"/></StgValue>
@@ -1577,7 +1577,7 @@ arrayidx113.case.0:1 %br_ln171 = br void %arrayidx113.exit
 </dataflow>
 <dataflow id="196" from="_ssdm_op_SpecLoopName" to="specloopname_ln166" fromId="195" toId="32">
 </dataflow>
-<dataflow id="198" from="empty_24" to="specloopname_ln166" fromId="197" toId="32">
+<dataflow id="198" from="empty_12" to="specloopname_ln166" fromId="197" toId="32">
 </dataflow>
 <dataflow id="200" from="_ssdm_op_Read.ap_fifo.volatile.i32P0A" to="l" fromId="199" toId="33">
 </dataflow>

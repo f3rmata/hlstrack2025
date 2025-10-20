@@ -41,9 +41,9 @@
 
 <AreaEstimates>
 <Resources>
-<DSP>33</DSP>
-<FF>12697</FF>
-<LUT>7909</LUT>
+<DSP>34</DSP>
+<FF>14201</FF>
+<LUT>10426</LUT>
 <BRAM_18K>0</BRAM_18K>
 <URAM>0</URAM>
 </Resources>

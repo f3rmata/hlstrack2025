@@ -867,7 +867,7 @@ for.inc114.split:0 %specpipeline_ln167 = specpipeline void @_ssdm_op_SpecPipelin
 
 <Node id="43" bw="0" op_0_bw="0" op_1_bw="0">
 <![CDATA[
-for.inc114.split:1 %specloopname_ln166 = specloopname void @_ssdm_op_SpecLoopName, void @empty_24
+for.inc114.split:1 %specloopname_ln166 = specloopname void @_ssdm_op_SpecLoopName, void @empty_12
 
 ]]></Node>
 <StgValue><ssdm name="specloopname_ln166"/></StgValue>

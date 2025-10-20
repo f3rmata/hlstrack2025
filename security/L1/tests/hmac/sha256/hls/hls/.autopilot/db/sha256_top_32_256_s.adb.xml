@@ -181,10 +181,10 @@ entry:32 %w_quad_strm = alloca i64 1
 
 <Node id="49" bw="0" op_0_bw="0" op_1_bw="32" op_2_bw="64" op_3_bw="1" op_4_bw="512" op_5_bw="64" op_6_bw="1">
 <![CDATA[
-entry:43 %call_ln867 = call void @preProcessing, i32 %mergeKopadStrm, i64 %mergeKopadLenStrm, i1 %eMergeKopadLenStrm, i512 %blk_strm, i64 %nblk_strm, i1 %end_nblk_strm
+entry:43 %call_ln880 = call void @preProcessing, i32 %mergeKopadStrm, i64 %mergeKopadLenStrm, i1 %eMergeKopadLenStrm, i512 %blk_strm, i64 %nblk_strm, i1 %end_nblk_strm
 
 ]]></Node>
-<StgValue><ssdm name="call_ln867"/></StgValue>
+<StgValue><ssdm name="call_ln880"/></StgValue>
 </operation>
 </state>
 
@@ -199,10 +199,10 @@ entry:43 %call_ln867 = call void @preProcessing, i32 %mergeKopadStrm, i64 %merge
 
 <Node id="49" bw="0" op_0_bw="0" op_1_bw="32" op_2_bw="64" op_3_bw="1" op_4_bw="512" op_5_bw="64" op_6_bw="1">
 <![CDATA[
-entry:43 %call_ln867 = call void @preProcessing, i32 %mergeKopadStrm, i64 %mergeKopadLenStrm, i1 %eMergeKopadLenStrm, i512 %blk_strm, i64 %nblk_strm, i1 %end_nblk_strm
+entry:43 %call_ln880 = call void @preProcessing, i32 %mergeKopadStrm, i64 %mergeKopadLenStrm, i1 %eMergeKopadLenStrm, i512 %blk_strm, i64 %nblk_strm, i1 %end_nblk_strm
 
 ]]></Node>
-<StgValue><ssdm name="call_ln867"/></StgValue>
+<StgValue><ssdm name="call_ln880"/></StgValue>
 </operation>
 </state>
 
@@ -217,10 +217,10 @@ entry:43 %call_ln867 = call void @preProcessing, i32 %mergeKopadStrm, i64 %merge
 
 <Node id="50" bw="0" op_0_bw="0" op_1_bw="64" op_2_bw="1" op_3_bw="64" op_4_bw="1" op_5_bw="64" op_6_bw="1" op_7_bw="0" op_8_bw="0">
 <![CDATA[
-entry:44 %call_ln871 = call void @dup_strm, i64 %nblk_strm, i1 %end_nblk_strm, i64 %nblk_strm_schedule, i1 %end_nblk_strm_schedule, i64 %nblk_strm_digest, i1 %end_nblk_strm_digest
+entry:44 %call_ln884 = call void @dup_strm, i64 %nblk_strm, i1 %end_nblk_strm, i64 %nblk_strm_schedule, i1 %end_nblk_strm_schedule, i64 %nblk_strm_digest, i1 %end_nblk_strm_digest
 
 ]]></Node>
-<StgValue><ssdm name="call_ln871"/></StgValue>
+<StgValue><ssdm name="call_ln884"/></StgValue>
 </operation>
 </state>
 
@@ -235,10 +235,10 @@ entry:44 %call_ln871 = call void @dup_strm, i64 %nblk_strm, i1 %end_nblk_strm, i
 
 <Node id="50" bw="0" op_0_bw="0" op_1_bw="64" op_2_bw="1" op_3_bw="64" op_4_bw="1" op_5_bw="64" op_6_bw="1" op_7_bw="0" op_8_bw="0">
 <![CDATA[
-entry:44 %call_ln871 = call void @dup_strm, i64 %nblk_strm, i1 %end_nblk_strm, i64 %nblk_strm_schedule, i1 %end_nblk_strm_schedule, i64 %nblk_strm_digest, i1 %end_nblk_strm_digest
+entry:44 %call_ln884 = call void @dup_strm, i64 %nblk_strm, i1 %end_nblk_strm, i64 %nblk_strm_schedule, i1 %end_nblk_strm_schedule, i64 %nblk_strm_digest, i1 %end_nblk_strm_digest
 
 ]]></Node>
-<StgValue><ssdm name="call_ln871"/></StgValue>
+<StgValue><ssdm name="call_ln884"/></StgValue>
 </operation>
 </state>
 
@@ -253,10 +253,10 @@ entry:44 %call_ln871 = call void @dup_strm, i64 %nblk_strm, i1 %end_nblk_strm, i
 
 <Node id="51" bw="0" op_0_bw="0" op_1_bw="512" op_2_bw="64" op_3_bw="1" op_4_bw="128" op_5_bw="0" op_6_bw="0">
 <![CDATA[
-entry:45 %call_ln875 = call void @generateMsgSchedule, i512 %blk_strm, i64 %nblk_strm_schedule, i1 %end_nblk_strm_schedule, i128 %w_quad_strm
+entry:45 %call_ln888 = call void @generateMsgSchedule, i512 %blk_strm, i64 %nblk_strm_schedule, i1 %end_nblk_strm_schedule, i128 %w_quad_strm
 
 ]]></Node>
-<StgValue><ssdm name="call_ln875"/></StgValue>
+<StgValue><ssdm name="call_ln888"/></StgValue>
 </operation>
 </state>
 
@@ -271,10 +271,10 @@ entry:45 %call_ln875 = call void @generateMsgSchedule, i512 %blk_strm, i64 %nblk
 
 <Node id="51" bw="0" op_0_bw="0" op_1_bw="512" op_2_bw="64" op_3_bw="1" op_4_bw="128" op_5_bw="0" op_6_bw="0">
 <![CDATA[
-entry:45 %call_ln875 = call void @generateMsgSchedule, i512 %blk_strm, i64 %nblk_strm_schedule, i1 %end_nblk_strm_schedule, i128 %w_quad_strm
+entry:45 %call_ln888 = call void @generateMsgSchedule, i512 %blk_strm, i64 %nblk_strm_schedule, i1 %end_nblk_strm_schedule, i128 %w_quad_strm
 
 ]]></Node>
-<StgValue><ssdm name="call_ln875"/></StgValue>
+<StgValue><ssdm name="call_ln888"/></StgValue>
 </operation>
 </state>
 
@@ -289,10 +289,10 @@ entry:45 %call_ln875 = call void @generateMsgSchedule, i512 %blk_strm, i64 %nblk
 
 <Node id="52" bw="0" op_0_bw="0" op_1_bw="64" op_2_bw="1" op_3_bw="128" op_4_bw="256" op_5_bw="1" op_6_bw="0" op_7_bw="0">
 <![CDATA[
-entry:46 %call_ln879 = call void @sha256Digest<256>, i64 %nblk_strm_digest, i1 %end_nblk_strm_digest, i128 %w_quad_strm, i256 %hshStrm, i1 %eHshStrm
+entry:46 %call_ln892 = call void @sha256Digest<256>, i64 %nblk_strm_digest, i1 %end_nblk_strm_digest, i128 %w_quad_strm, i256 %hshStrm, i1 %eHshStrm
 
 ]]></Node>
-<StgValue><ssdm name="call_ln879"/></StgValue>
+<StgValue><ssdm name="call_ln892"/></StgValue>
 </operation>
 </state>
 
@@ -307,10 +307,10 @@ entry:46 %call_ln879 = call void @sha256Digest<256>, i64 %nblk_strm_digest, i1 %
 
 <Node id="6" bw="0" op_0_bw="0" op_1_bw="32" op_2_bw="32" op_3_bw="0">
 <![CDATA[
-entry:0 %specdataflowpipeline_ln833 = specdataflowpipeline void @_ssdm_op_SpecDataflowPipeline, i32 4294967295, i32 0, void @empty_17
+entry:0 %specdataflowpipeline_ln846 = specdataflowpipeline void @_ssdm_op_SpecDataflowPipeline, i32 4294967295, i32 0, void @empty_17
 
 ]]></Node>
-<StgValue><ssdm name="specdataflowpipeline_ln833"/></StgValue>
+<StgValue><ssdm name="specdataflowpipeline_ln846"/></StgValue>
 </operation>
 
 <operation id="25" st_id="8" stage="1" lat="1">
@@ -502,10 +502,10 @@ entry:13 %specinterface_ln0 = specinterface void @_ssdm_op_SpecInterface, i512 %
 
 <Node id="21" bw="32" op_0_bw="32" op_1_bw="0" op_2_bw="32" op_3_bw="0" op_4_bw="0" op_5_bw="32" op_6_bw="32" op_7_bw="64" op_8_bw="64">
 <![CDATA[
-entry:15 %empty_48 = specchannel i32 @_ssdm_op_SpecChannel, void @nblk_strm_str, i32 1, void @p_str, void @p_str, i32 32, i32 32, i64 %nblk_strm, i64 %nblk_strm
+entry:15 %empty_47 = specchannel i32 @_ssdm_op_SpecChannel, void @nblk_strm_str, i32 1, void @p_str, void @p_str, i32 32, i32 32, i64 %nblk_strm, i64 %nblk_strm
 
 ]]></Node>
-<StgValue><ssdm name="empty_48"/></StgValue>
+<StgValue><ssdm name="empty_47"/></StgValue>
 </operation>
 
 <operation id="38" st_id="8" stage="1" lat="1">
@@ -532,10 +532,10 @@ entry:16 %specinterface_ln0 = specinterface void @_ssdm_op_SpecInterface, i64 %n
 
 <Node id="24" bw="32" op_0_bw="32" op_1_bw="0" op_2_bw="32" op_3_bw="0" op_4_bw="0" op_5_bw="32" op_6_bw="32" op_7_bw="64" op_8_bw="64">
 <![CDATA[
-entry:18 %empty_49 = specchannel i32 @_ssdm_op_SpecChannel, void @nblk_strm_schedule_str, i32 1, void @p_str, void @p_str, i32 32, i32 32, i64 %nblk_strm_schedule, i64 %nblk_strm_schedule
+entry:18 %empty_48 = specchannel i32 @_ssdm_op_SpecChannel, void @nblk_strm_schedule_str, i32 1, void @p_str, void @p_str, i32 32, i32 32, i64 %nblk_strm_schedule, i64 %nblk_strm_schedule
 
 ]]></Node>
-<StgValue><ssdm name="empty_49"/></StgValue>
+<StgValue><ssdm name="empty_48"/></StgValue>
 </operation>
 
 <operation id="40" st_id="8" stage="1" lat="1">
@@ -562,10 +562,10 @@ entry:19 %specinterface_ln0 = specinterface void @_ssdm_op_SpecInterface, i64 %n
 
 <Node id="27" bw="32" op_0_bw="32" op_1_bw="0" op_2_bw="32" op_3_bw="0" op_4_bw="0" op_5_bw="32" op_6_bw="32" op_7_bw="64" op_8_bw="64">
 <![CDATA[
-entry:21 %empty_50 = specchannel i32 @_ssdm_op_SpecChannel, void @nblk_strm_digest_str, i32 1, void @p_str, void @p_str, i32 32, i32 32, i64 %nblk_strm_digest, i64 %nblk_strm_digest
+entry:21 %empty_49 = specchannel i32 @_ssdm_op_SpecChannel, void @nblk_strm_digest_str, i32 1, void @p_str, void @p_str, i32 32, i32 32, i64 %nblk_strm_digest, i64 %nblk_strm_digest
 
 ]]></Node>
-<StgValue><ssdm name="empty_50"/></StgValue>
+<StgValue><ssdm name="empty_49"/></StgValue>
 </operation>
 
 <operation id="42" st_id="8" stage="1" lat="1">
@@ -592,10 +592,10 @@ entry:22 %specinterface_ln0 = specinterface void @_ssdm_op_SpecInterface, i64 %n
 
 <Node id="30" bw="32" op_0_bw="32" op_1_bw="0" op_2_bw="32" op_3_bw="0" op_4_bw="0" op_5_bw="32" op_6_bw="32" op_7_bw="1" op_8_bw="1">
 <![CDATA[
-entry:24 %empty_51 = specchannel i32 @_ssdm_op_SpecChannel, void @end_nblk_strm_str, i32 1, void @p_str, void @p_str, i32 32, i32 32, i1 %end_nblk_strm, i1 %end_nblk_strm
+entry:24 %empty_50 = specchannel i32 @_ssdm_op_SpecChannel, void @end_nblk_strm_str, i32 1, void @p_str, void @p_str, i32 32, i32 32, i1 %end_nblk_strm, i1 %end_nblk_strm
 
 ]]></Node>
-<StgValue><ssdm name="empty_51"/></StgValue>
+<StgValue><ssdm name="empty_50"/></StgValue>
 </operation>
 
 <operation id="44" st_id="8" stage="1" lat="1">
@@ -622,10 +622,10 @@ entry:25 %specinterface_ln0 = specinterface void @_ssdm_op_SpecInterface, i1 %en
 
 <Node id="33" bw="32" op_0_bw="32" op_1_bw="0" op_2_bw="32" op_3_bw="0" op_4_bw="0" op_5_bw="32" op_6_bw="32" op_7_bw="1" op_8_bw="1">
 <![CDATA[
-entry:27 %empty_52 = specchannel i32 @_ssdm_op_SpecChannel, void @end_nblk_strm_schedule_str, i32 1, void @p_str, void @p_str, i32 32, i32 32, i1 %end_nblk_strm_schedule, i1 %end_nblk_strm_schedule
+entry:27 %empty_51 = specchannel i32 @_ssdm_op_SpecChannel, void @end_nblk_strm_schedule_str, i32 1, void @p_str, void @p_str, i32 32, i32 32, i1 %end_nblk_strm_schedule, i1 %end_nblk_strm_schedule
 
 ]]></Node>
-<StgValue><ssdm name="empty_52"/></StgValue>
+<StgValue><ssdm name="empty_51"/></StgValue>
 </operation>
 
 <operation id="46" st_id="8" stage="1" lat="1">
@@ -652,10 +652,10 @@ entry:28 %specinterface_ln0 = specinterface void @_ssdm_op_SpecInterface, i1 %en
 
 <Node id="36" bw="32" op_0_bw="32" op_1_bw="0" op_2_bw="32" op_3_bw="0" op_4_bw="0" op_5_bw="32" op_6_bw="32" op_7_bw="1" op_8_bw="1">
 <![CDATA[
-entry:30 %empty_53 = specchannel i32 @_ssdm_op_SpecChannel, void @end_nblk_strm_digest_str, i32 1, void @p_str, void @p_str, i32 32, i32 32, i1 %end_nblk_strm_digest, i1 %end_nblk_strm_digest
+entry:30 %empty_52 = specchannel i32 @_ssdm_op_SpecChannel, void @end_nblk_strm_digest_str, i32 1, void @p_str, void @p_str, i32 32, i32 32, i1 %end_nblk_strm_digest, i1 %end_nblk_strm_digest
 
 ]]></Node>
-<StgValue><ssdm name="empty_53"/></StgValue>
+<StgValue><ssdm name="empty_52"/></StgValue>
 </operation>
 
 <operation id="48" st_id="8" stage="1" lat="1">
@@ -682,10 +682,10 @@ entry:31 %specinterface_ln0 = specinterface void @_ssdm_op_SpecInterface, i1 %en
 
 <Node id="39" bw="32" op_0_bw="32" op_1_bw="0" op_2_bw="32" op_3_bw="0" op_4_bw="0" op_5_bw="32" op_6_bw="32" op_7_bw="128" op_8_bw="128">
 <![CDATA[
-entry:33 %empty_54 = specchannel i32 @_ssdm_op_SpecChannel, void @w_quad_strm_str, i32 1, void @p_str, void @p_str, i32 64, i32 64, i128 %w_quad_strm, i128 %w_quad_strm
+entry:33 %empty_53 = specchannel i32 @_ssdm_op_SpecChannel, void @w_quad_strm_str, i32 1, void @p_str, void @p_str, i32 64, i32 64, i128 %w_quad_strm, i128 %w_quad_strm
 
 ]]></Node>
-<StgValue><ssdm name="empty_54"/></StgValue>
+<StgValue><ssdm name="empty_53"/></StgValue>
 </operation>
 
 <operation id="50" st_id="8" stage="1" lat="1">
@@ -712,10 +712,10 @@ entry:34 %specinterface_ln0 = specinterface void @_ssdm_op_SpecInterface, i128 %
 
 <Node id="41" bw="0" op_0_bw="0" op_1_bw="512" op_2_bw="64" op_3_bw="64" op_4_bw="64">
 <![CDATA[
-entry:35 %specmemcore_ln837 = specmemcore void @_ssdm_op_SpecMemCore, i512 %blk_strm, i64 666, i64 9, i64 18446744073709551615
+entry:35 %specmemcore_ln850 = specmemcore void @_ssdm_op_SpecMemCore, i512 %blk_strm, i64 666, i64 9, i64 18446744073709551615
 
 ]]></Node>
-<StgValue><ssdm name="specmemcore_ln837"/></StgValue>
+<StgValue><ssdm name="specmemcore_ln850"/></StgValue>
 </operation>
 
 <operation id="52" st_id="8" stage="1" lat="1">
@@ -727,10 +727,10 @@ entry:35 %specmemcore_ln837 = specmemcore void @_ssdm_op_SpecMemCore, i512 %blk_
 
 <Node id="42" bw="0" op_0_bw="0" op_1_bw="64" op_2_bw="64" op_3_bw="64" op_4_bw="64">
 <![CDATA[
-entry:36 %specmemcore_ln842 = specmemcore void @_ssdm_op_SpecMemCore, i64 %nblk_strm, i64 666, i64 9, i64 18446744073709551615
+entry:36 %specmemcore_ln855 = specmemcore void @_ssdm_op_SpecMemCore, i64 %nblk_strm, i64 666, i64 9, i64 18446744073709551615
 
 ]]></Node>
-<StgValue><ssdm name="specmemcore_ln842"/></StgValue>
+<StgValue><ssdm name="specmemcore_ln855"/></StgValue>
 </operation>
 
 <operation id="53" st_id="8" stage="1" lat="1">
@@ -742,10 +742,10 @@ entry:36 %specmemcore_ln842 = specmemcore void @_ssdm_op_SpecMemCore, i64 %nblk_
 
 <Node id="43" bw="0" op_0_bw="0" op_1_bw="64" op_2_bw="64" op_3_bw="64" op_4_bw="64">
 <![CDATA[
-entry:37 %specmemcore_ln845 = specmemcore void @_ssdm_op_SpecMemCore, i64 %nblk_strm_schedule, i64 666, i64 9, i64 18446744073709551615
+entry:37 %specmemcore_ln858 = specmemcore void @_ssdm_op_SpecMemCore, i64 %nblk_strm_schedule, i64 666, i64 9, i64 18446744073709551615
 
 ]]></Node>
-<StgValue><ssdm name="specmemcore_ln845"/></StgValue>
+<StgValue><ssdm name="specmemcore_ln858"/></StgValue>
 </operation>
 
 <operation id="54" st_id="8" stage="1" lat="1">
@@ -757,10 +757,10 @@ entry:37 %specmemcore_ln845 = specmemcore void @_ssdm_op_SpecMemCore, i64 %nblk_
 
 <Node id="44" bw="0" op_0_bw="0" op_1_bw="64" op_2_bw="64" op_3_bw="64" op_4_bw="64">
 <![CDATA[
-entry:38 %specmemcore_ln848 = specmemcore void @_ssdm_op_SpecMemCore, i64 %nblk_strm_digest, i64 666, i64 9, i64 18446744073709551615
+entry:38 %specmemcore_ln861 = specmemcore void @_ssdm_op_SpecMemCore, i64 %nblk_strm_digest, i64 666, i64 9, i64 18446744073709551615
 
 ]]></Node>
-<StgValue><ssdm name="specmemcore_ln848"/></StgValue>
+<StgValue><ssdm name="specmemcore_ln861"/></StgValue>
 </operation>
 
 <operation id="55" st_id="8" stage="1" lat="1">
@@ -772,10 +772,10 @@ entry:38 %specmemcore_ln848 = specmemcore void @_ssdm_op_SpecMemCore, i64 %nblk_
 
 <Node id="45" bw="0" op_0_bw="0" op_1_bw="1" op_2_bw="64" op_3_bw="64" op_4_bw="64">
 <![CDATA[
-entry:39 %specmemcore_ln853 = specmemcore void @_ssdm_op_SpecMemCore, i1 %end_nblk_strm, i64 666, i64 9, i64 18446744073709551615
+entry:39 %specmemcore_ln866 = specmemcore void @_ssdm_op_SpecMemCore, i1 %end_nblk_strm, i64 666, i64 9, i64 18446744073709551615
 
 ]]></Node>
-<StgValue><ssdm name="specmemcore_ln853"/></StgValue>
+<StgValue><ssdm name="specmemcore_ln866"/></StgValue>
 </operation>
 
 <operation id="56" st_id="8" stage="1" lat="1">
@@ -787,10 +787,10 @@ entry:39 %specmemcore_ln853 = specmemcore void @_ssdm_op_SpecMemCore, i1 %end_nb
 
 <Node id="46" bw="0" op_0_bw="0" op_1_bw="1" op_2_bw="64" op_3_bw="64" op_4_bw="64">
 <![CDATA[
-entry:40 %specmemcore_ln856 = specmemcore void @_ssdm_op_SpecMemCore, i1 %end_nblk_strm_schedule, i64 666, i64 9, i64 18446744073709551615
+entry:40 %specmemcore_ln869 = specmemcore void @_ssdm_op_SpecMemCore, i1 %end_nblk_strm_schedule, i64 666, i64 9, i64 18446744073709551615
 
 ]]></Node>
-<StgValue><ssdm name="specmemcore_ln856"/></StgValue>
+<StgValue><ssdm name="specmemcore_ln869"/></StgValue>
 </operation>
 
 <operation id="57" st_id="8" stage="1" lat="1">
@@ -802,10 +802,10 @@ entry:40 %specmemcore_ln856 = specmemcore void @_ssdm_op_SpecMemCore, i1 %end_nb
 
 <Node id="47" bw="0" op_0_bw="0" op_1_bw="1" op_2_bw="64" op_3_bw="64" op_4_bw="64">
 <![CDATA[
-entry:41 %specmemcore_ln859 = specmemcore void @_ssdm_op_SpecMemCore, i1 %end_nblk_strm_digest, i64 666, i64 9, i64 18446744073709551615
+entry:41 %specmemcore_ln872 = specmemcore void @_ssdm_op_SpecMemCore, i1 %end_nblk_strm_digest, i64 666, i64 9, i64 18446744073709551615
 
 ]]></Node>
-<StgValue><ssdm name="specmemcore_ln859"/></StgValue>
+<StgValue><ssdm name="specmemcore_ln872"/></StgValue>
 </operation>
 
 <operation id="58" st_id="8" stage="1" lat="1">
@@ -817,10 +817,10 @@ entry:41 %specmemcore_ln859 = specmemcore void @_ssdm_op_SpecMemCore, i1 %end_nb
 
 <Node id="48" bw="0" op_0_bw="0" op_1_bw="128" op_2_bw="64" op_3_bw="64" op_4_bw="64">
 <![CDATA[
-entry:42 %specmemcore_ln864 = specmemcore void @_ssdm_op_SpecMemCore, i128 %w_quad_strm, i64 666, i64 9, i64 18446744073709551615
+entry:42 %specmemcore_ln877 = specmemcore void @_ssdm_op_SpecMemCore, i128 %w_quad_strm, i64 666, i64 9, i64 18446744073709551615
 
 ]]></Node>
-<StgValue><ssdm name="specmemcore_ln864"/></StgValue>
+<StgValue><ssdm name="specmemcore_ln877"/></StgValue>
 </operation>
 
 <operation id="59" st_id="8" stage="1" lat="2">
@@ -832,10 +832,10 @@ entry:42 %specmemcore_ln864 = specmemcore void @_ssdm_op_SpecMemCore, i128 %w_qu
 
 <Node id="52" bw="0" op_0_bw="0" op_1_bw="64" op_2_bw="1" op_3_bw="128" op_4_bw="256" op_5_bw="1" op_6_bw="0" op_7_bw="0">
 <![CDATA[
-entry:46 %call_ln879 = call void @sha256Digest<256>, i64 %nblk_strm_digest, i1 %end_nblk_strm_digest, i128 %w_quad_strm, i256 %hshStrm, i1 %eHshStrm
+entry:46 %call_ln892 = call void @sha256Digest<256>, i64 %nblk_strm_digest, i1 %end_nblk_strm_digest, i128 %w_quad_strm, i256 %hshStrm, i1 %eHshStrm
 
 ]]></Node>
-<StgValue><ssdm name="call_ln879"/></StgValue>
+<StgValue><ssdm name="call_ln892"/></StgValue>
 </operation>
 
 <operation id="60" st_id="8" stage="1" lat="1">
@@ -847,10 +847,10 @@ entry:46 %call_ln879 = call void @sha256Digest<256>, i64 %nblk_strm_digest, i1 %
 
 <Node id="53" bw="0">
 <![CDATA[
-entry:47 %ret_ln881 = ret
+entry:47 %ret_ln894 = ret
 
 ]]></Node>
-<StgValue><ssdm name="ret_ln881"/></StgValue>
+<StgValue><ssdm name="ret_ln894"/></StgValue>
 </operation>
 </state>
 </state_list>
@@ -892,101 +892,101 @@ entry:47 %ret_ln881 = ret
 </dataflow>
 <dataflow id="82" from="StgValue_74" to="w_quad_strm" fromId="74" toId="16">
 </dataflow>
-<dataflow id="84" from="preProcessing" to="call_ln867" fromId="83" toId="17">
+<dataflow id="84" from="preProcessing" to="call_ln880" fromId="83" toId="17">
 </dataflow>
-<dataflow id="85" from="mergeKopadStrm" to="call_ln867" fromId="69" toId="17">
+<dataflow id="85" from="mergeKopadStrm" to="call_ln880" fromId="69" toId="17">
 </dataflow>
-<dataflow id="86" from="mergeKopadLenStrm" to="call_ln867" fromId="70" toId="17">
+<dataflow id="86" from="mergeKopadLenStrm" to="call_ln880" fromId="70" toId="17">
 </dataflow>
-<dataflow id="87" from="eMergeKopadLenStrm" to="call_ln867" fromId="71" toId="17">
+<dataflow id="87" from="eMergeKopadLenStrm" to="call_ln880" fromId="71" toId="17">
 </dataflow>
-<dataflow id="88" from="blk_strm" to="call_ln867" fromId="9" toId="17">
+<dataflow id="88" from="blk_strm" to="call_ln880" fromId="9" toId="17">
 </dataflow>
-<dataflow id="89" from="nblk_strm" to="call_ln867" fromId="10" toId="17">
+<dataflow id="89" from="nblk_strm" to="call_ln880" fromId="10" toId="17">
 </dataflow>
-<dataflow id="90" from="end_nblk_strm" to="call_ln867" fromId="13" toId="17">
+<dataflow id="90" from="end_nblk_strm" to="call_ln880" fromId="13" toId="17">
 </dataflow>
-<dataflow id="91" from="preProcessing" to="call_ln867" fromId="83" toId="18">
+<dataflow id="91" from="preProcessing" to="call_ln880" fromId="83" toId="18">
 </dataflow>
-<dataflow id="92" from="mergeKopadStrm" to="call_ln867" fromId="69" toId="18">
+<dataflow id="92" from="mergeKopadStrm" to="call_ln880" fromId="69" toId="18">
 </dataflow>
-<dataflow id="93" from="mergeKopadLenStrm" to="call_ln867" fromId="70" toId="18">
+<dataflow id="93" from="mergeKopadLenStrm" to="call_ln880" fromId="70" toId="18">
 </dataflow>
-<dataflow id="94" from="eMergeKopadLenStrm" to="call_ln867" fromId="71" toId="18">
+<dataflow id="94" from="eMergeKopadLenStrm" to="call_ln880" fromId="71" toId="18">
 </dataflow>
-<dataflow id="95" from="blk_strm" to="call_ln867" fromId="9" toId="18">
+<dataflow id="95" from="blk_strm" to="call_ln880" fromId="9" toId="18">
 </dataflow>
-<dataflow id="96" from="nblk_strm" to="call_ln867" fromId="10" toId="18">
+<dataflow id="96" from="nblk_strm" to="call_ln880" fromId="10" toId="18">
 </dataflow>
-<dataflow id="97" from="end_nblk_strm" to="call_ln867" fromId="13" toId="18">
+<dataflow id="97" from="end_nblk_strm" to="call_ln880" fromId="13" toId="18">
 </dataflow>
-<dataflow id="99" from="dup_strm" to="call_ln871" fromId="98" toId="19">
+<dataflow id="99" from="dup_strm" to="call_ln884" fromId="98" toId="19">
 </dataflow>
-<dataflow id="100" from="nblk_strm" to="call_ln871" fromId="10" toId="19">
+<dataflow id="100" from="nblk_strm" to="call_ln884" fromId="10" toId="19">
 </dataflow>
-<dataflow id="101" from="end_nblk_strm" to="call_ln871" fromId="13" toId="19">
+<dataflow id="101" from="end_nblk_strm" to="call_ln884" fromId="13" toId="19">
 </dataflow>
-<dataflow id="102" from="nblk_strm_schedule" to="call_ln871" fromId="11" toId="19">
+<dataflow id="102" from="nblk_strm_schedule" to="call_ln884" fromId="11" toId="19">
 </dataflow>
-<dataflow id="103" from="end_nblk_strm_schedule" to="call_ln871" fromId="14" toId="19">
+<dataflow id="103" from="end_nblk_strm_schedule" to="call_ln884" fromId="14" toId="19">
 </dataflow>
-<dataflow id="104" from="nblk_strm_digest" to="call_ln871" fromId="12" toId="19">
+<dataflow id="104" from="nblk_strm_digest" to="call_ln884" fromId="12" toId="19">
 </dataflow>
-<dataflow id="105" from="end_nblk_strm_digest" to="call_ln871" fromId="15" toId="19">
+<dataflow id="105" from="end_nblk_strm_digest" to="call_ln884" fromId="15" toId="19">
 </dataflow>
-<dataflow id="106" from="dup_strm" to="call_ln871" fromId="98" toId="20">
+<dataflow id="106" from="dup_strm" to="call_ln884" fromId="98" toId="20">
 </dataflow>
-<dataflow id="107" from="nblk_strm" to="call_ln871" fromId="10" toId="20">
+<dataflow id="107" from="nblk_strm" to="call_ln884" fromId="10" toId="20">
 </dataflow>
-<dataflow id="108" from="end_nblk_strm" to="call_ln871" fromId="13" toId="20">
+<dataflow id="108" from="end_nblk_strm" to="call_ln884" fromId="13" toId="20">
 </dataflow>
-<dataflow id="109" from="nblk_strm_schedule" to="call_ln871" fromId="11" toId="20">
+<dataflow id="109" from="nblk_strm_schedule" to="call_ln884" fromId="11" toId="20">
 </dataflow>
-<dataflow id="110" from="end_nblk_strm_schedule" to="call_ln871" fromId="14" toId="20">
+<dataflow id="110" from="end_nblk_strm_schedule" to="call_ln884" fromId="14" toId="20">
 </dataflow>
-<dataflow id="111" from="nblk_strm_digest" to="call_ln871" fromId="12" toId="20">
+<dataflow id="111" from="nblk_strm_digest" to="call_ln884" fromId="12" toId="20">
 </dataflow>
-<dataflow id="112" from="end_nblk_strm_digest" to="call_ln871" fromId="15" toId="20">
+<dataflow id="112" from="end_nblk_strm_digest" to="call_ln884" fromId="15" toId="20">
 </dataflow>
-<dataflow id="114" from="generateMsgSchedule" to="call_ln875" fromId="113" toId="21">
+<dataflow id="114" from="generateMsgSchedule" to="call_ln888" fromId="113" toId="21">
 </dataflow>
-<dataflow id="115" from="blk_strm" to="call_ln875" fromId="9" toId="21">
+<dataflow id="115" from="blk_strm" to="call_ln888" fromId="9" toId="21">
 </dataflow>
-<dataflow id="116" from="nblk_strm_schedule" to="call_ln875" fromId="11" toId="21">
+<dataflow id="116" from="nblk_strm_schedule" to="call_ln888" fromId="11" toId="21">
 </dataflow>
-<dataflow id="117" from="end_nblk_strm_schedule" to="call_ln875" fromId="14" toId="21">
+<dataflow id="117" from="end_nblk_strm_schedule" to="call_ln888" fromId="14" toId="21">
 </dataflow>
-<dataflow id="118" from="w_quad_strm" to="call_ln875" fromId="16" toId="21">
+<dataflow id="118" from="w_quad_strm" to="call_ln888" fromId="16" toId="21">
 </dataflow>
-<dataflow id="119" from="generateMsgSchedule" to="call_ln875" fromId="113" toId="22">
+<dataflow id="119" from="generateMsgSchedule" to="call_ln888" fromId="113" toId="22">
 </dataflow>
-<dataflow id="120" from="blk_strm" to="call_ln875" fromId="9" toId="22">
+<dataflow id="120" from="blk_strm" to="call_ln888" fromId="9" toId="22">
 </dataflow>
-<dataflow id="121" from="nblk_strm_schedule" to="call_ln875" fromId="11" toId="22">
+<dataflow id="121" from="nblk_strm_schedule" to="call_ln888" fromId="11" toId="22">
 </dataflow>
-<dataflow id="122" from="end_nblk_strm_schedule" to="call_ln875" fromId="14" toId="22">
+<dataflow id="122" from="end_nblk_strm_schedule" to="call_ln888" fromId="14" toId="22">
 </dataflow>
-<dataflow id="123" from="w_quad_strm" to="call_ln875" fromId="16" toId="22">
+<dataflow id="123" from="w_quad_strm" to="call_ln888" fromId="16" toId="22">
 </dataflow>
-<dataflow id="125" from="sha256Digest<256>" to="call_ln879" fromId="124" toId="23">
+<dataflow id="125" from="sha256Digest<256>" to="call_ln892" fromId="124" toId="23">
 </dataflow>
-<dataflow id="126" from="nblk_strm_digest" to="call_ln879" fromId="12" toId="23">
+<dataflow id="126" from="nblk_strm_digest" to="call_ln892" fromId="12" toId="23">
 </dataflow>
-<dataflow id="127" from="end_nblk_strm_digest" to="call_ln879" fromId="15" toId="23">
+<dataflow id="127" from="end_nblk_strm_digest" to="call_ln892" fromId="15" toId="23">
 </dataflow>
-<dataflow id="128" from="w_quad_strm" to="call_ln879" fromId="16" toId="23">
+<dataflow id="128" from="w_quad_strm" to="call_ln892" fromId="16" toId="23">
 </dataflow>
-<dataflow id="129" from="hshStrm" to="call_ln879" fromId="72" toId="23">
+<dataflow id="129" from="hshStrm" to="call_ln892" fromId="72" toId="23">
 </dataflow>
-<dataflow id="130" from="eHshStrm" to="call_ln879" fromId="73" toId="23">
+<dataflow id="130" from="eHshStrm" to="call_ln892" fromId="73" toId="23">
 </dataflow>
-<dataflow id="132" from="_ssdm_op_SpecDataflowPipeline" to="specdataflowpipeline_ln833" fromId="131" toId="24">
+<dataflow id="132" from="_ssdm_op_SpecDataflowPipeline" to="specdataflowpipeline_ln846" fromId="131" toId="24">
 </dataflow>
-<dataflow id="134" from="StgValue_133" to="specdataflowpipeline_ln833" fromId="133" toId="24">
+<dataflow id="134" from="StgValue_133" to="specdataflowpipeline_ln846" fromId="133" toId="24">
 </dataflow>
-<dataflow id="136" from="StgValue_135" to="specdataflowpipeline_ln833" fromId="135" toId="24">
+<dataflow id="136" from="StgValue_135" to="specdataflowpipeline_ln846" fromId="135" toId="24">
 </dataflow>
-<dataflow id="138" from="empty_17" to="specdataflowpipeline_ln833" fromId="137" toId="24">
+<dataflow id="138" from="empty_17" to="specdataflowpipeline_ln846" fromId="137" toId="24">
 </dataflow>
 <dataflow id="140" from="_ssdm_op_SpecMemCore" to="specmemcore_ln0" fromId="139" toId="25">
 </dataflow>
@@ -1296,23 +1296,23 @@ entry:47 %ret_ln881 = ret
 </dataflow>
 <dataflow id="303" from="StgValue_135" to="specinterface_ln0" fromId="135" toId="36">
 </dataflow>
-<dataflow id="304" from="_ssdm_op_SpecChannel" to="empty_48" fromId="270" toId="37">
+<dataflow id="304" from="_ssdm_op_SpecChannel" to="empty_47" fromId="270" toId="37">
 </dataflow>
-<dataflow id="306" from="nblk_strm_str" to="empty_48" fromId="305" toId="37">
+<dataflow id="306" from="nblk_strm_str" to="empty_47" fromId="305" toId="37">
 </dataflow>
-<dataflow id="307" from="StgValue_274" to="empty_48" fromId="274" toId="37">
+<dataflow id="307" from="StgValue_274" to="empty_47" fromId="274" toId="37">
 </dataflow>
-<dataflow id="308" from="p_str" to="empty_48" fromId="276" toId="37">
+<dataflow id="308" from="p_str" to="empty_47" fromId="276" toId="37">
 </dataflow>
-<dataflow id="309" from="p_str" to="empty_48" fromId="276" toId="37">
+<dataflow id="309" from="p_str" to="empty_47" fromId="276" toId="37">
 </dataflow>
-<dataflow id="310" from="StgValue_279" to="empty_48" fromId="279" toId="37">
+<dataflow id="310" from="StgValue_279" to="empty_47" fromId="279" toId="37">
 </dataflow>
-<dataflow id="311" from="StgValue_279" to="empty_48" fromId="279" toId="37">
+<dataflow id="311" from="StgValue_279" to="empty_47" fromId="279" toId="37">
 </dataflow>
-<dataflow id="312" from="nblk_strm" to="empty_48" fromId="10" toId="37">
+<dataflow id="312" from="nblk_strm" to="empty_47" fromId="10" toId="37">
 </dataflow>
-<dataflow id="313" from="nblk_strm" to="empty_48" fromId="10" toId="37">
+<dataflow id="313" from="nblk_strm" to="empty_47" fromId="10" toId="37">
 </dataflow>
 <dataflow id="314" from="_ssdm_op_SpecInterface" to="specinterface_ln0" fromId="168" toId="38">
 </dataflow>
@@ -1354,23 +1354,23 @@ entry:47 %ret_ln881 = ret
 </dataflow>
 <dataflow id="333" from="StgValue_135" to="specinterface_ln0" fromId="135" toId="38">
 </dataflow>
-<dataflow id="334" from="_ssdm_op_SpecChannel" to="empty_49" fromId="270" toId="39">
+<dataflow id="334" from="_ssdm_op_SpecChannel" to="empty_48" fromId="270" toId="39">
 </dataflow>
-<dataflow id="336" from="nblk_strm_schedule_str" to="empty_49" fromId="335" toId="39">
+<dataflow id="336" from="nblk_strm_schedule_str" to="empty_48" fromId="335" toId="39">
 </dataflow>
-<dataflow id="337" from="StgValue_274" to="empty_49" fromId="274" toId="39">
+<dataflow id="337" from="StgValue_274" to="empty_48" fromId="274" toId="39">
 </dataflow>
-<dataflow id="338" from="p_str" to="empty_49" fromId="276" toId="39">
+<dataflow id="338" from="p_str" to="empty_48" fromId="276" toId="39">
 </dataflow>
-<dataflow id="339" from="p_str" to="empty_49" fromId="276" toId="39">
+<dataflow id="339" from="p_str" to="empty_48" fromId="276" toId="39">
 </dataflow>
-<dataflow id="340" from="StgValue_279" to="empty_49" fromId="279" toId="39">
+<dataflow id="340" from="StgValue_279" to="empty_48" fromId="279" toId="39">
 </dataflow>
-<dataflow id="341" from="StgValue_279" to="empty_49" fromId="279" toId="39">
+<dataflow id="341" from="StgValue_279" to="empty_48" fromId="279" toId="39">
 </dataflow>
-<dataflow id="342" from="nblk_strm_schedule" to="empty_49" fromId="11" toId="39">
+<dataflow id="342" from="nblk_strm_schedule" to="empty_48" fromId="11" toId="39">
 </dataflow>
-<dataflow id="343" from="nblk_strm_schedule" to="empty_49" fromId="11" toId="39">
+<dataflow id="343" from="nblk_strm_schedule" to="empty_48" fromId="11" toId="39">
 </dataflow>
 <dataflow id="344" from="_ssdm_op_SpecInterface" to="specinterface_ln0" fromId="168" toId="40">
 </dataflow>
@@ -1412,23 +1412,23 @@ entry:47 %ret_ln881 = ret
 </dataflow>
 <dataflow id="363" from="StgValue_135" to="specinterface_ln0" fromId="135" toId="40">
 </dataflow>
-<dataflow id="364" from="_ssdm_op_SpecChannel" to="empty_50" fromId="270" toId="41">
+<dataflow id="364" from="_ssdm_op_SpecChannel" to="empty_49" fromId="270" toId="41">
 </dataflow>
-<dataflow id="366" from="nblk_strm_digest_str" to="empty_50" fromId="365" toId="41">
+<dataflow id="366" from="nblk_strm_digest_str" to="empty_49" fromId="365" toId="41">
 </dataflow>
-<dataflow id="367" from="StgValue_274" to="empty_50" fromId="274" toId="41">
+<dataflow id="367" from="StgValue_274" to="empty_49" fromId="274" toId="41">
 </dataflow>
-<dataflow id="368" from="p_str" to="empty_50" fromId="276" toId="41">
+<dataflow id="368" from="p_str" to="empty_49" fromId="276" toId="41">
 </dataflow>
-<dataflow id="369" from="p_str" to="empty_50" fromId="276" toId="41">
+<dataflow id="369" from="p_str" to="empty_49" fromId="276" toId="41">
 </dataflow>
-<dataflow id="370" from="StgValue_279" to="empty_50" fromId="279" toId="41">
+<dataflow id="370" from="StgValue_279" to="empty_49" fromId="279" toId="41">
 </dataflow>
-<dataflow id="371" from="StgValue_279" to="empty_50" fromId="279" toId="41">
+<dataflow id="371" from="StgValue_279" to="empty_49" fromId="279" toId="41">
 </dataflow>
-<dataflow id="372" from="nblk_strm_digest" to="empty_50" fromId="12" toId="41">
+<dataflow id="372" from="nblk_strm_digest" to="empty_49" fromId="12" toId="41">
 </dataflow>
-<dataflow id="373" from="nblk_strm_digest" to="empty_50" fromId="12" toId="41">
+<dataflow id="373" from="nblk_strm_digest" to="empty_49" fromId="12" toId="41">
 </dataflow>
 <dataflow id="374" from="_ssdm_op_SpecInterface" to="specinterface_ln0" fromId="168" toId="42">
 </dataflow>
@@ -1470,23 +1470,23 @@ entry:47 %ret_ln881 = ret
 </dataflow>
 <dataflow id="393" from="StgValue_135" to="specinterface_ln0" fromId="135" toId="42">
 </dataflow>
-<dataflow id="394" from="_ssdm_op_SpecChannel" to="empty_51" fromId="270" toId="43">
+<dataflow id="394" from="_ssdm_op_SpecChannel" to="empty_50" fromId="270" toId="43">
 </dataflow>
-<dataflow id="396" from="end_nblk_strm_str" to="empty_51" fromId="395" toId="43">
+<dataflow id="396" from="end_nblk_strm_str" to="empty_50" fromId="395" toId="43">
 </dataflow>
-<dataflow id="397" from="StgValue_274" to="empty_51" fromId="274" toId="43">
+<dataflow id="397" from="StgValue_274" to="empty_50" fromId="274" toId="43">
 </dataflow>
-<dataflow id="398" from="p_str" to="empty_51" fromId="276" toId="43">
+<dataflow id="398" from="p_str" to="empty_50" fromId="276" toId="43">
 </dataflow>
-<dataflow id="399" from="p_str" to="empty_51" fromId="276" toId="43">
+<dataflow id="399" from="p_str" to="empty_50" fromId="276" toId="43">
 </dataflow>
-<dataflow id="400" from="StgValue_279" to="empty_51" fromId="279" toId="43">
+<dataflow id="400" from="StgValue_279" to="empty_50" fromId="279" toId="43">
 </dataflow>
-<dataflow id="401" from="StgValue_279" to="empty_51" fromId="279" toId="43">
+<dataflow id="401" from="StgValue_279" to="empty_50" fromId="279" toId="43">
 </dataflow>
-<dataflow id="402" from="end_nblk_strm" to="empty_51" fromId="13" toId="43">
+<dataflow id="402" from="end_nblk_strm" to="empty_50" fromId="13" toId="43">
 </dataflow>
-<dataflow id="403" from="end_nblk_strm" to="empty_51" fromId="13" toId="43">
+<dataflow id="403" from="end_nblk_strm" to="empty_50" fromId="13" toId="43">
 </dataflow>
 <dataflow id="404" from="_ssdm_op_SpecInterface" to="specinterface_ln0" fromId="168" toId="44">
 </dataflow>
@@ -1528,23 +1528,23 @@ entry:47 %ret_ln881 = ret
 </dataflow>
 <dataflow id="423" from="StgValue_135" to="specinterface_ln0" fromId="135" toId="44">
 </dataflow>
-<dataflow id="424" from="_ssdm_op_SpecChannel" to="empty_52" fromId="270" toId="45">
+<dataflow id="424" from="_ssdm_op_SpecChannel" to="empty_51" fromId="270" toId="45">
 </dataflow>
-<dataflow id="426" from="end_nblk_strm_schedule_str" to="empty_52" fromId="425" toId="45">
+<dataflow id="426" from="end_nblk_strm_schedule_str" to="empty_51" fromId="425" toId="45">
 </dataflow>
-<dataflow id="427" from="StgValue_274" to="empty_52" fromId="274" toId="45">
+<dataflow id="427" from="StgValue_274" to="empty_51" fromId="274" toId="45">
 </dataflow>
-<dataflow id="428" from="p_str" to="empty_52" fromId="276" toId="45">
+<dataflow id="428" from="p_str" to="empty_51" fromId="276" toId="45">
 </dataflow>
-<dataflow id="429" from="p_str" to="empty_52" fromId="276" toId="45">
+<dataflow id="429" from="p_str" to="empty_51" fromId="276" toId="45">
 </dataflow>
-<dataflow id="430" from="StgValue_279" to="empty_52" fromId="279" toId="45">
+<dataflow id="430" from="StgValue_279" to="empty_51" fromId="279" toId="45">
 </dataflow>
-<dataflow id="431" from="StgValue_279" to="empty_52" fromId="279" toId="45">
+<dataflow id="431" from="StgValue_279" to="empty_51" fromId="279" toId="45">
 </dataflow>
-<dataflow id="432" from="end_nblk_strm_schedule" to="empty_52" fromId="14" toId="45">
+<dataflow id="432" from="end_nblk_strm_schedule" to="empty_51" fromId="14" toId="45">
 </dataflow>
-<dataflow id="433" from="end_nblk_strm_schedule" to="empty_52" fromId="14" toId="45">
+<dataflow id="433" from="end_nblk_strm_schedule" to="empty_51" fromId="14" toId="45">
 </dataflow>
 <dataflow id="434" from="_ssdm_op_SpecInterface" to="specinterface_ln0" fromId="168" toId="46">
 </dataflow>
@@ -1586,23 +1586,23 @@ entry:47 %ret_ln881 = ret
 </dataflow>
 <dataflow id="453" from="StgValue_135" to="specinterface_ln0" fromId="135" toId="46">
 </dataflow>
-<dataflow id="454" from="_ssdm_op_SpecChannel" to="empty_53" fromId="270" toId="47">
+<dataflow id="454" from="_ssdm_op_SpecChannel" to="empty_52" fromId="270" toId="47">
 </dataflow>
-<dataflow id="456" from="end_nblk_strm_digest_str" to="empty_53" fromId="455" toId="47">
+<dataflow id="456" from="end_nblk_strm_digest_str" to="empty_52" fromId="455" toId="47">
 </dataflow>
-<dataflow id="457" from="StgValue_274" to="empty_53" fromId="274" toId="47">
+<dataflow id="457" from="StgValue_274" to="empty_52" fromId="274" toId="47">
 </dataflow>
-<dataflow id="458" from="p_str" to="empty_53" fromId="276" toId="47">
+<dataflow id="458" from="p_str" to="empty_52" fromId="276" toId="47">
 </dataflow>
-<dataflow id="459" from="p_str" to="empty_53" fromId="276" toId="47">
+<dataflow id="459" from="p_str" to="empty_52" fromId="276" toId="47">
 </dataflow>
-<dataflow id="460" from="StgValue_279" to="empty_53" fromId="279" toId="47">
+<dataflow id="460" from="StgValue_279" to="empty_52" fromId="279" toId="47">
 </dataflow>
-<dataflow id="461" from="StgValue_279" to="empty_53" fromId="279" toId="47">
+<dataflow id="461" from="StgValue_279" to="empty_52" fromId="279" toId="47">
 </dataflow>
-<dataflow id="462" from="end_nblk_strm_digest" to="empty_53" fromId="15" toId="47">
+<dataflow id="462" from="end_nblk_strm_digest" to="empty_52" fromId="15" toId="47">
 </dataflow>
-<dataflow id="463" from="end_nblk_strm_digest" to="empty_53" fromId="15" toId="47">
+<dataflow id="463" from="end_nblk_strm_digest" to="empty_52" fromId="15" toId="47">
 </dataflow>
 <dataflow id="464" from="_ssdm_op_SpecInterface" to="specinterface_ln0" fromId="168" toId="48">
 </dataflow>
@@ -1644,23 +1644,23 @@ entry:47 %ret_ln881 = ret
 </dataflow>
 <dataflow id="483" from="StgValue_135" to="specinterface_ln0" fromId="135" toId="48">
 </dataflow>
-<dataflow id="484" from="_ssdm_op_SpecChannel" to="empty_54" fromId="270" toId="49">
+<dataflow id="484" from="_ssdm_op_SpecChannel" to="empty_53" fromId="270" toId="49">
 </dataflow>
-<dataflow id="486" from="w_quad_strm_str" to="empty_54" fromId="485" toId="49">
+<dataflow id="486" from="w_quad_strm_str" to="empty_53" fromId="485" toId="49">
 </dataflow>
-<dataflow id="487" from="StgValue_274" to="empty_54" fromId="274" toId="49">
+<dataflow id="487" from="StgValue_274" to="empty_53" fromId="274" toId="49">
 </dataflow>
-<dataflow id="488" from="p_str" to="empty_54" fromId="276" toId="49">
+<dataflow id="488" from="p_str" to="empty_53" fromId="276" toId="49">
 </dataflow>
-<dataflow id="489" from="p_str" to="empty_54" fromId="276" toId="49">
+<dataflow id="489" from="p_str" to="empty_53" fromId="276" toId="49">
 </dataflow>
-<dataflow id="491" from="StgValue_490" to="empty_54" fromId="490" toId="49">
+<dataflow id="491" from="StgValue_490" to="empty_53" fromId="490" toId="49">
 </dataflow>
-<dataflow id="492" from="StgValue_490" to="empty_54" fromId="490" toId="49">
+<dataflow id="492" from="StgValue_490" to="empty_53" fromId="490" toId="49">
 </dataflow>
-<dataflow id="493" from="w_quad_strm" to="empty_54" fromId="16" toId="49">
+<dataflow id="493" from="w_quad_strm" to="empty_53" fromId="16" toId="49">
 </dataflow>
-<dataflow id="494" from="w_quad_strm" to="empty_54" fromId="16" toId="49">
+<dataflow id="494" from="w_quad_strm" to="empty_53" fromId="16" toId="49">
 </dataflow>
 <dataflow id="495" from="_ssdm_op_SpecInterface" to="specinterface_ln0" fromId="168" toId="50">
 </dataflow>
@@ -1702,97 +1702,97 @@ entry:47 %ret_ln881 = ret
 </dataflow>
 <dataflow id="514" from="StgValue_135" to="specinterface_ln0" fromId="135" toId="50">
 </dataflow>
-<dataflow id="515" from="_ssdm_op_SpecMemCore" to="specmemcore_ln837" fromId="139" toId="51">
+<dataflow id="515" from="_ssdm_op_SpecMemCore" to="specmemcore_ln850" fromId="139" toId="51">
 </dataflow>
-<dataflow id="516" from="blk_strm" to="specmemcore_ln837" fromId="9" toId="51">
+<dataflow id="516" from="blk_strm" to="specmemcore_ln850" fromId="9" toId="51">
 </dataflow>
-<dataflow id="517" from="StgValue_142" to="specmemcore_ln837" fromId="142" toId="51">
+<dataflow id="517" from="StgValue_142" to="specmemcore_ln850" fromId="142" toId="51">
 </dataflow>
-<dataflow id="518" from="StgValue_144" to="specmemcore_ln837" fromId="144" toId="51">
+<dataflow id="518" from="StgValue_144" to="specmemcore_ln850" fromId="144" toId="51">
 </dataflow>
-<dataflow id="519" from="StgValue_146" to="specmemcore_ln837" fromId="146" toId="51">
+<dataflow id="519" from="StgValue_146" to="specmemcore_ln850" fromId="146" toId="51">
 </dataflow>
-<dataflow id="520" from="_ssdm_op_SpecMemCore" to="specmemcore_ln842" fromId="139" toId="52">
+<dataflow id="520" from="_ssdm_op_SpecMemCore" to="specmemcore_ln855" fromId="139" toId="52">
 </dataflow>
-<dataflow id="521" from="nblk_strm" to="specmemcore_ln842" fromId="10" toId="52">
+<dataflow id="521" from="nblk_strm" to="specmemcore_ln855" fromId="10" toId="52">
 </dataflow>
-<dataflow id="522" from="StgValue_142" to="specmemcore_ln842" fromId="142" toId="52">
+<dataflow id="522" from="StgValue_142" to="specmemcore_ln855" fromId="142" toId="52">
 </dataflow>
-<dataflow id="523" from="StgValue_144" to="specmemcore_ln842" fromId="144" toId="52">
+<dataflow id="523" from="StgValue_144" to="specmemcore_ln855" fromId="144" toId="52">
 </dataflow>
-<dataflow id="524" from="StgValue_146" to="specmemcore_ln842" fromId="146" toId="52">
+<dataflow id="524" from="StgValue_146" to="specmemcore_ln855" fromId="146" toId="52">
 </dataflow>
-<dataflow id="525" from="_ssdm_op_SpecMemCore" to="specmemcore_ln845" fromId="139" toId="53">
+<dataflow id="525" from="_ssdm_op_SpecMemCore" to="specmemcore_ln858" fromId="139" toId="53">
 </dataflow>
-<dataflow id="526" from="nblk_strm_schedule" to="specmemcore_ln845" fromId="11" toId="53">
+<dataflow id="526" from="nblk_strm_schedule" to="specmemcore_ln858" fromId="11" toId="53">
 </dataflow>
-<dataflow id="527" from="StgValue_142" to="specmemcore_ln845" fromId="142" toId="53">
+<dataflow id="527" from="StgValue_142" to="specmemcore_ln858" fromId="142" toId="53">
 </dataflow>
-<dataflow id="528" from="StgValue_144" to="specmemcore_ln845" fromId="144" toId="53">
+<dataflow id="528" from="StgValue_144" to="specmemcore_ln858" fromId="144" toId="53">
 </dataflow>
-<dataflow id="529" from="StgValue_146" to="specmemcore_ln845" fromId="146" toId="53">
+<dataflow id="529" from="StgValue_146" to="specmemcore_ln858" fromId="146" toId="53">
 </dataflow>
-<dataflow id="530" from="_ssdm_op_SpecMemCore" to="specmemcore_ln848" fromId="139" toId="54">
+<dataflow id="530" from="_ssdm_op_SpecMemCore" to="specmemcore_ln861" fromId="139" toId="54">
 </dataflow>
-<dataflow id="531" from="nblk_strm_digest" to="specmemcore_ln848" fromId="12" toId="54">
+<dataflow id="531" from="nblk_strm_digest" to="specmemcore_ln861" fromId="12" toId="54">
 </dataflow>
-<dataflow id="532" from="StgValue_142" to="specmemcore_ln848" fromId="142" toId="54">
+<dataflow id="532" from="StgValue_142" to="specmemcore_ln861" fromId="142" toId="54">
 </dataflow>
-<dataflow id="533" from="StgValue_144" to="specmemcore_ln848" fromId="144" toId="54">
+<dataflow id="533" from="StgValue_144" to="specmemcore_ln861" fromId="144" toId="54">
 </dataflow>
-<dataflow id="534" from="StgValue_146" to="specmemcore_ln848" fromId="146" toId="54">
+<dataflow id="534" from="StgValue_146" to="specmemcore_ln861" fromId="146" toId="54">
 </dataflow>
-<dataflow id="535" from="_ssdm_op_SpecMemCore" to="specmemcore_ln853" fromId="139" toId="55">
+<dataflow id="535" from="_ssdm_op_SpecMemCore" to="specmemcore_ln866" fromId="139" toId="55">
 </dataflow>
-<dataflow id="536" from="end_nblk_strm" to="specmemcore_ln853" fromId="13" toId="55">
+<dataflow id="536" from="end_nblk_strm" to="specmemcore_ln866" fromId="13" toId="55">
 </dataflow>
-<dataflow id="537" from="StgValue_142" to="specmemcore_ln853" fromId="142" toId="55">
+<dataflow id="537" from="StgValue_142" to="specmemcore_ln866" fromId="142" toId="55">
 </dataflow>
-<dataflow id="538" from="StgValue_144" to="specmemcore_ln853" fromId="144" toId="55">
+<dataflow id="538" from="StgValue_144" to="specmemcore_ln866" fromId="144" toId="55">
 </dataflow>
-<dataflow id="539" from="StgValue_146" to="specmemcore_ln853" fromId="146" toId="55">
+<dataflow id="539" from="StgValue_146" to="specmemcore_ln866" fromId="146" toId="55">
 </dataflow>
-<dataflow id="540" from="_ssdm_op_SpecMemCore" to="specmemcore_ln856" fromId="139" toId="56">
+<dataflow id="540" from="_ssdm_op_SpecMemCore" to="specmemcore_ln869" fromId="139" toId="56">
 </dataflow>
-<dataflow id="541" from="end_nblk_strm_schedule" to="specmemcore_ln856" fromId="14" toId="56">
+<dataflow id="541" from="end_nblk_strm_schedule" to="specmemcore_ln869" fromId="14" toId="56">
 </dataflow>
-<dataflow id="542" from="StgValue_142" to="specmemcore_ln856" fromId="142" toId="56">
+<dataflow id="542" from="StgValue_142" to="specmemcore_ln869" fromId="142" toId="56">
 </dataflow>
-<dataflow id="543" from="StgValue_144" to="specmemcore_ln856" fromId="144" toId="56">
+<dataflow id="543" from="StgValue_144" to="specmemcore_ln869" fromId="144" toId="56">
 </dataflow>
-<dataflow id="544" from="StgValue_146" to="specmemcore_ln856" fromId="146" toId="56">
+<dataflow id="544" from="StgValue_146" to="specmemcore_ln869" fromId="146" toId="56">
 </dataflow>
-<dataflow id="545" from="_ssdm_op_SpecMemCore" to="specmemcore_ln859" fromId="139" toId="57">
+<dataflow id="545" from="_ssdm_op_SpecMemCore" to="specmemcore_ln872" fromId="139" toId="57">
 </dataflow>
-<dataflow id="546" from="end_nblk_strm_digest" to="specmemcore_ln859" fromId="15" toId="57">
+<dataflow id="546" from="end_nblk_strm_digest" to="specmemcore_ln872" fromId="15" toId="57">
 </dataflow>
-<dataflow id="547" from="StgValue_142" to="specmemcore_ln859" fromId="142" toId="57">
+<dataflow id="547" from="StgValue_142" to="specmemcore_ln872" fromId="142" toId="57">
 </dataflow>
-<dataflow id="548" from="StgValue_144" to="specmemcore_ln859" fromId="144" toId="57">
+<dataflow id="548" from="StgValue_144" to="specmemcore_ln872" fromId="144" toId="57">
 </dataflow>
-<dataflow id="549" from="StgValue_146" to="specmemcore_ln859" fromId="146" toId="57">
+<dataflow id="549" from="StgValue_146" to="specmemcore_ln872" fromId="146" toId="57">
 </dataflow>
-<dataflow id="550" from="_ssdm_op_SpecMemCore" to="specmemcore_ln864" fromId="139" toId="58">
+<dataflow id="550" from="_ssdm_op_SpecMemCore" to="specmemcore_ln877" fromId="139" toId="58">
 </dataflow>
-<dataflow id="551" from="w_quad_strm" to="specmemcore_ln864" fromId="16" toId="58">
+<dataflow id="551" from="w_quad_strm" to="specmemcore_ln877" fromId="16" toId="58">
 </dataflow>
-<dataflow id="552" from="StgValue_142" to="specmemcore_ln864" fromId="142" toId="58">
+<dataflow id="552" from="StgValue_142" to="specmemcore_ln877" fromId="142" toId="58">
 </dataflow>
-<dataflow id="553" from="StgValue_144" to="specmemcore_ln864" fromId="144" toId="58">
+<dataflow id="553" from="StgValue_144" to="specmemcore_ln877" fromId="144" toId="58">
 </dataflow>
-<dataflow id="554" from="StgValue_146" to="specmemcore_ln864" fromId="146" toId="58">
+<dataflow id="554" from="StgValue_146" to="specmemcore_ln877" fromId="146" toId="58">
 </dataflow>
-<dataflow id="555" from="sha256Digest<256>" to="call_ln879" fromId="124" toId="59">
+<dataflow id="555" from="sha256Digest<256>" to="call_ln892" fromId="124" toId="59">
 </dataflow>
-<dataflow id="556" from="nblk_strm_digest" to="call_ln879" fromId="12" toId="59">
+<dataflow id="556" from="nblk_strm_digest" to="call_ln892" fromId="12" toId="59">
 </dataflow>
-<dataflow id="557" from="end_nblk_strm_digest" to="call_ln879" fromId="15" toId="59">
+<dataflow id="557" from="end_nblk_strm_digest" to="call_ln892" fromId="15" toId="59">
 </dataflow>
-<dataflow id="558" from="w_quad_strm" to="call_ln879" fromId="16" toId="59">
+<dataflow id="558" from="w_quad_strm" to="call_ln892" fromId="16" toId="59">
 </dataflow>
-<dataflow id="559" from="hshStrm" to="call_ln879" fromId="72" toId="59">
+<dataflow id="559" from="hshStrm" to="call_ln892" fromId="72" toId="59">
 </dataflow>
-<dataflow id="560" from="eHshStrm" to="call_ln879" fromId="73" toId="59">
+<dataflow id="560" from="eHshStrm" to="call_ln892" fromId="73" toId="59">
 </dataflow>
 </dataflows>
 

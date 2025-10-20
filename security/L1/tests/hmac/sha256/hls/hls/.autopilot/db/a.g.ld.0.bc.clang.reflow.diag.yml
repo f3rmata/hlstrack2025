@@ -2,24 +2,24 @@
 Pass:            inline
 Name:            AlwaysInline
 DebugLoc:        { File: /home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp, 
-                   Line: 765, Column: 17 }
+                   Line: 778, Column: 17 }
 Function:        _ZN2xf8security8internal12sha256DigestILi256EEEvRN3hls6streamImLi0EEERNS4_IbLi0EEERNS4_I7ap_uintILi128EELi0EEERNS4_IS9_IXT_EELi0EEES8_
 Args:            
   - String:          'Inlining function '''
   - Callee:          'xf::security::internal::sha256_round(unsigned int&, unsigned int&, unsigned int&, unsigned int&, unsigned int&, unsigned int&, unsigned int&, unsigned int&, unsigned int, unsigned int)'
     DebugLoc:        { File: /home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp, 
-                       Line: 643, Column: 0 }
+                       Line: 656, Column: 0 }
   - String:          ''' into '''
   - Caller:          'void xf::security::internal::sha256Digest<256>(hls::stream<unsigned long, 0>&, hls::stream<bool, 0>&, hls::stream<ap_uint<128>, 0>&, hls::stream<ap_uint<256>, 0>&, hls::stream<bool, 0>&)'
     DebugLoc:        { File: /home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp, 
-                       Line: 686, Column: 0 }
+                       Line: 699, Column: 0 }
   - String:          ''''
 ...
 --- !Missed
 Pass:            inline
 Name:            NeverInline
 DebugLoc:        { File: /home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp, 
-                   Line: 867, Column: 2 }
+                   Line: 880, Column: 2 }
 Function:        _ZN2xf8security8internal10sha256_topILi32ELi256EEEvRN3hls6streamI7ap_uintIXT_EELi0EEERNS4_IS5_ILi64EELi0EEERNS4_IbLi0EEERNS4_IS5_IXT0_EELi0EEESD_
 Args:            
   - Callee:          'xf::security::internal::preProcessing(hls::stream<ap_uint<32>, 0>&, hls::stream<ap_uint<64>, 0>&, hls::stream<bool, 0>&, hls::stream<xf::security::internal::SHA256Block, 0>&, hls::stream<unsigned long, 0>&, hls::stream<bool, 0>&)'
@@ -28,14 +28,14 @@ Args:
   - String:          ' not inlined into '
   - Caller:          'void xf::security::internal::sha256_top<32, 256>(hls::stream<ap_uint<32>, 0>&, hls::stream<ap_uint<64>, 0>&, hls::stream<bool, 0>&, hls::stream<ap_uint<256>, 0>&, hls::stream<bool, 0>&)'
     DebugLoc:        { File: /home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp, 
-                       Line: 832, Column: 0 }
+                       Line: 845, Column: 0 }
   - String:          ' because it should never be inlined (cost=never)'
 ...
 --- !Missed
 Pass:            inline
 Name:            NeverInline
 DebugLoc:        { File: /home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp, 
-                   Line: 871, Column: 5 }
+                   Line: 884, Column: 5 }
 Function:        _ZN2xf8security8internal10sha256_topILi32ELi256EEEvRN3hls6streamI7ap_uintIXT_EELi0EEERNS4_IS5_ILi64EELi0EEERNS4_IbLi0EEERNS4_IS5_IXT0_EELi0EEESD_
 Args:            
   - Callee:          'xf::security::internal::dup_strm(hls::stream<unsigned long, 0>&, hls::stream<bool, 0>&, hls::stream<unsigned long, 0>&, hls::stream<bool, 0>&, hls::stream<unsigned long, 0>&, hls::stream<bool, 0>&)'
@@ -44,14 +44,14 @@ Args:
   - String:          ' not inlined into '
   - Caller:          'void xf::security::internal::sha256_top<32, 256>(hls::stream<ap_uint<32>, 0>&, hls::stream<ap_uint<64>, 0>&, hls::stream<bool, 0>&, hls::stream<ap_uint<256>, 0>&, hls::stream<bool, 0>&)'
     DebugLoc:        { File: /home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp, 
-                       Line: 832, Column: 0 }
+                       Line: 845, Column: 0 }
   - String:          ' because it should never be inlined (cost=never)'
 ...
 --- !Missed
 Pass:            inline
 Name:            NeverInline
 DebugLoc:        { File: /home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp, 
-                   Line: 875, Column: 5 }
+                   Line: 888, Column: 5 }
 Function:        _ZN2xf8security8internal10sha256_topILi32ELi256EEEvRN3hls6streamI7ap_uintIXT_EELi0EEERNS4_IS5_ILi64EELi0EEERNS4_IbLi0EEERNS4_IS5_IXT0_EELi0EEESD_
 Args:            
   - Callee:          'xf::security::internal::generateMsgSchedule(hls::stream<xf::security::internal::SHA256Block, 0>&, hls::stream<unsigned long, 0>&, hls::stream<bool, 0>&, hls::stream<ap_uint<128>, 0>&)'
@@ -60,39 +60,39 @@ Args:
   - String:          ' not inlined into '
   - Caller:          'void xf::security::internal::sha256_top<32, 256>(hls::stream<ap_uint<32>, 0>&, hls::stream<ap_uint<64>, 0>&, hls::stream<bool, 0>&, hls::stream<ap_uint<256>, 0>&, hls::stream<bool, 0>&)'
     DebugLoc:        { File: /home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp, 
-                       Line: 832, Column: 0 }
+                       Line: 845, Column: 0 }
   - String:          ' because it should never be inlined (cost=never)'
 ...
 --- !Missed
 Pass:            inline
 Name:            NeverInline
 DebugLoc:        { File: /home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp, 
-                   Line: 879, Column: 5 }
+                   Line: 892, Column: 5 }
 Function:        _ZN2xf8security8internal10sha256_topILi32ELi256EEEvRN3hls6streamI7ap_uintIXT_EELi0EEERNS4_IS5_ILi64EELi0EEERNS4_IbLi0EEERNS4_IS5_IXT0_EELi0EEESD_
 Args:            
   - Callee:          'void xf::security::internal::sha256Digest<256>(hls::stream<unsigned long, 0>&, hls::stream<bool, 0>&, hls::stream<ap_uint<128>, 0>&, hls::stream<ap_uint<256>, 0>&, hls::stream<bool, 0>&)'
     DebugLoc:        { File: /home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp, 
-                       Line: 686, Column: 0 }
+                       Line: 699, Column: 0 }
   - String:          ' not inlined into '
   - Caller:          'void xf::security::internal::sha256_top<32, 256>(hls::stream<ap_uint<32>, 0>&, hls::stream<ap_uint<64>, 0>&, hls::stream<bool, 0>&, hls::stream<ap_uint<256>, 0>&, hls::stream<bool, 0>&)'
     DebugLoc:        { File: /home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp, 
-                       Line: 832, Column: 0 }
+                       Line: 845, Column: 0 }
   - String:          ' because it should never be inlined (cost=never)'
 ...
 --- !Missed
 Pass:            inline
 Name:            NeverInline
 DebugLoc:        { File: /home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp, 
-                   Line: 914, Column: 5 }
+                   Line: 927, Column: 5 }
 Function:        _ZN2xf8security6sha256ILi32EEEvRN3hls6streamI7ap_uintIXT_EELi0EEERNS3_IS4_ILi64EELi0EEERNS3_IbLi0EEERNS3_IS4_ILi256EELi0EEESC_
 Args:            
   - Callee:          'void xf::security::internal::sha256_top<32, 256>(hls::stream<ap_uint<32>, 0>&, hls::stream<ap_uint<64>, 0>&, hls::stream<bool, 0>&, hls::stream<ap_uint<256>, 0>&, hls::stream<bool, 0>&)'
     DebugLoc:        { File: /home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp, 
-                       Line: 832, Column: 0 }
+                       Line: 845, Column: 0 }
   - String:          ' not inlined into '
   - Caller:          'void xf::security::sha256<32>(hls::stream<ap_uint<32>, 0>&, hls::stream<ap_uint<64>, 0>&, hls::stream<bool, 0>&, hls::stream<ap_uint<256>, 0>&, hls::stream<bool, 0>&)'
     DebugLoc:        { File: /home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp, 
-                       Line: 913, Column: 0 }
+                       Line: 926, Column: 0 }
   - String:          ' because it should never be inlined (cost=never)'
 ...
 --- !Missed
@@ -103,7 +103,7 @@ Function:        _ZN14sha256_wrapperILi32ELi64ELi256EE4hashERN3hls6streamI7ap_ui
 Args:            
   - Callee:          'void xf::security::sha256<32>(hls::stream<ap_uint<32>, 0>&, hls::stream<ap_uint<64>, 0>&, hls::stream<bool, 0>&, hls::stream<ap_uint<256>, 0>&, hls::stream<bool, 0>&)'
     DebugLoc:        { File: /home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp, 
-                       Line: 913, Column: 0 }
+                       Line: 926, Column: 0 }
   - String:          ' not inlined into '
   - Caller:          'sha256_wrapper<32, 64, 256>::hash(hls::stream<ap_uint<32>, 0>&, hls::stream<ap_uint<64>, 0>&, hls::stream<bool, 0>&, hls::stream<ap_uint<256>, 0>&, hls::stream<bool, 0>&)'
     DebugLoc:        { File: test.cpp, Line: 60, Column: 0 }
@@ -508,18 +508,35 @@ Args:
 Pass:            reflow-pragma-loop-unroll
 Name:            PragmaFullyUnroll
 DebugLoc:        { File: /home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp, 
-                   Line: 686, Column: 0 }
+                   Line: 699, Column: 0 }
 Function:        _ZN2xf8security8internal12sha256DigestILi256EEEvRN3hls6streamImLi0EEERNS4_IbLi0EEERNS4_I7ap_uintILi128EELi0EEERNS4_IS9_IXT_EELi0EEES8_.74.87
 Args:            
   - String:          'Unrolling loop '''
   - LoopName:        LOOP_SHA256_EMIT_H256
   - String:          ''' ('
-  - LoopLoc:         '/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp:799:13'
+  - LoopLoc:         '/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp:812:13'
   - String:          ') '
   - String:          'in function '''
   - String:          'xf::security::internal::sha256Digest<256>'
   - String:          ''' completely with a factor of '
   - Factor:          '8'
+...
+--- !Passed
+Pass:            reflow-pragma-loop-unroll
+Name:            PragmaFullyUnroll
+DebugLoc:        { File: /home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp, 
+                   Line: 533, Column: 0 }
+Function:        _ZN2xf8security8internal19generateMsgScheduleERN3hls6streamINS1_11SHA256BlockELi0EEERNS3_ImLi0EEERNS3_IbLi0EEERNS3_I7ap_uintILi128EELi0EEE
+Args:            
+  - String:          'Unrolling loop '''
+  - LoopName:        LOOP_SHA256_INIT_STORE
+  - String:          ''' ('
+  - LoopLoc:         '/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp:552:13'
+  - String:          ') '
+  - String:          'in function '''
+  - String:          'xf::security::internal::generateMsgSchedule'
+  - String:          ''' completely with a factor of '
+  - Factor:          '16'
 ...
 --- !Passed
 Pass:            reflow-pragma-loop-unroll
@@ -627,7 +644,7 @@ Args:
 Pass:            inline
 Name:            NeverInline
 DebugLoc:        { File: /home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp, 
-                   Line: 867, Column: 2 }
+                   Line: 880, Column: 2 }
 Function:        _ZN2xf8security8internal10sha256_topILi32ELi256EEEvRN3hls6streamI7ap_uintIXT_EELi0EEERNS4_IS5_ILi64EELi0EEERNS4_IbLi0EEERNS4_IS5_IXT0_EELi0EEESD_.23.37.49.71.84
 Args:            
   - Callee:          'xf::security::internal::preProcessing(hls::stream<ap_uint<32>, 0>&, hls::stream<ap_uint<64>, 0>&, hls::stream<bool, 0>&, hls::stream<xf::security::internal::SHA256Block, 0>&, hls::stream<unsigned long, 0>&, hls::stream<bool, 0>&) (.26.40.52)'
@@ -636,14 +653,14 @@ Args:
   - String:          ' not inlined into '
   - Caller:          'void xf::security::internal::sha256_top<32, 256>(hls::stream<ap_uint<32>, 0>&, hls::stream<ap_uint<64>, 0>&, hls::stream<bool, 0>&, hls::stream<ap_uint<256>, 0>&, hls::stream<bool, 0>&) (.23.37.49.71.84)'
     DebugLoc:        { File: /home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp, 
-                       Line: 832, Column: 0 }
+                       Line: 845, Column: 0 }
   - String:          ' because it should never be inlined (cost=never)'
 ...
 --- !Missed
 Pass:            inline
 Name:            NeverInline
 DebugLoc:        { File: /home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp, 
-                   Line: 871, Column: 5 }
+                   Line: 884, Column: 5 }
 Function:        _ZN2xf8security8internal10sha256_topILi32ELi256EEEvRN3hls6streamI7ap_uintIXT_EELi0EEERNS4_IS5_ILi64EELi0EEERNS4_IbLi0EEERNS4_IS5_IXT0_EELi0EEESD_.23.37.49.71.84
 Args:            
   - Callee:          'xf::security::internal::dup_strm(hls::stream<unsigned long, 0>&, hls::stream<bool, 0>&, hls::stream<unsigned long, 0>&, hls::stream<bool, 0>&, hls::stream<unsigned long, 0>&, hls::stream<bool, 0>&)'
@@ -652,14 +669,14 @@ Args:
   - String:          ' not inlined into '
   - Caller:          'void xf::security::internal::sha256_top<32, 256>(hls::stream<ap_uint<32>, 0>&, hls::stream<ap_uint<64>, 0>&, hls::stream<bool, 0>&, hls::stream<ap_uint<256>, 0>&, hls::stream<bool, 0>&) (.23.37.49.71.84)'
     DebugLoc:        { File: /home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp, 
-                       Line: 832, Column: 0 }
+                       Line: 845, Column: 0 }
   - String:          ' because it should never be inlined (cost=never)'
 ...
 --- !Missed
 Pass:            inline
 Name:            NeverInline
 DebugLoc:        { File: /home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp, 
-                   Line: 875, Column: 5 }
+                   Line: 888, Column: 5 }
 Function:        _ZN2xf8security8internal10sha256_topILi32ELi256EEEvRN3hls6streamI7ap_uintIXT_EELi0EEERNS4_IS5_ILi64EELi0EEERNS4_IbLi0EEERNS4_IS5_IXT0_EELi0EEESD_.23.37.49.71.84
 Args:            
   - Callee:          'xf::security::internal::generateMsgSchedule(hls::stream<xf::security::internal::SHA256Block, 0>&, hls::stream<unsigned long, 0>&, hls::stream<bool, 0>&, hls::stream<ap_uint<128>, 0>&)'
@@ -668,39 +685,39 @@ Args:
   - String:          ' not inlined into '
   - Caller:          'void xf::security::internal::sha256_top<32, 256>(hls::stream<ap_uint<32>, 0>&, hls::stream<ap_uint<64>, 0>&, hls::stream<bool, 0>&, hls::stream<ap_uint<256>, 0>&, hls::stream<bool, 0>&) (.23.37.49.71.84)'
     DebugLoc:        { File: /home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp, 
-                       Line: 832, Column: 0 }
+                       Line: 845, Column: 0 }
   - String:          ' because it should never be inlined (cost=never)'
 ...
 --- !Missed
 Pass:            inline
 Name:            NeverInline
 DebugLoc:        { File: /home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp, 
-                   Line: 879, Column: 5 }
+                   Line: 892, Column: 5 }
 Function:        _ZN2xf8security8internal10sha256_topILi32ELi256EEEvRN3hls6streamI7ap_uintIXT_EELi0EEERNS4_IS5_ILi64EELi0EEERNS4_IbLi0EEERNS4_IS5_IXT0_EELi0EEESD_.23.37.49.71.84
 Args:            
   - Callee:          'void xf::security::internal::sha256Digest<256>(hls::stream<unsigned long, 0>&, hls::stream<bool, 0>&, hls::stream<ap_uint<128>, 0>&, hls::stream<ap_uint<256>, 0>&, hls::stream<bool, 0>&) (.74.87)'
     DebugLoc:        { File: /home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp, 
-                       Line: 686, Column: 0 }
+                       Line: 699, Column: 0 }
   - String:          ' not inlined into '
   - Caller:          'void xf::security::internal::sha256_top<32, 256>(hls::stream<ap_uint<32>, 0>&, hls::stream<ap_uint<64>, 0>&, hls::stream<bool, 0>&, hls::stream<ap_uint<256>, 0>&, hls::stream<bool, 0>&) (.23.37.49.71.84)'
     DebugLoc:        { File: /home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp, 
-                       Line: 832, Column: 0 }
+                       Line: 845, Column: 0 }
   - String:          ' because it should never be inlined (cost=never)'
 ...
 --- !Missed
 Pass:            inline
 Name:            NeverInline
 DebugLoc:        { File: /home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp, 
-                   Line: 914, Column: 5 }
+                   Line: 927, Column: 5 }
 Function:        _ZN2xf8security6sha256ILi32EEEvRN3hls6streamI7ap_uintIXT_EELi0EEERNS3_IS4_ILi64EELi0EEERNS3_IbLi0EEERNS3_IS4_ILi256EELi0EEESC_.20.34.46.68.81
 Args:            
   - Callee:          'void xf::security::internal::sha256_top<32, 256>(hls::stream<ap_uint<32>, 0>&, hls::stream<ap_uint<64>, 0>&, hls::stream<bool, 0>&, hls::stream<ap_uint<256>, 0>&, hls::stream<bool, 0>&) (.23.37.49.71.84)'
     DebugLoc:        { File: /home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp, 
-                       Line: 832, Column: 0 }
+                       Line: 845, Column: 0 }
   - String:          ' not inlined into '
   - Caller:          'void xf::security::sha256<32>(hls::stream<ap_uint<32>, 0>&, hls::stream<ap_uint<64>, 0>&, hls::stream<bool, 0>&, hls::stream<ap_uint<256>, 0>&, hls::stream<bool, 0>&) (.20.34.46.68.81)'
     DebugLoc:        { File: /home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp, 
-                       Line: 913, Column: 0 }
+                       Line: 926, Column: 0 }
   - String:          ' because it should never be inlined (cost=never)'
 ...
 --- !Missed
@@ -711,7 +728,7 @@ Function:        _ZN14sha256_wrapperILi32ELi64ELi256EE4hashERN3hls6streamI7ap_ui
 Args:            
   - Callee:          'void xf::security::sha256<32>(hls::stream<ap_uint<32>, 0>&, hls::stream<ap_uint<64>, 0>&, hls::stream<bool, 0>&, hls::stream<ap_uint<256>, 0>&, hls::stream<bool, 0>&) (.20.34.46.68.81)'
     DebugLoc:        { File: /home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp, 
-                       Line: 913, Column: 0 }
+                       Line: 926, Column: 0 }
   - String:          ' not inlined into '
   - Caller:          'sha256_wrapper<32, 64, 256>::hash(hls::stream<ap_uint<32>, 0>&, hls::stream<ap_uint<64>, 0>&, hls::stream<bool, 0>&, hls::stream<ap_uint<256>, 0>&, hls::stream<bool, 0>&)'
     DebugLoc:        { File: test.cpp, Line: 60, Column: 0 }
@@ -877,7 +894,7 @@ Args:
   - String:          'Inlining function '''
   - Callee:          'void xf::security::sha256<32>(hls::stream<ap_uint<32>, 0>&, hls::stream<ap_uint<64>, 0>&, hls::stream<bool, 0>&, hls::stream<ap_uint<256>, 0>&, hls::stream<bool, 0>&) (.20.34.46.68.81)'
     DebugLoc:        { File: /home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp, 
-                       Line: 913, Column: 0 }
+                       Line: 926, Column: 0 }
   - String:          ''' into '''
   - Caller:          'sha256_wrapper<32, 64, 256>::hash(hls::stream<ap_uint<32>, 0>&, hls::stream<ap_uint<64>, 0>&, hls::stream<bool, 0>&, hls::stream<ap_uint<256>, 0>&, hls::stream<bool, 0>&)'
     DebugLoc:        { File: test.cpp, Line: 60, Column: 0 }
@@ -902,7 +919,7 @@ Args:
 Pass:            reflow-array-partition
 Name:            ArrayXform
 DebugLoc:        { File: /home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp, 
-                   Line: 692, Column: 0 }
+                   Line: 705, Column: 0 }
 Function:        _ZN2xf8security8internal12sha256DigestILi256EEEvRN3hls6streamImLi0EEERNS4_IbLi0EEERNS4_I7ap_uintILi128EELi0EEERNS4_IS9_IXT_EELi0EEES8_.74.87
 Args:            
   - String:          'Applying '
@@ -978,25 +995,6 @@ Args:
 Pass:            reflow-array-partition
 Name:            ArrayXform
 DebugLoc:        { File: /home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp, 
-                   Line: 540, Column: 14 }
-Function:        _ZN2xf8security8internal19generateMsgScheduleERN3hls6streamINS1_11SHA256BlockELi0EEERNS3_ImLi0EEERNS3_IbLi0EEERNS3_I7ap_uintILi128EELi0EEE
-Args:            
-  - String:          'Applying '
-  - String:          array_partition
-  - String:          ' to '''
-  - UOName:          blk
-  - String:          ''':'
-  - String:          ' '
-  - Mode:            Complete
-  - String:          ' partitioning'
-  - String:          ' on dimension '
-  - Dim:             '1'
-  - String:          .
-...
---- !Passed
-Pass:            reflow-array-partition
-Name:            ArrayXform
-DebugLoc:        { File: /home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp, 
                    Line: 544, Column: 11 }
 Function:        _ZN2xf8security8internal19generateMsgScheduleERN3hls6streamINS1_11SHA256BlockELi0EEERNS3_ImLi0EEERNS3_IbLi0EEERNS3_I7ap_uintILi128EELi0EEE
 Args:            
@@ -1012,11 +1010,49 @@ Args:
   - Dim:             '1'
   - String:          .
 ...
+--- !Passed
+Pass:            reflow-array-partition
+Name:            ArrayXform
+DebugLoc:        { File: /home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp, 
+                   Line: 546, Column: 11 }
+Function:        _ZN2xf8security8internal19generateMsgScheduleERN3hls6streamINS1_11SHA256BlockELi0EEERNS3_ImLi0EEERNS3_IbLi0EEERNS3_I7ap_uintILi128EELi0EEE
+Args:            
+  - String:          'Applying '
+  - String:          array_partition
+  - String:          ' to '''
+  - UOName:          sig0_cache
+  - String:          ''':'
+  - String:          ' '
+  - Mode:            Complete
+  - String:          ' partitioning'
+  - String:          ' on dimension '
+  - Dim:             '1'
+  - String:          .
+...
+--- !Passed
+Pass:            reflow-array-partition
+Name:            ArrayXform
+DebugLoc:        { File: /home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp, 
+                   Line: 548, Column: 11 }
+Function:        _ZN2xf8security8internal19generateMsgScheduleERN3hls6streamINS1_11SHA256BlockELi0EEERNS3_ImLi0EEERNS3_IbLi0EEERNS3_I7ap_uintILi128EELi0EEE
+Args:            
+  - String:          'Applying '
+  - String:          array_partition
+  - String:          ' to '''
+  - UOName:          sig1_cache
+  - String:          ''':'
+  - String:          ' '
+  - Mode:            Complete
+  - String:          ' partitioning'
+  - String:          ' on dimension '
+  - Dim:             '1'
+  - String:          .
+...
 --- !Failure
 Pass:            reflow-array-partition
 Name:            WarnArrayXFORMOnIndexCast
 DebugLoc:        { File: /home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp, 
-                   Line: 578, Column: 52 }
+                   Line: 583, Column: 49 }
 Function:        _ZN2xf8security8internal19generateMsgScheduleERN3hls6streamINS1_11SHA256BlockELi0EEERNS3_ImLi0EEERNS3_IbLi0EEERNS3_I7ap_uintILi128EELi0EEE
 Args:            
   - String:          Array transformation on index using bit extension logic may lead to poor performance. Please use int or long for array index computation to benefit from optimizations.
@@ -1025,7 +1061,7 @@ Args:
 Pass:            reflow-array-partition
 Name:            WarnArrayXFORMOnIndexCast
 DebugLoc:        { File: /home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp, 
-                   Line: 578, Column: 192 }
+                   Line: 583, Column: 85 }
 Function:        _ZN2xf8security8internal19generateMsgScheduleERN3hls6streamINS1_11SHA256BlockELi0EEERNS3_ImLi0EEERNS3_IbLi0EEERNS3_I7ap_uintILi128EELi0EEE
 Args:            
   - String:          Array transformation on index using bit extension logic may lead to poor performance. Please use int or long for array index computation to benefit from optimizations.
@@ -1034,7 +1070,7 @@ Args:
 Pass:            reflow-array-partition
 Name:            WarnArrayXFORMOnIndexCast
 DebugLoc:        { File: /home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp, 
-                   Line: 579, Column: 52 }
+                   Line: 584, Column: 49 }
 Function:        _ZN2xf8security8internal19generateMsgScheduleERN3hls6streamINS1_11SHA256BlockELi0EEERNS3_ImLi0EEERNS3_IbLi0EEERNS3_I7ap_uintILi128EELi0EEE
 Args:            
   - String:          Array transformation on index using bit extension logic may lead to poor performance. Please use int or long for array index computation to benefit from optimizations.
@@ -1043,7 +1079,7 @@ Args:
 Pass:            reflow-array-partition
 Name:            WarnArrayXFORMOnIndexCast
 DebugLoc:        { File: /home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp, 
-                   Line: 579, Column: 184 }
+                   Line: 584, Column: 84 }
 Function:        _ZN2xf8security8internal19generateMsgScheduleERN3hls6streamINS1_11SHA256BlockELi0EEERNS3_ImLi0EEERNS3_IbLi0EEERNS3_I7ap_uintILi128EELi0EEE
 Args:            
   - String:          Array transformation on index using bit extension logic may lead to poor performance. Please use int or long for array index computation to benefit from optimizations.
@@ -1052,7 +1088,7 @@ Args:
 Pass:            reflow-array-partition
 Name:            WarnArrayXFORMOnIndexCast
 DebugLoc:        { File: /home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp, 
-                   Line: 590, Column: 52 }
+                   Line: 584, Column: 84 }
 Function:        _ZN2xf8security8internal19generateMsgScheduleERN3hls6streamINS1_11SHA256BlockELi0EEERNS3_ImLi0EEERNS3_IbLi0EEERNS3_I7ap_uintILi128EELi0EEE
 Args:            
   - String:          Array transformation on index using bit extension logic may lead to poor performance. Please use int or long for array index computation to benefit from optimizations.
@@ -1061,7 +1097,7 @@ Args:
 Pass:            reflow-array-partition
 Name:            WarnArrayXFORMOnIndexCast
 DebugLoc:        { File: /home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp, 
-                   Line: 590, Column: 192 }
+                   Line: 584, Column: 84 }
 Function:        _ZN2xf8security8internal19generateMsgScheduleERN3hls6streamINS1_11SHA256BlockELi0EEERNS3_ImLi0EEERNS3_IbLi0EEERNS3_I7ap_uintILi128EELi0EEE
 Args:            
   - String:          Array transformation on index using bit extension logic may lead to poor performance. Please use int or long for array index computation to benefit from optimizations.
@@ -1070,7 +1106,7 @@ Args:
 Pass:            reflow-array-partition
 Name:            WarnArrayXFORMOnIndexCast
 DebugLoc:        { File: /home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp, 
-                   Line: 591, Column: 52 }
+                   Line: 597, Column: 49 }
 Function:        _ZN2xf8security8internal19generateMsgScheduleERN3hls6streamINS1_11SHA256BlockELi0EEERNS3_ImLi0EEERNS3_IbLi0EEERNS3_I7ap_uintILi128EELi0EEE
 Args:            
   - String:          Array transformation on index using bit extension logic may lead to poor performance. Please use int or long for array index computation to benefit from optimizations.
@@ -1079,7 +1115,7 @@ Args:
 Pass:            reflow-array-partition
 Name:            WarnArrayXFORMOnIndexCast
 DebugLoc:        { File: /home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp, 
-                   Line: 602, Column: 192 }
+                   Line: 597, Column: 85 }
 Function:        _ZN2xf8security8internal19generateMsgScheduleERN3hls6streamINS1_11SHA256BlockELi0EEERNS3_ImLi0EEERNS3_IbLi0EEERNS3_I7ap_uintILi128EELi0EEE
 Args:            
   - String:          Array transformation on index using bit extension logic may lead to poor performance. Please use int or long for array index computation to benefit from optimizations.
@@ -1088,7 +1124,7 @@ Args:
 Pass:            reflow-array-partition
 Name:            WarnArrayXFORMOnIndexCast
 DebugLoc:        { File: /home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp, 
-                   Line: 603, Column: 52 }
+                   Line: 598, Column: 49 }
 Function:        _ZN2xf8security8internal19generateMsgScheduleERN3hls6streamINS1_11SHA256BlockELi0EEERNS3_ImLi0EEERNS3_IbLi0EEERNS3_I7ap_uintILi128EELi0EEE
 Args:            
   - String:          Array transformation on index using bit extension logic may lead to poor performance. Please use int or long for array index computation to benefit from optimizations.
@@ -1097,7 +1133,7 @@ Args:
 Pass:            reflow-array-partition
 Name:            WarnArrayXFORMOnIndexCast
 DebugLoc:        { File: /home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp, 
-                   Line: 614, Column: 192 }
+                   Line: 584, Column: 49 }
 Function:        _ZN2xf8security8internal19generateMsgScheduleERN3hls6streamINS1_11SHA256BlockELi0EEERNS3_ImLi0EEERNS3_IbLi0EEERNS3_I7ap_uintILi128EELi0EEE
 Args:            
   - String:          Array transformation on index using bit extension logic may lead to poor performance. Please use int or long for array index computation to benefit from optimizations.
@@ -1106,7 +1142,79 @@ Args:
 Pass:            reflow-array-partition
 Name:            WarnArrayXFORMOnIndexCast
 DebugLoc:        { File: /home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp, 
-                   Line: 615, Column: 52 }
+                   Line: 584, Column: 49 }
+Function:        _ZN2xf8security8internal19generateMsgScheduleERN3hls6streamINS1_11SHA256BlockELi0EEERNS3_ImLi0EEERNS3_IbLi0EEERNS3_I7ap_uintILi128EELi0EEE
+Args:            
+  - String:          Array transformation on index using bit extension logic may lead to poor performance. Please use int or long for array index computation to benefit from optimizations.
+...
+--- !Failure
+Pass:            reflow-array-partition
+Name:            WarnArrayXFORMOnIndexCast
+DebugLoc:        { File: /home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp, 
+                   Line: 611, Column: 85 }
+Function:        _ZN2xf8security8internal19generateMsgScheduleERN3hls6streamINS1_11SHA256BlockELi0EEERNS3_ImLi0EEERNS3_IbLi0EEERNS3_I7ap_uintILi128EELi0EEE
+Args:            
+  - String:          Array transformation on index using bit extension logic may lead to poor performance. Please use int or long for array index computation to benefit from optimizations.
+...
+--- !Failure
+Pass:            reflow-array-partition
+Name:            WarnArrayXFORMOnIndexCast
+DebugLoc:        { File: /home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp, 
+                   Line: 612, Column: 49 }
+Function:        _ZN2xf8security8internal19generateMsgScheduleERN3hls6streamINS1_11SHA256BlockELi0EEERNS3_ImLi0EEERNS3_IbLi0EEERNS3_I7ap_uintILi128EELi0EEE
+Args:            
+  - String:          Array transformation on index using bit extension logic may lead to poor performance. Please use int or long for array index computation to benefit from optimizations.
+...
+--- !Failure
+Pass:            reflow-array-partition
+Name:            WarnArrayXFORMOnIndexCast
+DebugLoc:        { File: /home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp, 
+                   Line: 598, Column: 49 }
+Function:        _ZN2xf8security8internal19generateMsgScheduleERN3hls6streamINS1_11SHA256BlockELi0EEERNS3_ImLi0EEERNS3_IbLi0EEERNS3_I7ap_uintILi128EELi0EEE
+Args:            
+  - String:          Array transformation on index using bit extension logic may lead to poor performance. Please use int or long for array index computation to benefit from optimizations.
+...
+--- !Failure
+Pass:            reflow-array-partition
+Name:            WarnArrayXFORMOnIndexCast
+DebugLoc:        { File: /home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp, 
+                   Line: 598, Column: 49 }
+Function:        _ZN2xf8security8internal19generateMsgScheduleERN3hls6streamINS1_11SHA256BlockELi0EEERNS3_ImLi0EEERNS3_IbLi0EEERNS3_I7ap_uintILi128EELi0EEE
+Args:            
+  - String:          Array transformation on index using bit extension logic may lead to poor performance. Please use int or long for array index computation to benefit from optimizations.
+...
+--- !Failure
+Pass:            reflow-array-partition
+Name:            WarnArrayXFORMOnIndexCast
+DebugLoc:        { File: /home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp, 
+                   Line: 625, Column: 85 }
+Function:        _ZN2xf8security8internal19generateMsgScheduleERN3hls6streamINS1_11SHA256BlockELi0EEERNS3_ImLi0EEERNS3_IbLi0EEERNS3_I7ap_uintILi128EELi0EEE
+Args:            
+  - String:          Array transformation on index using bit extension logic may lead to poor performance. Please use int or long for array index computation to benefit from optimizations.
+...
+--- !Failure
+Pass:            reflow-array-partition
+Name:            WarnArrayXFORMOnIndexCast
+DebugLoc:        { File: /home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp, 
+                   Line: 626, Column: 49 }
+Function:        _ZN2xf8security8internal19generateMsgScheduleERN3hls6streamINS1_11SHA256BlockELi0EEERNS3_ImLi0EEERNS3_IbLi0EEERNS3_I7ap_uintILi128EELi0EEE
+Args:            
+  - String:          Array transformation on index using bit extension logic may lead to poor performance. Please use int or long for array index computation to benefit from optimizations.
+...
+--- !Failure
+Pass:            reflow-array-partition
+Name:            WarnArrayXFORMOnIndexCast
+DebugLoc:        { File: /home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp, 
+                   Line: 612, Column: 49 }
+Function:        _ZN2xf8security8internal19generateMsgScheduleERN3hls6streamINS1_11SHA256BlockELi0EEERNS3_ImLi0EEERNS3_IbLi0EEERNS3_I7ap_uintILi128EELi0EEE
+Args:            
+  - String:          Array transformation on index using bit extension logic may lead to poor performance. Please use int or long for array index computation to benefit from optimizations.
+...
+--- !Failure
+Pass:            reflow-array-partition
+Name:            WarnArrayXFORMOnIndexCast
+DebugLoc:        { File: /home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp, 
+                   Line: 612, Column: 49 }
 Function:        _ZN2xf8security8internal19generateMsgScheduleERN3hls6streamINS1_11SHA256BlockELi0EEERNS3_ImLi0EEERNS3_IbLi0EEERNS3_I7ap_uintILi128EELi0EEE
 Args:            
   - String:          Array transformation on index using bit extension logic may lead to poor performance. Please use int or long for array index computation to benefit from optimizations.
@@ -1115,7 +1223,7 @@ Args:
 Pass:            reflow-array-partition
 Name:            ArrayXform
 DebugLoc:        { File: /home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp, 
-                   Line: 710, Column: 18 }
+                   Line: 723, Column: 18 }
 Function:        _ZN2xf8security8internal12sha256DigestILi256EEEvRN3hls6streamImLi0EEERNS4_IbLi0EEERNS4_I7ap_uintILi128EELi0EEERNS4_IS9_IXT_EELi0EEES8_.74.87
 Args:            
   - String:          'Applying '
@@ -1172,7 +1280,7 @@ Args:
 Pass:            reflow-aggr
 Name:            AggrSucc
 DebugLoc:        { File: /home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp, 
-                   Line: 835, Column: 27 }
+                   Line: 848, Column: 27 }
 Function:        _ZN2xf8security8internal10sha256_topILi32ELi256EEEvRN3hls6streamI7ap_uintIXT_EELi0EEERNS4_IS5_ILi64EELi0EEERNS4_IbLi0EEERNS4_IS5_IXT0_EELi0EEESD_.23.37.49.71.84
 Args:            
   - String:          'Aggregating '
@@ -1297,18 +1405,18 @@ Args:
 Pass:            reflow-burst-inference
 Name:            CouldNotAnalyzeBoundsPattern
 DebugLoc:        { File: /home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp, 
-                   Line: 704, Column: 5 }
+                   Line: 717, Column: 5 }
 Function:        _ZN2xf8security8internal12sha256DigestILi256EEEvRN3hls6streamImLi0EEERNS4_IbLi0EEERNS4_I7ap_uintILi128EELi0EEERNS4_IS9_IXT_EELi0EEES8_.74.87
 Args:            
   - String:          Could not analyze the loop bounds
   - String:          ' _XLX_SEP_ '
   - LoopName:        LOOP_SHA256_DIGEST_MAIN
   - String:          ' '
-  - LoopLoc:         '/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp:704:5'
+  - LoopLoc:         '/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp:717:5'
   - String:          ' '
   - Function:        'void xf::security::internal::sha256Digest<256>(hls::stream<unsigned long, 0>&, hls::stream<bool, 0>&, hls::stream<ap_uint<128>, 0>&, hls::stream<ap_uint<256>, 0>&, hls::stream<bool, 0>&) (.74.87)'
     DebugLoc:        { File: /home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp, 
-                       Line: 686, Column: 0 }
+                       Line: 699, Column: 0 }
   - String:          ' '
 ...
 --- !Failure
@@ -1393,20 +1501,20 @@ Args:
 Pass:            reflow-occurrence-inference
 Name:            NonComputableLoopForm
 DebugLoc:        { File: /home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp, 
-                   Line: 704, Column: 5 }
+                   Line: 717, Column: 5 }
 Function:        _ZN2xf8security8internal12sha256DigestILi256EEEvRN3hls6streamImLi0EEERNS4_IbLi0EEERNS4_I7ap_uintILi128EELi0EEERNS4_IS9_IXT_EELi0EEES8_.74.87
 Args:            
   - String:          'Could not analyze occurrence information within '''
   - LoopName:        LOOP_SHA256_DIGEST_MAIN
   - String:          '''('
-  - LoopLoc:         '/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp:704:5'
+  - LoopLoc:         '/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp:717:5'
   - String:          ') . Requires loop in simplify form and with single exit.'
 ...
 --- !Passed
 Pass:            reflow-loop-flatten-cost-model
 Name:            FlattenOffInference
 DebugLoc:        { File: /home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp, 
-                   Line: 704, Column: 5 }
+                   Line: 717, Column: 5 }
 Function:        _ZN2xf8security8internal12sha256DigestILi256EEEvRN3hls6streamImLi0EEERNS4_IbLi0EEERNS4_I7ap_uintILi128EELi0EEERNS4_IS9_IXT_EELi0EEES8_.74.87
 Args:            
   - String:          'Automatically disabling loop flattening for loop '''
@@ -1417,7 +1525,7 @@ Args:
 Pass:            reflow-loop-flatten-cost-model
 Name:            AutoParallelPerformanceDrivenVerbosePassed
 DebugLoc:        { File: /home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp, 
-                   Line: 704, Column: 5 }
+                   Line: 717, Column: 5 }
 Function:        _ZN2xf8security8internal12sha256DigestILi256EEEvRN3hls6streamImLi0EEERNS4_IbLi0EEERNS4_I7ap_uintILi128EELi0EEERNS4_IS9_IXT_EELi0EEES8_.74.87
 Args:            
   - PragmaType:      loop_flatten
@@ -1428,21 +1536,21 @@ Args:
   - String:          ' '
   - PragmaFunction:  'xf::security::internal::sha256Digest<256>'
   - String:          ' '
-  - PragmaSrcLoc:    '/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp:704:5'
+  - PragmaSrcLoc:    '/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp:717:5'
     DebugLoc:        { File: /home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp, 
-                       Line: 704, Column: 5 }
+                       Line: 717, Column: 5 }
   - LoopName:        LOOP_SHA256_DIGEST_MAIN
   - String:          ' '
-  - LoopLoc:         '/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp:704:5'
+  - LoopLoc:         '/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp:717:5'
     DebugLoc:        { File: /home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp, 
-                       Line: 704, Column: 5 }
+                       Line: 717, Column: 5 }
   - String:          ' '
 ...
 --- !Missed
 Pass:            inline
 Name:            NeverInline
 DebugLoc:        { File: /home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp, 
-                   Line: 867, Column: 2 }
+                   Line: 880, Column: 2 }
 Function:        _ZN2xf8security8internal10sha256_topILi32ELi256EEEvRN3hls6streamI7ap_uintIXT_EELi0EEERNS4_IS5_ILi64EELi0EEERNS4_IbLi0EEERNS4_IS5_IXT0_EELi0EEESD_.23.37.49.71.84
 Args:            
   - Callee:          'xf::security::internal::preProcessing(hls::stream<ap_uint<32>, 0>&, hls::stream<ap_uint<64>, 0>&, hls::stream<bool, 0>&, hls::stream<xf::security::internal::SHA256Block, 0>&, hls::stream<unsigned long, 0>&, hls::stream<bool, 0>&) (.26.40.52)'
@@ -1451,14 +1559,14 @@ Args:
   - String:          ' not inlined into '
   - Caller:          'void xf::security::internal::sha256_top<32, 256>(hls::stream<ap_uint<32>, 0>&, hls::stream<ap_uint<64>, 0>&, hls::stream<bool, 0>&, hls::stream<ap_uint<256>, 0>&, hls::stream<bool, 0>&) (.23.37.49.71.84)'
     DebugLoc:        { File: /home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp, 
-                       Line: 832, Column: 0 }
+                       Line: 845, Column: 0 }
   - String:          ' because it should never be inlined (cost=never)'
 ...
 --- !Missed
 Pass:            inline
 Name:            NeverInline
 DebugLoc:        { File: /home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp, 
-                   Line: 871, Column: 5 }
+                   Line: 884, Column: 5 }
 Function:        _ZN2xf8security8internal10sha256_topILi32ELi256EEEvRN3hls6streamI7ap_uintIXT_EELi0EEERNS4_IS5_ILi64EELi0EEERNS4_IbLi0EEERNS4_IS5_IXT0_EELi0EEESD_.23.37.49.71.84
 Args:            
   - Callee:          'xf::security::internal::dup_strm(hls::stream<unsigned long, 0>&, hls::stream<bool, 0>&, hls::stream<unsigned long, 0>&, hls::stream<bool, 0>&, hls::stream<unsigned long, 0>&, hls::stream<bool, 0>&)'
@@ -1467,14 +1575,14 @@ Args:
   - String:          ' not inlined into '
   - Caller:          'void xf::security::internal::sha256_top<32, 256>(hls::stream<ap_uint<32>, 0>&, hls::stream<ap_uint<64>, 0>&, hls::stream<bool, 0>&, hls::stream<ap_uint<256>, 0>&, hls::stream<bool, 0>&) (.23.37.49.71.84)'
     DebugLoc:        { File: /home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp, 
-                       Line: 832, Column: 0 }
+                       Line: 845, Column: 0 }
   - String:          ' because it should never be inlined (cost=never)'
 ...
 --- !Missed
 Pass:            inline
 Name:            NeverInline
 DebugLoc:        { File: /home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp, 
-                   Line: 875, Column: 5 }
+                   Line: 888, Column: 5 }
 Function:        _ZN2xf8security8internal10sha256_topILi32ELi256EEEvRN3hls6streamI7ap_uintIXT_EELi0EEERNS4_IS5_ILi64EELi0EEERNS4_IbLi0EEERNS4_IS5_IXT0_EELi0EEESD_.23.37.49.71.84
 Args:            
   - Callee:          'xf::security::internal::generateMsgSchedule(hls::stream<xf::security::internal::SHA256Block, 0>&, hls::stream<unsigned long, 0>&, hls::stream<bool, 0>&, hls::stream<ap_uint<128>, 0>&)'
@@ -1483,35 +1591,35 @@ Args:
   - String:          ' not inlined into '
   - Caller:          'void xf::security::internal::sha256_top<32, 256>(hls::stream<ap_uint<32>, 0>&, hls::stream<ap_uint<64>, 0>&, hls::stream<bool, 0>&, hls::stream<ap_uint<256>, 0>&, hls::stream<bool, 0>&) (.23.37.49.71.84)'
     DebugLoc:        { File: /home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp, 
-                       Line: 832, Column: 0 }
+                       Line: 845, Column: 0 }
   - String:          ' because it should never be inlined (cost=never)'
 ...
 --- !Missed
 Pass:            inline
 Name:            NeverInline
 DebugLoc:        { File: /home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp, 
-                   Line: 879, Column: 5 }
+                   Line: 892, Column: 5 }
 Function:        _ZN2xf8security8internal10sha256_topILi32ELi256EEEvRN3hls6streamI7ap_uintIXT_EELi0EEERNS4_IS5_ILi64EELi0EEERNS4_IbLi0EEERNS4_IS5_IXT0_EELi0EEESD_.23.37.49.71.84
 Args:            
   - Callee:          'void xf::security::internal::sha256Digest<256>(hls::stream<unsigned long, 0>&, hls::stream<bool, 0>&, hls::stream<ap_uint<128>, 0>&, hls::stream<ap_uint<256>, 0>&, hls::stream<bool, 0>&) (.74.87)'
     DebugLoc:        { File: /home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp, 
-                       Line: 686, Column: 0 }
+                       Line: 699, Column: 0 }
   - String:          ' not inlined into '
   - Caller:          'void xf::security::internal::sha256_top<32, 256>(hls::stream<ap_uint<32>, 0>&, hls::stream<ap_uint<64>, 0>&, hls::stream<bool, 0>&, hls::stream<ap_uint<256>, 0>&, hls::stream<bool, 0>&) (.23.37.49.71.84)'
     DebugLoc:        { File: /home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp, 
-                       Line: 832, Column: 0 }
+                       Line: 845, Column: 0 }
   - String:          ' because it should never be inlined (cost=never)'
 ...
 --- !Missed
 Pass:            inline
 Name:            NeverInline
 DebugLoc:        { File: /home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp, 
-                   Line: 914, Column: 5 }
+                   Line: 927, Column: 5 }
 Function:        _ZN14sha256_wrapperILi32ELi64ELi256EE4hashERN3hls6streamI7ap_uintILi32EELi0EEERNS2_IS3_ILi64EELi0EEERNS2_IbLi0EEERNS2_IS3_ILi256EELi0EEESB_
 Args:            
   - Callee:          'void xf::security::internal::sha256_top<32, 256>(hls::stream<ap_uint<32>, 0>&, hls::stream<ap_uint<64>, 0>&, hls::stream<bool, 0>&, hls::stream<ap_uint<256>, 0>&, hls::stream<bool, 0>&) (.23.37.49.71.84)'
     DebugLoc:        { File: /home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp, 
-                       Line: 832, Column: 0 }
+                       Line: 845, Column: 0 }
   - String:          ' not inlined into '
   - Caller:          'sha256_wrapper<32, 64, 256>::hash(hls::stream<ap_uint<32>, 0>&, hls::stream<ap_uint<64>, 0>&, hls::stream<bool, 0>&, hls::stream<ap_uint<256>, 0>&, hls::stream<bool, 0>&)'
     DebugLoc:        { File: test.cpp, Line: 60, Column: 0 }
@@ -1552,12 +1660,12 @@ Args:
 Pass:            inline
 Name:            NeverInline
 DebugLoc:        { File: /home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp, 
-                   Line: 914, Column: 5 }
+                   Line: 927, Column: 5 }
 Function:        _ZN14sha256_wrapperILi32ELi64ELi256EE4hashERN3hls6streamI7ap_uintILi32EELi0EEERNS2_IS3_ILi64EELi0EEERNS2_IbLi0EEERNS2_IS3_ILi256EELi0EEESB_.185
 Args:            
   - Callee:          'void xf::security::internal::sha256_top<32, 256>(hls::stream<ap_uint<32>, 0>&, hls::stream<ap_uint<64>, 0>&, hls::stream<bool, 0>&, hls::stream<ap_uint<256>, 0>&, hls::stream<bool, 0>&) (.23.37.49.71.84)'
     DebugLoc:        { File: /home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp, 
-                       Line: 832, Column: 0 }
+                       Line: 845, Column: 0 }
   - String:          ' not inlined into '
   - Caller:          'sha256_wrapper<32, 64, 256>::hash(hls::stream<ap_uint<32>, 0>&, hls::stream<ap_uint<64>, 0>&, hls::stream<bool, 0>&, hls::stream<ap_uint<256>, 0>&, hls::stream<bool, 0>&) (.185)'
     DebugLoc:        { File: test.cpp, Line: 60, Column: 0 }

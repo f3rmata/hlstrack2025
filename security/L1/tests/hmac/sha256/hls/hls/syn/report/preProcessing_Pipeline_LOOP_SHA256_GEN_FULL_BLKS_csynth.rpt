@@ -3,7 +3,7 @@
 ================================================================
 == Vitis HLS Report for 'preProcessing_Pipeline_LOOP_SHA256_GEN_FULL_BLKS'
 ================================================================
-* Date:           Mon Oct 20 14:43:57 2025
+* Date:           Mon Oct 20 17:57:18 2025
 
 * Version:        2024.2 (Build 5238294 on Nov  8 2024)
 * Project:        hls
@@ -142,20 +142,20 @@
     |ap_done_reg                                |   1|   0|    1|          0|
     |ap_enable_reg_pp0_iter0_reg                |   1|   0|    1|          0|
     |ap_enable_reg_pp0_iter1                    |   1|   0|    1|          0|
-    |empty_57_reg_324                           |   8|   0|    8|          0|
-    |empty_58_reg_344                           |   8|   0|    8|          0|
-    |empty_59_reg_364                           |   8|   0|    8|          0|
-    |empty_60_reg_384                           |   8|   0|    8|          0|
-    |empty_61_reg_404                           |   8|   0|    8|          0|
-    |empty_62_reg_424                           |   8|   0|    8|          0|
-    |empty_63_reg_444                           |   8|   0|    8|          0|
-    |empty_64_reg_464                           |   8|   0|    8|          0|
-    |empty_65_reg_484                           |   8|   0|    8|          0|
-    |empty_66_reg_504                           |   8|   0|    8|          0|
-    |empty_67_reg_524                           |   8|   0|    8|          0|
-    |empty_68_reg_544                           |   8|   0|    8|          0|
-    |empty_69_reg_564                           |   8|   0|    8|          0|
-    |empty_70_reg_584                           |   8|   0|    8|          0|
+    |empty_56_reg_324                           |   8|   0|    8|          0|
+    |empty_57_reg_344                           |   8|   0|    8|          0|
+    |empty_58_reg_364                           |   8|   0|    8|          0|
+    |empty_59_reg_384                           |   8|   0|    8|          0|
+    |empty_60_reg_404                           |   8|   0|    8|          0|
+    |empty_61_reg_424                           |   8|   0|    8|          0|
+    |empty_62_reg_444                           |   8|   0|    8|          0|
+    |empty_63_reg_464                           |   8|   0|    8|          0|
+    |empty_64_reg_484                           |   8|   0|    8|          0|
+    |empty_65_reg_504                           |   8|   0|    8|          0|
+    |empty_66_reg_524                           |   8|   0|    8|          0|
+    |empty_67_reg_544                           |   8|   0|    8|          0|
+    |empty_68_reg_564                           |   8|   0|    8|          0|
+    |empty_69_reg_584                           |   8|   0|    8|          0|
     |empty_reg_304                              |   8|   0|    8|          0|
     |icmp_ln101_reg_295                         |   1|   0|    1|          0|
     |j_2_reg_299                                |  58|   0|   58|          0|

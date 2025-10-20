@@ -391,10 +391,10 @@ entry:17 %specinterface_ln0 = specinterface void @_ssdm_op_SpecInterface, i32 %m
 
 <Node id="28" bw="32" op_0_bw="32" op_1_bw="0" op_2_bw="32" op_3_bw="0" op_4_bw="0" op_5_bw="32" op_6_bw="32" op_7_bw="64" op_8_bw="64">
 <![CDATA[
-entry:19 %empty_86 = specchannel i32 @_ssdm_op_SpecChannel, void @mergeKipadLenStrm_str, i32 1, void @p_str, void @p_str, i32 4, i32 4, i64 %mergeKipadLenStrm, i64 %mergeKipadLenStrm
+entry:19 %empty_85 = specchannel i32 @_ssdm_op_SpecChannel, void @mergeKipadLenStrm_str, i32 1, void @p_str, void @p_str, i32 4, i32 4, i64 %mergeKipadLenStrm, i64 %mergeKipadLenStrm
 
 ]]></Node>
-<StgValue><ssdm name="empty_86"/></StgValue>
+<StgValue><ssdm name="empty_85"/></StgValue>
 </operation>
 
 <operation id="29" st_id="4" stage="1" lat="1">
@@ -421,10 +421,10 @@ entry:20 %specinterface_ln0 = specinterface void @_ssdm_op_SpecInterface, i64 %m
 
 <Node id="31" bw="32" op_0_bw="32" op_1_bw="0" op_2_bw="32" op_3_bw="0" op_4_bw="0" op_5_bw="32" op_6_bw="32" op_7_bw="1" op_8_bw="1">
 <![CDATA[
-entry:22 %empty_87 = specchannel i32 @_ssdm_op_SpecChannel, void @eMergeKipadLenStrm_str, i32 1, void @p_str, void @p_str, i32 4, i32 4, i1 %eMergeKipadLenStrm, i1 %eMergeKipadLenStrm
+entry:22 %empty_86 = specchannel i32 @_ssdm_op_SpecChannel, void @eMergeKipadLenStrm_str, i32 1, void @p_str, void @p_str, i32 4, i32 4, i1 %eMergeKipadLenStrm, i1 %eMergeKipadLenStrm
 
 ]]></Node>
-<StgValue><ssdm name="empty_87"/></StgValue>
+<StgValue><ssdm name="empty_86"/></StgValue>
 </operation>
 
 <operation id="31" st_id="4" stage="1" lat="1">

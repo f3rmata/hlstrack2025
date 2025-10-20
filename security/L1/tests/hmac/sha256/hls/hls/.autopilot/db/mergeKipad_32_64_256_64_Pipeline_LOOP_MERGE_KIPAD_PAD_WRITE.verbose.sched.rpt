@@ -3,7 +3,7 @@
 ================================================================
 == Vitis HLS Report for 'mergeKipad_32_64_256_64_Pipeline_LOOP_MERGE_KIPAD_PAD_WRITE'
 ================================================================
-* Date:           Mon Oct 20 14:43:53 2025
+* Date:           Mon Oct 20 17:57:15 2025
 
 * Version:        2024.2 (Build 5238294 on Nov  8 2024)
 * Project:        hls
@@ -132,7 +132,7 @@ Target clock period: 3.330ns, clock uncertainty: 1.050ns.
 The critical path consists of the following:
 	'store' operation 0 bit ('store_ln178', /home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/hmac.hpp:178) of constant 0 on local variable 'i', /home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/hmac.hpp:178 [37]  (1.588 ns)
 	'load' operation 5 bit ('i', /home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/hmac.hpp:178) on local variable 'i', /home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/hmac.hpp:178 [40]  (0.000 ns)
-	'icmp' operation 1 bit ('icmp_ln178', /home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/hmac.hpp:178) [41]  (1.780 ns)
+	'add' operation 5 bit ('add_ln178', /home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/hmac.hpp:178) [42]  (1.780 ns)
 	'store' operation 0 bit ('store_ln178', /home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/hmac.hpp:178) of variable 'add_ln178', /home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/hmac.hpp:178 on local variable 'i', /home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/hmac.hpp:178 [51]  (1.588 ns)
 
  <State 2>: 3.204ns

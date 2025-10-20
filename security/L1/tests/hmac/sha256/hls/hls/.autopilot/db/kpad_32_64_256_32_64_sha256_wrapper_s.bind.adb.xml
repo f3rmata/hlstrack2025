@@ -319,7 +319,7 @@ VITIS_LOOP_120_2:2 %call_ln0 = call void @kpad<32, 64, 256, 32, 64, sha256_wrapp
 
 <Node id="20" bw="0" op_0_bw="0" op_1_bw="0">
 <![CDATA[
-VITIS_LOOP_120_2:0 %specloopname_ln118 = specloopname void @_ssdm_op_SpecLoopName, void @empty_11
+VITIS_LOOP_120_2:0 %specloopname_ln118 = specloopname void @_ssdm_op_SpecLoopName, void @empty_23
 
 ]]></Node>
 <StgValue><ssdm name="specloopname_ln118"/></StgValue>
@@ -3569,7 +3569,7 @@ VITIS_LOOP_120_2:199 %br_ln118 = br void %while.cond
 </dataflow>
 <dataflow id="379" from="_ssdm_op_SpecLoopName" to="specloopname_ln118" fromId="378" toId="23">
 </dataflow>
-<dataflow id="381" from="empty_11" to="specloopname_ln118" fromId="380" toId="23">
+<dataflow id="381" from="empty_23" to="specloopname_ln118" fromId="380" toId="23">
 </dataflow>
 <dataflow id="382" from="_ssdm_op_Fence" to="fence_ln131" fromId="366" toId="24">
 </dataflow>

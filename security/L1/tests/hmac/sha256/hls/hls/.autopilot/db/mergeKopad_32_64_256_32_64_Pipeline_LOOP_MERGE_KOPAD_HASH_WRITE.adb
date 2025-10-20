@@ -1057,7 +1057,7 @@
           </oprand_edges>
           <opcode>icmp</opcode>
           <m_Display>0</m_Display>
-          <m_isOnCriticalPath>1</m_isOnCriticalPath>
+          <m_isOnCriticalPath>0</m_isOnCriticalPath>
           <m_isLCDNode>0</m_isLCDNode>
           <m_isStartOfPath>0</m_isStartOfPath>
           <m_delay>1.73</m_delay>
@@ -1114,7 +1114,7 @@
           </oprand_edges>
           <opcode>add</opcode>
           <m_Display>0</m_Display>
-          <m_isOnCriticalPath>0</m_isOnCriticalPath>
+          <m_isOnCriticalPath>1</m_isOnCriticalPath>
           <m_isLCDNode>0</m_isLCDNode>
           <m_isStartOfPath>0</m_isStartOfPath>
           <m_delay>1.73</m_delay>
@@ -1265,7 +1265,7 @@
                 </item>
               </inlineStackInfo>
               <originalName/>
-              <rtlName>sparsemux_17_3_32_1_1_U346</rtlName>
+              <rtlName>sparsemux_17_3_32_1_1_U347</rtlName>
               <control>auto</control>
               <opType>sparsemux</opType>
               <implIndex>compactencoding_dontcare</implIndex>
@@ -2718,7 +2718,7 @@
           </second>
         </item>
         <item>
-          <first>sparsemux_17_3_32_1_1_U346 (sparsemux_17_3_32_1_1)</first>
+          <first>sparsemux_17_3_32_1_1_U347 (sparsemux_17_3_32_1_1)</first>
           <second>
             <count>2</count>
             <item_version>0</item_version>
@@ -3086,7 +3086,7 @@
           </second>
         </item>
         <item>
-          <first>sparsemux_17_3_32_1_1_U346</first>
+          <first>sparsemux_17_3_32_1_1_U347</first>
           <second>
             <count>0</count>
             <item_version>0</item_version>
@@ -3097,7 +3097,7 @@
         <count>1</count>
         <item_version>0</item_version>
         <item class_id="40" tracking_level="0" version="0">
-          <first>sparsemux_17_3_32_1_1_U346 (sparsemux_17_3_32_1_1)</first>
+          <first>sparsemux_17_3_32_1_1_U347 (sparsemux_17_3_32_1_1)</first>
           <second>
             <count>1</count>
             <item_version>0</item_version>

@@ -1,7 +1,7 @@
 <profile>
 
 <section name = "Vitis HLS Report for 'resHash_32_64_256_32_64_sha256_wrapper_s'" level="0">
-<item name = "Date">Mon Oct 20 14:43:59 2025
+<item name = "Date">Mon Oct 20 17:57:20 2025
 </item>
 <item name = "Version">2024.2 (Build 5238294 on Nov  8 2024)</item>
 <item name = "Project">hls</item>
@@ -51,19 +51,19 @@
 <column name="DSP">-, -, -, -, -</column>
 <column name="Expression">-, -, 0, 2, -</column>
 <column name="FIFO">-, -, 297, 204, -</column>
-<column name="Instance">-, 33, 12400, 7703, -</column>
+<column name="Instance">-, 34, 13904, 10220, -</column>
 <column name="Memory">-, -, -, -, -</column>
 <column name="Multiplexer">-, -, -, -, -</column>
 <column name="Register">-, -, -, -, -</column>
 <specialColumn name="Available">280, 220, 106400, 53200, 0</specialColumn>
-<specialColumn name="Utilization (%)">0, 15, 11, 14, 0</specialColumn>
+<specialColumn name="Utilization (%)">0, 15, 13, 19, 0</specialColumn>
 </table>
 </item>
 <item name = "Detail">
 <section name = "" level="1">
 <item name = "Instance"><table name="" hasTotal="1">
 <keys size="7">Instance, Module, BRAM_18K, DSP, FF, LUT, URAM</keys>
-<column name="hash_1_U0">hash_1, 0, 33, 11600, 7304, 0</column>
+<column name="hash_1_U0">hash_1, 0, 34, 13104, 9821, 0</column>
 <column name="mergeKopad_32_64_256_32_64_U0">mergeKopad_32_64_256_32_64_s, 0, 0, 800, 399, 0</column>
 </table>
 </item>

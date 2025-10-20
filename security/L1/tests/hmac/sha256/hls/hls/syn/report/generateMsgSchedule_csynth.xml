@@ -18,7 +18,7 @@
 <PipelineType>no</PipelineType>
 <SummaryOfTimingAnalysis>
 <unit>ns</unit>
-<EstimatedClockPeriod>36.818</EstimatedClockPeriod>
+<EstimatedClockPeriod>23.214</EstimatedClockPeriod>
 </SummaryOfTimingAnalysis>
 <SummaryOfOverallLatency>
 <unit>clock cycles</unit>
@@ -45,7 +45,7 @@
 <TripCount>undef</TripCount>
 <Latency>undef</Latency>
 <AbsoluteTimeLatency>undef</AbsoluteTimeLatency>
-<IterationLatency>49</IterationLatency>
+<IterationLatency>29</IterationLatency>
 <InstanceList>
 </InstanceList>
 </VITIS_LOOP_537_2>
@@ -74,9 +74,9 @@
 
 <AreaEstimates>
 <Resources>
-<DSP>7</DSP>
-<FF>3612</FF>
-<LUT>2244</LUT>
+<DSP>8</DSP>
+<FF>5116</FF>
+<LUT>4761</LUT>
 <BRAM_18K>0</BRAM_18K>
 <URAM>0</URAM>
 </Resources>

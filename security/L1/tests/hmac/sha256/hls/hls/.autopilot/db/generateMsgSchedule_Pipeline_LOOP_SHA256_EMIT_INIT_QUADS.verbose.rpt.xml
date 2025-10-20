@@ -1,7 +1,7 @@
 <profile>
 
 <section name = "Vitis HLS Report for 'generateMsgSchedule_Pipeline_LOOP_SHA256_EMIT_INIT_QUADS'" level="0">
-<item name = "Date">Mon Oct 20 14:43:58 2025
+<item name = "Date">Mon Oct 20 17:57:19 2025
 </item>
 <item name = "Version">2024.2 (Build 5238294 on Nov  8 2024)</item>
 <item name = "Project">hls</item>
@@ -62,10 +62,10 @@
 <section name = "" level="1">
 <item name = "Instance"><table name="" hasTotal="1">
 <keys size="7">Instance, Module, BRAM_18K, DSP, FF, LUT, URAM</keys>
-<column name="sparsemux_9_4_32_1_1_U154">sparsemux_9_4_32_1_1, 0, 0, 0, 20, 0</column>
-<column name="sparsemux_9_4_32_1_1_U155">sparsemux_9_4_32_1_1, 0, 0, 0, 20, 0</column>
-<column name="sparsemux_9_4_32_1_1_U156">sparsemux_9_4_32_1_1, 0, 0, 0, 20, 0</column>
-<column name="sparsemux_9_4_32_1_1_U157">sparsemux_9_4_32_1_1, 0, 0, 0, 20, 0</column>
+<column name="sparsemux_9_4_32_1_1_U121">sparsemux_9_4_32_1_1, 0, 0, 0, 20, 0</column>
+<column name="sparsemux_9_4_32_1_1_U122">sparsemux_9_4_32_1_1, 0, 0, 0, 20, 0</column>
+<column name="sparsemux_9_4_32_1_1_U123">sparsemux_9_4_32_1_1, 0, 0, 0, 20, 0</column>
+<column name="sparsemux_9_4_32_1_1_U124">sparsemux_9_4_32_1_1, 0, 0, 0, 20, 0</column>
 </table>
 </item>
 <item name = "DSP"><table name="" hasTotal="0">
@@ -82,7 +82,7 @@
 </item>
 <item name = "Expression"><table name="" hasTotal="1">
 <keys size="7">Variable Name, Operation, DSP, FF, LUT, Bitwidth P0, Bitwidth P1</keys>
-<column name="add_ln557_fu_217_p2">+, 0, 0, 13, 5, 3</column>
+<column name="add_ln562_fu_217_p2">+, 0, 0, 13, 5, 3</column>
 <column name="ap_block_pp0_stage0_01001_grp1">and, 0, 0, 2, 1, 1</column>
 <column name="ap_enable_pp0">xor, 0, 0, 2, 1, 2</column>
 </table>
@@ -91,8 +91,8 @@
 <keys size="5">Name, LUT, Input Size, Bits, Total Bits</keys>
 <column name="ap_done_int">9, 2, 1, 2</column>
 <column name="ap_enable_reg_pp0_iter1">9, 2, 1, 2</column>
-<column name="ap_sig_allocacmp_t">9, 2, 5, 10</column>
-<column name="t_1_fu_90">9, 2, 5, 10</column>
+<column name="ap_sig_allocacmp_t_3">9, 2, 5, 10</column>
+<column name="t_fu_90">9, 2, 5, 10</column>
 <column name="w_quad_strm_blk_n">9, 2, 1, 2</column>
 </table>
 </item>
@@ -101,8 +101,8 @@
 <column name="ap_CS_fsm">1, 0, 1, 0</column>
 <column name="ap_done_reg">1, 0, 1, 0</column>
 <column name="ap_enable_reg_pp0_iter1">1, 0, 1, 0</column>
-<column name="t_1_fu_90">5, 0, 5, 0</column>
-<column name="trunc_ln557_reg_407">4, 0, 4, 0</column>
+<column name="t_fu_90">5, 0, 5, 0</column>
+<column name="trunc_ln562_reg_407">4, 0, 4, 0</column>
 </table>
 </item>
 </section>
@@ -123,22 +123,22 @@
 <column name="w_quad_strm_write">out, 1, ap_fifo, w_quad_strm, pointer</column>
 <column name="w_quad_strm_num_data_valid">in, 32, ap_fifo, w_quad_strm, pointer</column>
 <column name="w_quad_strm_fifo_cap">in, 32, ap_fifo, w_quad_strm, pointer</column>
-<column name="W_15_reload">in, 32, ap_none, W_15_reload, scalar</column>
-<column name="W_11_reload">in, 32, ap_none, W_11_reload, scalar</column>
-<column name="W_7_reload">in, 32, ap_none, W_7_reload, scalar</column>
-<column name="W_3_reload">in, 32, ap_none, W_3_reload, scalar</column>
-<column name="W_14_reload">in, 32, ap_none, W_14_reload, scalar</column>
-<column name="W_10_reload">in, 32, ap_none, W_10_reload, scalar</column>
-<column name="W_6_reload">in, 32, ap_none, W_6_reload, scalar</column>
-<column name="W_2_reload">in, 32, ap_none, W_2_reload, scalar</column>
-<column name="W_13_reload">in, 32, ap_none, W_13_reload, scalar</column>
-<column name="W_9_reload">in, 32, ap_none, W_9_reload, scalar</column>
-<column name="W_5_reload">in, 32, ap_none, W_5_reload, scalar</column>
-<column name="W_1_reload">in, 32, ap_none, W_1_reload, scalar</column>
-<column name="W_12_reload">in, 32, ap_none, W_12_reload, scalar</column>
-<column name="W_8_reload">in, 32, ap_none, W_8_reload, scalar</column>
-<column name="W_4_reload">in, 32, ap_none, W_4_reload, scalar</column>
-<column name="W_reload">in, 32, ap_none, W_reload, scalar</column>
+<column name="empty">in, 32, ap_none, empty, scalar</column>
+<column name="W_4">in, 32, ap_none, W_4, scalar</column>
+<column name="W_8">in, 32, ap_none, W_8, scalar</column>
+<column name="W_11">in, 32, ap_none, W_11, scalar</column>
+<column name="W_1">in, 32, ap_none, W_1, scalar</column>
+<column name="W_5">in, 32, ap_none, W_5, scalar</column>
+<column name="W_9">in, 32, ap_none, W_9, scalar</column>
+<column name="W_12">in, 32, ap_none, W_12, scalar</column>
+<column name="W_2">in, 32, ap_none, W_2, scalar</column>
+<column name="W_6">in, 32, ap_none, W_6, scalar</column>
+<column name="W_15">in, 32, ap_none, W_15, scalar</column>
+<column name="W_13">in, 32, ap_none, W_13, scalar</column>
+<column name="W_3">in, 32, ap_none, W_3, scalar</column>
+<column name="W_7">in, 32, ap_none, W_7, scalar</column>
+<column name="W_10">in, 32, ap_none, W_10, scalar</column>
+<column name="W_14">in, 32, ap_none, W_14, scalar</column>
 </table>
 </item>
 </section>

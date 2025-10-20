@@ -331,10 +331,10 @@ entry:13 %specinterface_ln0 = specinterface void @_ssdm_op_SpecInterface, i32 %m
 
 <Node id="21" bw="32" op_0_bw="32" op_1_bw="0" op_2_bw="32" op_3_bw="0" op_4_bw="0" op_5_bw="32" op_6_bw="32" op_7_bw="64" op_8_bw="64">
 <![CDATA[
-entry:15 %empty_55 = specchannel i32 @_ssdm_op_SpecChannel, void @mergeKopadLenStrm_str, i32 1, void @p_str, void @p_str, i32 4, i32 4, i64 %mergeKopadLenStrm, i64 %mergeKopadLenStrm
+entry:15 %empty_54 = specchannel i32 @_ssdm_op_SpecChannel, void @mergeKopadLenStrm_str, i32 1, void @p_str, void @p_str, i32 4, i32 4, i64 %mergeKopadLenStrm, i64 %mergeKopadLenStrm
 
 ]]></Node>
-<StgValue><ssdm name="empty_55"/></StgValue>
+<StgValue><ssdm name="empty_54"/></StgValue>
 </operation>
 
 <operation id="25" st_id="4" stage="1" lat="1">
@@ -361,10 +361,10 @@ entry:16 %specinterface_ln0 = specinterface void @_ssdm_op_SpecInterface, i64 %m
 
 <Node id="24" bw="32" op_0_bw="32" op_1_bw="0" op_2_bw="32" op_3_bw="0" op_4_bw="0" op_5_bw="32" op_6_bw="32" op_7_bw="1" op_8_bw="1">
 <![CDATA[
-entry:18 %empty_56 = specchannel i32 @_ssdm_op_SpecChannel, void @eMergeKopadLenStrm_str, i32 1, void @p_str, void @p_str, i32 4, i32 4, i1 %eMergeKopadLenStrm, i1 %eMergeKopadLenStrm
+entry:18 %empty_55 = specchannel i32 @_ssdm_op_SpecChannel, void @eMergeKopadLenStrm_str, i32 1, void @p_str, void @p_str, i32 4, i32 4, i1 %eMergeKopadLenStrm, i1 %eMergeKopadLenStrm
 
 ]]></Node>
-<StgValue><ssdm name="empty_56"/></StgValue>
+<StgValue><ssdm name="empty_55"/></StgValue>
 </operation>
 
 <operation id="27" st_id="4" stage="1" lat="1">
@@ -842,23 +842,23 @@ entry:25 %ret_ln300 = ret
 </dataflow>
 <dataflow id="240" from="StgValue_72" to="specinterface_ln0" fromId="72" toId="23">
 </dataflow>
-<dataflow id="241" from="_ssdm_op_SpecChannel" to="empty_55" fromId="207" toId="24">
+<dataflow id="241" from="_ssdm_op_SpecChannel" to="empty_54" fromId="207" toId="24">
 </dataflow>
-<dataflow id="243" from="mergeKopadLenStrm_str" to="empty_55" fromId="242" toId="24">
+<dataflow id="243" from="mergeKopadLenStrm_str" to="empty_54" fromId="242" toId="24">
 </dataflow>
-<dataflow id="244" from="StgValue_211" to="empty_55" fromId="211" toId="24">
+<dataflow id="244" from="StgValue_211" to="empty_54" fromId="211" toId="24">
 </dataflow>
-<dataflow id="245" from="p_str" to="empty_55" fromId="213" toId="24">
+<dataflow id="245" from="p_str" to="empty_54" fromId="213" toId="24">
 </dataflow>
-<dataflow id="246" from="p_str" to="empty_55" fromId="213" toId="24">
+<dataflow id="246" from="p_str" to="empty_54" fromId="213" toId="24">
 </dataflow>
-<dataflow id="247" from="StgValue_216" to="empty_55" fromId="216" toId="24">
+<dataflow id="247" from="StgValue_216" to="empty_54" fromId="216" toId="24">
 </dataflow>
-<dataflow id="248" from="StgValue_216" to="empty_55" fromId="216" toId="24">
+<dataflow id="248" from="StgValue_216" to="empty_54" fromId="216" toId="24">
 </dataflow>
-<dataflow id="249" from="mergeKopadLenStrm" to="empty_55" fromId="6" toId="24">
+<dataflow id="249" from="mergeKopadLenStrm" to="empty_54" fromId="6" toId="24">
 </dataflow>
-<dataflow id="250" from="mergeKopadLenStrm" to="empty_55" fromId="6" toId="24">
+<dataflow id="250" from="mergeKopadLenStrm" to="empty_54" fromId="6" toId="24">
 </dataflow>
 <dataflow id="251" from="_ssdm_op_SpecInterface" to="specinterface_ln0" fromId="105" toId="25">
 </dataflow>
@@ -900,23 +900,23 @@ entry:25 %ret_ln300 = ret
 </dataflow>
 <dataflow id="270" from="StgValue_72" to="specinterface_ln0" fromId="72" toId="25">
 </dataflow>
-<dataflow id="271" from="_ssdm_op_SpecChannel" to="empty_56" fromId="207" toId="26">
+<dataflow id="271" from="_ssdm_op_SpecChannel" to="empty_55" fromId="207" toId="26">
 </dataflow>
-<dataflow id="273" from="eMergeKopadLenStrm_str" to="empty_56" fromId="272" toId="26">
+<dataflow id="273" from="eMergeKopadLenStrm_str" to="empty_55" fromId="272" toId="26">
 </dataflow>
-<dataflow id="274" from="StgValue_211" to="empty_56" fromId="211" toId="26">
+<dataflow id="274" from="StgValue_211" to="empty_55" fromId="211" toId="26">
 </dataflow>
-<dataflow id="275" from="p_str" to="empty_56" fromId="213" toId="26">
+<dataflow id="275" from="p_str" to="empty_55" fromId="213" toId="26">
 </dataflow>
-<dataflow id="276" from="p_str" to="empty_56" fromId="213" toId="26">
+<dataflow id="276" from="p_str" to="empty_55" fromId="213" toId="26">
 </dataflow>
-<dataflow id="277" from="StgValue_216" to="empty_56" fromId="216" toId="26">
+<dataflow id="277" from="StgValue_216" to="empty_55" fromId="216" toId="26">
 </dataflow>
-<dataflow id="278" from="StgValue_216" to="empty_56" fromId="216" toId="26">
+<dataflow id="278" from="StgValue_216" to="empty_55" fromId="216" toId="26">
 </dataflow>
-<dataflow id="279" from="eMergeKopadLenStrm" to="empty_56" fromId="7" toId="26">
+<dataflow id="279" from="eMergeKopadLenStrm" to="empty_55" fromId="7" toId="26">
 </dataflow>
-<dataflow id="280" from="eMergeKopadLenStrm" to="empty_56" fromId="7" toId="26">
+<dataflow id="280" from="eMergeKopadLenStrm" to="empty_55" fromId="7" toId="26">
 </dataflow>
 <dataflow id="281" from="_ssdm_op_SpecInterface" to="specinterface_ln0" fromId="105" toId="27">
 </dataflow>

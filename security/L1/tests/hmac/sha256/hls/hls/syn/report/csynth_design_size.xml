@@ -2,65 +2,65 @@
     <item name="Total Instructions per Compilation Phase">
         <table>
             <keys size="4">Phase, Step, Instructions, Description</keys>
-            <column name="Compile/Link">, 19939, After all functions are compiled and linked into a single design</column>
+            <column name="Compile/Link">, 19927, After all functions are compiled and linked into a single design</column>
             <column name="">, , </column>
             <column name="Unroll/Inline">, , After user unroll and inline pragmas are applied</column>
-            <column name="">(1) unroll,  5308, user unroll pragmas are applied</column>
-            <column name="">(2) simplification,  4042, simplification of applied user unroll pragmas</column>
-            <column name="">(3) inline,  3558, user inline pragmas are applied</column>
-            <column name="">(4) simplification,  3558, simplification of applied user inline pragmas</column>
+            <column name="">(1) unroll,  6000, user unroll pragmas are applied</column>
+            <column name="">(2) simplification,  4842, simplification of applied user unroll pragmas</column>
+            <column name="">(3) inline,  4360, user inline pragmas are applied</column>
+            <column name="">(4) simplification,  4360, simplification of applied user inline pragmas</column>
             <column name="">, , </column>
             <column name="Array/Struct">, , After user array partition and struct aggregate/disaggregate pragmas are applied</column>
-            <column name="">(1) array partition,  4409, user array partition pragmas are applied</column>
-            <column name="">(2) simplification,  2855, simplification of applied user array partition &amp; struct aggregate/disaggregate pragmas</column>
-            <column name="">(3) aggregate/disaggregate ,  2867, user struct aggregate/disaggregate pragmas are applied</column>
-            <column name="">(4) array reshape,  3601, apply array reshape pragmas</column>
-            <column name="">(5) access patterns,  3741, array access pattern optmizations</column>
+            <column name="">(1) array partition,  5639, user array partition pragmas are applied</column>
+            <column name="">(2) simplification,  3639, simplification of applied user array partition &amp; struct aggregate/disaggregate pragmas</column>
+            <column name="">(3) aggregate/disaggregate ,  3651, user struct aggregate/disaggregate pragmas are applied</column>
+            <column name="">(4) array reshape,  4385, apply array reshape pragmas</column>
+            <column name="">(5) access patterns,  4493, array access pattern optmizations</column>
             <column name="">, , </column>
             <column name="Performance">, , After transformations are applied to meet performance pragma targets</column>
-            <column name="">(1) loop simplification,  3735, loop and instruction simplification</column>
-            <column name="">(2) parallelization,  3602, loops are unrolled or pipelined to meet performance targets</column>
-            <column name="">(3) array partition,  3593, arrays are partitioned to meet performance targets</column>
-            <column name="">(4) simplification,  3593, simplification of design after performance transformations</column>
+            <column name="">(1) loop simplification,  4487, loop and instruction simplification</column>
+            <column name="">(2) parallelization,  4386, loops are unrolled or pipelined to meet performance targets</column>
+            <column name="">(3) array partition,  4377, arrays are partitioned to meet performance targets</column>
+            <column name="">(4) simplification,  4377, simplification of design after performance transformations</column>
             <column name="">, , </column>
             <column name="HW Transforms">, , After hardware transfomations</column>
-            <column name="">(1) lowering,  3645, initial conversion to HW specific instructions</column>
-            <column name="">(2) optimizations,  4234, high level synthesis optimizations</column>
+            <column name="">(1) lowering,  4429, initial conversion to HW specific instructions</column>
+            <column name="">(2) optimizations,  5010, high level synthesis optimizations</column>
         </table>
     </item>
     <item name="Instructions per Function for each Compilation Phase">
         <hiertable>
             <header size="7" col0="Function" col1="Location" col2="Compile/Link" col3="Unroll/Inline" col4="Array/Struct" col5="Performance" col6="HW Transforms"/>
             <rows>
-                <row id="0" col0="test_hmac_sha256" col1="test.cpp:65" col2="19939" col3="3558" col4="3741" col5="3593" col6="4234">
-                    <row id="1" col0="hmac&lt;32, 64, 256, 32, 64, sha256_wrapper&gt;" col1="hmac.hpp:383" col2="19931" col3="" col4="" col5="" col6="">
-                        <row id="10" col0="hmacDataflow&lt;32, 64, 256, 32, 64, sha256_wrapper&gt;" col1="hmac.hpp:303" col2="19929" col3="" col4="" col5="" col6="">
-                            <row id="4" col0="kpad&lt;32, 64, 256, 32, 64, sha256_wrapper&gt;" col1="hmac.hpp:110" col2="828" col3="" col4="" col5="" col6=""/>
-                            <row id="3" col0="msgHash&lt;32, 64, 256, 32, 64, sha256_wrapper&gt;" col1="hmac.hpp:198" col2="9560" col3="" col4="" col5="" col6="">
-                                <row id="6" col0="mergeKipad&lt;32, 64, 256, 64&gt;" col1="hmac.hpp:143" col2="356" col3="" col4="" col5="" col6=""/>
-                                <row id="11" col0="hash" col1="test.cpp:56" col2="9174" col3="" col4="" col5="" col6="">
-                                    <row id="8" col0="sha256&lt;32&gt;" col1="sha224_256.hpp:909" col2="9172" col3="" col4="" col5="" col6="">
-                                        <row id="7" col0="sha256_top&lt;32, 256&gt;" col1="sha224_256.hpp:828" col2="9170" col3="" col4="" col5="" col6="">
-                                            <row id="9" col0="preProcessing" col1="sha224_256.hpp:82" col2="654" col3="" col4="" col5="" col6=""/>
-                                            <row id="5" col0="dup_strm" col1="sha224_256.hpp:505" col2="106" col3="" col4="" col5="" col6=""/>
-                                            <row id="15" col0="generateMsgSchedule" col1="sha224_256.hpp:530" col2="2787" col3="" col4="" col5="" col6=""/>
-                                            <row id="13" col0="sha256Digest&lt;256&gt;" col1="sha224_256.hpp:682" col2="5546" col3="" col4="" col5="" col6="">
-                                                <row id="2" col0="sha256_round" col1="sha224_256.hpp:634" col2="4892" col2_disp="4,892 (4 calls)" col3="" col4="" col5="" col6=""/>
+                <row id="0" col0="test_hmac_sha256" col1="test.cpp:65" col2="19927" col3="4360" col4="4493" col5="4377" col6="5010">
+                    <row id="5" col0="hmac&lt;32, 64, 256, 32, 64, sha256_wrapper&gt;" col1="hmac.hpp:383" col2="19919" col3="" col4="" col5="" col6="">
+                        <row id="14" col0="hmacDataflow&lt;32, 64, 256, 32, 64, sha256_wrapper&gt;" col1="hmac.hpp:303" col2="19917" col3="" col4="" col5="" col6="">
+                            <row id="15" col0="kpad&lt;32, 64, 256, 32, 64, sha256_wrapper&gt;" col1="hmac.hpp:110" col2="828" col3="" col4="" col5="" col6=""/>
+                            <row id="6" col0="msgHash&lt;32, 64, 256, 32, 64, sha256_wrapper&gt;" col1="hmac.hpp:198" col2="9554" col3="" col4="" col5="" col6="">
+                                <row id="2" col0="mergeKipad&lt;32, 64, 256, 64&gt;" col1="hmac.hpp:143" col2="356" col3="" col4="" col5="" col6=""/>
+                                <row id="8" col0="hash" col1="test.cpp:56" col2="9168" col3="" col4="" col5="" col6="">
+                                    <row id="9" col0="sha256&lt;32&gt;" col1="sha224_256.hpp:922" col2="9166" col3="" col4="" col5="" col6="">
+                                        <row id="4" col0="sha256_top&lt;32, 256&gt;" col1="sha224_256.hpp:841" col2="9164" col3="" col4="" col5="" col6="">
+                                            <row id="7" col0="preProcessing" col1="sha224_256.hpp:82" col2="654" col3="" col4="" col5="" col6=""/>
+                                            <row id="13" col0="dup_strm" col1="sha224_256.hpp:505" col2="106" col3="" col4="" col5="" col6=""/>
+                                            <row id="12" col0="generateMsgSchedule" col1="sha224_256.hpp:530" col2="2781" col3="" col4="" col5="" col6=""/>
+                                            <row id="10" col0="sha256Digest&lt;256&gt;" col1="sha224_256.hpp:695" col2="5546" col3="" col4="" col5="" col6="">
+                                                <row id="11" col0="sha256_round" col1="sha224_256.hpp:647" col2="4892" col2_disp="4,892 (4 calls)" col3="" col4="" col5="" col6=""/>
                                             </row>
                                         </row>
                                     </row>
                                 </row>
                             </row>
-                            <row id="14" col0="resHash&lt;32, 64, 256, 32, 64, sha256_wrapper&gt;" col1="hmac.hpp:279" col2="9483" col3="" col4="" col5="" col6="">
-                                <row id="12" col0="mergeKopad&lt;32, 64, 256, 32, 64&gt;" col1="hmac.hpp:225" col2="279" col3="" col4="" col5="" col6=""/>
-                                <row id="11" col0="hash" col1="test.cpp:56" col2="9174" col3="" col4="" col5="" col6="">
-                                    <row id="8" col0="sha256&lt;32&gt;" col1="sha224_256.hpp:909" col2="9172" col3="" col4="" col5="" col6="">
-                                        <row id="7" col0="sha256_top&lt;32, 256&gt;" col1="sha224_256.hpp:828" col2="9170" col3="" col4="" col5="" col6="">
-                                            <row id="9" col0="preProcessing" col1="sha224_256.hpp:82" col2="654" col3="" col4="" col5="" col6=""/>
-                                            <row id="5" col0="dup_strm" col1="sha224_256.hpp:505" col2="106" col3="" col4="" col5="" col6=""/>
-                                            <row id="15" col0="generateMsgSchedule" col1="sha224_256.hpp:530" col2="2787" col3="" col4="" col5="" col6=""/>
-                                            <row id="13" col0="sha256Digest&lt;256&gt;" col1="sha224_256.hpp:682" col2="5546" col3="" col4="" col5="" col6="">
-                                                <row id="2" col0="sha256_round" col1="sha224_256.hpp:634" col2="4892" col2_disp="4,892 (4 calls)" col3="" col4="" col5="" col6=""/>
+                            <row id="3" col0="resHash&lt;32, 64, 256, 32, 64, sha256_wrapper&gt;" col1="hmac.hpp:279" col2="9477" col3="" col4="" col5="" col6="">
+                                <row id="1" col0="mergeKopad&lt;32, 64, 256, 32, 64&gt;" col1="hmac.hpp:225" col2="279" col3="" col4="" col5="" col6=""/>
+                                <row id="8" col0="hash" col1="test.cpp:56" col2="9168" col3="" col4="" col5="" col6="">
+                                    <row id="9" col0="sha256&lt;32&gt;" col1="sha224_256.hpp:922" col2="9166" col3="" col4="" col5="" col6="">
+                                        <row id="4" col0="sha256_top&lt;32, 256&gt;" col1="sha224_256.hpp:841" col2="9164" col3="" col4="" col5="" col6="">
+                                            <row id="7" col0="preProcessing" col1="sha224_256.hpp:82" col2="654" col3="" col4="" col5="" col6=""/>
+                                            <row id="13" col0="dup_strm" col1="sha224_256.hpp:505" col2="106" col3="" col4="" col5="" col6=""/>
+                                            <row id="12" col0="generateMsgSchedule" col1="sha224_256.hpp:530" col2="2781" col3="" col4="" col5="" col6=""/>
+                                            <row id="10" col0="sha256Digest&lt;256&gt;" col1="sha224_256.hpp:695" col2="5546" col3="" col4="" col5="" col6="">
+                                                <row id="11" col0="sha256_round" col1="sha224_256.hpp:647" col2="4892" col2_disp="4,892 (4 calls)" col3="" col4="" col5="" col6=""/>
                                             </row>
                                         </row>
                                     </row>
@@ -68,27 +68,27 @@
                             </row>
                         </row>
                     </row>
-                    <row id="10" col0="hmacDataflow&lt;32, 64, 256, 32, 64, sha256_wrapper&gt;" col1="hmac.hpp:303" col2="" col3="3556" col4="3739" col5="3591" col6="4213">
-                        <row id="4" col0="kpad&lt;32, 64, 256, 32, 64, sha256_wrapper&gt;" col1="hmac.hpp:110" col2="" col3="213" col4="214" col5="213" col6="230"/>
-                        <row id="3" col0="msgHash&lt;32, 64, 256, 32, 64, sha256_wrapper&gt;" col1="hmac.hpp:198" col2="" col3="1647" col4="1749" col5="1675" col6="1978">
-                            <row id="6" col0="mergeKipad&lt;32, 64, 256, 64&gt;" col1="hmac.hpp:143" col2="" col3="88" col4="50" col5="49" col6="77"/>
-                            <row id="11" col0="hash" col1="test.cpp:56" col2="" col3="1544" col4="1684" col5="1611" col6="1884">
-                                <row id="7" col0="sha256_top&lt;32, 256&gt;" col1="sha224_256.hpp:828" col2="" col3="1542" col4="1682" col5="1609" col6="1882">
-                                    <row id="9" col0="preProcessing" col1="sha224_256.hpp:82" col2="" col3="806" col4="773" col5="740" col6="912"/>
-                                    <row id="5" col0="dup_strm" col1="sha224_256.hpp:505" col2="" col3="15" col4="15" col5="15" col6="36"/>
-                                    <row id="15" col0="generateMsgSchedule" col1="sha224_256.hpp:530" col2="" col3="269" col4="460" col5="443" col6="496"/>
-                                    <row id="13" col0="sha256Digest&lt;256&gt;" col1="sha224_256.hpp:682" col2="" col3="415" col4="397" col5="374" col6="400"/>
+                    <row id="14" col0="hmacDataflow&lt;32, 64, 256, 32, 64, sha256_wrapper&gt;" col1="hmac.hpp:303" col2="" col3="4358" col4="4491" col5="4375" col6="4989">
+                        <row id="15" col0="kpad&lt;32, 64, 256, 32, 64, sha256_wrapper&gt;" col1="hmac.hpp:110" col2="" col3="213" col4="214" col5="213" col6="230"/>
+                        <row id="6" col0="msgHash&lt;32, 64, 256, 32, 64, sha256_wrapper&gt;" col1="hmac.hpp:198" col2="" col3="2048" col4="2125" col5="2067" col6="2366">
+                            <row id="2" col0="mergeKipad&lt;32, 64, 256, 64&gt;" col1="hmac.hpp:143" col2="" col3="88" col4="50" col5="49" col6="77"/>
+                            <row id="8" col0="hash" col1="test.cpp:56" col2="" col3="1945" col4="2060" col5="2003" col6="2272">
+                                <row id="4" col0="sha256_top&lt;32, 256&gt;" col1="sha224_256.hpp:841" col2="" col3="1943" col4="2058" col5="2001" col6="2270">
+                                    <row id="7" col0="preProcessing" col1="sha224_256.hpp:82" col2="" col3="806" col4="773" col5="740" col6="912"/>
+                                    <row id="13" col0="dup_strm" col1="sha224_256.hpp:505" col2="" col3="15" col4="15" col5="15" col6="36"/>
+                                    <row id="12" col0="generateMsgSchedule" col1="sha224_256.hpp:530" col2="" col3="670" col4="836" col5="835" col6="884"/>
+                                    <row id="10" col0="sha256Digest&lt;256&gt;" col1="sha224_256.hpp:695" col2="" col3="415" col4="397" col5="374" col6="400"/>
                                 </row>
                             </row>
                         </row>
-                        <row id="14" col0="resHash&lt;32, 64, 256, 32, 64, sha256_wrapper&gt;" col1="hmac.hpp:279" col2="" col3="1668" col4="1748" col5="1675" col6="1975">
-                            <row id="12" col0="mergeKopad&lt;32, 64, 256, 32, 64&gt;" col1="hmac.hpp:225" col2="" col3="109" col4="49" col5="49" col6="74"/>
-                            <row id="11" col0="hash" col1="test.cpp:56" col2="" col3="1544" col4="1684" col5="1611" col6="1884">
-                                <row id="7" col0="sha256_top&lt;32, 256&gt;" col1="sha224_256.hpp:828" col2="" col3="1542" col4="1682" col5="1609" col6="1882">
-                                    <row id="9" col0="preProcessing" col1="sha224_256.hpp:82" col2="" col3="806" col4="773" col5="740" col6="912"/>
-                                    <row id="5" col0="dup_strm" col1="sha224_256.hpp:505" col2="" col3="15" col4="15" col5="15" col6="36"/>
-                                    <row id="15" col0="generateMsgSchedule" col1="sha224_256.hpp:530" col2="" col3="269" col4="460" col5="443" col6="496"/>
-                                    <row id="13" col0="sha256Digest&lt;256&gt;" col1="sha224_256.hpp:682" col2="" col3="415" col4="397" col5="374" col6="400"/>
+                        <row id="3" col0="resHash&lt;32, 64, 256, 32, 64, sha256_wrapper&gt;" col1="hmac.hpp:279" col2="" col3="2069" col4="2124" col5="2067" col6="2363">
+                            <row id="1" col0="mergeKopad&lt;32, 64, 256, 32, 64&gt;" col1="hmac.hpp:225" col2="" col3="109" col4="49" col5="49" col6="74"/>
+                            <row id="8" col0="hash" col1="test.cpp:56" col2="" col3="1945" col4="2060" col5="2003" col6="2272">
+                                <row id="4" col0="sha256_top&lt;32, 256&gt;" col1="sha224_256.hpp:841" col2="" col3="1943" col4="2058" col5="2001" col6="2270">
+                                    <row id="7" col0="preProcessing" col1="sha224_256.hpp:82" col2="" col3="806" col4="773" col5="740" col6="912"/>
+                                    <row id="13" col0="dup_strm" col1="sha224_256.hpp:505" col2="" col3="15" col4="15" col5="15" col6="36"/>
+                                    <row id="12" col0="generateMsgSchedule" col1="sha224_256.hpp:530" col2="" col3="670" col4="836" col5="835" col6="884"/>
+                                    <row id="10" col0="sha256Digest&lt;256&gt;" col1="sha224_256.hpp:695" col2="" col3="415" col4="397" col5="374" col6="400"/>
                                 </row>
                             </row>
                         </row>

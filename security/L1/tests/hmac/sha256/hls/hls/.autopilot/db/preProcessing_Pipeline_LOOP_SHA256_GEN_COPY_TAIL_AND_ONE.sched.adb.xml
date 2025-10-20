@@ -592,7 +592,7 @@ for.body159.split_ifconv:1 %speclooptripcount_ln156 = speclooptripcount void @_s
 
 <Node id="70" bw="0" op_0_bw="0" op_1_bw="0">
 <![CDATA[
-for.body159.split_ifconv:2 %specloopname_ln192 = specloopname void @_ssdm_op_SpecLoopName, void @empty_12
+for.body159.split_ifconv:2 %specloopname_ln192 = specloopname void @_ssdm_op_SpecLoopName, void @empty_11
 
 ]]></Node>
 <StgValue><ssdm name="specloopname_ln192"/></StgValue>

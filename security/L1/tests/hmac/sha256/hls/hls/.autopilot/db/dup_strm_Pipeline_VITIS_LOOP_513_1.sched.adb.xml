@@ -317,7 +317,7 @@ while.body:1 %speclooptripcount_ln514 = speclooptripcount void @_ssdm_op_SpecLoo
 
 <Node id="28" bw="0" op_0_bw="0" op_1_bw="0">
 <![CDATA[
-while.body:2 %specloopname_ln513 = specloopname void @_ssdm_op_SpecLoopName, void @empty_21
+while.body:2 %specloopname_ln513 = specloopname void @_ssdm_op_SpecLoopName, void @empty_20
 
 ]]></Node>
 <StgValue><ssdm name="specloopname_ln513"/></StgValue>

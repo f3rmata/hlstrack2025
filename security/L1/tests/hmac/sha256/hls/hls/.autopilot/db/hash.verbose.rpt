@@ -3,7 +3,7 @@
 ================================================================
 == Vitis HLS Report for 'hash'
 ================================================================
-* Date:           Mon Oct 20 14:43:59 2025
+* Date:           Mon Oct 20 17:57:19 2025
 
 * Version:        2024.2 (Build 5238294 on Nov  8 2024)
 * Project:        hls
@@ -56,16 +56,16 @@
 |DSP              |        -|    -|       -|      -|    -|
 |Expression       |        -|    -|       0|      4|    -|
 |FIFO             |        -|    -|       -|      -|    -|
-|Instance         |        -|   33|   11594|   7277|    -|
+|Instance         |        -|   34|   13098|   9794|    -|
 |Memory           |        -|    -|       -|      -|    -|
 |Multiplexer      |        -|    -|       0|     23|    -|
 |Register         |        -|    -|       6|      -|    -|
 +-----------------+---------+-----+--------+-------+-----+
-|Total            |        0|   33|   11600|   7304|    0|
+|Total            |        0|   34|   13104|   9821|    0|
 +-----------------+---------+-----+--------+-------+-----+
 |Available        |      280|  220|  106400|  53200|    0|
 +-----------------+---------+-----+--------+-------+-----+
-|Utilization (%)  |        0|   15|      10|     13|    0|
+|Utilization (%)  |        0|   15|      12|     18|    0|
 +-----------------+---------+-----+--------+-------+-----+
 
 + Detail: 
@@ -73,9 +73,9 @@
     +-------------------------------+---------------------+---------+----+-------+------+-----+
     |            Instance           |        Module       | BRAM_18K| DSP|   FF  |  LUT | URAM|
     +-------------------------------+---------------------+---------+----+-------+------+-----+
-    |grp_sha256_top_32_256_s_fu_30  |sha256_top_32_256_s  |        0|  33|  11594|  7277|    0|
+    |grp_sha256_top_32_256_s_fu_30  |sha256_top_32_256_s  |        0|  34|  13098|  9794|    0|
     +-------------------------------+---------------------+---------+----+-------+------+-----+
-    |Total                          |                     |        0|  33|  11594|  7277|    0|
+    |Total                          |                     |        0|  34|  13098|  9794|    0|
     +-------------------------------+---------------------+---------+----+-------+------+-----+
 
     * DSP: 
@@ -200,7 +200,7 @@ IsGatedGlobalClock: 0
 * FSM state operations: 
 
 State 1 <SV = 0> <Delay = 0.00>
-ST_1 : Operation 3 [2/2] (0.00ns)   --->   "%call_ln914 = call void @sha256_top<32, 256>, i32 %mergeKipadStrm, i64 %mergeKipadLenStrm, i1 %eMergeKipadLenStrm, i256 %msgHashStrm, i1 %eMsgHashStrm" [/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp:914->test.cpp:61]   --->   Operation 3 'call' 'call_ln914' <Predicate = true> <Delay = 0.00> <CoreType = "Generic">   --->   Generic Core
+ST_1 : Operation 3 [2/2] (0.00ns)   --->   "%call_ln927 = call void @sha256_top<32, 256>, i32 %mergeKipadStrm, i64 %mergeKipadLenStrm, i1 %eMergeKipadLenStrm, i256 %msgHashStrm, i1 %eMsgHashStrm" [/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp:927->test.cpp:61]   --->   Operation 3 'call' 'call_ln927' <Predicate = true> <Delay = 0.00> <CoreType = "Generic">   --->   Generic Core
 
 State 2 <SV = 1> <Delay = 0.00>
 ST_2 : Operation 4 [1/1] (0.00ns)   --->   "%specmemcore_ln0 = specmemcore void @_ssdm_op_SpecMemCore, i1 %eMergeKipadLenStrm, i64 666, i64 9, i64 18446744073709551615"   --->   Operation 4 'specmemcore' 'specmemcore_ln0' <Predicate = true> <Delay = 0.00>
@@ -213,7 +213,7 @@ ST_2 : Operation 10 [1/1] (0.00ns)   --->   "%specinterface_ln0 = specinterface 
 ST_2 : Operation 11 [1/1] (0.00ns)   --->   "%specinterface_ln0 = specinterface void @_ssdm_op_SpecInterface, i32 %mergeKipadStrm, void @empty_15, i32 0, i32 0, void @empty_17, i32 0, i32 0, void @empty_17, void @empty_17, void @empty_17, i32 0, i32 0, i32 0, i32 0, void @empty_17, void @empty_17, i32 4294967295, i32 0, i32 0"   --->   Operation 11 'specinterface' 'specinterface_ln0' <Predicate = true> <Delay = 0.00>
 ST_2 : Operation 12 [1/1] (0.00ns)   --->   "%specinterface_ln0 = specinterface void @_ssdm_op_SpecInterface, i256 %msgHashStrm, void @empty_15, i32 0, i32 0, void @empty_17, i32 0, i32 0, void @empty_17, void @empty_17, void @empty_17, i32 0, i32 0, i32 0, i32 0, void @empty_17, void @empty_17, i32 4294967295, i32 0, i32 0"   --->   Operation 12 'specinterface' 'specinterface_ln0' <Predicate = true> <Delay = 0.00>
 ST_2 : Operation 13 [1/1] (0.00ns)   --->   "%specinterface_ln0 = specinterface void @_ssdm_op_SpecInterface, i1 %eMsgHashStrm, void @empty_15, i32 0, i32 0, void @empty_17, i32 0, i32 0, void @empty_17, void @empty_17, void @empty_17, i32 0, i32 0, i32 0, i32 0, void @empty_17, void @empty_17, i32 4294967295, i32 0, i32 0"   --->   Operation 13 'specinterface' 'specinterface_ln0' <Predicate = true> <Delay = 0.00>
-ST_2 : Operation 14 [1/2] (0.00ns)   --->   "%call_ln914 = call void @sha256_top<32, 256>, i32 %mergeKipadStrm, i64 %mergeKipadLenStrm, i1 %eMergeKipadLenStrm, i256 %msgHashStrm, i1 %eMsgHashStrm" [/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp:914->test.cpp:61]   --->   Operation 14 'call' 'call_ln914' <Predicate = true> <Delay = 0.00> <CoreType = "Generic">   --->   Generic Core
+ST_2 : Operation 14 [1/2] (0.00ns)   --->   "%call_ln927 = call void @sha256_top<32, 256>, i32 %mergeKipadStrm, i64 %mergeKipadLenStrm, i1 %eMergeKipadLenStrm, i256 %msgHashStrm, i1 %eMsgHashStrm" [/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp:927->test.cpp:61]   --->   Operation 14 'call' 'call_ln927' <Predicate = true> <Delay = 0.00> <CoreType = "Generic">   --->   Generic Core
 ST_2 : Operation 15 [1/1] (0.00ns)   --->   "%ret_ln62 = ret" [test.cpp:62]   --->   Operation 15 'ret' 'ret_ln62' <Predicate = true> <Delay = 0.00>
 
 
@@ -249,7 +249,7 @@ specinterface_ln0 (specinterface) [ 000]
 specinterface_ln0 (specinterface) [ 000]
 specinterface_ln0 (specinterface) [ 000]
 specinterface_ln0 (specinterface) [ 000]
-call_ln914        (call         ) [ 000]
+call_ln927        (call         ) [ 000]
 ret_ln62          (ret          ) [ 000]
 </LifeTime>
 
@@ -403,7 +403,7 @@ ret_ln62          (ret          ) [ 000]
 </pin_list>
 <bind>
 <opcode="call(48) " fcode="call"/>
-<opset="call_ln914/1 "/>
+<opset="call_ln927/1 "/>
 </bind>
 </comp>
 
@@ -450,9 +450,9 @@ ret_ln62          (ret          ) [ 000]
 |----------|-------------------------------|---------|---------|---------|---------|
 | Operation|        Functional Unit        |   DSP   |  Delay  |    FF   |   LUT   |
 |----------|-------------------------------|---------|---------|---------|---------|
-|   call   | grp_sha256_top_32_256_s_fu_30 |    33   | 78.0506 |  15612  |   4758  |
+|   call   | grp_sha256_top_32_256_s_fu_30 |    34   | 74.8746 |  16675  |   6701  |
 |----------|-------------------------------|---------|---------|---------|---------|
-|   Total  |                               |    33   | 78.0506 |  15612  |   4758  |
+|   Total  |                               |    34   | 74.8746 |  16675  |   6701  |
 |----------|-------------------------------|---------|---------|---------|---------|
 
 Memories:
@@ -474,10 +474,10 @@ N/A
 +-----------+--------+--------+--------+--------+
 |           |   DSP  |  Delay |   FF   |   LUT  |
 +-----------+--------+--------+--------+--------+
-|  Function |   33   |   78   |  15612 |  4758  |
+|  Function |   34   |   74   |  16675 |  6701  |
 |   Memory  |    -   |    -   |    -   |    -   |
 |Multiplexer|    -   |    -   |    -   |    -   |
 |  Register |    -   |    -   |    -   |    -   |
 +-----------+--------+--------+--------+--------+
-|   Total   |   33   |   78   |  15612 |  4758  |
+|   Total   |   34   |   74   |  16675 |  6701  |
 +-----------+--------+--------+--------+--------+

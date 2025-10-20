@@ -25,10 +25,10 @@
 
 <Node id="16" bw="0" op_0_bw="0" op_1_bw="32" op_2_bw="64" op_3_bw="1" op_4_bw="256" op_5_bw="1">
 <![CDATA[
-entry:10 %call_ln914 = call void @sha256_top<32, 256>, i32 %mergeKopadStrm, i64 %mergeKopadLenStrm, i1 %eMergeKopadLenStrm, i256 %hshStrm, i1 %eHshStrm
+entry:10 %call_ln927 = call void @sha256_top<32, 256>, i32 %mergeKopadStrm, i64 %mergeKopadLenStrm, i1 %eMergeKopadLenStrm, i256 %hshStrm, i1 %eHshStrm
 
 ]]></Node>
-<StgValue><ssdm name="call_ln914"/></StgValue>
+<StgValue><ssdm name="call_ln927"/></StgValue>
 </operation>
 </state>
 
@@ -193,10 +193,10 @@ entry:9 %specinterface_ln0 = specinterface void @_ssdm_op_SpecInterface, i256 %h
 
 <Node id="16" bw="0" op_0_bw="0" op_1_bw="32" op_2_bw="64" op_3_bw="1" op_4_bw="256" op_5_bw="1">
 <![CDATA[
-entry:10 %call_ln914 = call void @sha256_top<32, 256>, i32 %mergeKopadStrm, i64 %mergeKopadLenStrm, i1 %eMergeKopadLenStrm, i256 %hshStrm, i1 %eHshStrm
+entry:10 %call_ln927 = call void @sha256_top<32, 256>, i32 %mergeKopadStrm, i64 %mergeKopadLenStrm, i1 %eMergeKopadLenStrm, i256 %hshStrm, i1 %eHshStrm
 
 ]]></Node>
-<StgValue><ssdm name="call_ln914"/></StgValue>
+<StgValue><ssdm name="call_ln927"/></StgValue>
 </operation>
 
 <operation id="15" st_id="2" stage="1" lat="1">

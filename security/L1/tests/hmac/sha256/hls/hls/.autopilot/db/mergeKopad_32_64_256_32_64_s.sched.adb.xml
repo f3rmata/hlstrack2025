@@ -851,7 +851,7 @@ LOOP_MERGE_KOPAD_PAD_SPLIT:32 %call_ln266 = call void @mergeKopad<32, 64, 256, 3
 
 <Node id="24" bw="0" op_0_bw="0" op_1_bw="0">
 <![CDATA[
-LOOP_MERGE_KOPAD_PAD_SPLIT:0 %specloopname_ln237 = specloopname void @_ssdm_op_SpecLoopName, void @empty_22
+LOOP_MERGE_KOPAD_PAD_SPLIT:0 %specloopname_ln237 = specloopname void @_ssdm_op_SpecLoopName, void @empty_21
 
 ]]></Node>
 <StgValue><ssdm name="specloopname_ln237"/></StgValue>

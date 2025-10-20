@@ -43,7 +43,6 @@ set SynModuleInfo {
   }
   {SRCNAME dup_strm_Pipeline_VITIS_LOOP_513_1 MODELNAME dup_strm_Pipeline_VITIS_LOOP_513_1 RTLNAME test_hmac_sha256_dup_strm_Pipeline_VITIS_LOOP_513_1}
   {SRCNAME dup_strm MODELNAME dup_strm RTLNAME test_hmac_sha256_dup_strm}
-  {SRCNAME generateMsgSchedule_Pipeline_LOOP_SHA256_INIT_STORE MODELNAME generateMsgSchedule_Pipeline_LOOP_SHA256_INIT_STORE RTLNAME test_hmac_sha256_generateMsgSchedule_Pipeline_LOOP_SHA256_INIT_STORE}
   {SRCNAME generateMsgSchedule_Pipeline_LOOP_SHA256_EMIT_INIT_QUADS MODELNAME generateMsgSchedule_Pipeline_LOOP_SHA256_EMIT_INIT_QUADS RTLNAME test_hmac_sha256_generateMsgSchedule_Pipeline_LOOP_SHA256_EMIT_INIT_QUADS
     SUBMODULES {
       {MODELNAME test_hmac_sha256_sparsemux_9_4_32_1_1 RTLNAME test_hmac_sha256_sparsemux_9_4_32_1_1 BINDTYPE op TYPE sparsemux IMPL compactencoding_dontcare}

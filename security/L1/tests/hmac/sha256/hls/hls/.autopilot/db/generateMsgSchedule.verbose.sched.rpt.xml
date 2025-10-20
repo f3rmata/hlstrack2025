@@ -1,7 +1,7 @@
 <profile>
 
 <section name = "Vitis HLS Report for 'generateMsgSchedule'" level="0">
-<item name = "Date">Mon Oct 20 14:43:54 2025
+<item name = "Date">Mon Oct 20 17:57:17 2025
 </item>
 <item name = "Version">2024.2 (Build 5238294 on Nov  8 2024)</item>
 <item name = "Project">hls</item>
@@ -15,7 +15,7 @@
 <section name = "" level="1">
 <item name = "Summary"><table name="" hasTotal="0">
 <keys size="4">Clock, Target, Estimated, Uncertainty</keys>
-<column name="ap_clk">3.33 ns, 36.818 ns, 1.05 ns</column>
+<column name="ap_clk">3.33 ns, 23.214 ns, 1.05 ns</column>
 </table>
 </item>
 </section>
@@ -36,7 +36,7 @@
 <item name = "Loop"><table name="" hasTotal="0">
 <keys size="8">Loop Name, min, max, Latency, achieved, target, Count, Pipelined</keys>
 <column name="- VITIS_LOOP_535_1">?, ?, ?, -, -, ?, no</column>
-<column name=" + VITIS_LOOP_537_2">?, ?, 49, -, -, ?, no</column>
+<column name=" + VITIS_LOOP_537_2">?, ?, 29, -, -, ?, no</column>
 </table>
 </item>
 </section>

@@ -1,7 +1,7 @@
 <profile>
 
 <section name = "Vitis HLS Report for 'preProcessing_Pipeline_LOOP_SHA256_GEN_COPY_TAIL_AND_ONE'" level="0">
-<item name = "Date">Mon Oct 20 14:43:57 2025
+<item name = "Date">Mon Oct 20 17:57:18 2025
 </item>
 <item name = "Version">2024.2 (Build 5238294 on Nov  8 2024)</item>
 <item name = "Project">hls</item>

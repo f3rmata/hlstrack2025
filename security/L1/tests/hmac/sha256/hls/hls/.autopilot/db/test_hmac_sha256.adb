@@ -648,15 +648,15 @@
             <item_version>0</item_version>
             <item class_id="38" tracking_level="0" version="0">
               <first>DSP</first>
-              <second>66</second>
+              <second>68</second>
             </item>
             <item>
               <first>FF</first>
-              <second>27073</second>
+              <second>30081</second>
             </item>
             <item>
               <first>LUT</first>
-              <second>17747</second>
+              <second>22781</second>
             </item>
           </second>
         </item>

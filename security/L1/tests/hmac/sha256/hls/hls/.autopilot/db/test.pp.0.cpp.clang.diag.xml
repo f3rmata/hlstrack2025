@@ -1545,11 +1545,27 @@
       <key>filename</key>
       <string>/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp</string>
       <key>line</key>
+      <integer>547</integer>
+      <key>column</key>
+      <integer>9</integer>
+      <key>message</key>
+      <string>HLS pragma dump _XLX_SEP_ PragmaIsValid=1_XLX_SEP_ PragmaType=array_partition_XLX_SEP_ PragmaContext=_XLX_SEP_ PragmaFunction=generateMsgSchedule_XLX_SEP_ PragmaOptions=variable = sig0_cache complete_XLX_SEP_</string>
+      <key>ID</key>
+      <integer>5471</integer>
+      <key>WarningOption</key>
+      <string>dump-hls-pragmas</string>
+    </dict>
+    <dict>
+      <key>level</key>
+      <string>warning</string>
+      <key>filename</key>
+      <string>/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp</string>
+      <key>line</key>
       <integer>549</integer>
       <key>column</key>
       <integer>9</integer>
       <key>message</key>
-      <string>HLS pragma dump _XLX_SEP_ PragmaIsValid=1_XLX_SEP_ PragmaType=pipeline_XLX_SEP_ PragmaContext=_XLX_SEP_ PragmaFunction=generateMsgSchedule_XLX_SEP_ PragmaOptions=II = 1_XLX_SEP_</string>
+      <string>HLS pragma dump _XLX_SEP_ PragmaIsValid=1_XLX_SEP_ PragmaType=array_partition_XLX_SEP_ PragmaContext=_XLX_SEP_ PragmaFunction=generateMsgSchedule_XLX_SEP_ PragmaOptions=variable = sig1_cache complete_XLX_SEP_</string>
       <key>ID</key>
       <integer>5471</integer>
       <key>WarningOption</key>
@@ -1561,7 +1577,23 @@
       <key>filename</key>
       <string>/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp</string>
       <key>line</key>
-      <integer>558</integer>
+      <integer>553</integer>
+      <key>column</key>
+      <integer>9</integer>
+      <key>message</key>
+      <string>HLS pragma dump _XLX_SEP_ PragmaIsValid=1_XLX_SEP_ PragmaType=unroll_XLX_SEP_ PragmaContext=_XLX_SEP_ PragmaFunction=generateMsgSchedule_XLX_SEP_ PragmaOptions=_XLX_SEP_</string>
+      <key>ID</key>
+      <integer>5471</integer>
+      <key>WarningOption</key>
+      <string>dump-hls-pragmas</string>
+    </dict>
+    <dict>
+      <key>level</key>
+      <string>warning</string>
+      <key>filename</key>
+      <string>/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp</string>
+      <key>line</key>
+      <integer>563</integer>
       <key>column</key>
       <integer>9</integer>
       <key>message</key>
@@ -1577,7 +1609,7 @@
       <key>filename</key>
       <string>/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp</string>
       <key>line</key>
-      <integer>569</integer>
+      <integer>574</integer>
       <key>column</key>
       <integer>9</integer>
       <key>message</key>
@@ -1593,7 +1625,7 @@
       <key>filename</key>
       <string>/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp</string>
       <key>line</key>
-      <integer>570</integer>
+      <integer>575</integer>
       <key>column</key>
       <integer>9</integer>
       <key>message</key>
@@ -1609,7 +1641,7 @@
       <key>filename</key>
       <string>/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp</string>
       <key>line</key>
-      <integer>572</integer>
+      <integer>577</integer>
       <key>column</key>
       <integer>9</integer>
       <key>message</key>
@@ -1625,7 +1657,7 @@
       <key>filename</key>
       <string>/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp</string>
       <key>line</key>
-      <integer>644</integer>
+      <integer>657</integer>
       <key>column</key>
       <integer>9</integer>
       <key>message</key>
@@ -1641,7 +1673,7 @@
       <key>filename</key>
       <string>/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp</string>
       <key>line</key>
-      <integer>701</integer>
+      <integer>714</integer>
       <key>column</key>
       <integer>9</integer>
       <key>message</key>
@@ -1657,7 +1689,7 @@
       <key>filename</key>
       <string>/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp</string>
       <key>line</key>
-      <integer>711</integer>
+      <integer>724</integer>
       <key>column</key>
       <integer>9</integer>
       <key>message</key>
@@ -1673,7 +1705,7 @@
       <key>filename</key>
       <string>/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp</string>
       <key>line</key>
-      <integer>736</integer>
+      <integer>749</integer>
       <key>column</key>
       <integer>9</integer>
       <key>message</key>
@@ -1689,7 +1721,7 @@
       <key>filename</key>
       <string>/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp</string>
       <key>line</key>
-      <integer>737</integer>
+      <integer>750</integer>
       <key>column</key>
       <integer>9</integer>
       <key>message</key>
@@ -1705,7 +1737,7 @@
       <key>filename</key>
       <string>/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp</string>
       <key>line</key>
-      <integer>754</integer>
+      <integer>767</integer>
       <key>column</key>
       <integer>9</integer>
       <key>message</key>
@@ -1721,7 +1753,7 @@
       <key>filename</key>
       <string>/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp</string>
       <key>line</key>
-      <integer>755</integer>
+      <integer>768</integer>
       <key>column</key>
       <integer>9</integer>
       <key>message</key>
@@ -1737,7 +1769,7 @@
       <key>filename</key>
       <string>/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp</string>
       <key>line</key>
-      <integer>784</integer>
+      <integer>797</integer>
       <key>column</key>
       <integer>9</integer>
       <key>message</key>
@@ -1753,7 +1785,7 @@
       <key>filename</key>
       <string>/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp</string>
       <key>line</key>
-      <integer>800</integer>
+      <integer>813</integer>
       <key>column</key>
       <integer>9</integer>
       <key>message</key>
@@ -1769,7 +1801,7 @@
       <key>filename</key>
       <string>/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp</string>
       <key>line</key>
-      <integer>833</integer>
+      <integer>846</integer>
       <key>column</key>
       <integer>9</integer>
       <key>message</key>
@@ -1785,7 +1817,7 @@
       <key>filename</key>
       <string>/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp</string>
       <key>line</key>
-      <integer>836</integer>
+      <integer>849</integer>
       <key>column</key>
       <integer>9</integer>
       <key>message</key>
@@ -1801,7 +1833,7 @@
       <key>filename</key>
       <string>/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp</string>
       <key>line</key>
-      <integer>837</integer>
+      <integer>850</integer>
       <key>column</key>
       <integer>9</integer>
       <key>message</key>
@@ -1817,7 +1849,7 @@
       <key>filename</key>
       <string>/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp</string>
       <key>line</key>
-      <integer>837</integer>
+      <integer>850</integer>
       <key>column</key>
       <integer>9</integer>
       <key>message</key>
@@ -1833,7 +1865,7 @@
       <key>filename</key>
       <string>/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp</string>
       <key>line</key>
-      <integer>841</integer>
+      <integer>854</integer>
       <key>column</key>
       <integer>9</integer>
       <key>message</key>
@@ -1849,7 +1881,7 @@
       <key>filename</key>
       <string>/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp</string>
       <key>line</key>
-      <integer>842</integer>
+      <integer>855</integer>
       <key>column</key>
       <integer>9</integer>
       <key>message</key>
@@ -1865,7 +1897,7 @@
       <key>filename</key>
       <string>/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp</string>
       <key>line</key>
-      <integer>842</integer>
+      <integer>855</integer>
       <key>column</key>
       <integer>9</integer>
       <key>message</key>
@@ -1881,7 +1913,7 @@
       <key>filename</key>
       <string>/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp</string>
       <key>line</key>
-      <integer>844</integer>
+      <integer>857</integer>
       <key>column</key>
       <integer>9</integer>
       <key>message</key>
@@ -1897,7 +1929,7 @@
       <key>filename</key>
       <string>/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp</string>
       <key>line</key>
-      <integer>845</integer>
+      <integer>858</integer>
       <key>column</key>
       <integer>9</integer>
       <key>message</key>
@@ -1913,7 +1945,7 @@
       <key>filename</key>
       <string>/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp</string>
       <key>line</key>
-      <integer>845</integer>
+      <integer>858</integer>
       <key>column</key>
       <integer>9</integer>
       <key>message</key>
@@ -1929,7 +1961,7 @@
       <key>filename</key>
       <string>/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp</string>
       <key>line</key>
-      <integer>847</integer>
+      <integer>860</integer>
       <key>column</key>
       <integer>9</integer>
       <key>message</key>
@@ -1945,7 +1977,7 @@
       <key>filename</key>
       <string>/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp</string>
       <key>line</key>
-      <integer>848</integer>
+      <integer>861</integer>
       <key>column</key>
       <integer>9</integer>
       <key>message</key>
@@ -1961,7 +1993,7 @@
       <key>filename</key>
       <string>/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp</string>
       <key>line</key>
-      <integer>848</integer>
+      <integer>861</integer>
       <key>column</key>
       <integer>9</integer>
       <key>message</key>
@@ -1977,7 +2009,7 @@
       <key>filename</key>
       <string>/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp</string>
       <key>line</key>
-      <integer>852</integer>
+      <integer>865</integer>
       <key>column</key>
       <integer>9</integer>
       <key>message</key>
@@ -1993,7 +2025,7 @@
       <key>filename</key>
       <string>/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp</string>
       <key>line</key>
-      <integer>853</integer>
+      <integer>866</integer>
       <key>column</key>
       <integer>9</integer>
       <key>message</key>
@@ -2009,7 +2041,7 @@
       <key>filename</key>
       <string>/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp</string>
       <key>line</key>
-      <integer>853</integer>
+      <integer>866</integer>
       <key>column</key>
       <integer>9</integer>
       <key>message</key>
@@ -2025,7 +2057,7 @@
       <key>filename</key>
       <string>/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp</string>
       <key>line</key>
-      <integer>855</integer>
+      <integer>868</integer>
       <key>column</key>
       <integer>9</integer>
       <key>message</key>
@@ -2041,7 +2073,7 @@
       <key>filename</key>
       <string>/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp</string>
       <key>line</key>
-      <integer>856</integer>
+      <integer>869</integer>
       <key>column</key>
       <integer>9</integer>
       <key>message</key>
@@ -2057,7 +2089,7 @@
       <key>filename</key>
       <string>/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp</string>
       <key>line</key>
-      <integer>856</integer>
+      <integer>869</integer>
       <key>column</key>
       <integer>9</integer>
       <key>message</key>
@@ -2073,7 +2105,7 @@
       <key>filename</key>
       <string>/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp</string>
       <key>line</key>
-      <integer>858</integer>
+      <integer>871</integer>
       <key>column</key>
       <integer>9</integer>
       <key>message</key>
@@ -2089,7 +2121,7 @@
       <key>filename</key>
       <string>/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp</string>
       <key>line</key>
-      <integer>859</integer>
+      <integer>872</integer>
       <key>column</key>
       <integer>9</integer>
       <key>message</key>
@@ -2105,7 +2137,7 @@
       <key>filename</key>
       <string>/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp</string>
       <key>line</key>
-      <integer>859</integer>
+      <integer>872</integer>
       <key>column</key>
       <integer>9</integer>
       <key>message</key>
@@ -2121,7 +2153,7 @@
       <key>filename</key>
       <string>/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp</string>
       <key>line</key>
-      <integer>863</integer>
+      <integer>876</integer>
       <key>column</key>
       <integer>9</integer>
       <key>message</key>
@@ -2137,7 +2169,7 @@
       <key>filename</key>
       <string>/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp</string>
       <key>line</key>
-      <integer>864</integer>
+      <integer>877</integer>
       <key>column</key>
       <integer>9</integer>
       <key>message</key>
@@ -2153,7 +2185,7 @@
       <key>filename</key>
       <string>/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp</string>
       <key>line</key>
-      <integer>864</integer>
+      <integer>877</integer>
       <key>column</key>
       <integer>9</integer>
       <key>message</key>

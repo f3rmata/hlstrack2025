@@ -18,22 +18,22 @@ module test_hmac_sha256_generateMsgSchedule_Pipeline_LOOP_SHA256_EMIT_INIT_QUADS
         w_quad_strm_write,
         w_quad_strm_num_data_valid,
         w_quad_strm_fifo_cap,
-        W_15_reload,
-        W_11_reload,
-        W_7_reload,
-        W_3_reload,
-        W_14_reload,
-        W_10_reload,
-        W_6_reload,
-        W_2_reload,
-        W_13_reload,
-        W_9_reload,
-        W_5_reload,
-        W_1_reload,
-        W_12_reload,
-        W_8_reload,
-        W_4_reload,
-        W_reload
+        empty,
+        W_4,
+        W_8,
+        W_11,
+        W_1,
+        W_5,
+        W_9,
+        W_12,
+        W_2,
+        W_6,
+        W_15,
+        W_13,
+        W_3,
+        W_7,
+        W_10,
+        W_14
 );
 
 parameter    ap_ST_fsm_pp0_stage0 = 1'd1;
@@ -49,22 +49,22 @@ input   w_quad_strm_full_n;
 output   w_quad_strm_write;
 input  [31:0] w_quad_strm_num_data_valid;
 input  [31:0] w_quad_strm_fifo_cap;
-input  [31:0] W_15_reload;
-input  [31:0] W_11_reload;
-input  [31:0] W_7_reload;
-input  [31:0] W_3_reload;
-input  [31:0] W_14_reload;
-input  [31:0] W_10_reload;
-input  [31:0] W_6_reload;
-input  [31:0] W_2_reload;
-input  [31:0] W_13_reload;
-input  [31:0] W_9_reload;
-input  [31:0] W_5_reload;
-input  [31:0] W_1_reload;
-input  [31:0] W_12_reload;
-input  [31:0] W_8_reload;
-input  [31:0] W_4_reload;
-input  [31:0] W_reload;
+input  [31:0] empty;
+input  [31:0] W_4;
+input  [31:0] W_8;
+input  [31:0] W_11;
+input  [31:0] W_1;
+input  [31:0] W_5;
+input  [31:0] W_9;
+input  [31:0] W_12;
+input  [31:0] W_2;
+input  [31:0] W_6;
+input  [31:0] W_15;
+input  [31:0] W_13;
+input  [31:0] W_3;
+input  [31:0] W_7;
+input  [31:0] W_10;
+input  [31:0] W_14;
 
 reg ap_idle;
 reg w_quad_strm_write;
@@ -75,20 +75,20 @@ wire    ap_enable_reg_pp0_iter0;
 reg    ap_enable_reg_pp0_iter1;
 reg    ap_idle_pp0;
 reg    ap_block_pp0_stage0_subdone;
-wire   [0:0] tmp_1_fu_205_p3;
+wire   [0:0] tmp_3_fu_205_p3;
 reg    ap_condition_exit_pp0_iter0_stage0;
 wire    ap_loop_exit_ready;
 reg    ap_ready_int;
 reg    w_quad_strm_blk_n;
 wire    ap_block_pp0_stage0_grp1;
 reg    ap_block_pp0_stage0_11001_grp1;
-wire   [3:0] trunc_ln557_fu_213_p1;
-reg   [3:0] trunc_ln557_reg_407;
+wire   [3:0] trunc_ln562_fu_213_p1;
+reg   [3:0] trunc_ln562_reg_407;
 reg    ap_block_pp0_stage0_11001;
-reg   [4:0] t_1_fu_90;
-wire   [4:0] add_ln557_fu_217_p2;
+reg   [4:0] t_fu_90;
+wire   [4:0] add_ln562_fu_217_p2;
 wire    ap_loop_init;
-reg   [4:0] ap_sig_allocacmp_t;
+reg   [4:0] ap_sig_allocacmp_t_3;
 wire    ap_block_pp0_stage0;
 reg    ap_block_pp0_stage0_01001_grp1;
 wire   [31:0] tmp_fu_228_p9;
@@ -129,7 +129,7 @@ wire    ap_ce_reg;
 initial begin
 #0 ap_CS_fsm = 1'd1;
 #0 ap_enable_reg_pp0_iter1 = 1'b0;
-#0 t_1_fu_90 = 5'd0;
+#0 t_fu_90 = 5'd0;
 #0 ap_done_reg = 1'b0;
 end
 
@@ -147,13 +147,13 @@ end
     .def_WIDTH( 32 ),
     .sel_WIDTH( 4 ),
     .dout_WIDTH( 32 ))
-sparsemux_9_4_32_1_1_U154(
-    .din0(W_15_reload),
-    .din1(W_11_reload),
-    .din2(W_7_reload),
-    .din3(W_3_reload),
+sparsemux_9_4_32_1_1_U121(
+    .din0(empty),
+    .din1(W_4),
+    .din2(W_8),
+    .din3(W_11),
     .def(tmp_fu_228_p9),
-    .sel(trunc_ln557_reg_407),
+    .sel(trunc_ln562_reg_407),
     .dout(tmp_fu_228_p11)
 );
 
@@ -171,13 +171,13 @@ sparsemux_9_4_32_1_1_U154(
     .def_WIDTH( 32 ),
     .sel_WIDTH( 4 ),
     .dout_WIDTH( 32 ))
-sparsemux_9_4_32_1_1_U155(
-    .din0(W_14_reload),
-    .din1(W_10_reload),
-    .din2(W_6_reload),
-    .din3(W_2_reload),
+sparsemux_9_4_32_1_1_U122(
+    .din0(W_1),
+    .din1(W_5),
+    .din2(W_9),
+    .din3(W_12),
     .def(tmp_s_fu_247_p9),
-    .sel(trunc_ln557_reg_407),
+    .sel(trunc_ln562_reg_407),
     .dout(tmp_s_fu_247_p11)
 );
 
@@ -195,13 +195,13 @@ sparsemux_9_4_32_1_1_U155(
     .def_WIDTH( 32 ),
     .sel_WIDTH( 4 ),
     .dout_WIDTH( 32 ))
-sparsemux_9_4_32_1_1_U156(
-    .din0(W_13_reload),
-    .din1(W_9_reload),
-    .din2(W_5_reload),
-    .din3(W_1_reload),
+sparsemux_9_4_32_1_1_U123(
+    .din0(W_2),
+    .din1(W_6),
+    .din2(W_15),
+    .din3(W_13),
     .def(tmp_64_fu_266_p9),
-    .sel(trunc_ln557_reg_407),
+    .sel(trunc_ln562_reg_407),
     .dout(tmp_64_fu_266_p11)
 );
 
@@ -219,13 +219,13 @@ sparsemux_9_4_32_1_1_U156(
     .def_WIDTH( 32 ),
     .sel_WIDTH( 4 ),
     .dout_WIDTH( 32 ))
-sparsemux_9_4_32_1_1_U157(
-    .din0(W_12_reload),
-    .din1(W_8_reload),
-    .din2(W_4_reload),
-    .din3(W_reload),
+sparsemux_9_4_32_1_1_U124(
+    .din0(W_3),
+    .din1(W_7),
+    .din2(W_10),
+    .din3(W_14),
     .def(tmp_65_fu_285_p9),
-    .sel(trunc_ln557_reg_407),
+    .sel(trunc_ln562_reg_407),
     .dout(tmp_65_fu_285_p11)
 );
 
@@ -278,22 +278,22 @@ end
 
 always @ (posedge ap_clk) begin
     if (((1'b0 == ap_block_pp0_stage0_11001) & (1'b1 == ap_CS_fsm_pp0_stage0))) begin
-        if (((tmp_1_fu_205_p3 == 1'd0) & (ap_enable_reg_pp0_iter0 == 1'b1))) begin
-            t_1_fu_90 <= add_ln557_fu_217_p2;
+        if (((tmp_3_fu_205_p3 == 1'd0) & (ap_enable_reg_pp0_iter0 == 1'b1))) begin
+            t_fu_90 <= add_ln562_fu_217_p2;
         end else if ((ap_loop_init == 1'b1)) begin
-            t_1_fu_90 <= 5'd0;
+            t_fu_90 <= 5'd0;
         end
     end
 end
 
 always @ (posedge ap_clk) begin
     if (((1'b0 == ap_block_pp0_stage0_11001) & (1'b1 == ap_CS_fsm_pp0_stage0))) begin
-        trunc_ln557_reg_407 <= trunc_ln557_fu_213_p1;
+        trunc_ln562_reg_407 <= trunc_ln562_fu_213_p1;
     end
 end
 
 always @ (*) begin
-    if (((tmp_1_fu_205_p3 == 1'd1) & (1'b0 == ap_block_pp0_stage0_subdone) & (ap_enable_reg_pp0_iter0 == 1'b1) & (1'b1 == ap_CS_fsm_pp0_stage0))) begin
+    if (((tmp_3_fu_205_p3 == 1'd1) & (1'b0 == ap_block_pp0_stage0_subdone) & (ap_enable_reg_pp0_iter0 == 1'b1) & (1'b1 == ap_CS_fsm_pp0_stage0))) begin
         ap_condition_exit_pp0_iter0_stage0 = 1'b1;
     end else begin
         ap_condition_exit_pp0_iter0_stage0 = 1'b0;
@@ -334,9 +334,9 @@ end
 
 always @ (*) begin
     if (((1'b0 == ap_block_pp0_stage0) & (1'b1 == ap_CS_fsm_pp0_stage0) & (ap_loop_init == 1'b1))) begin
-        ap_sig_allocacmp_t = 5'd0;
+        ap_sig_allocacmp_t_3 = 5'd0;
     end else begin
-        ap_sig_allocacmp_t = t_1_fu_90;
+        ap_sig_allocacmp_t_3 = t_fu_90;
     end
 end
 
@@ -367,7 +367,7 @@ always @ (*) begin
     endcase
 end
 
-assign add_ln557_fu_217_p2 = (ap_sig_allocacmp_t + 5'd4);
+assign add_ln562_fu_217_p2 = (ap_sig_allocacmp_t_3 + 5'd4);
 
 assign ap_CS_fsm_pp0_stage0 = ap_CS_fsm[32'd0];
 
@@ -401,7 +401,7 @@ assign ap_loop_exit_ready = ap_condition_exit_pp0_iter0_stage0;
 
 assign ap_ready = ap_ready_sig;
 
-assign tmp_1_fu_205_p3 = ap_sig_allocacmp_t[32'd4];
+assign tmp_3_fu_205_p3 = ap_sig_allocacmp_t_3[32'd4];
 
 assign tmp_64_fu_266_p9 = 'bx;
 
@@ -411,7 +411,7 @@ assign tmp_fu_228_p9 = 'bx;
 
 assign tmp_s_fu_247_p9 = 'bx;
 
-assign trunc_ln557_fu_213_p1 = ap_sig_allocacmp_t[3:0];
+assign trunc_ln562_fu_213_p1 = ap_sig_allocacmp_t_3[3:0];
 
 assign w_quad_strm_din = {{{{tmp_65_fu_285_p11}, {tmp_64_fu_266_p11}}, {tmp_s_fu_247_p11}}, {tmp_fu_228_p11}};
 

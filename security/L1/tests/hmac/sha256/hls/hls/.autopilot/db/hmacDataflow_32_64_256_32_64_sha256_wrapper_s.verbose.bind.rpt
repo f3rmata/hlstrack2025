@@ -3,7 +3,7 @@
 ================================================================
 == Vitis HLS Report for 'hmacDataflow_32_64_256_32_64_sha256_wrapper_s'
 ================================================================
-* Date:           Mon Oct 20 14:43:56 2025
+* Date:           Mon Oct 20 17:57:18 2025
 
 * Version:        2024.2 (Build 5238294 on Nov  8 2024)
 * Project:        hls
@@ -120,15 +120,15 @@ ST_6 : Operation 25 [1/1] (0.00ns)   --->   "%specinterface_ln0 = specinterface 
 ST_6 : Operation 26 [1/1] (0.00ns)   --->   "%specinterface_ln0 = specinterface void @_ssdm_op_SpecInterface, i32 %keyStrm, void @empty_15, i32 0, i32 0, void @empty_17, i32 0, i32 0, void @empty_17, void @empty_17, void @empty_17, i32 0, i32 0, i32 0, i32 0, void @empty_17, void @empty_17, i32 4294967295, i32 0, i32 0"   --->   Operation 26 'specinterface' 'specinterface_ln0' <Predicate = true> <Delay = 0.00>
 ST_6 : Operation 27 [1/1] (0.00ns)   --->   "%empty = specchannel i32 @_ssdm_op_SpecChannel, void @eKipadStrm_str, i32 1, void @p_str, void @p_str, i32 4, i32 4, i1 %eKipadStrm, i1 %eKipadStrm"   --->   Operation 27 'specchannel' 'empty' <Predicate = true> <Delay = 0.00>
 ST_6 : Operation 28 [1/1] (0.00ns)   --->   "%specinterface_ln0 = specinterface void @_ssdm_op_SpecInterface, i1 %eKipadStrm, void @empty_15, i32 0, i32 0, void @empty_17, i32 0, i32 0, void @empty_17, void @empty_17, void @empty_17, i32 0, i32 0, i32 0, i32 0, void @empty_17, void @empty_17, i32 4294967295, i32 0, i32 0"   --->   Operation 28 'specinterface' 'specinterface_ln0' <Predicate = true> <Delay = 0.00>
-ST_6 : Operation 29 [1/1] (0.00ns)   --->   "%empty_88 = specchannel i32 @_ssdm_op_SpecChannel, void @kipadStrm_str, i32 1, void @p_str, void @p_str, i32 4, i32 4, i512 %kipadStrm, i512 %kipadStrm"   --->   Operation 29 'specchannel' 'empty_88' <Predicate = true> <Delay = 0.00>
+ST_6 : Operation 29 [1/1] (0.00ns)   --->   "%empty_87 = specchannel i32 @_ssdm_op_SpecChannel, void @kipadStrm_str, i32 1, void @p_str, void @p_str, i32 4, i32 4, i512 %kipadStrm, i512 %kipadStrm"   --->   Operation 29 'specchannel' 'empty_87' <Predicate = true> <Delay = 0.00>
 ST_6 : Operation 30 [1/1] (0.00ns)   --->   "%specinterface_ln0 = specinterface void @_ssdm_op_SpecInterface, i512 %kipadStrm, void @empty_15, i32 0, i32 0, void @empty_17, i32 0, i32 0, void @empty_17, void @empty_17, void @empty_17, i32 0, i32 0, i32 0, i32 0, void @empty_17, void @empty_17, i32 4294967295, i32 0, i32 0"   --->   Operation 30 'specinterface' 'specinterface_ln0' <Predicate = true> <Delay = 0.00>
-ST_6 : Operation 31 [1/1] (0.00ns)   --->   "%empty_89 = specchannel i32 @_ssdm_op_SpecChannel, void @kopadStrm_str, i32 1, void @p_str, void @p_str, i32 4, i32 4, i512 %kopadStrm, i512 %kopadStrm"   --->   Operation 31 'specchannel' 'empty_89' <Predicate = true> <Delay = 0.00>
+ST_6 : Operation 31 [1/1] (0.00ns)   --->   "%empty_88 = specchannel i32 @_ssdm_op_SpecChannel, void @kopadStrm_str, i32 1, void @p_str, void @p_str, i32 4, i32 4, i512 %kopadStrm, i512 %kopadStrm"   --->   Operation 31 'specchannel' 'empty_88' <Predicate = true> <Delay = 0.00>
 ST_6 : Operation 32 [1/1] (0.00ns)   --->   "%specinterface_ln0 = specinterface void @_ssdm_op_SpecInterface, i512 %kopadStrm, void @empty_15, i32 0, i32 0, void @empty_17, i32 0, i32 0, void @empty_17, void @empty_17, void @empty_17, i32 0, i32 0, i32 0, i32 0, void @empty_17, void @empty_17, i32 4294967295, i32 0, i32 0"   --->   Operation 32 'specinterface' 'specinterface_ln0' <Predicate = true> <Delay = 0.00>
-ST_6 : Operation 33 [1/1] (0.00ns)   --->   "%empty_90 = specchannel i32 @_ssdm_op_SpecChannel, void @kopad2Strm_str, i32 1, void @p_str, void @p_str, i32 4, i32 4, i512 %kopad2Strm, i512 %kopad2Strm"   --->   Operation 33 'specchannel' 'empty_90' <Predicate = true> <Delay = 0.00>
+ST_6 : Operation 33 [1/1] (0.00ns)   --->   "%empty_89 = specchannel i32 @_ssdm_op_SpecChannel, void @kopad2Strm_str, i32 1, void @p_str, void @p_str, i32 4, i32 4, i512 %kopad2Strm, i512 %kopad2Strm"   --->   Operation 33 'specchannel' 'empty_89' <Predicate = true> <Delay = 0.00>
 ST_6 : Operation 34 [1/1] (0.00ns)   --->   "%specinterface_ln0 = specinterface void @_ssdm_op_SpecInterface, i512 %kopad2Strm, void @empty_15, i32 0, i32 0, void @empty_17, i32 0, i32 0, void @empty_17, void @empty_17, void @empty_17, i32 0, i32 0, i32 0, i32 0, void @empty_17, void @empty_17, i32 4294967295, i32 0, i32 0"   --->   Operation 34 'specinterface' 'specinterface_ln0' <Predicate = true> <Delay = 0.00>
-ST_6 : Operation 35 [1/1] (0.00ns)   --->   "%empty_91 = specchannel i32 @_ssdm_op_SpecChannel, void @msgHashStrm_str, i32 1, void @p_str, void @p_str, i32 4, i32 4, i256 %msgHashStrm, i256 %msgHashStrm"   --->   Operation 35 'specchannel' 'empty_91' <Predicate = true> <Delay = 0.00>
+ST_6 : Operation 35 [1/1] (0.00ns)   --->   "%empty_90 = specchannel i32 @_ssdm_op_SpecChannel, void @msgHashStrm_str, i32 1, void @p_str, void @p_str, i32 4, i32 4, i256 %msgHashStrm, i256 %msgHashStrm"   --->   Operation 35 'specchannel' 'empty_90' <Predicate = true> <Delay = 0.00>
 ST_6 : Operation 36 [1/1] (0.00ns)   --->   "%specinterface_ln0 = specinterface void @_ssdm_op_SpecInterface, i256 %msgHashStrm, void @empty_15, i32 0, i32 0, void @empty_17, i32 0, i32 0, void @empty_17, void @empty_17, void @empty_17, i32 0, i32 0, i32 0, i32 0, void @empty_17, void @empty_17, i32 4294967295, i32 0, i32 0"   --->   Operation 36 'specinterface' 'specinterface_ln0' <Predicate = true> <Delay = 0.00>
-ST_6 : Operation 37 [1/1] (0.00ns)   --->   "%empty_92 = specchannel i32 @_ssdm_op_SpecChannel, void @eMsgHashStrm_str, i32 1, void @p_str, void @p_str, i32 4, i32 4, i1 %eMsgHashStrm, i1 %eMsgHashStrm"   --->   Operation 37 'specchannel' 'empty_92' <Predicate = true> <Delay = 0.00>
+ST_6 : Operation 37 [1/1] (0.00ns)   --->   "%empty_91 = specchannel i32 @_ssdm_op_SpecChannel, void @eMsgHashStrm_str, i32 1, void @p_str, void @p_str, i32 4, i32 4, i1 %eMsgHashStrm, i1 %eMsgHashStrm"   --->   Operation 37 'specchannel' 'empty_91' <Predicate = true> <Delay = 0.00>
 ST_6 : Operation 38 [1/1] (0.00ns)   --->   "%specinterface_ln0 = specinterface void @_ssdm_op_SpecInterface, i1 %eMsgHashStrm, void @empty_15, i32 0, i32 0, void @empty_17, i32 0, i32 0, void @empty_17, void @empty_17, void @empty_17, i32 0, i32 0, i32 0, i32 0, void @empty_17, void @empty_17, i32 4294967295, i32 0, i32 0"   --->   Operation 38 'specinterface' 'specinterface_ln0' <Predicate = true> <Delay = 0.00>
 ST_6 : Operation 39 [1/1] (0.00ns)   --->   "%specmemcore_ln312 = specmemcore void @_ssdm_op_SpecMemCore, i1 %eKipadStrm, i64 666, i64 9, i64 18446744073709551615" [/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/hmac.hpp:312]   --->   Operation 39 'specmemcore' 'specmemcore_ln312' <Predicate = true> <Delay = 0.00>
 ST_6 : Operation 40 [1/1] (0.00ns)   --->   "%specmemcore_ln316 = specmemcore void @_ssdm_op_SpecMemCore, i512 %kipadStrm, i64 666, i64 9, i64 18446744073709551615" [/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/hmac.hpp:316]   --->   Operation 40 'specmemcore' 'specmemcore_ln316' <Predicate = true> <Delay = 0.00>
@@ -182,6 +182,8 @@ specinterface_ln0          (specinterface       ) [ 0000000]
 specinterface_ln0          (specinterface       ) [ 0000000]
 empty                      (specchannel         ) [ 0000000]
 specinterface_ln0          (specinterface       ) [ 0000000]
+empty_87                   (specchannel         ) [ 0000000]
+specinterface_ln0          (specinterface       ) [ 0000000]
 empty_88                   (specchannel         ) [ 0000000]
 specinterface_ln0          (specinterface       ) [ 0000000]
 empty_89                   (specchannel         ) [ 0000000]
@@ -189,8 +191,6 @@ specinterface_ln0          (specinterface       ) [ 0000000]
 empty_90                   (specchannel         ) [ 0000000]
 specinterface_ln0          (specinterface       ) [ 0000000]
 empty_91                   (specchannel         ) [ 0000000]
-specinterface_ln0          (specinterface       ) [ 0000000]
-empty_92                   (specchannel         ) [ 0000000]
 specinterface_ln0          (specinterface       ) [ 0000000]
 specmemcore_ln312          (specmemcore         ) [ 0000000]
 specmemcore_ln316          (specmemcore         ) [ 0000000]
@@ -754,10 +754,10 @@ ret_ln337                  (ret                 ) [ 0000000]
 | Operation|                   Functional Unit                   |   DSP   |  Delay  |    FF   |   LUT   |
 |----------|-----------------------------------------------------|---------|---------|---------|---------|
 |          |   grp_kpad_32_64_256_32_64_sha256_wrapper_s_fu_84   |    0    |  1.588  |   1028  |   1034  |
-|   call   |  grp_msgHash_32_64_256_32_64_sha256_wrapper_s_fu_95 |    33   | 84.4026 |  17874  |   4996  |
-|          | grp_resHash_32_64_256_32_64_sha256_wrapper_s_fu_109 |    33   | 79.6386 |  17261  |   4861  |
+|   call   |  grp_msgHash_32_64_256_32_64_sha256_wrapper_s_fu_95 |    34   | 81.2266 |  18937  |   6939  |
+|          | grp_resHash_32_64_256_32_64_sha256_wrapper_s_fu_109 |    34   | 76.4626 |  18324  |   6804  |
 |----------|-----------------------------------------------------|---------|---------|---------|---------|
-|   Total  |                                                     |    66   | 165.629 |  36163  |  10891  |
+|   Total  |                                                     |    68   | 159.277 |  38289  |  14777  |
 |----------|-----------------------------------------------------|---------|---------|---------|---------|
 
 Memories:
@@ -790,10 +790,10 @@ N/A
 +-----------+--------+--------+--------+--------+
 |           |   DSP  |  Delay |   FF   |   LUT  |
 +-----------+--------+--------+--------+--------+
-|  Function |   66   |   165  |  36163 |  10891 |
+|  Function |   68   |   159  |  38289 |  14777 |
 |   Memory  |    -   |    -   |    -   |    -   |
 |Multiplexer|    -   |    -   |    -   |    -   |
 |  Register |    -   |    -   |  1794  |    -   |
 +-----------+--------+--------+--------+--------+
-|   Total   |   66   |   165  |  37957 |  10891 |
+|   Total   |   68   |   159  |  40083 |  14777 |
 +-----------+--------+--------+--------+--------+

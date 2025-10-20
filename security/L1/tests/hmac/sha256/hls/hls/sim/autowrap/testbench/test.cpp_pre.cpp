@@ -84952,8 +84952,8 @@ LOOP_SHA256_GENENERATE_MAIN:
             for (int idx = 0; idx < fullWordCnt; ++idx) {
 #pragma HLS pipeline II = 1
                 uint32_t l = msg_strm.read();
-                uint32_t swapped = ((0x000000ffUL & l) << 24) | ((0x0000ff00UL & l) << 8) |
-                                   ((0x00ff0000UL & l) >> 8) | ((0xff000000UL & l) >> 24);
+                uint32_t swapped = ((0x000000ffUL & l) << 24) | ((0x0000ff00UL & l) << 8) | ((0x00ff0000UL & l) >> 8) |
+                                   ((0xff000000UL & l) >> 24);
                 full_words[idx] = swapped;
             }
 
@@ -85320,12 +85320,17 @@ inline void generateMsgSchedule(hls::stream<SHA256Block>& blk_strm,
 
             uint32_t W[16];
 #pragma HLS array_partition variable = W complete
+            uint32_t sig0_cache[16];
+#pragma HLS array_partition variable = sig0_cache complete
+            uint32_t sig1_cache[16];
+#pragma HLS array_partition variable = sig1_cache complete
 
         LOOP_SHA256_INIT_STORE:
             for (short t = 0; t < 16; ++t) {
-#pragma HLS pipeline II = 1
-                uint32_t Wt = blk.M[t];
-                W[t] = Wt;
+#pragma HLS unroll
+                W[t] = blk.M[t];
+                sig0_cache[t] = (((W[t] >> 7) | (W[t] << (32 - 7))) ^ ((W[t] >> 18) | (W[t] << (32 - 18))) ^ (W[t] >> 3));
+                sig1_cache[t] = (((W[t] >> 17) | (W[t] << (32 - 17))) ^ ((W[t] >> 19) | (W[t] << (32 - 19))) ^ (W[t] >> 10));
             }
 
             unsigned char head = 0;
@@ -85352,11 +85357,13 @@ inline void generateMsgSchedule(hls::stream<SHA256Block>& blk_strm,
                 unsigned char idx0_p1 = (unsigned char)((idx0 + 1) & 0xF);
                 unsigned char idx0_p9 = (unsigned char)((idx0 + 9) & 0xF);
                 unsigned char idx0_p14 = (unsigned char)((idx0 + 14) & 0xF);
-                ap_uint<33> sum0 = (ap_uint<33>)(((W[idx0_p14] >> 17) | (W[idx0_p14] << (32 - 17))) ^ ((W[idx0_p14] >> 19) | (W[idx0_p14] << (32 - 19))) ^ (W[idx0_p14] >> 10)) + (ap_uint<33>)W[idx0_p9];
-                ap_uint<33> sum1 = (ap_uint<33>)(((W[idx0_p1] >> 7) | (W[idx0_p1] << (32 - 7))) ^ ((W[idx0_p1] >> 18) | (W[idx0_p1] << (32 - 18))) ^ (W[idx0_p1] >> 3)) + (ap_uint<33>)W[idx0];
+                ap_uint<33> sum0 = (ap_uint<33>)sig1_cache[idx0_p14] + (ap_uint<33>)W[idx0_p9];
+                ap_uint<33> sum1 = (ap_uint<33>)sig0_cache[idx0_p1] + (ap_uint<33>)W[idx0];
                 ap_uint<33> Wt0_ext = sum0 + sum1;
                 uint32_t Wt0 = (uint32_t)Wt0_ext;
                 W[idx0] = Wt0;
+                sig0_cache[idx0] = (((Wt0 >> 7) | (Wt0 << (32 - 7))) ^ ((Wt0 >> 18) | (Wt0 << (32 - 18))) ^ (Wt0 >> 3));
+                sig1_cache[idx0] = (((Wt0 >> 17) | (Wt0 << (32 - 17))) ^ ((Wt0 >> 19) | (Wt0 << (32 - 19))) ^ (Wt0 >> 10));
                 head = (unsigned char)((head + 1) & 0xF);
                 W_vals[0] = Wt0;
 
@@ -85364,11 +85371,13 @@ inline void generateMsgSchedule(hls::stream<SHA256Block>& blk_strm,
                 unsigned char idx1_p1 = (unsigned char)((idx1 + 1) & 0xF);
                 unsigned char idx1_p9 = (unsigned char)((idx1 + 9) & 0xF);
                 unsigned char idx1_p14 = (unsigned char)((idx1 + 14) & 0xF);
-                ap_uint<33> sum2 = (ap_uint<33>)(((W[idx1_p14] >> 17) | (W[idx1_p14] << (32 - 17))) ^ ((W[idx1_p14] >> 19) | (W[idx1_p14] << (32 - 19))) ^ (W[idx1_p14] >> 10)) + (ap_uint<33>)W[idx1_p9];
-                ap_uint<33> sum3 = (ap_uint<33>)(((W[idx1_p1] >> 7) | (W[idx1_p1] << (32 - 7))) ^ ((W[idx1_p1] >> 18) | (W[idx1_p1] << (32 - 18))) ^ (W[idx1_p1] >> 3)) + (ap_uint<33>)W[idx1];
+                ap_uint<33> sum2 = (ap_uint<33>)sig1_cache[idx1_p14] + (ap_uint<33>)W[idx1_p9];
+                ap_uint<33> sum3 = (ap_uint<33>)sig0_cache[idx1_p1] + (ap_uint<33>)W[idx1];
                 ap_uint<33> Wt1_ext = sum2 + sum3;
                 uint32_t Wt1 = (uint32_t)Wt1_ext;
                 W[idx1] = Wt1;
+                sig0_cache[idx1] = (((Wt1 >> 7) | (Wt1 << (32 - 7))) ^ ((Wt1 >> 18) | (Wt1 << (32 - 18))) ^ (Wt1 >> 3));
+                sig1_cache[idx1] = (((Wt1 >> 17) | (Wt1 << (32 - 17))) ^ ((Wt1 >> 19) | (Wt1 << (32 - 19))) ^ (Wt1 >> 10));
                 head = (unsigned char)((head + 1) & 0xF);
                 W_vals[1] = Wt1;
 
@@ -85376,11 +85385,13 @@ inline void generateMsgSchedule(hls::stream<SHA256Block>& blk_strm,
                 unsigned char idx2_p1 = (unsigned char)((idx2 + 1) & 0xF);
                 unsigned char idx2_p9 = (unsigned char)((idx2 + 9) & 0xF);
                 unsigned char idx2_p14 = (unsigned char)((idx2 + 14) & 0xF);
-                ap_uint<33> sum4 = (ap_uint<33>)(((W[idx2_p14] >> 17) | (W[idx2_p14] << (32 - 17))) ^ ((W[idx2_p14] >> 19) | (W[idx2_p14] << (32 - 19))) ^ (W[idx2_p14] >> 10)) + (ap_uint<33>)W[idx2_p9];
-                ap_uint<33> sum5 = (ap_uint<33>)(((W[idx2_p1] >> 7) | (W[idx2_p1] << (32 - 7))) ^ ((W[idx2_p1] >> 18) | (W[idx2_p1] << (32 - 18))) ^ (W[idx2_p1] >> 3)) + (ap_uint<33>)W[idx2];
+                ap_uint<33> sum4 = (ap_uint<33>)sig1_cache[idx2_p14] + (ap_uint<33>)W[idx2_p9];
+                ap_uint<33> sum5 = (ap_uint<33>)sig0_cache[idx2_p1] + (ap_uint<33>)W[idx2];
                 ap_uint<33> Wt2_ext = sum4 + sum5;
                 uint32_t Wt2 = (uint32_t)Wt2_ext;
                 W[idx2] = Wt2;
+                sig0_cache[idx2] = (((Wt2 >> 7) | (Wt2 << (32 - 7))) ^ ((Wt2 >> 18) | (Wt2 << (32 - 18))) ^ (Wt2 >> 3));
+                sig1_cache[idx2] = (((Wt2 >> 17) | (Wt2 << (32 - 17))) ^ ((Wt2 >> 19) | (Wt2 << (32 - 19))) ^ (Wt2 >> 10));
                 head = (unsigned char)((head + 1) & 0xF);
                 W_vals[2] = Wt2;
 
@@ -85388,11 +85399,13 @@ inline void generateMsgSchedule(hls::stream<SHA256Block>& blk_strm,
                 unsigned char idx3_p1 = (unsigned char)((idx3 + 1) & 0xF);
                 unsigned char idx3_p9 = (unsigned char)((idx3 + 9) & 0xF);
                 unsigned char idx3_p14 = (unsigned char)((idx3 + 14) & 0xF);
-                ap_uint<33> sum6 = (ap_uint<33>)(((W[idx3_p14] >> 17) | (W[idx3_p14] << (32 - 17))) ^ ((W[idx3_p14] >> 19) | (W[idx3_p14] << (32 - 19))) ^ (W[idx3_p14] >> 10)) + (ap_uint<33>)W[idx3_p9];
-                ap_uint<33> sum7 = (ap_uint<33>)(((W[idx3_p1] >> 7) | (W[idx3_p1] << (32 - 7))) ^ ((W[idx3_p1] >> 18) | (W[idx3_p1] << (32 - 18))) ^ (W[idx3_p1] >> 3)) + (ap_uint<33>)W[idx3];
+                ap_uint<33> sum6 = (ap_uint<33>)sig1_cache[idx3_p14] + (ap_uint<33>)W[idx3_p9];
+                ap_uint<33> sum7 = (ap_uint<33>)sig0_cache[idx3_p1] + (ap_uint<33>)W[idx3];
                 ap_uint<33> Wt3_ext = sum6 + sum7;
                 uint32_t Wt3 = (uint32_t)Wt3_ext;
                 W[idx3] = Wt3;
+                sig0_cache[idx3] = (((Wt3 >> 7) | (Wt3 << (32 - 7))) ^ ((Wt3 >> 18) | (Wt3 << (32 - 18))) ^ (Wt3 >> 3));
+                sig1_cache[idx3] = (((Wt3 >> 17) | (Wt3 << (32 - 17))) ^ ((Wt3 >> 19) | (Wt3 << (32 - 19))) ^ (Wt3 >> 10));
                 head = (unsigned char)((head + 1) & 0xF);
                 W_vals[3] = Wt3;
 
@@ -85592,7 +85605,7 @@ LOOP_SHA256_DIGEST_MAIN:
     end_hash_strm.write(true);
 
 }
-# 827 "/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp"
+# 840 "/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp"
 template <int m_width, int h_width>
 inline void sha256_top(hls::stream<ap_uint<m_width> >& msg_strm,
                        hls::stream<ap_uint<64> >& len_strm,
@@ -85649,7 +85662,7 @@ inline void sha256_top(hls::stream<ap_uint<m_width> >& msg_strm,
                  hash_strm, end_hash_strm);
 }
 }
-# 891 "/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp"
+# 904 "/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp"
 template <int m_width>
 void sha224(hls::stream<ap_uint<m_width> >& msg_strm,
             hls::stream<ap_uint<64> >& len_strm,
@@ -85659,7 +85672,7 @@ void sha224(hls::stream<ap_uint<m_width> >& msg_strm,
     internal::sha256_top(msg_strm, len_strm, end_len_strm,
                          hash_strm, end_hash_strm);
 }
-# 908 "/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp"
+# 921 "/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp"
 template <int m_width>
 void sha256(hls::stream<ap_uint<m_width> >& msg_strm,
             hls::stream<ap_uint<64> >& len_strm,

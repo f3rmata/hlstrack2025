@@ -543,12 +543,17 @@ inline void generateMsgSchedule(hls::stream<SHA256Block>& blk_strm,
             /// message schedule W, from message or
             uint32_t W[16];
 #pragma HLS array_partition variable = W complete
+            uint32_t sig0_cache[16];
+#pragma HLS array_partition variable = sig0_cache complete
+            uint32_t sig1_cache[16];
+#pragma HLS array_partition variable = sig1_cache complete
 
         LOOP_SHA256_INIT_STORE:
             for (short t = 0; t < 16; ++t) {
-#pragma HLS pipeline II = 1
-                uint32_t Wt = blk.M[t];
-                W[t] = Wt;
+#pragma HLS unroll
+                W[t] = blk.M[t];
+                sig0_cache[t] = SSIG0(W[t]);
+                sig1_cache[t] = SSIG1(W[t]);
             }
 
             unsigned char head = 0; // circular index for 16-word schedule window
@@ -575,11 +580,13 @@ inline void generateMsgSchedule(hls::stream<SHA256Block>& blk_strm,
                 unsigned char idx0_p1 = (unsigned char)((idx0 + 1) & 0xF);
                 unsigned char idx0_p9 = (unsigned char)((idx0 + 9) & 0xF);
                 unsigned char idx0_p14 = (unsigned char)((idx0 + 14) & 0xF);
-                ap_uint<33> sum0 = (ap_uint<33>)SSIG1(W[idx0_p14]) + (ap_uint<33>)W[idx0_p9];
-                ap_uint<33> sum1 = (ap_uint<33>)SSIG0(W[idx0_p1]) + (ap_uint<33>)W[idx0];
+                ap_uint<33> sum0 = (ap_uint<33>)sig1_cache[idx0_p14] + (ap_uint<33>)W[idx0_p9];
+                ap_uint<33> sum1 = (ap_uint<33>)sig0_cache[idx0_p1] + (ap_uint<33>)W[idx0];
                 ap_uint<33> Wt0_ext = sum0 + sum1;
                 uint32_t Wt0 = (uint32_t)Wt0_ext;
                 W[idx0] = Wt0;
+                sig0_cache[idx0] = SSIG0(Wt0);
+                sig1_cache[idx0] = SSIG1(Wt0);
                 head = (unsigned char)((head + 1) & 0xF);
                 W_vals[0] = Wt0;
 
@@ -587,11 +594,13 @@ inline void generateMsgSchedule(hls::stream<SHA256Block>& blk_strm,
                 unsigned char idx1_p1 = (unsigned char)((idx1 + 1) & 0xF);
                 unsigned char idx1_p9 = (unsigned char)((idx1 + 9) & 0xF);
                 unsigned char idx1_p14 = (unsigned char)((idx1 + 14) & 0xF);
-                ap_uint<33> sum2 = (ap_uint<33>)SSIG1(W[idx1_p14]) + (ap_uint<33>)W[idx1_p9];
-                ap_uint<33> sum3 = (ap_uint<33>)SSIG0(W[idx1_p1]) + (ap_uint<33>)W[idx1];
+                ap_uint<33> sum2 = (ap_uint<33>)sig1_cache[idx1_p14] + (ap_uint<33>)W[idx1_p9];
+                ap_uint<33> sum3 = (ap_uint<33>)sig0_cache[idx1_p1] + (ap_uint<33>)W[idx1];
                 ap_uint<33> Wt1_ext = sum2 + sum3;
                 uint32_t Wt1 = (uint32_t)Wt1_ext;
                 W[idx1] = Wt1;
+                sig0_cache[idx1] = SSIG0(Wt1);
+                sig1_cache[idx1] = SSIG1(Wt1);
                 head = (unsigned char)((head + 1) & 0xF);
                 W_vals[1] = Wt1;
 
@@ -599,11 +608,13 @@ inline void generateMsgSchedule(hls::stream<SHA256Block>& blk_strm,
                 unsigned char idx2_p1 = (unsigned char)((idx2 + 1) & 0xF);
                 unsigned char idx2_p9 = (unsigned char)((idx2 + 9) & 0xF);
                 unsigned char idx2_p14 = (unsigned char)((idx2 + 14) & 0xF);
-                ap_uint<33> sum4 = (ap_uint<33>)SSIG1(W[idx2_p14]) + (ap_uint<33>)W[idx2_p9];
-                ap_uint<33> sum5 = (ap_uint<33>)SSIG0(W[idx2_p1]) + (ap_uint<33>)W[idx2];
+                ap_uint<33> sum4 = (ap_uint<33>)sig1_cache[idx2_p14] + (ap_uint<33>)W[idx2_p9];
+                ap_uint<33> sum5 = (ap_uint<33>)sig0_cache[idx2_p1] + (ap_uint<33>)W[idx2];
                 ap_uint<33> Wt2_ext = sum4 + sum5;
                 uint32_t Wt2 = (uint32_t)Wt2_ext;
                 W[idx2] = Wt2;
+                sig0_cache[idx2] = SSIG0(Wt2);
+                sig1_cache[idx2] = SSIG1(Wt2);
                 head = (unsigned char)((head + 1) & 0xF);
                 W_vals[2] = Wt2;
 
@@ -611,11 +622,13 @@ inline void generateMsgSchedule(hls::stream<SHA256Block>& blk_strm,
                 unsigned char idx3_p1 = (unsigned char)((idx3 + 1) & 0xF);
                 unsigned char idx3_p9 = (unsigned char)((idx3 + 9) & 0xF);
                 unsigned char idx3_p14 = (unsigned char)((idx3 + 14) & 0xF);
-                ap_uint<33> sum6 = (ap_uint<33>)SSIG1(W[idx3_p14]) + (ap_uint<33>)W[idx3_p9];
-                ap_uint<33> sum7 = (ap_uint<33>)SSIG0(W[idx3_p1]) + (ap_uint<33>)W[idx3];
+                ap_uint<33> sum6 = (ap_uint<33>)sig1_cache[idx3_p14] + (ap_uint<33>)W[idx3_p9];
+                ap_uint<33> sum7 = (ap_uint<33>)sig0_cache[idx3_p1] + (ap_uint<33>)W[idx3];
                 ap_uint<33> Wt3_ext = sum6 + sum7;
                 uint32_t Wt3 = (uint32_t)Wt3_ext;
                 W[idx3] = Wt3;
+                sig0_cache[idx3] = SSIG0(Wt3);
+                sig1_cache[idx3] = SSIG1(Wt3);
                 head = (unsigned char)((head + 1) & 0xF);
                 W_vals[3] = Wt3;
 

@@ -3,7 +3,7 @@
 ================================================================
 == Vitis HLS Report for 'resHash_32_64_256_32_64_sha256_wrapper_s'
 ================================================================
-* Date:           Mon Oct 20 14:43:59 2025
+* Date:           Mon Oct 20 17:57:20 2025
 
 * Version:        2024.2 (Build 5238294 on Nov  8 2024)
 * Project:        hls
@@ -57,16 +57,16 @@
 |DSP              |        -|    -|       -|      -|    -|
 |Expression       |        -|    -|       0|      2|    -|
 |FIFO             |        -|    -|     297|    204|    -|
-|Instance         |        -|   33|   12400|   7703|    -|
+|Instance         |        -|   34|   13904|  10220|    -|
 |Memory           |        -|    -|       -|      -|    -|
 |Multiplexer      |        -|    -|       -|      -|    -|
 |Register         |        -|    -|       -|      -|    -|
 +-----------------+---------+-----+--------+-------+-----+
-|Total            |        0|   33|   12697|   7909|    0|
+|Total            |        0|   34|   14201|  10426|    0|
 +-----------------+---------+-----+--------+-------+-----+
 |Available        |      280|  220|  106400|  53200|    0|
 +-----------------+---------+-----+--------+-------+-----+
-|Utilization (%)  |        0|   15|      11|     14|    0|
+|Utilization (%)  |        0|   15|      13|     19|    0|
 +-----------------+---------+-----+--------+-------+-----+
 
 + Detail: 
@@ -74,10 +74,10 @@
     +-------------------------------+------------------------------+---------+----+-------+------+-----+
     |            Instance           |            Module            | BRAM_18K| DSP|   FF  |  LUT | URAM|
     +-------------------------------+------------------------------+---------+----+-------+------+-----+
-    |hash_1_U0                      |hash_1                        |        0|  33|  11600|  7304|    0|
+    |hash_1_U0                      |hash_1                        |        0|  34|  13104|  9821|    0|
     |mergeKopad_32_64_256_32_64_U0  |mergeKopad_32_64_256_32_64_s  |        0|   0|    800|   399|    0|
     +-------------------------------+------------------------------+---------+----+-------+------+-----+
-    |Total                          |                              |        0|  33|  12400|  7703|    0|
+    |Total                          |                              |        0|  34|  13904| 10220|    0|
     +-------------------------------+------------------------------+---------+----+-------+------+-----+
 
     * DSP: 
@@ -210,9 +210,9 @@ ST_4 : Operation 20 [1/1] (0.00ns)   --->   "%specinterface_ln0 = specinterface 
 ST_4 : Operation 21 [1/1] (0.00ns)   --->   "%specinterface_ln0 = specinterface void @_ssdm_op_SpecInterface, i1 %eHshStrm, void @empty_15, i32 0, i32 0, void @empty_17, i32 0, i32 0, void @empty_17, void @empty_17, void @empty_17, i32 0, i32 0, i32 0, i32 0, void @empty_17, void @empty_17, i32 4294967295, i32 0, i32 0"   --->   Operation 21 'specinterface' 'specinterface_ln0' <Predicate = true> <Delay = 0.00>
 ST_4 : Operation 22 [1/1] (0.00ns)   --->   "%empty = specchannel i32 @_ssdm_op_SpecChannel, void @mergeKopadStrm_str, i32 1, void @p_str, void @p_str, i32 4, i32 4, i32 %mergeKopadStrm, i32 %mergeKopadStrm"   --->   Operation 22 'specchannel' 'empty' <Predicate = true> <Delay = 0.00>
 ST_4 : Operation 23 [1/1] (0.00ns)   --->   "%specinterface_ln0 = specinterface void @_ssdm_op_SpecInterface, i32 %mergeKopadStrm, void @empty_15, i32 0, i32 0, void @empty_17, i32 0, i32 0, void @empty_17, void @empty_17, void @empty_17, i32 0, i32 0, i32 0, i32 0, void @empty_17, void @empty_17, i32 4294967295, i32 0, i32 0"   --->   Operation 23 'specinterface' 'specinterface_ln0' <Predicate = true> <Delay = 0.00>
-ST_4 : Operation 24 [1/1] (0.00ns)   --->   "%empty_55 = specchannel i32 @_ssdm_op_SpecChannel, void @mergeKopadLenStrm_str, i32 1, void @p_str, void @p_str, i32 4, i32 4, i64 %mergeKopadLenStrm, i64 %mergeKopadLenStrm"   --->   Operation 24 'specchannel' 'empty_55' <Predicate = true> <Delay = 0.00>
+ST_4 : Operation 24 [1/1] (0.00ns)   --->   "%empty_54 = specchannel i32 @_ssdm_op_SpecChannel, void @mergeKopadLenStrm_str, i32 1, void @p_str, void @p_str, i32 4, i32 4, i64 %mergeKopadLenStrm, i64 %mergeKopadLenStrm"   --->   Operation 24 'specchannel' 'empty_54' <Predicate = true> <Delay = 0.00>
 ST_4 : Operation 25 [1/1] (0.00ns)   --->   "%specinterface_ln0 = specinterface void @_ssdm_op_SpecInterface, i64 %mergeKopadLenStrm, void @empty_15, i32 0, i32 0, void @empty_17, i32 0, i32 0, void @empty_17, void @empty_17, void @empty_17, i32 0, i32 0, i32 0, i32 0, void @empty_17, void @empty_17, i32 4294967295, i32 0, i32 0"   --->   Operation 25 'specinterface' 'specinterface_ln0' <Predicate = true> <Delay = 0.00>
-ST_4 : Operation 26 [1/1] (0.00ns)   --->   "%empty_56 = specchannel i32 @_ssdm_op_SpecChannel, void @eMergeKopadLenStrm_str, i32 1, void @p_str, void @p_str, i32 4, i32 4, i1 %eMergeKopadLenStrm, i1 %eMergeKopadLenStrm"   --->   Operation 26 'specchannel' 'empty_56' <Predicate = true> <Delay = 0.00>
+ST_4 : Operation 26 [1/1] (0.00ns)   --->   "%empty_55 = specchannel i32 @_ssdm_op_SpecChannel, void @eMergeKopadLenStrm_str, i32 1, void @p_str, void @p_str, i32 4, i32 4, i1 %eMergeKopadLenStrm, i1 %eMergeKopadLenStrm"   --->   Operation 26 'specchannel' 'empty_55' <Predicate = true> <Delay = 0.00>
 ST_4 : Operation 27 [1/1] (0.00ns)   --->   "%specinterface_ln0 = specinterface void @_ssdm_op_SpecInterface, i1 %eMergeKopadLenStrm, void @empty_15, i32 0, i32 0, void @empty_17, i32 0, i32 0, void @empty_17, void @empty_17, void @empty_17, i32 0, i32 0, i32 0, i32 0, void @empty_17, void @empty_17, i32 4294967295, i32 0, i32 0"   --->   Operation 27 'specinterface' 'specinterface_ln0' <Predicate = true> <Delay = 0.00>
 ST_4 : Operation 28 [1/1] (0.00ns)   --->   "%specmemcore_ln288 = specmemcore void @_ssdm_op_SpecMemCore, i32 %mergeKopadStrm, i64 666, i64 9, i64 18446744073709551615" [/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/hmac.hpp:288]   --->   Operation 28 'specmemcore' 'specmemcore_ln288' <Predicate = true> <Delay = 0.00>
 ST_4 : Operation 29 [1/1] (0.00ns)   --->   "%specmemcore_ln291 = specmemcore void @_ssdm_op_SpecMemCore, i64 %mergeKopadLenStrm, i64 666, i64 9, i64 18446744073709551615" [/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/hmac.hpp:291]   --->   Operation 29 'specmemcore' 'specmemcore_ln291' <Predicate = true> <Delay = 0.00>
@@ -260,9 +260,9 @@ specinterface_ln0          (specinterface       ) [ 00000]
 specinterface_ln0          (specinterface       ) [ 00000]
 empty                      (specchannel         ) [ 00000]
 specinterface_ln0          (specinterface       ) [ 00000]
-empty_55                   (specchannel         ) [ 00000]
+empty_54                   (specchannel         ) [ 00000]
 specinterface_ln0          (specinterface       ) [ 00000]
-empty_56                   (specchannel         ) [ 00000]
+empty_55                   (specchannel         ) [ 00000]
 specinterface_ln0          (specinterface       ) [ 00000]
 specmemcore_ln288          (specmemcore         ) [ 00000]
 specmemcore_ln291          (specmemcore         ) [ 00000]
@@ -668,9 +668,9 @@ ret_ln300                  (ret                 ) [ 00000]
 | Operation|             Functional Unit            |   DSP   |  Delay  |    FF   |   LUT   |
 |----------|----------------------------------------|---------|---------|---------|---------|
 |   call   | grp_mergeKopad_32_64_256_32_64_s_fu_62 |    0    |  1.588  |   1552  |   159   |
-|          |            grp_hash_1_fu_75            |    33   | 78.0506 |  15612  |   4758  |
+|          |            grp_hash_1_fu_75            |    34   | 74.8746 |  16675  |   6701  |
 |----------|----------------------------------------|---------|---------|---------|---------|
-|   Total  |                                        |    33   | 79.6386 |  17164  |   4917  |
+|   Total  |                                        |    34   | 76.4626 |  18227  |   6860  |
 |----------|----------------------------------------|---------|---------|---------|---------|
 
 Memories:
@@ -700,10 +700,10 @@ N/A
 +-----------+--------+--------+--------+--------+
 |           |   DSP  |  Delay |   FF   |   LUT  |
 +-----------+--------+--------+--------+--------+
-|  Function |   33   |   79   |  17164 |  4917  |
+|  Function |   34   |   76   |  18227 |  6860  |
 |   Memory  |    -   |    -   |    -   |    -   |
 |Multiplexer|    -   |    -   |    -   |    -   |
 |  Register |    -   |    -   |   97   |    -   |
 +-----------+--------+--------+--------+--------+
-|   Total   |   33   |   79   |  17261 |  4917  |
+|   Total   |   34   |   76   |  18324 |  6860  |
 +-----------+--------+--------+--------+--------+

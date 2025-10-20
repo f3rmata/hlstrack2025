@@ -614,42 +614,42 @@ Diagnostics:
         ReplacementText: 'VITIS_LOOP_537_2: '
   - DiagnosticName:  clang-diagnostic-error
     Message:         'Resource with core_name: FIFO_LUTRAM pragma is ignored, because this core doesn''t exist at all '
-    FileOffset:      837
+    FileOffset:      850
     FilePath:        /home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp
     Replacements:    
   - DiagnosticName:  clang-diagnostic-error
     Message:         'Resource with core_name: FIFO_LUTRAM pragma is ignored, because this core doesn''t exist at all '
-    FileOffset:      842
+    FileOffset:      855
     FilePath:        /home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp
     Replacements:    
   - DiagnosticName:  clang-diagnostic-error
     Message:         'Resource with core_name: FIFO_LUTRAM pragma is ignored, because this core doesn''t exist at all '
-    FileOffset:      845
+    FileOffset:      858
     FilePath:        /home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp
     Replacements:    
   - DiagnosticName:  clang-diagnostic-error
     Message:         'Resource with core_name: FIFO_LUTRAM pragma is ignored, because this core doesn''t exist at all '
-    FileOffset:      848
+    FileOffset:      861
     FilePath:        /home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp
     Replacements:    
   - DiagnosticName:  clang-diagnostic-error
     Message:         'Resource with core_name: FIFO_LUTRAM pragma is ignored, because this core doesn''t exist at all '
-    FileOffset:      853
+    FileOffset:      866
     FilePath:        /home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp
     Replacements:    
   - DiagnosticName:  clang-diagnostic-error
     Message:         'Resource with core_name: FIFO_LUTRAM pragma is ignored, because this core doesn''t exist at all '
-    FileOffset:      856
+    FileOffset:      869
     FilePath:        /home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp
     Replacements:    
   - DiagnosticName:  clang-diagnostic-error
     Message:         'Resource with core_name: FIFO_LUTRAM pragma is ignored, because this core doesn''t exist at all '
-    FileOffset:      859
+    FileOffset:      872
     FilePath:        /home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp
     Replacements:    
   - DiagnosticName:  clang-diagnostic-error
     Message:         'Resource with core_name: FIFO_LUTRAM pragma is ignored, because this core doesn''t exist at all '
-    FileOffset:      864
+    FileOffset:      877
     FilePath:        /home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp
     Replacements:    
   - DiagnosticName:  xilinx-label-all-loops
@@ -658,7 +658,7 @@ Diagnostics:
     FilePath:        test.cpp
     Replacements:    
       - FilePath:        /home/fermata/Development/FPGA/hlstrack2025/security/L1/tests/hmac/sha256/hls/hls/.autopilot/db/test.pp.0.cpp
-        Offset:          2199646
+        Offset:          2200174
         Length:          0
         ReplacementText: 'VITIS_LOOP_90_1: '
   - DiagnosticName:  xilinx-label-all-loops
@@ -667,7 +667,7 @@ Diagnostics:
     FilePath:        test.cpp
     Replacements:    
       - FilePath:        /home/fermata/Development/FPGA/hlstrack2025/security/L1/tests/hmac/sha256/hls/hls/.autopilot/db/test.pp.0.cpp
-        Offset:          2200074
+        Offset:          2200602
         Length:          0
         ReplacementText: 'VITIS_LOOP_104_1: '
   - DiagnosticName:  xilinx-label-all-loops
@@ -676,7 +676,7 @@ Diagnostics:
     FilePath:        test.cpp
     Replacements:    
       - FilePath:        /home/fermata/Development/FPGA/hlstrack2025/security/L1/tests/hmac/sha256/hls/hls/.autopilot/db/test.pp.0.cpp
-        Offset:          2201148
+        Offset:          2201676
         Length:          0
         ReplacementText: 'VITIS_LOOP_190_1: '
   - DiagnosticName:  xilinx-label-all-loops
@@ -685,7 +685,7 @@ Diagnostics:
     FilePath:        test.cpp
     Replacements:    
       - FilePath:        /home/fermata/Development/FPGA/hlstrack2025/security/L1/tests/hmac/sha256/hls/hls/.autopilot/db/test.pp.0.cpp
-        Offset:          2202403
+        Offset:          2202931
         Length:          0
         ReplacementText: 'VITIS_LOOP_229_2: '
   - DiagnosticName:  xilinx-label-all-loops
@@ -694,7 +694,7 @@ Diagnostics:
     FilePath:        test.cpp
     Replacements:    
       - FilePath:        /home/fermata/Development/FPGA/hlstrack2025/security/L1/tests/hmac/sha256/hls/hls/.autopilot/db/test.pp.0.cpp
-        Offset:          2202843
+        Offset:          2203371
         Length:          0
         ReplacementText: 'VITIS_LOOP_241_3: '
   - DiagnosticName:  xilinx-label-all-loops
@@ -703,7 +703,7 @@ Diagnostics:
     FilePath:        test.cpp
     Replacements:    
       - FilePath:        /home/fermata/Development/FPGA/hlstrack2025/security/L1/tests/hmac/sha256/hls/hls/.autopilot/db/test.pp.0.cpp
-        Offset:          2203116
+        Offset:          2203644
         Length:          0
         ReplacementText: 'VITIS_LOOP_246_4: '
 ...

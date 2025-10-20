@@ -34,15 +34,15 @@
 <SummaryOfViolations>
 <IssueType>-</IssueType>
 <ViolationType>-</ViolationType>
-<SourceLocation>/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp:914~test.cpp:61</SourceLocation>
+<SourceLocation>/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp:927~test.cpp:61</SourceLocation>
 </SummaryOfViolations>
 </PerformanceEstimates>
 
 <AreaEstimates>
 <Resources>
-<DSP>33</DSP>
-<FF>11600</FF>
-<LUT>7304</LUT>
+<DSP>34</DSP>
+<FF>13104</FF>
+<LUT>9821</LUT>
 <BRAM_18K>0</BRAM_18K>
 <URAM>0</URAM>
 </Resources>

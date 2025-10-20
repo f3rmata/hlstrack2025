@@ -3,7 +3,7 @@
 ================================================================
 == Vitis HLS Report for 'mergeKopad_32_64_256_32_64_s'
 ================================================================
-* Date:           Mon Oct 20 14:43:59 2025
+* Date:           Mon Oct 20 17:57:20 2025
 
 * Version:        2024.2 (Build 5238294 on Nov  8 2024)
 * Project:        hls
@@ -312,7 +312,7 @@ ST_5 : Operation 55 [1/1] (0.00ns)   --->   "%fence_ln270 = fence void @_ssdm_op
 ST_5 : Operation 56 [2/2] (0.00ns)   --->   "%call_ln266 = call void @mergeKopad<32, 64, 256, 32, 64>_Pipeline_LOOP_MERGE_KOPAD_HASH_WRITE, i32 %hash_words, i32 %hash_words_1, i32 %hash_words_2, i32 %hash_words_3, i32 %hash_words_4, i32 %hash_words_5, i32 %hash_words_6, i32 %hash_words_7, i32 %mergeKopadStrm" [/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/hmac.hpp:266]   --->   Operation 56 'call' 'call_ln266' <Predicate = true> <Delay = 0.00> <CoreType = "Generic">   --->   Generic Core
 
 State 6 <SV = 5> <Delay = 4.91>
-ST_6 : Operation 57 [1/1] (0.00ns)   --->   "%specloopname_ln237 = specloopname void @_ssdm_op_SpecLoopName, void @empty_22" [/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/hmac.hpp:237]   --->   Operation 57 'specloopname' 'specloopname_ln237' <Predicate = true> <Delay = 0.00>
+ST_6 : Operation 57 [1/1] (0.00ns)   --->   "%specloopname_ln237 = specloopname void @_ssdm_op_SpecLoopName, void @empty_21" [/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/hmac.hpp:237]   --->   Operation 57 'specloopname' 'specloopname_ln237' <Predicate = true> <Delay = 0.00>
 ST_6 : Operation 58 [1/2] (4.91ns)   --->   "%call_ln266 = call void @mergeKopad<32, 64, 256, 32, 64>_Pipeline_LOOP_MERGE_KOPAD_HASH_WRITE, i32 %hash_words, i32 %hash_words_1, i32 %hash_words_2, i32 %hash_words_3, i32 %hash_words_4, i32 %hash_words_5, i32 %hash_words_6, i32 %hash_words_7, i32 %mergeKopadStrm" [/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/hmac.hpp:266]   --->   Operation 58 'call' 'call_ln266' <Predicate = true> <Delay = 4.91> <CoreType = "Generic">   --->   Generic Core
 ST_6 : Operation 59 [1/1] (0.00ns)   --->   "%br_ln237 = br void %while.cond" [/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/hmac.hpp:237]   --->   Operation 59 'br' 'br_ln237' <Predicate = true> <Delay = 0.00>
 
@@ -797,7 +797,7 @@ br_ln237           (br           ) [ 0000000]
 <pin id="89" dir="1" index="0" bw="1" slack="2147483647"/>
 </pin_list>
 <bind>
-<StgValue><ssdm name="empty_22"/></StgValue>
+<StgValue><ssdm name="empty_21"/></StgValue>
 </bind>
 </comp>
 

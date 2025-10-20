@@ -361,7 +361,7 @@ for.inc40.split:2 %speclooptripcount_ln270 = speclooptripcount void @_ssdm_op_Sp
 
 <Node id="32" bw="0" op_0_bw="0" op_1_bw="0">
 <![CDATA[
-for.inc40.split:3 %specloopname_ln270 = specloopname void @_ssdm_op_SpecLoopName, void @empty_23
+for.inc40.split:3 %specloopname_ln270 = specloopname void @_ssdm_op_SpecLoopName, void @empty_22
 
 ]]></Node>
 <StgValue><ssdm name="specloopname_ln270"/></StgValue>
@@ -575,7 +575,7 @@ for.inc40.split:7 %br_ln270 = br void %for.inc40
 </dataflow>
 <dataflow id="130" from="_ssdm_op_SpecLoopName" to="specloopname_ln270" fromId="129" toId="26">
 </dataflow>
-<dataflow id="132" from="empty_23" to="specloopname_ln270" fromId="131" toId="26">
+<dataflow id="132" from="empty_22" to="specloopname_ln270" fromId="131" toId="26">
 </dataflow>
 <dataflow id="134" from="_ssdm_op_SparseMux.ap_auto.8i32.i32.i3" to="p_0" fromId="133" toId="27">
 </dataflow>

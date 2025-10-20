@@ -21,22 +21,22 @@ port (
     w_quad_strm_write : OUT STD_LOGIC;
     w_quad_strm_num_data_valid : IN STD_LOGIC_VECTOR (31 downto 0);
     w_quad_strm_fifo_cap : IN STD_LOGIC_VECTOR (31 downto 0);
-    W_15_reload : IN STD_LOGIC_VECTOR (31 downto 0);
-    W_11_reload : IN STD_LOGIC_VECTOR (31 downto 0);
-    W_7_reload : IN STD_LOGIC_VECTOR (31 downto 0);
-    W_3_reload : IN STD_LOGIC_VECTOR (31 downto 0);
-    W_14_reload : IN STD_LOGIC_VECTOR (31 downto 0);
-    W_10_reload : IN STD_LOGIC_VECTOR (31 downto 0);
-    W_6_reload : IN STD_LOGIC_VECTOR (31 downto 0);
-    W_2_reload : IN STD_LOGIC_VECTOR (31 downto 0);
-    W_13_reload : IN STD_LOGIC_VECTOR (31 downto 0);
-    W_9_reload : IN STD_LOGIC_VECTOR (31 downto 0);
-    W_5_reload : IN STD_LOGIC_VECTOR (31 downto 0);
-    W_1_reload : IN STD_LOGIC_VECTOR (31 downto 0);
-    W_12_reload : IN STD_LOGIC_VECTOR (31 downto 0);
-    W_8_reload : IN STD_LOGIC_VECTOR (31 downto 0);
-    W_4_reload : IN STD_LOGIC_VECTOR (31 downto 0);
-    W_reload : IN STD_LOGIC_VECTOR (31 downto 0) );
+    empty : IN STD_LOGIC_VECTOR (31 downto 0);
+    W_4 : IN STD_LOGIC_VECTOR (31 downto 0);
+    W_8 : IN STD_LOGIC_VECTOR (31 downto 0);
+    W_11 : IN STD_LOGIC_VECTOR (31 downto 0);
+    W_1 : IN STD_LOGIC_VECTOR (31 downto 0);
+    W_5 : IN STD_LOGIC_VECTOR (31 downto 0);
+    W_9 : IN STD_LOGIC_VECTOR (31 downto 0);
+    W_12 : IN STD_LOGIC_VECTOR (31 downto 0);
+    W_2 : IN STD_LOGIC_VECTOR (31 downto 0);
+    W_6 : IN STD_LOGIC_VECTOR (31 downto 0);
+    W_15 : IN STD_LOGIC_VECTOR (31 downto 0);
+    W_13 : IN STD_LOGIC_VECTOR (31 downto 0);
+    W_3 : IN STD_LOGIC_VECTOR (31 downto 0);
+    W_7 : IN STD_LOGIC_VECTOR (31 downto 0);
+    W_10 : IN STD_LOGIC_VECTOR (31 downto 0);
+    W_14 : IN STD_LOGIC_VECTOR (31 downto 0) );
 end;
 
 
@@ -63,20 +63,20 @@ attribute shreg_extract : string;
     signal ap_enable_reg_pp0_iter1 : STD_LOGIC := '0';
     signal ap_idle_pp0 : STD_LOGIC;
     signal ap_block_pp0_stage0_subdone : BOOLEAN;
-    signal tmp_1_fu_205_p3 : STD_LOGIC_VECTOR (0 downto 0);
+    signal tmp_3_fu_205_p3 : STD_LOGIC_VECTOR (0 downto 0);
     signal ap_condition_exit_pp0_iter0_stage0 : STD_LOGIC;
     signal ap_loop_exit_ready : STD_LOGIC;
     signal ap_ready_int : STD_LOGIC;
     signal w_quad_strm_blk_n : STD_LOGIC;
     signal ap_block_pp0_stage0_grp1 : BOOLEAN;
     signal ap_block_pp0_stage0_11001_grp1 : BOOLEAN;
-    signal trunc_ln557_fu_213_p1 : STD_LOGIC_VECTOR (3 downto 0);
-    signal trunc_ln557_reg_407 : STD_LOGIC_VECTOR (3 downto 0);
+    signal trunc_ln562_fu_213_p1 : STD_LOGIC_VECTOR (3 downto 0);
+    signal trunc_ln562_reg_407 : STD_LOGIC_VECTOR (3 downto 0);
     signal ap_block_pp0_stage0_11001 : BOOLEAN;
-    signal t_1_fu_90 : STD_LOGIC_VECTOR (4 downto 0) := "00000";
-    signal add_ln557_fu_217_p2 : STD_LOGIC_VECTOR (4 downto 0);
+    signal t_fu_90 : STD_LOGIC_VECTOR (4 downto 0) := "00000";
+    signal add_ln562_fu_217_p2 : STD_LOGIC_VECTOR (4 downto 0);
     signal ap_loop_init : STD_LOGIC;
-    signal ap_sig_allocacmp_t : STD_LOGIC_VECTOR (4 downto 0);
+    signal ap_sig_allocacmp_t_3 : STD_LOGIC_VECTOR (4 downto 0);
     signal ap_block_pp0_stage0 : BOOLEAN;
     signal ap_block_pp0_stage0_01001_grp1 : BOOLEAN;
     signal tmp_fu_228_p9 : STD_LOGIC_VECTOR (31 downto 0);
@@ -158,7 +158,7 @@ attribute shreg_extract : string;
 
 
 begin
-    sparsemux_9_4_32_1_1_U154 : component test_hmac_sha256_sparsemux_9_4_32_1_1
+    sparsemux_9_4_32_1_1_U121 : component test_hmac_sha256_sparsemux_9_4_32_1_1
     generic map (
         ID => 1,
         NUM_STAGE => 1,
@@ -174,15 +174,15 @@ begin
         sel_WIDTH => 4,
         dout_WIDTH => 32)
     port map (
-        din0 => W_15_reload,
-        din1 => W_11_reload,
-        din2 => W_7_reload,
-        din3 => W_3_reload,
+        din0 => empty,
+        din1 => W_4,
+        din2 => W_8,
+        din3 => W_11,
         def => tmp_fu_228_p9,
-        sel => trunc_ln557_reg_407,
+        sel => trunc_ln562_reg_407,
         dout => tmp_fu_228_p11);
 
-    sparsemux_9_4_32_1_1_U155 : component test_hmac_sha256_sparsemux_9_4_32_1_1
+    sparsemux_9_4_32_1_1_U122 : component test_hmac_sha256_sparsemux_9_4_32_1_1
     generic map (
         ID => 1,
         NUM_STAGE => 1,
@@ -198,15 +198,15 @@ begin
         sel_WIDTH => 4,
         dout_WIDTH => 32)
     port map (
-        din0 => W_14_reload,
-        din1 => W_10_reload,
-        din2 => W_6_reload,
-        din3 => W_2_reload,
+        din0 => W_1,
+        din1 => W_5,
+        din2 => W_9,
+        din3 => W_12,
         def => tmp_s_fu_247_p9,
-        sel => trunc_ln557_reg_407,
+        sel => trunc_ln562_reg_407,
         dout => tmp_s_fu_247_p11);
 
-    sparsemux_9_4_32_1_1_U156 : component test_hmac_sha256_sparsemux_9_4_32_1_1
+    sparsemux_9_4_32_1_1_U123 : component test_hmac_sha256_sparsemux_9_4_32_1_1
     generic map (
         ID => 1,
         NUM_STAGE => 1,
@@ -222,15 +222,15 @@ begin
         sel_WIDTH => 4,
         dout_WIDTH => 32)
     port map (
-        din0 => W_13_reload,
-        din1 => W_9_reload,
-        din2 => W_5_reload,
-        din3 => W_1_reload,
+        din0 => W_2,
+        din1 => W_6,
+        din2 => W_15,
+        din3 => W_13,
         def => tmp_64_fu_266_p9,
-        sel => trunc_ln557_reg_407,
+        sel => trunc_ln562_reg_407,
         dout => tmp_64_fu_266_p11);
 
-    sparsemux_9_4_32_1_1_U157 : component test_hmac_sha256_sparsemux_9_4_32_1_1
+    sparsemux_9_4_32_1_1_U124 : component test_hmac_sha256_sparsemux_9_4_32_1_1
     generic map (
         ID => 1,
         NUM_STAGE => 1,
@@ -246,12 +246,12 @@ begin
         sel_WIDTH => 4,
         dout_WIDTH => 32)
     port map (
-        din0 => W_12_reload,
-        din1 => W_8_reload,
-        din2 => W_4_reload,
-        din3 => W_reload,
+        din0 => W_3,
+        din1 => W_7,
+        din2 => W_10,
+        din3 => W_14,
         def => tmp_65_fu_285_p9,
-        sel => trunc_ln557_reg_407,
+        sel => trunc_ln562_reg_407,
         dout => tmp_65_fu_285_p11);
 
     flow_control_loop_pipe_sequential_init_U : component test_hmac_sha256_flow_control_loop_pipe_sequential_init
@@ -317,14 +317,14 @@ begin
     end process;
 
 
-    t_1_fu_90_assign_proc : process (ap_clk)
+    t_fu_90_assign_proc : process (ap_clk)
     begin
         if (ap_clk'event and ap_clk = '1') then
             if (((ap_const_boolean_0 = ap_block_pp0_stage0_11001) and (ap_const_logic_1 = ap_CS_fsm_pp0_stage0))) then
-                if (((tmp_1_fu_205_p3 = ap_const_lv1_0) and (ap_enable_reg_pp0_iter0 = ap_const_logic_1))) then 
-                    t_1_fu_90 <= add_ln557_fu_217_p2;
+                if (((tmp_3_fu_205_p3 = ap_const_lv1_0) and (ap_enable_reg_pp0_iter0 = ap_const_logic_1))) then 
+                    t_fu_90 <= add_ln562_fu_217_p2;
                 elsif ((ap_loop_init = ap_const_logic_1)) then 
-                    t_1_fu_90 <= ap_const_lv5_0;
+                    t_fu_90 <= ap_const_lv5_0;
                 end if;
             end if; 
         end if;
@@ -333,7 +333,7 @@ begin
     begin
         if (ap_clk'event and ap_clk = '1') then
             if (((ap_const_boolean_0 = ap_block_pp0_stage0_11001) and (ap_const_logic_1 = ap_CS_fsm_pp0_stage0))) then
-                trunc_ln557_reg_407 <= trunc_ln557_fu_213_p1;
+                trunc_ln562_reg_407 <= trunc_ln562_fu_213_p1;
             end if;
         end if;
     end process;
@@ -347,7 +347,7 @@ begin
                 ap_NS_fsm <= "X";
         end case;
     end process;
-    add_ln557_fu_217_p2 <= std_logic_vector(unsigned(ap_sig_allocacmp_t) + unsigned(ap_const_lv5_4));
+    add_ln562_fu_217_p2 <= std_logic_vector(unsigned(ap_sig_allocacmp_t_3) + unsigned(ap_const_lv5_4));
     ap_CS_fsm_pp0_stage0 <= ap_CS_fsm(0);
         ap_block_pp0_stage0 <= not((ap_const_boolean_1 = ap_const_boolean_1));
 
@@ -376,9 +376,9 @@ begin
     end process;
 
 
-    ap_condition_exit_pp0_iter0_stage0_assign_proc : process(ap_CS_fsm_pp0_stage0, ap_enable_reg_pp0_iter0, ap_block_pp0_stage0_subdone, tmp_1_fu_205_p3)
+    ap_condition_exit_pp0_iter0_stage0_assign_proc : process(ap_CS_fsm_pp0_stage0, ap_enable_reg_pp0_iter0, ap_block_pp0_stage0_subdone, tmp_3_fu_205_p3)
     begin
-        if (((tmp_1_fu_205_p3 = ap_const_lv1_1) and (ap_const_boolean_0 = ap_block_pp0_stage0_subdone) and (ap_enable_reg_pp0_iter0 = ap_const_logic_1) and (ap_const_logic_1 = ap_CS_fsm_pp0_stage0))) then 
+        if (((tmp_3_fu_205_p3 = ap_const_lv1_1) and (ap_const_boolean_0 = ap_block_pp0_stage0_subdone) and (ap_enable_reg_pp0_iter0 = ap_const_logic_1) and (ap_const_logic_1 = ap_CS_fsm_pp0_stage0))) then 
             ap_condition_exit_pp0_iter0_stage0 <= ap_const_logic_1;
         else 
             ap_condition_exit_pp0_iter0_stage0 <= ap_const_logic_0;
@@ -431,21 +431,21 @@ begin
     end process;
 
 
-    ap_sig_allocacmp_t_assign_proc : process(ap_CS_fsm_pp0_stage0, t_1_fu_90, ap_loop_init, ap_block_pp0_stage0)
+    ap_sig_allocacmp_t_3_assign_proc : process(ap_CS_fsm_pp0_stage0, t_fu_90, ap_loop_init, ap_block_pp0_stage0)
     begin
         if (((ap_const_boolean_0 = ap_block_pp0_stage0) and (ap_const_logic_1 = ap_CS_fsm_pp0_stage0) and (ap_loop_init = ap_const_logic_1))) then 
-            ap_sig_allocacmp_t <= ap_const_lv5_0;
+            ap_sig_allocacmp_t_3 <= ap_const_lv5_0;
         else 
-            ap_sig_allocacmp_t <= t_1_fu_90;
+            ap_sig_allocacmp_t_3 <= t_fu_90;
         end if; 
     end process;
 
-    tmp_1_fu_205_p3 <= ap_sig_allocacmp_t(4 downto 4);
+    tmp_3_fu_205_p3 <= ap_sig_allocacmp_t_3(4 downto 4);
     tmp_64_fu_266_p9 <= "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX";
     tmp_65_fu_285_p9 <= "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX";
     tmp_fu_228_p9 <= "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX";
     tmp_s_fu_247_p9 <= "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX";
-    trunc_ln557_fu_213_p1 <= ap_sig_allocacmp_t(4 - 1 downto 0);
+    trunc_ln562_fu_213_p1 <= ap_sig_allocacmp_t_3(4 - 1 downto 0);
 
     w_quad_strm_blk_n_assign_proc : process(ap_CS_fsm_pp0_stage0, ap_enable_reg_pp0_iter1, w_quad_strm_full_n, ap_block_pp0_stage0_grp1)
     begin
