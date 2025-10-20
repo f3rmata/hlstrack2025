@@ -1,0 +1,90 @@
+================================================================
+== Design Size Report
+================================================================
+
+* Total Instructions per Compilation Phase
++---------------+-----------------------------+--------------+----------------------------------------------------------------------------------------+
+| Phase         | Step                        | Instructions | Description                                                                            |
++---------------+-----------------------------+--------------+----------------------------------------------------------------------------------------+
+| Compile/Link  |                             | 5,859        | After all functions are compiled and linked into a single design                       |
+|               |                             |              |                                                                                        |
+| Unroll/Inline |                             |              | After user unroll and inline pragmas are applied                                       |
+|               | (1) unroll                  | 4,732        | user unroll pragmas are applied                                                        |
+|               | (2) simplification          | 3,678        | simplification of applied user unroll pragmas                                          |
+|               | (3) inline                  | 3,184        | user inline pragmas are applied                                                        |
+|               | (4) simplification          | 3,184        | simplification of applied user inline pragmas                                          |
+|               |                             |              |                                                                                        |
+| Array/Struct  |                             |              | After user array partition and struct aggregate/disaggregate pragmas are applied       |
+|               | (1) array partition         | 3,759        | user array partition pragmas are applied                                               |
+|               | (2) simplification          | 2,413        | simplification of applied user array partition & struct aggregate/disaggregate pragmas |
+|               | (3) aggregate/disaggregate  | 2,425        | user struct aggregate/disaggregate pragmas are applied                                 |
+|               | (4) array reshape           | 3,159        | apply array reshape pragmas                                                            |
+|               | (5) access patterns         | 3,257        | array access pattern optmizations                                                      |
+|               |                             |              |                                                                                        |
+| Performance   |                             |              | After transformations are applied to meet performance pragma targets                   |
+|               | (1) loop simplification     | 3,255        | loop and instruction simplification                                                    |
+|               | (2) parallelization         | 3,162        | loops are unrolled or pipelined to meet performance targets                            |
+|               | (3) array partition         | 3,155        | arrays are partitioned to meet performance targets                                     |
+|               | (4) simplification          | 3,155        | simplification of design after performance transformations                             |
+|               |                             |              |                                                                                        |
+| HW Transforms |                             |              | After hardware transfomations                                                          |
+|               | (1) lowering                | 3,207        | initial conversion to HW specific instructions                                         |
+|               | (2) optimizations           | 3,804        | high level synthesis optimizations                                                     |
++---------------+-----------------------------+--------------+----------------------------------------------------------------------------------------+
+
+* Instructions per Function for each Compilation Phase
++---------------------------------------+--------------------+----------------+---------------+--------------+-------------+---------------+
+| Function                              | Location           | Compile/Link   | Unroll/Inline | Array/Struct | Performance | HW Transforms |
++---------------------------------------+--------------------+----------------+---------------+--------------+-------------+---------------+
+| + test_hmac_sha256                    | test.cpp:65        | 5,859          | 3,184         | 3,257        | 3,155       | 3,804         |
+|  + hmac<32, 64, 256, 32, 64, sh...    | hmac.hpp:383       | 5,851          |               |              |             |               |
+|   + hmacDataflow<32, 64, 256, 32...   | hmac.hpp:303       | 5,849          |               |              |             |               |
+|      kpad<32, 64, 256, 32, 64, sh...  | hmac.hpp:110       |  828           |               |              |             |               |
+|    + msgHash<32, 64, 256, 32, 64,...  | hmac.hpp:198       | 2,520          |               |              |             |               |
+|       mergeKipad<32, 64, 256, 64>     | hmac.hpp:143       |  356           |               |              |             |               |
+|     + hash                            | test.cpp:56        | 2,134          |               |              |             |               |
+|      + sha256<32>                     | sha224_256.hpp:852 | 2,132          |               |              |             |               |
+|       + sha256_top<32, 256>           | sha224_256.hpp:771 | 2,130          |               |              |             |               |
+|          preProcessing                | sha224_256.hpp:82  |  700           |               |              |             |               |
+|          dup_strm                     | sha224_256.hpp:498 |  106           |               |              |             |               |
+|          generateMsgSchedule          | sha224_256.hpp:523 |  531           |               |              |             |               |
+|        + sha256Digest<256>            | sha224_256.hpp:629 |  716           |               |              |             |               |
+|           sha256_round                | sha224_256.hpp:589 |  154 (2 calls) |               |              |             |               |
+|    + resHash<32, 64, 256, 32, 64,...  | hmac.hpp:279       | 2,443          |               |              |             |               |
+|       mergeKopad<32, 64, 256, 32, ... | hmac.hpp:225       |  279           |               |              |             |               |
+|     + hash                            | test.cpp:56        | 2,134          |               |              |             |               |
+|      + sha256<32>                     | sha224_256.hpp:852 | 2,132          |               |              |             |               |
+|       + sha256_top<32, 256>           | sha224_256.hpp:771 | 2,130          |               |              |             |               |
+|          preProcessing                | sha224_256.hpp:82  |  700           |               |              |             |               |
+|          dup_strm                     | sha224_256.hpp:498 |  106           |               |              |             |               |
+|          generateMsgSchedule          | sha224_256.hpp:523 |  531           |               |              |             |               |
+|        + sha256Digest<256>            | sha224_256.hpp:629 |  716           |               |              |             |               |
+|           sha256_round                | sha224_256.hpp:589 |  154 (2 calls) |               |              |             |               |
+|  + hmacDataflow<32, 64, 256, 32...    | hmac.hpp:303       |                | 3,182         | 3,255        | 3,153       | 3,783         |
+|     kpad<32, 64, 256, 32, 64, sh...   | hmac.hpp:110       |                |  213          |  214         |  213        |  230          |
+|   + msgHash<32, 64, 256, 32, 64,...   | hmac.hpp:198       |                | 1,460         | 1,507        | 1,456       | 1,763         |
+|      mergeKipad<32, 64, 256, 64>      | hmac.hpp:143       |                |   88          |   50         |   49        |   77          |
+|    + hash                             | test.cpp:56        |                | 1,357         | 1,442        | 1,392       | 1,669         |
+|     + sha256_top<32, 256>             | sha224_256.hpp:771 |                | 1,355         | 1,440        | 1,390       | 1,667         |
+|        preProcessing                  | sha224_256.hpp:82  |                |  804          |  767         |  751        |  939          |
+|        dup_strm                       | sha224_256.hpp:498 |                |   15          |   15         |   15        |   36          |
+|        generateMsgSchedule            | sha224_256.hpp:523 |                |  188          |  328         |  311        |  364          |
+|        sha256Digest<256>              | sha224_256.hpp:629 |                |  311          |  293         |  276        |  290          |
+|   + resHash<32, 64, 256, 32, 64,...   | hmac.hpp:279       |                | 1,481         | 1,506        | 1,456       | 1,760         |
+|      mergeKopad<32, 64, 256, 32, ...  | hmac.hpp:225       |                |  109          |   49         |   49        |   74          |
+|    + hash                             | test.cpp:56        |                | 1,357         | 1,442        | 1,392       | 1,669         |
+|     + sha256_top<32, 256>             | sha224_256.hpp:771 |                | 1,355         | 1,440        | 1,390       | 1,667         |
+|        preProcessing                  | sha224_256.hpp:82  |                |  804          |  767         |  751        |  939          |
+|        dup_strm                       | sha224_256.hpp:498 |                |   15          |   15         |   15        |   36          |
+|        generateMsgSchedule            | sha224_256.hpp:523 |                |  188          |  328         |  311        |  364          |
+|        sha256Digest<256>              | sha224_256.hpp:629 |                |  311          |  293         |  276        |  290          |
++---------------------------------------+--------------------+----------------+---------------+--------------+-------------+---------------+
+
+* Design Size Message Settings
++---------------------------------------------+--------+------------------------------------------------------------------+
+| Message Setting                             | Value  | Description                                                      |
++---------------------------------------------+--------+------------------------------------------------------------------+
+| config_compile -design_size_maximum_warning | 100000 | Show a warning when total design instructions exceeds this value |
++---------------------------------------------+--------+------------------------------------------------------------------+
+
+

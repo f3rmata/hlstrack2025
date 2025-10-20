@@ -1,0 +1,233 @@
+<profile>
+
+<section name = "Vitis HLS Report for 'sha256Digest_256_Pipeline_LOOP_SHA256_UPDATE_64_ROUNDS'" level="0">
+<item name = "Date">Mon Oct 20 12:41:00 2025
+</item>
+<item name = "Version">2024.2 (Build 5238294 on Nov  8 2024)</item>
+<item name = "Project">hls</item>
+<item name = "Solution">hls (Vivado IP Flow Target)</item>
+<item name = "Product family">zynq</item>
+<item name = "Target device">xc7z020-clg484-1</item>
+</section>
+
+<section name = "Performance Estimates" level="0">
+<item name = "Timing">
+<section name = "" level="1">
+<item name = "Summary"><table name="" hasTotal="0">
+<keys size="4">Clock, Target, Estimated, Uncertainty</keys>
+<column name="ap_clk">3.33 ns, 38.618 ns, 1.05 ns</column>
+</table>
+</item>
+</section>
+</item>
+<item name = "Latency">
+<section name = "" level="1">
+<item name = "Summary"><table name="" hasTotal="0">
+<keys size="8">, min, max, min, max, min, max, Type</keys>
+<column name="">36, 36, 1.390 us, 1.390 us, 33, 33, loop auto-rewind stp (delay=0 clock cycles(s))</column>
+</table>
+</item>
+<item name = "Detail">
+<section name = "" level="1">
+<item name = "Instance"><table name="" hasTotal="0">
+<keys size="9">Instance, Module, min, max, min, max, min, max, Type</keys>
+</table>
+</item>
+<item name = "Loop"><table name="" hasTotal="0">
+<keys size="8">Loop Name, min, max, Latency, achieved, target, Count, Pipelined</keys>
+<column name="- LOOP_SHA256_UPDATE_64_ROUNDS">34, 34, 4, 1, 1, 32, yes</column>
+</table>
+</item>
+</section>
+</item>
+</section>
+</item>
+</section>
+
+<section name = "Utilization Estimates" level="0">
+<item name = "Summary"><table name="" hasTotal="1">
+<keys size="6">Name, BRAM_18K, DSP, FF, LUT, URAM</keys>
+<column name="DSP">-, -, -, -, -</column>
+<column name="Expression">-, -, 0, 788, -</column>
+<column name="FIFO">-, -, -, -, -</column>
+<column name="Instance">-, 12, 1480, 644, -</column>
+<column name="Memory">-, -, -, -, -</column>
+<column name="Multiplexer">-, -, 0, 135, -</column>
+<column name="Register">-, -, 599, -, -</column>
+<specialColumn name="Available">280, 220, 106400, 53200, 0</specialColumn>
+<specialColumn name="Utilization (%)">0, 5, 1, 2, 0</specialColumn>
+</table>
+</item>
+<item name = "Detail">
+<section name = "" level="1">
+<item name = "Instance"><table name="" hasTotal="1">
+<keys size="7">Instance, Module, BRAM_18K, DSP, FF, LUT, URAM</keys>
+<column name="add_32ns_32ns_32_1_1_U185">add_32ns_32ns_32_1_1, 0, 1, 0, 0, 0</column>
+<column name="add_32ns_32ns_32_1_1_U186">add_32ns_32ns_32_1_1, 0, 1, 0, 0, 0</column>
+<column name="add_32ns_32ns_32_1_1_U187">add_32ns_32ns_32_1_1, 0, 1, 0, 0, 0</column>
+<column name="add_32ns_32ns_32_1_1_U188">add_32ns_32ns_32_1_1, 0, 1, 0, 0, 0</column>
+<column name="add_32ns_32ns_32_1_1_U189">add_32ns_32ns_32_1_1, 0, 1, 0, 0, 0</column>
+<column name="add_32ns_32ns_32_1_1_U190">add_32ns_32ns_32_1_1, 0, 1, 0, 0, 0</column>
+<column name="add_32ns_32ns_32_1_1_U191">add_32ns_32ns_32_1_1, 0, 1, 0, 0, 0</column>
+<column name="add_32ns_32ns_32_1_1_U193">add_32ns_32ns_32_1_1, 0, 1, 0, 0, 0</column>
+<column name="add_32ns_32ns_32_1_1_U194">add_32ns_32ns_32_1_1, 0, 1, 0, 0, 0</column>
+<column name="add_32ns_32ns_32_1_1_U195">add_32ns_32ns_32_1_1, 0, 1, 0, 0, 0</column>
+<column name="add_32ns_32ns_32_1_1_U196">add_32ns_32ns_32_1_1, 0, 1, 0, 0, 0</column>
+<column name="add_32ns_32ns_32_1_1_U198">add_32ns_32ns_32_1_1, 0, 1, 0, 0, 0</column>
+<column name="add_32ns_32ns_32_2_1_U197">add_32ns_32ns_32_2_1, 0, 0, 148, 36, 0</column>
+<column name="add_32ns_32ns_32_2_1_U199">add_32ns_32ns_32_2_1, 0, 0, 148, 36, 0</column>
+<column name="add_32ns_32ns_32_2_1_U200">add_32ns_32ns_32_2_1, 0, 0, 148, 36, 0</column>
+<column name="add_32ns_32ns_32_2_1_U201">add_32ns_32ns_32_2_1, 0, 0, 148, 36, 0</column>
+<column name="add_32ns_32ns_32_2_1_U202">add_32ns_32ns_32_2_1, 0, 0, 148, 36, 0</column>
+<column name="add_32ns_32ns_32_2_1_U203">add_32ns_32ns_32_2_1, 0, 0, 148, 36, 0</column>
+<column name="add_32ns_32ns_32_2_1_U204">add_32ns_32ns_32_2_1, 0, 0, 148, 36, 0</column>
+<column name="add_32ns_32ns_32_2_1_U205">add_32ns_32ns_32_2_1, 0, 0, 148, 36, 0</column>
+<column name="add_32ns_32ns_32_2_1_U206">add_32ns_32ns_32_2_1, 0, 0, 148, 36, 0</column>
+<column name="add_32ns_32ns_32_2_1_U207">add_32ns_32ns_32_2_1, 0, 0, 148, 36, 0</column>
+<column name="sparsemux_65_6_32_1_1_U184">sparsemux_65_6_32_1_1, 0, 0, 0, 142, 0</column>
+<column name="sparsemux_65_6_32_1_1_U192">sparsemux_65_6_32_1_1, 0, 0, 0, 142, 0</column>
+</table>
+</item>
+<item name = "DSP"><table name="" hasTotal="0">
+<keys size="3">Instance, Module, Expression</keys>
+</table>
+</item>
+<item name = "Memory"><table name="" hasTotal="1">
+<keys size="10">Memory, Module, BRAM_18K, FF, LUT, URAM, Words, Bits, Banks, W*Bits*Banks</keys>
+</table>
+</item>
+<item name = "FIFO"><table name="" hasTotal="1">
+<keys size="8">Name, BRAM_18K, FF, LUT, URAM, Depth, Bits, Size:D*B</keys>
+</table>
+</item>
+<item name = "Expression"><table name="" hasTotal="1">
+<keys size="7">Variable Name, Operation, DSP, FF, LUT, Bitwidth P0, Bitwidth P1</keys>
+<column name="add_ln700_fu_552_p2">+, 0, 0, 14, 7, 2</column>
+<column name="and_ln600_1_fu_804_p2">and, 0, 0, 32, 32, 32</column>
+<column name="and_ln600_2_fu_1185_p2">and, 0, 0, 32, 32, 32</column>
+<column name="and_ln600_3_fu_1191_p2">and, 0, 0, 32, 32, 32</column>
+<column name="and_ln600_fu_798_p2">and, 0, 0, 32, 32, 32</column>
+<column name="and_ln601_fu_902_p2">and, 0, 0, 32, 32, 32</column>
+<column name="and_ln610_1_fu_956_p2">and, 0, 0, 32, 32, 32</column>
+<column name="and_ln610_2_fu_1337_p2">and, 0, 0, 32, 32, 32</column>
+<column name="and_ln610_fu_938_p2">and, 0, 0, 32, 32, 32</column>
+<column name="ap_block_pp0_stage0_01001_grp1">and, 0, 0, 2, 1, 1</column>
+<column name="ap_block_state2_pp0_stage0_iter1_grp1">and, 0, 0, 2, 1, 1</column>
+<column name="add_ln600_1_fu_842_p0">xor, 0, 0, 32, 32, 32</column>
+<column name="add_ln600_4_fu_1223_p1">xor, 0, 0, 32, 32, 32</column>
+<column name="add_ln600_5_fu_1229_p0">xor, 0, 0, 32, 32, 32</column>
+<column name="add_ln600_fu_836_p0">xor, 0, 0, 32, 32, 32</column>
+<column name="add_ln610_2_fu_1349_p1">xor, 0, 0, 32, 32, 32</column>
+<column name="add_ln610_fu_974_p0">xor, 0, 0, 32, 32, 32</column>
+<column name="ap_enable_pp0">xor, 0, 0, 2, 1, 2</column>
+<column name="grp_fu_1355_p1">xor, 0, 0, 32, 32, 32</column>
+<column name="new_a_fu_980_p1">xor, 0, 0, 32, 32, 32</column>
+<column name="xor_ln600_2_fu_824_p2">xor, 0, 0, 32, 32, 32</column>
+<column name="xor_ln600_4_fu_1163_p2">xor, 0, 0, 32, 32, 2</column>
+<column name="xor_ln600_6_fu_1211_p2">xor, 0, 0, 32, 32, 32</column>
+<column name="xor_ln600_fu_776_p2">xor, 0, 0, 32, 32, 2</column>
+<column name="xor_ln610_2_fu_962_p2">xor, 0, 0, 32, 32, 32</column>
+<column name="xor_ln610_4_fu_1319_p2">xor, 0, 0, 32, 32, 32</column>
+<column name="xor_ln610_6_fu_1331_p2">xor, 0, 0, 32, 32, 32</column>
+<column name="xor_ln610_fu_944_p2">xor, 0, 0, 32, 32, 32</column>
+</table>
+</item>
+<item name = "Multiplexer"><table name="" hasTotal="1">
+<keys size="5">Name, LUT, Input Size, Bits, Total Bits</keys>
+<column name="ap_done_int">9, 2, 1, 2</column>
+<column name="ap_enable_reg_pp0_iter2">9, 2, 1, 2</column>
+<column name="ap_sig_allocacmp_a_4">9, 2, 32, 64</column>
+<column name="ap_sig_allocacmp_e_4">9, 2, 32, 64</column>
+<column name="ap_sig_allocacmp_t_1">9, 2, 7, 14</column>
+<column name="c_1_fu_374">9, 2, 32, 64</column>
+<column name="d_1_fu_314">9, 2, 32, 64</column>
+<column name="d_2_fu_318">9, 2, 32, 64</column>
+<column name="d_3_fu_370">9, 2, 32, 64</column>
+<column name="g_1_fu_366">9, 2, 32, 64</column>
+<column name="h_1_fu_326">9, 2, 32, 64</column>
+<column name="h_2_fu_322">9, 2, 32, 64</column>
+<column name="h_3_fu_378">9, 2, 32, 64</column>
+<column name="t_fu_330">9, 2, 7, 14</column>
+<column name="w_pair_strm_blk_n">9, 2, 1, 2</column>
+</table>
+</item>
+<item name = "Register"><table name="" hasTotal="1">
+<keys size="5">Name, FF, LUT, Bits, Const Bits</keys>
+<column name="add_ln7128_fu_362">32, 0, 32, 0</column>
+<column name="add_ln7137_fu_358">32, 0, 32, 0</column>
+<column name="add_ln7146_fu_354">32, 0, 32, 0</column>
+<column name="add_ln7155_fu_350">32, 0, 32, 0</column>
+<column name="add_ln7164_fu_346">32, 0, 32, 0</column>
+<column name="add_ln7173_fu_342">32, 0, 32, 0</column>
+<column name="add_ln7182_fu_338">32, 0, 32, 0</column>
+<column name="add_ln7191_fu_334">32, 0, 32, 0</column>
+<column name="ap_CS_fsm">1, 0, 1, 0</column>
+<column name="ap_block_pp0_stage0_subdone_grp0_done_reg">1, 0, 1, 0</column>
+<column name="ap_done_reg">1, 0, 1, 0</column>
+<column name="ap_enable_reg_pp0_iter1">1, 0, 1, 0</column>
+<column name="ap_enable_reg_pp0_iter2">1, 0, 1, 0</column>
+<column name="ap_enable_reg_pp0_iter3">1, 0, 1, 0</column>
+<column name="ap_loop_exit_ready_pp0_iter1_reg">1, 0, 1, 0</column>
+<column name="ap_loop_exit_ready_pp0_iter2_reg">1, 0, 1, 0</column>
+<column name="c_1_fu_374">32, 0, 32, 0</column>
+<column name="d_1_fu_314">32, 0, 32, 0</column>
+<column name="d_2_fu_318">32, 0, 32, 0</column>
+<column name="d_3_fu_370">32, 0, 32, 0</column>
+<column name="g_1_fu_366">32, 0, 32, 0</column>
+<column name="h_1_fu_326">32, 0, 32, 0</column>
+<column name="h_2_fu_322">32, 0, 32, 0</column>
+<column name="h_3_fu_378">32, 0, 32, 0</column>
+<column name="new_a_reg_1702">32, 0, 32, 0</column>
+<column name="new_e_reg_1697">32, 0, 32, 0</column>
+<column name="t_fu_330">7, 0, 7, 0</column>
+<column name="tmp_reg_1662">1, 0, 1, 0</column>
+<column name="tmp_reg_1662_pp0_iter1_reg">1, 0, 1, 0</column>
+<column name="trunc_ln700_reg_1666">6, 0, 6, 0</column>
+</table>
+</item>
+</section>
+</item>
+</section>
+
+<section name = "Interface" level="0">
+<item name = "Summary"><table name="" hasTotal="0">
+<keys size="6">RTL Ports, Dir, Bits, Protocol, Source Object, C Type</keys>
+<column name="ap_clk">in, 1, ap_ctrl_hs, sha256Digest&lt;256&gt;_Pipeline_LOOP_SHA256_UPDATE_64_ROUNDS, return value</column>
+<column name="ap_rst">in, 1, ap_ctrl_hs, sha256Digest&lt;256&gt;_Pipeline_LOOP_SHA256_UPDATE_64_ROUNDS, return value</column>
+<column name="ap_start">in, 1, ap_ctrl_hs, sha256Digest&lt;256&gt;_Pipeline_LOOP_SHA256_UPDATE_64_ROUNDS, return value</column>
+<column name="ap_done">out, 1, ap_ctrl_hs, sha256Digest&lt;256&gt;_Pipeline_LOOP_SHA256_UPDATE_64_ROUNDS, return value</column>
+<column name="ap_idle">out, 1, ap_ctrl_hs, sha256Digest&lt;256&gt;_Pipeline_LOOP_SHA256_UPDATE_64_ROUNDS, return value</column>
+<column name="ap_ready">out, 1, ap_ctrl_hs, sha256Digest&lt;256&gt;_Pipeline_LOOP_SHA256_UPDATE_64_ROUNDS, return value</column>
+<column name="w_pair_strm_dout">in, 64, ap_fifo, w_pair_strm, pointer</column>
+<column name="w_pair_strm_empty_n">in, 1, ap_fifo, w_pair_strm, pointer</column>
+<column name="w_pair_strm_read">out, 1, ap_fifo, w_pair_strm, pointer</column>
+<column name="w_pair_strm_num_data_valid">in, 7, ap_fifo, w_pair_strm, pointer</column>
+<column name="w_pair_strm_fifo_cap">in, 7, ap_fifo, w_pair_strm, pointer</column>
+<column name="h">in, 32, ap_none, h, scalar</column>
+<column name="g">in, 32, ap_none, g, scalar</column>
+<column name="f">in, 32, ap_none, f, scalar</column>
+<column name="a">in, 32, ap_none, a, scalar</column>
+<column name="b">in, 32, ap_none, b, scalar</column>
+<column name="c">in, 32, ap_none, c, scalar</column>
+<column name="d">in, 32, ap_none, d, scalar</column>
+<column name="e">in, 32, ap_none, e, scalar</column>
+<column name="add_ln7128_out">out, 32, ap_vld, add_ln7128_out, pointer</column>
+<column name="add_ln7128_out_ap_vld">out, 1, ap_vld, add_ln7128_out, pointer</column>
+<column name="add_ln7137_out">out, 32, ap_vld, add_ln7137_out, pointer</column>
+<column name="add_ln7137_out_ap_vld">out, 1, ap_vld, add_ln7137_out, pointer</column>
+<column name="add_ln7146_out">out, 32, ap_vld, add_ln7146_out, pointer</column>
+<column name="add_ln7146_out_ap_vld">out, 1, ap_vld, add_ln7146_out, pointer</column>
+<column name="add_ln7155_out">out, 32, ap_vld, add_ln7155_out, pointer</column>
+<column name="add_ln7155_out_ap_vld">out, 1, ap_vld, add_ln7155_out, pointer</column>
+<column name="add_ln7164_out">out, 32, ap_vld, add_ln7164_out, pointer</column>
+<column name="add_ln7164_out_ap_vld">out, 1, ap_vld, add_ln7164_out, pointer</column>
+<column name="add_ln7173_out">out, 32, ap_vld, add_ln7173_out, pointer</column>
+<column name="add_ln7173_out_ap_vld">out, 1, ap_vld, add_ln7173_out, pointer</column>
+<column name="add_ln7182_out">out, 32, ap_vld, add_ln7182_out, pointer</column>
+<column name="add_ln7182_out_ap_vld">out, 1, ap_vld, add_ln7182_out, pointer</column>
+<column name="add_ln7191_out">out, 32, ap_vld, add_ln7191_out, pointer</column>
+<column name="add_ln7191_out_ap_vld">out, 1, ap_vld, add_ln7191_out, pointer</column>
+</table>
+</item>
+</section>
+</profile>

@@ -56,9 +56,9 @@ void genPad(hls::stream<ap_uint<hshW> >& keyHashStrm,
             hls::stream<bool>& eKipadStrm) {
     while (!ekeyHashStrm.read()) {
 #pragma HLS pipeline II = 1
-        ap_uint<blockSize* 8> kipad = 0;
-        ap_uint<blockSize* 8> kopad = 0;
-        ap_uint<blockSize* 8> k1 = 0;
+        ap_uint<blockSize * 8> kipad = 0;
+        ap_uint<blockSize * 8> kopad = 0;
+        ap_uint<blockSize * 8> k1 = 0;
 
         ap_uint<hshW> keyHash = keyHashStrm.read();
         for (int i = 0; i < hshW / dataW; i++) {
@@ -116,7 +116,7 @@ void kpad(hls::stream<ap_uint<dataW> >& keyStrm,
         kpadHash<dataW, lW, hshW, keyLen, blockSize, F>(keyStrm, eStrm, kipadStrm, kopadStrm, eKipadStrm);
     } else {
         while (!eStrm.read()) {
-            ap_uint<blockSize* 8> k1 = 0;
+            ap_uint<blockSize * 8> k1 = 0;
             for (int i = 0; i < ((keyLen * 8 + dataW - 1) / dataW); i++) {
 #pragma HLS pipeline II = 1
                 ap_uint<dataW> tmp = keyStrm.read();
@@ -124,8 +124,8 @@ void kpad(hls::stream<ap_uint<dataW> >& keyStrm,
                 k1.range(dataW - 1 + ((blockSize - keyLen) * 8), ((blockSize - keyLen) * 8)) = tmp;
                 // k1.range(blockSize * 8 - 1 - i * dataW, blockSize * 8 - (i + 1) * dataW) = tmp;
             }
-            ap_uint<blockSize* 8> kipad = 0;
-            ap_uint<blockSize* 8> kopad = 0;
+            ap_uint<blockSize * 8> kipad = 0;
+            ap_uint<blockSize * 8> kopad = 0;
             for (int i = 0; i < blockSize; i++) {
 #pragma HLS unroll
                 kipad(i * 8 + 7, i * 8) = 0x36 ^ k1.range(i * 8 + 7, i * 8);
@@ -149,6 +149,12 @@ void mergeKipad(hls::stream<ap_uint<blockSize * 8> >& kipadStrm,
                 hls::stream<ap_uint<lW> >& mergeKipadLenStrm,
                 hls::stream<bool>& eMergeKipadLenStrm,
                 hls::stream<ap_uint<blockSize * 8> >& kopadOutStrm) {
+    static_assert((blockSize * 8) % dataW == 0, "mergeKipad expects blockSize multiple of stream width");
+    static_assert(dataW % 8 == 0, "mergeKipad expects byte-aligned stream width");
+
+    const int padWordCnt = (blockSize * 8) / dataW;
+    const unsigned bytesPerWord = dataW / 8;
+
     while (!eLenStrm2.read()) {
         eMergeKipadLenStrm.write(false);
 
@@ -157,18 +163,30 @@ void mergeKipad(hls::stream<ap_uint<blockSize * 8> >& kipadStrm,
 
         mergeKipadLenStrm.write(mergeKipadLen);
 
-        ap_uint<blockSize* 8> kipad = kipadStrm.read();
+        ap_uint<blockSize * 8> kipad = kipadStrm.read();
+        ap_uint<dataW> kipad_words[padWordCnt];
+#pragma HLS array_partition variable = kipad_words complete
+    LOOP_MERGE_KIPAD_PAD_SPLIT:
+        for (int i = 0; i < padWordCnt; i++) {
+#pragma HLS unroll
+            const int hi = blockSize * 8 - 1 - i * dataW;
+            const int lo = hi - dataW + 1;
+            kipad_words[i] = kipad.range(hi, lo);
+        }
 
-        for (int i = 0; i < ((blockSize * 8 + dataW - 1) / dataW); i++) {
+    LOOP_MERGE_KIPAD_PAD_WRITE:
+        for (int i = 0; i < padWordCnt; i++) {
 #pragma HLS pipeline II = 1
-            // mergeKipadStrm.write(kipad.range(blockSize * 8 - 1 - i * dataW, blockSize * 8 - (i + 1) * dataW));
-            mergeKipadStrm.write(kipad.range(blockSize * 8 - 1, blockSize * 8 - dataW));
-            kipad <<= dataW;
+            mergeKipadStrm.write(kipad_words[i]);
         }
 
         kopadOutStrm.write(kopadInStrm.read());
 
-        for (int i = 0; i < ((ml * 8 + dataW - 1) / dataW); i++) {
+        unsigned long long ml_bytes = ml.to_uint64();
+        unsigned int msgWordCnt = (unsigned int)((ml_bytes + bytesPerWord - 1) / bytesPerWord);
+
+    LOOP_MERGE_KIPAD_MSG_WRITE:
+        for (unsigned int i = 0; i < msgWordCnt; i++) {
 #pragma HLS pipeline II = 1
             mergeKipadStrm.write(msgStrm.read());
         }
@@ -210,23 +228,48 @@ void mergeKopad(hls::stream<ap_uint<blockSize * 8> >& kopadStrm,
                 hls::stream<ap_uint<dataW> >& mergeKopadStrm,
                 hls::stream<ap_uint<lW> >& mergeKopadLenStrm,
                 hls::stream<bool>& eMergeKopadLenStrm) {
+    static_assert((blockSize * 8) % dataW == 0, "mergeKopad expects blockSize multiple of stream width");
+    static_assert((hshW % dataW) == 0, "mergeKopad expects hash width multiple of stream width");
+
+    const int padWordCnt = (blockSize * 8) / dataW;
+    const int hashWordCnt = hshW / dataW;
+
     while (!eMsgHashStrm.read()) {
         eMergeKopadLenStrm.write(false);
         mergeKopadLenStrm.write(ap_uint<lW>(blockSize + hshW / 8));
 
-        ap_uint<blockSize* 8> kopad = kopadStrm.read();
+        ap_uint<blockSize * 8> kopad = kopadStrm.read();
         ap_uint<hshW> msgHash = msgHashStrm.read();
-
-        for (int i = 0; i < ((blockSize * 8 + dataW - 1) / dataW); i++) {
-#pragma HLS pipeline II = 1
-            mergeKopadStrm.write(kopad.range(blockSize * 8 - 1, blockSize * 8 - dataW));
-            kopad <<= dataW;
+        ap_uint<dataW> kopad_words[padWordCnt];
+#pragma HLS array_partition variable = kopad_words complete
+    LOOP_MERGE_KOPAD_PAD_SPLIT:
+        for (int i = 0; i < padWordCnt; i++) {
+#pragma HLS unroll
+            const int hi = blockSize * 8 - 1 - i * dataW;
+            const int lo = hi - dataW + 1;
+            kopad_words[i] = kopad.range(hi, lo);
         }
 
-        for (int i = 0; i < ((hshW + dataW - 1) / dataW); i++) {
+    LOOP_MERGE_KOPAD_PAD_WRITE:
+        for (int i = 0; i < padWordCnt; i++) {
 #pragma HLS pipeline II = 1
-            mergeKopadStrm.write(msgHash.range(dataW - 1, 0));
-            msgHash >>= dataW;
+            mergeKopadStrm.write(kopad_words[i]);
+        }
+
+        ap_uint<dataW> hash_words[hashWordCnt];
+#pragma HLS array_partition variable = hash_words complete
+    LOOP_MERGE_KOPAD_HASH_SPLIT:
+        for (int i = 0; i < hashWordCnt; i++) {
+#pragma HLS unroll
+            const int hi = (i + 1) * dataW - 1;
+            const int lo = i * dataW;
+            hash_words[i] = msgHash.range(hi, lo);
+        }
+
+    LOOP_MERGE_KOPAD_HASH_WRITE:
+        for (int i = 0; i < hashWordCnt; i++) {
+#pragma HLS pipeline II = 1
+            mergeKopadStrm.write(hash_words[i]);
         }
     }
     eMergeKopadLenStrm.write(true);

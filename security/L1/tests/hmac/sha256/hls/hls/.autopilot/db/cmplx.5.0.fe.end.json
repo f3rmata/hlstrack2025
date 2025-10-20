@@ -1,0 +1,370 @@
+{
+    "1": {
+        "name": "dup_strm_Pipeline_VITIS_LOOP_506_1",
+        "file": "\/home\/fermata\/Development\/FPGA\/hlstrack2025\/security\/L1\/include\/xf_security\/sha224_256.hpp",
+        "fileloc": "498",
+        "instructions": "27",
+        "total_instructions": "27",
+        "calls": "",
+        "basicblocks": "4",
+        "loops": {
+            "L": "1"
+        }
+    },
+    "2": {
+        "name": "sha256_top<32, 256>",
+        "file": "sha224_256.hpp",
+        "fileloc": "771",
+        "instructions": "48",
+        "total_instructions": "1344",
+        "calls": "18 23 3 8",
+        "basicblocks": "1"
+    },
+    "3": {
+        "name": "generateMsgSchedule",
+        "file": "sha224_256.hpp",
+        "fileloc": "523",
+        "instructions": "82",
+        "total_instructions": "428",
+        "calls": "7 10 20",
+        "basicblocks": "7",
+        "loads": {
+            "L": "16"
+        },
+        "loops": {
+            "L": "1",
+            "N": "1"
+        }
+    },
+    "4": {
+        "name": "mergeKopad<32, 64, 256, 32, 64>",
+        "file": "hmac.hpp",
+        "fileloc": "225",
+        "instructions": "51",
+        "total_instructions": "111",
+        "calls": "6 22",
+        "basicblocks": "4",
+        "loops": {
+            "L": "1"
+        }
+    },
+    "5": {
+        "name": "hmacDataflow<32, 64, 256, 32, 64, sha256_wrapper>",
+        "file": "hmac.hpp",
+        "fileloc": "303",
+        "instructions": "37",
+        "total_instructions": "3260",
+        "calls": "14 19 21",
+        "basicblocks": "1"
+    },
+    "6": {
+        "name": "mergeKopad<32, 64, 256, 32, 64>_Pipeline_LOOP_MERGE_KOPAD_PAD_WRITE",
+        "file": "\/home\/fermata\/Development\/FPGA\/hlstrack2025\/security\/L1\/include\/xf_security\/hmac.hpp",
+        "fileloc": "225",
+        "instructions": "34",
+        "total_instructions": "34",
+        "calls": "",
+        "basicblocks": "4",
+        "loads": {
+            "L": "1"
+        },
+        "stores": {
+            "L": "2"
+        },
+        "loops": {
+            "L": "1"
+        }
+    },
+    "7": {
+        "name": "generateMsgSchedule_Pipeline_LOOP_SHA256_INIT_STORE",
+        "file": "\/home\/fermata\/Development\/FPGA\/hlstrack2025\/security\/L1\/include\/xf_security\/sha224_256.hpp",
+        "fileloc": "537",
+        "instructions": "112",
+        "total_instructions": "112",
+        "calls": "",
+        "basicblocks": "21",
+        "loads": {
+            "L": "17"
+        },
+        "stores": {
+            "L": "18"
+        },
+        "loops": {
+            "L": "1"
+        }
+    },
+    "8": {
+        "name": "sha256Digest<256>",
+        "file": "sha224_256.hpp",
+        "fileloc": "629",
+        "instructions": "91",
+        "total_instructions": "266",
+        "calls": "12",
+        "basicblocks": "7",
+        "loads": {
+            "L": "8"
+        },
+        "loops": {
+            "L": "1",
+            "N": "1"
+        }
+    },
+    "9": {
+        "name": "preProcessing_Pipeline_LOOP_SHA256_GEN_FULL_BLKS",
+        "file": "\/home\/fermata\/Development\/FPGA\/hlstrack2025\/security\/L1\/include\/xf_security\/sha224_256.hpp",
+        "fileloc": "82",
+        "instructions": "100",
+        "total_instructions": "100",
+        "calls": "",
+        "basicblocks": "4",
+        "loads": {
+            "L": "1"
+        },
+        "stores": {
+            "L": "2"
+        },
+        "loops": {
+            "L": "1"
+        }
+    },
+    "10": {
+        "name": "generateMsgSchedule_Pipeline_LOOP_SHA256_EMIT_INIT_PAIRS",
+        "file": "\/home\/fermata\/Development\/FPGA\/hlstrack2025\/security\/L1\/include\/xf_security\/sha224_256.hpp",
+        "fileloc": "524",
+        "instructions": "36",
+        "total_instructions": "36",
+        "calls": "",
+        "basicblocks": "4",
+        "loads": {
+            "L": "1"
+        },
+        "stores": {
+            "L": "2"
+        },
+        "loops": {
+            "L": "1"
+        }
+    },
+    "11": {
+        "name": "mergeKipad<32, 64, 256, 64>",
+        "file": "hmac.hpp",
+        "fileloc": "143",
+        "instructions": "54",
+        "total_instructions": "106",
+        "calls": "17 24",
+        "basicblocks": "4",
+        "loops": {
+            "L": "1"
+        }
+    },
+    "12": {
+        "name": "sha256Digest<256>_Pipeline_LOOP_SHA256_UPDATE_64_ROUNDS",
+        "file": "\/home\/fermata\/Development\/FPGA\/hlstrack2025\/security\/L1\/include\/xf_security\/sha224_256.hpp",
+        "fileloc": "629",
+        "instructions": "175",
+        "total_instructions": "175",
+        "calls": "",
+        "basicblocks": "4",
+        "loads": {
+            "L": "17"
+        },
+        "stores": {
+            "L": "26"
+        },
+        "loops": {
+            "L": "1"
+        }
+    },
+    "13": {
+        "name": "hash",
+        "file": "test.cpp",
+        "fileloc": "56",
+        "instructions": "12",
+        "total_instructions": "1356",
+        "calls": "2",
+        "basicblocks": "1"
+    },
+    "14": {
+        "name": "kpad<32, 64, 256, 32, 64, sha256_wrapper>",
+        "file": "hmac.hpp",
+        "fileloc": "110",
+        "instructions": "214",
+        "total_instructions": "238",
+        "calls": "15",
+        "basicblocks": "4",
+        "loads": {
+            "L": "1"
+        },
+        "loops": {
+            "L": "1"
+        }
+    },
+    "15": {
+        "name": "kpad<32, 64, 256, 32, 64, sha256_wrapper>_Pipeline_VITIS_LOOP_120_2",
+        "file": "\/home\/fermata\/Development\/FPGA\/hlstrack2025\/security\/L1\/include\/xf_security\/hmac.hpp",
+        "fileloc": "119",
+        "instructions": "24",
+        "total_instructions": "24",
+        "calls": "",
+        "basicblocks": "4",
+        "loads": {
+            "L": "3"
+        },
+        "stores": {
+            "L": "4"
+        },
+        "loops": {
+            "L": "1"
+        }
+    },
+    "16": {
+        "name": "hash",
+        "file": "test.cpp",
+        "fileloc": "56",
+        "instructions": "12",
+        "total_instructions": "1356",
+        "calls": "2",
+        "basicblocks": "1"
+    },
+    "17": {
+        "name": "mergeKipad<32, 64, 256, 64>_Pipeline_LOOP_MERGE_KIPAD_PAD_WRITE",
+        "file": "\/home\/fermata\/Development\/FPGA\/hlstrack2025\/security\/L1\/include\/xf_security\/hmac.hpp",
+        "fileloc": "143",
+        "instructions": "34",
+        "total_instructions": "34",
+        "calls": "",
+        "basicblocks": "4",
+        "loads": {
+            "L": "1"
+        },
+        "stores": {
+            "L": "2"
+        },
+        "loops": {
+            "L": "1"
+        }
+    },
+    "18": {
+        "name": "preProcessing",
+        "file": "sha224_256.hpp",
+        "fileloc": "82",
+        "instructions": "204",
+        "total_instructions": "556",
+        "calls": "9 25",
+        "basicblocks": "24",
+        "loads": {
+            "L": "14"
+        },
+        "loops": {
+            "L": "1"
+        }
+    },
+    "19": {
+        "name": "msgHash<32, 64, 256, 32, 64, sha256_wrapper>",
+        "file": "hmac.hpp",
+        "fileloc": "198",
+        "instructions": "30",
+        "total_instructions": "1492",
+        "calls": "11 13",
+        "basicblocks": "1"
+    },
+    "20": {
+        "name": "generateMsgSchedule_Pipeline_LOOP_SHA256_PREPARE_WT64",
+        "file": "\/home\/fermata\/Development\/FPGA\/hlstrack2025\/security\/L1\/include\/xf_security\/sha224_256.hpp",
+        "fileloc": "524",
+        "instructions": "198",
+        "total_instructions": "198",
+        "calls": "",
+        "basicblocks": "23",
+        "loads": {
+            "L": "33"
+        },
+        "stores": {
+            "L": "36"
+        },
+        "loops": {
+            "L": "1"
+        }
+    },
+    "21": {
+        "name": "resHash<32, 64, 256, 32, 64, sha256_wrapper>",
+        "file": "hmac.hpp",
+        "fileloc": "279",
+        "instructions": "26",
+        "total_instructions": "1493",
+        "calls": "4 16",
+        "basicblocks": "1"
+    },
+    "22": {
+        "name": "mergeKopad<32, 64, 256, 32, 64>_Pipeline_LOOP_MERGE_KOPAD_HASH_WRITE",
+        "file": "\/home\/fermata\/Development\/FPGA\/hlstrack2025\/security\/L1\/include\/xf_security\/hmac.hpp",
+        "fileloc": "225",
+        "instructions": "26",
+        "total_instructions": "26",
+        "calls": "",
+        "basicblocks": "4",
+        "loads": {
+            "L": "1"
+        },
+        "stores": {
+            "L": "2"
+        },
+        "loops": {
+            "L": "1"
+        }
+    },
+    "23": {
+        "name": "dup_strm",
+        "file": "sha224_256.hpp",
+        "fileloc": "498",
+        "instructions": "19",
+        "total_instructions": "46",
+        "calls": "1",
+        "basicblocks": "1"
+    },
+    "24": {
+        "name": "mergeKipad<32, 64, 256, 64>_Pipeline_LOOP_MERGE_KIPAD_MSG_WRITE",
+        "file": "\/home\/fermata\/Development\/FPGA\/hlstrack2025\/security\/L1\/include\/xf_security\/hmac.hpp",
+        "fileloc": "143",
+        "instructions": "18",
+        "total_instructions": "18",
+        "calls": "",
+        "basicblocks": "4",
+        "loads": {
+            "L": "1"
+        },
+        "stores": {
+            "L": "2"
+        },
+        "loops": {
+            "L": "1"
+        }
+    },
+    "0": {
+        "name": "test_hmac_sha256",
+        "file": "test.cpp",
+        "fileloc": "65",
+        "instructions": "17",
+        "total_instructions": "3277",
+        "calls": "5",
+        "basicblocks": "1"
+    },
+    "25": {
+        "name": "preProcessing_Pipeline_LOOP_SHA256_GEN_COPY_TAIL_AND_ONE",
+        "file": "\/home\/fermata\/Development\/FPGA\/hlstrack2025\/security\/L1\/include\/xf_security\/sha224_256.hpp",
+        "fileloc": "82",
+        "instructions": "252",
+        "total_instructions": "252",
+        "calls": "",
+        "basicblocks": "95",
+        "loads": {
+            "L": "15"
+        },
+        "stores": {
+            "L": "84"
+        },
+        "loops": {
+            "L": "1"
+        }
+    }
+}
