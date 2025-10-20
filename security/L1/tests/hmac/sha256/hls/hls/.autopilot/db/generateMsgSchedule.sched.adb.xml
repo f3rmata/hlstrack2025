@@ -36,14 +36,14 @@
 
 <trans id="109" from="6" to="7">
 <condition id="-1">
-<or_exp><and_exp><literal name="icmp_ln530" val="0"/>
+<or_exp><and_exp><literal name="icmp_ln537" val="0"/>
 </and_exp></or_exp>
 </condition>
 </trans>
 
 <trans id="110" from="6" to="14">
 <condition id="-1">
-<or_exp><and_exp><literal name="icmp_ln530" val="1"/>
+<or_exp><and_exp><literal name="icmp_ln537" val="1"/>
 </and_exp></or_exp>
 </condition>
 </trans>
@@ -368,9 +368,9 @@ entry:24 %e = read i1 @_ssdm_op_Read.ap_fifo.volatile.i1P0A, i1 %end_nblk_strm_s
 <or_exp><and_exp></and_exp></or_exp>
 </condition>
 
-<Node id="21" bw="0" op_0_bw="0" op_1_bw="64" op_2_bw="64" op_3_bw="64" op_4_bw="64">
+<Node id="21" bw="0" op_0_bw="0" op_1_bw="128" op_2_bw="64" op_3_bw="64" op_4_bw="64">
 <![CDATA[
-entry:16 %specmemcore_ln0 = specmemcore void @_ssdm_op_SpecMemCore, i64 %w_pair_strm, i64 666, i64 9, i64 18446744073709551615
+entry:16 %specmemcore_ln0 = specmemcore void @_ssdm_op_SpecMemCore, i128 %w_quad_strm, i64 666, i64 9, i64 18446744073709551615
 
 ]]></Node>
 <StgValue><ssdm name="specmemcore_ln0"/></StgValue>
@@ -428,9 +428,9 @@ entry:19 %specmemcore_ln0 = specmemcore void @_ssdm_op_SpecMemCore, i512 %blk_st
 <or_exp><and_exp></and_exp></or_exp>
 </condition>
 
-<Node id="25" bw="0" op_0_bw="0" op_1_bw="64" op_2_bw="0" op_3_bw="32" op_4_bw="32" op_5_bw="0" op_6_bw="32" op_7_bw="32" op_8_bw="0" op_9_bw="0" op_10_bw="0" op_11_bw="32" op_12_bw="32" op_13_bw="32" op_14_bw="32" op_15_bw="0" op_16_bw="0" op_17_bw="32" op_18_bw="32" op_19_bw="32">
+<Node id="25" bw="0" op_0_bw="0" op_1_bw="128" op_2_bw="0" op_3_bw="32" op_4_bw="32" op_5_bw="0" op_6_bw="32" op_7_bw="32" op_8_bw="0" op_9_bw="0" op_10_bw="0" op_11_bw="32" op_12_bw="32" op_13_bw="32" op_14_bw="32" op_15_bw="0" op_16_bw="0" op_17_bw="32" op_18_bw="32" op_19_bw="32">
 <![CDATA[
-entry:20 %specinterface_ln0 = specinterface void @_ssdm_op_SpecInterface, i64 %w_pair_strm, void @empty_15, i32 0, i32 0, void @empty_17, i32 0, i32 0, void @empty_17, void @empty_17, void @empty_17, i32 0, i32 0, i32 0, i32 0, void @empty_17, void @empty_17, i32 4294967295, i32 0, i32 0
+entry:20 %specinterface_ln0 = specinterface void @_ssdm_op_SpecInterface, i128 %w_quad_strm, void @empty_15, i32 0, i32 0, void @empty_17, i32 0, i32 0, void @empty_17, void @empty_17, void @empty_17, i32 0, i32 0, i32 0, i32 0, void @empty_17, void @empty_17, i32 4294967295, i32 0, i32 0
 
 ]]></Node>
 <StgValue><ssdm name="specinterface_ln0"/></StgValue>
@@ -490,10 +490,10 @@ entry:23 %specinterface_ln0 = specinterface void @_ssdm_op_SpecInterface, i512 %
 
 <Node id="30" bw="0" op_0_bw="0">
 <![CDATA[
-entry:25 %br_ln528 = br void %while.cond
+entry:25 %br_ln535 = br void %while.cond
 
 ]]></Node>
-<StgValue><ssdm name="br_ln528"/></StgValue>
+<StgValue><ssdm name="br_ln535"/></StgValue>
 </operation>
 </state>
 
@@ -508,7 +508,7 @@ entry:25 %br_ln528 = br void %while.cond
 
 <Node id="32" bw="1" op_0_bw="1" op_1_bw="0" op_2_bw="1" op_3_bw="0">
 <![CDATA[
-while.cond:0 %e_5 = phi i1 %e, void %entry, i1 %e_6, void %for.end167.loopexit
+while.cond:0 %e_5 = phi i1 %e, void %entry, i1 %e_6, void %for.end340.loopexit
 
 ]]></Node>
 <StgValue><ssdm name="e_5"/></StgValue>
@@ -523,10 +523,10 @@ while.cond:0 %e_5 = phi i1 %e, void %entry, i1 %e_6, void %for.end167.loopexit
 
 <Node id="33" bw="0" op_0_bw="1" op_1_bw="0" op_2_bw="0">
 <![CDATA[
-while.cond:1 %br_ln528 = br i1 %e_5, void %VITIS_LOOP_530_2, void %while.end
+while.cond:1 %br_ln535 = br i1 %e_5, void %VITIS_LOOP_537_2, void %while.end
 
 ]]></Node>
-<StgValue><ssdm name="br_ln528"/></StgValue>
+<StgValue><ssdm name="br_ln535"/></StgValue>
 </operation>
 
 <operation id="43" st_id="3" stage="1" lat="1">
@@ -539,10 +539,10 @@ while.cond:1 %br_ln528 = br i1 %e_5, void %VITIS_LOOP_530_2, void %while.end
 
 <Node id="35" bw="0" op_0_bw="0" op_1_bw="0">
 <![CDATA[
-VITIS_LOOP_530_2:0 %specloopname_ln528 = specloopname void @_ssdm_op_SpecLoopName, void @empty_3
+VITIS_LOOP_537_2:0 %specloopname_ln535 = specloopname void @_ssdm_op_SpecLoopName, void @empty_4
 
 ]]></Node>
-<StgValue><ssdm name="specloopname_ln528"/></StgValue>
+<StgValue><ssdm name="specloopname_ln535"/></StgValue>
 </operation>
 
 <operation id="44" st_id="3" stage="1" lat="1">
@@ -555,7 +555,7 @@ VITIS_LOOP_530_2:0 %specloopname_ln528 = specloopname void @_ssdm_op_SpecLoopNam
 
 <Node id="36" bw="64" op_0_bw="64" op_1_bw="64">
 <![CDATA[
-VITIS_LOOP_530_2:1 %n = read i64 @_ssdm_op_Read.ap_fifo.volatile.i64P0A, i64 %nblk_strm_schedule
+VITIS_LOOP_537_2:1 %n = read i64 @_ssdm_op_Read.ap_fifo.volatile.i64P0A, i64 %nblk_strm_schedule
 
 ]]></Node>
 <StgValue><ssdm name="n"/></StgValue>
@@ -571,10 +571,10 @@ VITIS_LOOP_530_2:1 %n = read i64 @_ssdm_op_Read.ap_fifo.volatile.i64P0A, i64 %nb
 
 <Node id="37" bw="0" op_0_bw="0">
 <![CDATA[
-VITIS_LOOP_530_2:2 %br_ln530 = br void %LOOP_SHA256_INIT_STORE
+VITIS_LOOP_537_2:2 %br_ln537 = br void %LOOP_SHA256_INIT_STORE
 
 ]]></Node>
-<StgValue><ssdm name="br_ln530"/></StgValue>
+<StgValue><ssdm name="br_ln537"/></StgValue>
 </operation>
 
 <operation id="46" st_id="3" stage="1" lat="1">
@@ -587,10 +587,10 @@ VITIS_LOOP_530_2:2 %br_ln530 = br void %LOOP_SHA256_INIT_STORE
 
 <Node id="92" bw="0">
 <![CDATA[
-while.end:0 %ret_ln587 = ret
+while.end:0 %ret_ln632 = ret
 
 ]]></Node>
-<StgValue><ssdm name="ret_ln587"/></StgValue>
+<StgValue><ssdm name="ret_ln632"/></StgValue>
 </operation>
 </state>
 
@@ -605,7 +605,7 @@ while.end:0 %ret_ln587 = ret
 
 <Node id="39" bw="64" op_0_bw="64" op_1_bw="0" op_2_bw="64" op_3_bw="0">
 <![CDATA[
-LOOP_SHA256_INIT_STORE:0 %i = phi i64 0, void %VITIS_LOOP_530_2, i64 %i_6, void %xcl_latency.LOOP_SHA256_INIT_STORE.0
+LOOP_SHA256_INIT_STORE:0 %i = phi i64 0, void %VITIS_LOOP_537_2, i64 %i_6, void %xcl_latency.LOOP_SHA256_INIT_STORE.0
 
 ]]></Node>
 <StgValue><ssdm name="i"/></StgValue>
@@ -620,10 +620,10 @@ LOOP_SHA256_INIT_STORE:0 %i = phi i64 0, void %VITIS_LOOP_530_2, i64 %i_6, void 
 
 <Node id="40" bw="1" op_0_bw="64" op_1_bw="64">
 <![CDATA[
-LOOP_SHA256_INIT_STORE:1 %icmp_ln530 = icmp_eq  i64 %i, i64 %n
+LOOP_SHA256_INIT_STORE:1 %icmp_ln537 = icmp_eq  i64 %i, i64 %n
 
 ]]></Node>
-<StgValue><ssdm name="icmp_ln530"/></StgValue>
+<StgValue><ssdm name="icmp_ln537"/></StgValue>
 </operation>
 
 <operation id="49" st_id="4" stage="3" lat="3">
@@ -653,10 +653,10 @@ LOOP_SHA256_INIT_STORE:2 %i_6 = add i64 %i, i64 1
 
 <Node id="40" bw="1" op_0_bw="64" op_1_bw="64">
 <![CDATA[
-LOOP_SHA256_INIT_STORE:1 %icmp_ln530 = icmp_eq  i64 %i, i64 %n
+LOOP_SHA256_INIT_STORE:1 %icmp_ln537 = icmp_eq  i64 %i, i64 %n
 
 ]]></Node>
-<StgValue><ssdm name="icmp_ln530"/></StgValue>
+<StgValue><ssdm name="icmp_ln537"/></StgValue>
 </operation>
 
 <operation id="51" st_id="5" stage="2" lat="3">
@@ -686,10 +686,10 @@ LOOP_SHA256_INIT_STORE:2 %i_6 = add i64 %i, i64 1
 
 <Node id="40" bw="1" op_0_bw="64" op_1_bw="64">
 <![CDATA[
-LOOP_SHA256_INIT_STORE:1 %icmp_ln530 = icmp_eq  i64 %i, i64 %n
+LOOP_SHA256_INIT_STORE:1 %icmp_ln537 = icmp_eq  i64 %i, i64 %n
 
 ]]></Node>
-<StgValue><ssdm name="icmp_ln530"/></StgValue>
+<StgValue><ssdm name="icmp_ln537"/></StgValue>
 </operation>
 
 <operation id="53" st_id="6" stage="1" lat="3">
@@ -716,10 +716,10 @@ LOOP_SHA256_INIT_STORE:2 %i_6 = add i64 %i, i64 1
 
 <Node id="42" bw="0" op_0_bw="1" op_1_bw="0" op_2_bw="0">
 <![CDATA[
-LOOP_SHA256_INIT_STORE:3 %br_ln530 = br i1 %icmp_ln530, void %xcl_latency.LOOP_SHA256_INIT_STORE.0, void %for.end167.loopexit
+LOOP_SHA256_INIT_STORE:3 %br_ln537 = br i1 %icmp_ln537, void %xcl_latency.LOOP_SHA256_INIT_STORE.0, void %for.end340.loopexit
 
 ]]></Node>
-<StgValue><ssdm name="br_ln530"/></StgValue>
+<StgValue><ssdm name="br_ln537"/></StgValue>
 </operation>
 </state>
 
@@ -990,12 +990,12 @@ xcl_latency.LOOP_SHA256_INIT_STORE.0:18 %blk_14 = partselect i32 @_ssdm_op_PartS
 <or_exp><and_exp></and_exp></or_exp>
 </condition>
 
-<Node id="63" bw="0" op_0_bw="0" op_1_bw="512" op_2_bw="32" op_3_bw="64" op_4_bw="0">
+<Node id="63" bw="0" op_0_bw="0" op_1_bw="512" op_2_bw="32" op_3_bw="128" op_4_bw="0">
 <![CDATA[
-xcl_latency.LOOP_SHA256_INIT_STORE.0:19 %fence_ln541 = fence void @_ssdm_op_Fence, i512 %blk_strm, i32 4294967295, i64 %w_pair_strm
+xcl_latency.LOOP_SHA256_INIT_STORE.0:19 %fence_ln548 = fence void @_ssdm_op_Fence, i512 %blk_strm, i32 4294967295, i128 %w_quad_strm
 
 ]]></Node>
-<StgValue><ssdm name="fence_ln541"/></StgValue>
+<StgValue><ssdm name="fence_ln548"/></StgValue>
 </operation>
 
 <operation id="73" st_id="8" stage="2" lat="2">
@@ -1007,10 +1007,10 @@ xcl_latency.LOOP_SHA256_INIT_STORE.0:19 %fence_ln541 = fence void @_ssdm_op_Fenc
 
 <Node id="64" bw="0" op_0_bw="0" op_1_bw="32" op_2_bw="32" op_3_bw="32" op_4_bw="32" op_5_bw="32" op_6_bw="32" op_7_bw="32" op_8_bw="32" op_9_bw="32" op_10_bw="32" op_11_bw="32" op_12_bw="32" op_13_bw="32" op_14_bw="32" op_15_bw="32" op_16_bw="32" op_17_bw="32" op_18_bw="32" op_19_bw="32" op_20_bw="32" op_21_bw="32" op_22_bw="32" op_23_bw="32" op_24_bw="32" op_25_bw="32" op_26_bw="32" op_27_bw="32" op_28_bw="32" op_29_bw="32" op_30_bw="32" op_31_bw="32" op_32_bw="32">
 <![CDATA[
-xcl_latency.LOOP_SHA256_INIT_STORE.0:20 %call_ln533 = call void @generateMsgSchedule_Pipeline_LOOP_SHA256_INIT_STORE, i32 %blk, i32 %blk_1, i32 %blk_2, i32 %blk_3, i32 %blk_4, i32 %blk_5, i32 %blk_6, i32 %blk_7, i32 %blk_8, i32 %blk_9, i32 %blk_15, i32 %blk_10, i32 %blk_11, i32 %blk_12, i32 %blk_13, i32 %blk_14, i32 %W_15_loc, i32 %W_14_loc, i32 %W_13_loc, i32 %W_12_loc, i32 %W_11_loc, i32 %W_10_loc, i32 %W_9_loc, i32 %W_8_loc, i32 %W_7_loc, i32 %W_6_loc, i32 %W_5_loc, i32 %W_4_loc, i32 %W_3_loc, i32 %W_2_loc, i32 %W_1_loc, i32 %W_loc
+xcl_latency.LOOP_SHA256_INIT_STORE.0:20 %call_ln540 = call void @generateMsgSchedule_Pipeline_LOOP_SHA256_INIT_STORE, i32 %blk, i32 %blk_1, i32 %blk_2, i32 %blk_3, i32 %blk_4, i32 %blk_5, i32 %blk_6, i32 %blk_7, i32 %blk_8, i32 %blk_9, i32 %blk_15, i32 %blk_10, i32 %blk_11, i32 %blk_12, i32 %blk_13, i32 %blk_14, i32 %W_15_loc, i32 %W_14_loc, i32 %W_13_loc, i32 %W_12_loc, i32 %W_11_loc, i32 %W_10_loc, i32 %W_9_loc, i32 %W_8_loc, i32 %W_7_loc, i32 %W_6_loc, i32 %W_5_loc, i32 %W_4_loc, i32 %W_3_loc, i32 %W_2_loc, i32 %W_1_loc, i32 %W_loc
 
 ]]></Node>
-<StgValue><ssdm name="call_ln533"/></StgValue>
+<StgValue><ssdm name="call_ln540"/></StgValue>
 </operation>
 
 <operation id="74" st_id="8" stage="1" lat="1">
@@ -1020,12 +1020,12 @@ xcl_latency.LOOP_SHA256_INIT_STORE.0:20 %call_ln533 = call void @generateMsgSche
 <or_exp><and_exp></and_exp></or_exp>
 </condition>
 
-<Node id="81" bw="0" op_0_bw="0" op_1_bw="512" op_2_bw="32" op_3_bw="64" op_4_bw="0">
+<Node id="81" bw="0" op_0_bw="0" op_1_bw="512" op_2_bw="32" op_3_bw="128" op_4_bw="0">
 <![CDATA[
-xcl_latency.LOOP_SHA256_INIT_STORE.0:37 %fence_ln550 = fence void @_ssdm_op_Fence, i512 %blk_strm, i32 4294967295, i64 %w_pair_strm
+xcl_latency.LOOP_SHA256_INIT_STORE.0:37 %fence_ln557 = fence void @_ssdm_op_Fence, i512 %blk_strm, i32 4294967295, i128 %w_quad_strm
 
 ]]></Node>
-<StgValue><ssdm name="fence_ln550"/></StgValue>
+<StgValue><ssdm name="fence_ln557"/></StgValue>
 </operation>
 </state>
 
@@ -1040,10 +1040,10 @@ xcl_latency.LOOP_SHA256_INIT_STORE.0:37 %fence_ln550 = fence void @_ssdm_op_Fenc
 
 <Node id="64" bw="0" op_0_bw="0" op_1_bw="32" op_2_bw="32" op_3_bw="32" op_4_bw="32" op_5_bw="32" op_6_bw="32" op_7_bw="32" op_8_bw="32" op_9_bw="32" op_10_bw="32" op_11_bw="32" op_12_bw="32" op_13_bw="32" op_14_bw="32" op_15_bw="32" op_16_bw="32" op_17_bw="32" op_18_bw="32" op_19_bw="32" op_20_bw="32" op_21_bw="32" op_22_bw="32" op_23_bw="32" op_24_bw="32" op_25_bw="32" op_26_bw="32" op_27_bw="32" op_28_bw="32" op_29_bw="32" op_30_bw="32" op_31_bw="32" op_32_bw="32">
 <![CDATA[
-xcl_latency.LOOP_SHA256_INIT_STORE.0:20 %call_ln533 = call void @generateMsgSchedule_Pipeline_LOOP_SHA256_INIT_STORE, i32 %blk, i32 %blk_1, i32 %blk_2, i32 %blk_3, i32 %blk_4, i32 %blk_5, i32 %blk_6, i32 %blk_7, i32 %blk_8, i32 %blk_9, i32 %blk_15, i32 %blk_10, i32 %blk_11, i32 %blk_12, i32 %blk_13, i32 %blk_14, i32 %W_15_loc, i32 %W_14_loc, i32 %W_13_loc, i32 %W_12_loc, i32 %W_11_loc, i32 %W_10_loc, i32 %W_9_loc, i32 %W_8_loc, i32 %W_7_loc, i32 %W_6_loc, i32 %W_5_loc, i32 %W_4_loc, i32 %W_3_loc, i32 %W_2_loc, i32 %W_1_loc, i32 %W_loc
+xcl_latency.LOOP_SHA256_INIT_STORE.0:20 %call_ln540 = call void @generateMsgSchedule_Pipeline_LOOP_SHA256_INIT_STORE, i32 %blk, i32 %blk_1, i32 %blk_2, i32 %blk_3, i32 %blk_4, i32 %blk_5, i32 %blk_6, i32 %blk_7, i32 %blk_8, i32 %blk_9, i32 %blk_15, i32 %blk_10, i32 %blk_11, i32 %blk_12, i32 %blk_13, i32 %blk_14, i32 %W_15_loc, i32 %W_14_loc, i32 %W_13_loc, i32 %W_12_loc, i32 %W_11_loc, i32 %W_10_loc, i32 %W_9_loc, i32 %W_8_loc, i32 %W_7_loc, i32 %W_6_loc, i32 %W_5_loc, i32 %W_4_loc, i32 %W_3_loc, i32 %W_2_loc, i32 %W_1_loc, i32 %W_loc
 
 ]]></Node>
-<StgValue><ssdm name="call_ln533"/></StgValue>
+<StgValue><ssdm name="call_ln540"/></StgValue>
 </operation>
 </state>
 
@@ -1296,9 +1296,9 @@ xcl_latency.LOOP_SHA256_INIT_STORE.0:36 %W_loc_load = load i32 %W_loc
 <or_exp><and_exp></and_exp></or_exp>
 </condition>
 
-<Node id="82" bw="0" op_0_bw="0" op_1_bw="32" op_2_bw="32" op_3_bw="32" op_4_bw="32" op_5_bw="32" op_6_bw="32" op_7_bw="32" op_8_bw="32" op_9_bw="32" op_10_bw="32" op_11_bw="32" op_12_bw="32" op_13_bw="32" op_14_bw="32" op_15_bw="32" op_16_bw="32" op_17_bw="64" op_18_bw="0" op_19_bw="0">
+<Node id="82" bw="0" op_0_bw="0" op_1_bw="32" op_2_bw="32" op_3_bw="32" op_4_bw="32" op_5_bw="32" op_6_bw="32" op_7_bw="32" op_8_bw="32" op_9_bw="32" op_10_bw="32" op_11_bw="32" op_12_bw="32" op_13_bw="32" op_14_bw="32" op_15_bw="32" op_16_bw="32" op_17_bw="128" op_18_bw="0" op_19_bw="0">
 <![CDATA[
-xcl_latency.LOOP_SHA256_INIT_STORE.0:38 %call_ln0 = call void @generateMsgSchedule_Pipeline_LOOP_SHA256_EMIT_INIT_PAIRS, i32 %W_15_loc_load, i32 %W_13_loc_load, i32 %W_11_loc_load, i32 %W_9_loc_load, i32 %W_7_loc_load, i32 %W_5_loc_load, i32 %W_3_loc_load, i32 %W_1_loc_load, i32 %W_14_loc_load, i32 %W_12_loc_load, i32 %W_10_loc_load, i32 %W_8_loc_load, i32 %W_6_loc_load, i32 %W_4_loc_load, i32 %W_2_loc_load, i32 %W_loc_load, i64 %w_pair_strm
+xcl_latency.LOOP_SHA256_INIT_STORE.0:38 %call_ln0 = call void @generateMsgSchedule_Pipeline_LOOP_SHA256_EMIT_INIT_QUADS, i32 %W_15_loc_load, i32 %W_11_loc_load, i32 %W_7_loc_load, i32 %W_3_loc_load, i32 %W_14_loc_load, i32 %W_10_loc_load, i32 %W_6_loc_load, i32 %W_2_loc_load, i32 %W_13_loc_load, i32 %W_9_loc_load, i32 %W_5_loc_load, i32 %W_1_loc_load, i32 %W_12_loc_load, i32 %W_8_loc_load, i32 %W_4_loc_load, i32 %W_loc_load, i128 %w_quad_strm
 
 ]]></Node>
 <StgValue><ssdm name="call_ln0"/></StgValue>
@@ -1314,9 +1314,9 @@ xcl_latency.LOOP_SHA256_INIT_STORE.0:38 %call_ln0 = call void @generateMsgSchedu
 <or_exp><and_exp></and_exp></or_exp>
 </condition>
 
-<Node id="82" bw="0" op_0_bw="0" op_1_bw="32" op_2_bw="32" op_3_bw="32" op_4_bw="32" op_5_bw="32" op_6_bw="32" op_7_bw="32" op_8_bw="32" op_9_bw="32" op_10_bw="32" op_11_bw="32" op_12_bw="32" op_13_bw="32" op_14_bw="32" op_15_bw="32" op_16_bw="32" op_17_bw="64" op_18_bw="0" op_19_bw="0">
+<Node id="82" bw="0" op_0_bw="0" op_1_bw="32" op_2_bw="32" op_3_bw="32" op_4_bw="32" op_5_bw="32" op_6_bw="32" op_7_bw="32" op_8_bw="32" op_9_bw="32" op_10_bw="32" op_11_bw="32" op_12_bw="32" op_13_bw="32" op_14_bw="32" op_15_bw="32" op_16_bw="32" op_17_bw="128" op_18_bw="0" op_19_bw="0">
 <![CDATA[
-xcl_latency.LOOP_SHA256_INIT_STORE.0:38 %call_ln0 = call void @generateMsgSchedule_Pipeline_LOOP_SHA256_EMIT_INIT_PAIRS, i32 %W_15_loc_load, i32 %W_13_loc_load, i32 %W_11_loc_load, i32 %W_9_loc_load, i32 %W_7_loc_load, i32 %W_5_loc_load, i32 %W_3_loc_load, i32 %W_1_loc_load, i32 %W_14_loc_load, i32 %W_12_loc_load, i32 %W_10_loc_load, i32 %W_8_loc_load, i32 %W_6_loc_load, i32 %W_4_loc_load, i32 %W_2_loc_load, i32 %W_loc_load, i64 %w_pair_strm
+xcl_latency.LOOP_SHA256_INIT_STORE.0:38 %call_ln0 = call void @generateMsgSchedule_Pipeline_LOOP_SHA256_EMIT_INIT_QUADS, i32 %W_15_loc_load, i32 %W_11_loc_load, i32 %W_7_loc_load, i32 %W_3_loc_load, i32 %W_14_loc_load, i32 %W_10_loc_load, i32 %W_6_loc_load, i32 %W_2_loc_load, i32 %W_13_loc_load, i32 %W_9_loc_load, i32 %W_5_loc_load, i32 %W_1_loc_load, i32 %W_12_loc_load, i32 %W_8_loc_load, i32 %W_4_loc_load, i32 %W_loc_load, i128 %w_quad_strm
 
 ]]></Node>
 <StgValue><ssdm name="call_ln0"/></StgValue>
@@ -1332,12 +1332,12 @@ xcl_latency.LOOP_SHA256_INIT_STORE.0:38 %call_ln0 = call void @generateMsgSchedu
 <or_exp><and_exp></and_exp></or_exp>
 </condition>
 
-<Node id="83" bw="0" op_0_bw="0" op_1_bw="512" op_2_bw="64" op_3_bw="32" op_4_bw="64" op_5_bw="0" op_6_bw="0">
+<Node id="83" bw="0" op_0_bw="0" op_1_bw="512" op_2_bw="128" op_3_bw="32" op_4_bw="128" op_5_bw="0" op_6_bw="0">
 <![CDATA[
-xcl_latency.LOOP_SHA256_INIT_STORE.0:39 %fence_ln559 = fence void @_ssdm_op_Fence, i512 %blk_strm, i64 %w_pair_strm, i32 4294967295, i64 %w_pair_strm
+xcl_latency.LOOP_SHA256_INIT_STORE.0:39 %fence_ln568 = fence void @_ssdm_op_Fence, i512 %blk_strm, i128 %w_quad_strm, i32 4294967295, i128 %w_quad_strm
 
 ]]></Node>
-<StgValue><ssdm name="fence_ln559"/></StgValue>
+<StgValue><ssdm name="fence_ln568"/></StgValue>
 </operation>
 
 <operation id="95" st_id="12" stage="2" lat="2">
@@ -1347,9 +1347,9 @@ xcl_latency.LOOP_SHA256_INIT_STORE.0:39 %fence_ln559 = fence void @_ssdm_op_Fenc
 <or_exp><and_exp></and_exp></or_exp>
 </condition>
 
-<Node id="84" bw="0" op_0_bw="0" op_1_bw="32" op_2_bw="32" op_3_bw="32" op_4_bw="32" op_5_bw="32" op_6_bw="32" op_7_bw="32" op_8_bw="32" op_9_bw="32" op_10_bw="32" op_11_bw="32" op_12_bw="32" op_13_bw="32" op_14_bw="32" op_15_bw="32" op_16_bw="32" op_17_bw="64" op_18_bw="0" op_19_bw="0" op_20_bw="0" op_21_bw="0">
+<Node id="84" bw="0" op_0_bw="0" op_1_bw="32" op_2_bw="32" op_3_bw="32" op_4_bw="32" op_5_bw="32" op_6_bw="32" op_7_bw="32" op_8_bw="32" op_9_bw="32" op_10_bw="32" op_11_bw="32" op_12_bw="32" op_13_bw="32" op_14_bw="32" op_15_bw="32" op_16_bw="32" op_17_bw="128" op_18_bw="0" op_19_bw="0" op_20_bw="0" op_21_bw="0">
 <![CDATA[
-xcl_latency.LOOP_SHA256_INIT_STORE.0:40 %call_ln0 = call void @generateMsgSchedule_Pipeline_LOOP_SHA256_PREPARE_WT64, i32 %W_15_loc_load, i32 %W_14_loc_load, i32 %W_13_loc_load, i32 %W_12_loc_load, i32 %W_11_loc_load, i32 %W_10_loc_load, i32 %W_9_loc_load, i32 %W_8_loc_load, i32 %W_7_loc_load, i32 %W_6_loc_load, i32 %W_5_loc_load, i32 %W_4_loc_load, i32 %W_3_loc_load, i32 %W_2_loc_load, i32 %W_1_loc_load, i32 %W_loc_load, i64 %w_pair_strm
+xcl_latency.LOOP_SHA256_INIT_STORE.0:40 %call_ln0 = call void @generateMsgSchedule_Pipeline_LOOP_SHA256_PREPARE_WT64, i32 %W_15_loc_load, i32 %W_14_loc_load, i32 %W_13_loc_load, i32 %W_12_loc_load, i32 %W_11_loc_load, i32 %W_10_loc_load, i32 %W_9_loc_load, i32 %W_8_loc_load, i32 %W_7_loc_load, i32 %W_6_loc_load, i32 %W_5_loc_load, i32 %W_4_loc_load, i32 %W_3_loc_load, i32 %W_2_loc_load, i32 %W_1_loc_load, i32 %W_loc_load, i128 %w_quad_strm
 
 ]]></Node>
 <StgValue><ssdm name="call_ln0"/></StgValue>
@@ -1367,10 +1367,10 @@ xcl_latency.LOOP_SHA256_INIT_STORE.0:40 %call_ln0 = call void @generateMsgSchedu
 
 <Node id="44" bw="0" op_0_bw="0" op_1_bw="0">
 <![CDATA[
-xcl_latency.LOOP_SHA256_INIT_STORE.0:0 %specloopname_ln530 = specloopname void @_ssdm_op_SpecLoopName, void @empty_4
+xcl_latency.LOOP_SHA256_INIT_STORE.0:0 %specloopname_ln537 = specloopname void @_ssdm_op_SpecLoopName, void @empty_5
 
 ]]></Node>
-<StgValue><ssdm name="specloopname_ln530"/></StgValue>
+<StgValue><ssdm name="specloopname_ln537"/></StgValue>
 </operation>
 
 <operation id="97" st_id="13" stage="1" lat="1">
@@ -1395,9 +1395,9 @@ xcl_latency.LOOP_SHA256_INIT_STORE.0:1 %rbegin = specregionbegin i32 @_ssdm_op_S
 <or_exp><and_exp></and_exp></or_exp>
 </condition>
 
-<Node id="84" bw="0" op_0_bw="0" op_1_bw="32" op_2_bw="32" op_3_bw="32" op_4_bw="32" op_5_bw="32" op_6_bw="32" op_7_bw="32" op_8_bw="32" op_9_bw="32" op_10_bw="32" op_11_bw="32" op_12_bw="32" op_13_bw="32" op_14_bw="32" op_15_bw="32" op_16_bw="32" op_17_bw="64" op_18_bw="0" op_19_bw="0" op_20_bw="0" op_21_bw="0">
+<Node id="84" bw="0" op_0_bw="0" op_1_bw="32" op_2_bw="32" op_3_bw="32" op_4_bw="32" op_5_bw="32" op_6_bw="32" op_7_bw="32" op_8_bw="32" op_9_bw="32" op_10_bw="32" op_11_bw="32" op_12_bw="32" op_13_bw="32" op_14_bw="32" op_15_bw="32" op_16_bw="32" op_17_bw="128" op_18_bw="0" op_19_bw="0" op_20_bw="0" op_21_bw="0">
 <![CDATA[
-xcl_latency.LOOP_SHA256_INIT_STORE.0:40 %call_ln0 = call void @generateMsgSchedule_Pipeline_LOOP_SHA256_PREPARE_WT64, i32 %W_15_loc_load, i32 %W_14_loc_load, i32 %W_13_loc_load, i32 %W_12_loc_load, i32 %W_11_loc_load, i32 %W_10_loc_load, i32 %W_9_loc_load, i32 %W_8_loc_load, i32 %W_7_loc_load, i32 %W_6_loc_load, i32 %W_5_loc_load, i32 %W_4_loc_load, i32 %W_3_loc_load, i32 %W_2_loc_load, i32 %W_1_loc_load, i32 %W_loc_load, i64 %w_pair_strm
+xcl_latency.LOOP_SHA256_INIT_STORE.0:40 %call_ln0 = call void @generateMsgSchedule_Pipeline_LOOP_SHA256_PREPARE_WT64, i32 %W_15_loc_load, i32 %W_14_loc_load, i32 %W_13_loc_load, i32 %W_12_loc_load, i32 %W_11_loc_load, i32 %W_10_loc_load, i32 %W_9_loc_load, i32 %W_8_loc_load, i32 %W_7_loc_load, i32 %W_6_loc_load, i32 %W_5_loc_load, i32 %W_4_loc_load, i32 %W_3_loc_load, i32 %W_2_loc_load, i32 %W_1_loc_load, i32 %W_loc_load, i128 %w_quad_strm
 
 ]]></Node>
 <StgValue><ssdm name="call_ln0"/></StgValue>
@@ -1412,10 +1412,10 @@ xcl_latency.LOOP_SHA256_INIT_STORE.0:40 %call_ln0 = call void @generateMsgSchedu
 
 <Node id="85" bw="0" op_0_bw="0" op_1_bw="64" op_2_bw="64" op_3_bw="0">
 <![CDATA[
-xcl_latency.LOOP_SHA256_INIT_STORE.0:41 %speclatency_ln531 = speclatency void @_ssdm_op_SpecLatency, i64 0, i64 65, void @empty_17
+xcl_latency.LOOP_SHA256_INIT_STORE.0:41 %speclatency_ln538 = speclatency void @_ssdm_op_SpecLatency, i64 0, i64 65, void @empty_17
 
 ]]></Node>
-<StgValue><ssdm name="speclatency_ln531"/></StgValue>
+<StgValue><ssdm name="speclatency_ln538"/></StgValue>
 </operation>
 
 <operation id="100" st_id="13" stage="1" lat="1">
@@ -1442,10 +1442,10 @@ xcl_latency.LOOP_SHA256_INIT_STORE.0:42 %rend = specregionend i32 @_ssdm_op_Spec
 
 <Node id="87" bw="0" op_0_bw="0">
 <![CDATA[
-xcl_latency.LOOP_SHA256_INIT_STORE.0:43 %br_ln530 = br void %LOOP_SHA256_INIT_STORE
+xcl_latency.LOOP_SHA256_INIT_STORE.0:43 %br_ln537 = br void %LOOP_SHA256_INIT_STORE
 
 ]]></Node>
-<StgValue><ssdm name="br_ln530"/></StgValue>
+<StgValue><ssdm name="br_ln537"/></StgValue>
 </operation>
 </state>
 
@@ -1460,7 +1460,7 @@ xcl_latency.LOOP_SHA256_INIT_STORE.0:43 %br_ln530 = br void %LOOP_SHA256_INIT_ST
 
 <Node id="89" bw="1" op_0_bw="1" op_1_bw="1" op_2_bw="0">
 <![CDATA[
-for.end167.loopexit:0 %e_6 = read i1 @_ssdm_op_Read.ap_fifo.volatile.i1P0A, i1 %end_nblk_strm_schedule
+for.end340.loopexit:0 %e_6 = read i1 @_ssdm_op_Read.ap_fifo.volatile.i1P0A, i1 %end_nblk_strm_schedule
 
 ]]></Node>
 <StgValue><ssdm name="e_6"/></StgValue>
@@ -1475,10 +1475,10 @@ for.end167.loopexit:0 %e_6 = read i1 @_ssdm_op_Read.ap_fifo.volatile.i1P0A, i1 %
 
 <Node id="90" bw="0" op_0_bw="0">
 <![CDATA[
-for.end167.loopexit:1 %br_ln528 = br void %while.cond
+for.end340.loopexit:1 %br_ln535 = br void %while.cond
 
 ]]></Node>
-<StgValue><ssdm name="br_ln528"/></StgValue>
+<StgValue><ssdm name="br_ln535"/></StgValue>
 </operation>
 </state>
 </state_list>

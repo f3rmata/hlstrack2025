@@ -125,7 +125,7 @@ end
     .def_WIDTH( 32 ),
     .sel_WIDTH( 3 ),
     .dout_WIDTH( 32 ))
-sparsemux_17_3_32_1_1_U285(
+sparsemux_17_3_32_1_1_U346(
     .din0(empty),
     .din1(hash_words_1),
     .din2(hash_words_2),

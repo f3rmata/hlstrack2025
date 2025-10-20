@@ -3,7 +3,7 @@
 ================================================================
 == Vitis HLS Report for 'mergeKipad_32_64_256_64_Pipeline_LOOP_MERGE_KIPAD_PAD_WRITE'
 ================================================================
-* Date:           Mon Oct 20 12:40:58 2025
+* Date:           Mon Oct 20 14:43:57 2025
 
 * Version:        2024.2 (Build 5238294 on Nov  8 2024)
 * Project:        hls
@@ -205,7 +205,7 @@ IsGatedGlobalClock: 0
 
 State 1 <SV = 0> <Delay = 4.95>
 ST_1 : Operation 5 [1/1] (0.00ns)   --->   "%i = alloca i32 1" [/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/hmac.hpp:178]   --->   Operation 5 'alloca' 'i' <Predicate = true> <Delay = 0.00>
-ST_1 : Operation 6 [1/1] (0.00ns)   --->   "%specmemcore_ln0 = specmemcore void @_ssdm_op_SpecMemCore, i32 %mergeKipadStrm, i64 666, i64 8, i64 18446744073709551615"   --->   Operation 6 'specmemcore' 'specmemcore_ln0' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 6 [1/1] (0.00ns)   --->   "%specmemcore_ln0 = specmemcore void @_ssdm_op_SpecMemCore, i32 %mergeKipadStrm, i64 666, i64 9, i64 18446744073709551615"   --->   Operation 6 'specmemcore' 'specmemcore_ln0' <Predicate = true> <Delay = 0.00>
 ST_1 : Operation 7 [1/1] (0.00ns)   --->   "%specinterface_ln0 = specinterface void @_ssdm_op_SpecInterface, i32 %mergeKipadStrm, void @empty_15, i32 0, i32 0, void @empty_17, i32 0, i32 0, void @empty_17, void @empty_17, void @empty_17, i32 0, i32 0, i32 0, i32 0, void @empty_17, void @empty_17, i32 4294967295, i32 0, i32 0"   --->   Operation 7 'specinterface' 'specinterface_ln0' <Predicate = true> <Delay = 0.00>
 ST_1 : Operation 8 [1/1] (0.00ns)   --->   "%tmp = read i32 @_ssdm_op_Read.ap_auto.i32, i32 %empty" [/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/hmac.hpp:143]   --->   Operation 8 'read' 'tmp' <Predicate = true> <Delay = 0.00>
 ST_1 : Operation 9 [1/1] (0.00ns)   --->   "%kipad_words_13_read = read i32 @_ssdm_op_Read.ap_auto.i32, i32 %kipad_words_13" [/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/hmac.hpp:143]   --->   Operation 9 'read' 'kipad_words_13_read' <Predicate = true> <Delay = 0.00>
@@ -236,9 +236,9 @@ ST_1 : Operation 38 [1/1] (1.58ns)   --->   "%ret_ln0 = ret"   --->   Operation 
 State 2 <SV = 1> <Delay = 3.20>
 ST_2 : Operation 32 [1/1] (0.00ns)   --->   "%specpipeline_ln179 = specpipeline void @_ssdm_op_SpecPipeline, i32 1, i32 0, i32 0, i32 0, void @empty_17" [/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/hmac.hpp:179]   --->   Operation 32 'specpipeline' 'specpipeline_ln179' <Predicate = true> <Delay = 0.00>
 ST_2 : Operation 33 [1/1] (0.00ns)   --->   "%speclooptripcount_ln178 = speclooptripcount void @_ssdm_op_SpecLoopTripCount, i64 16, i64 16, i64 16" [/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/hmac.hpp:178]   --->   Operation 33 'speclooptripcount' 'speclooptripcount_ln178' <Predicate = true> <Delay = 0.00>
-ST_2 : Operation 34 [1/1] (0.00ns)   --->   "%specloopname_ln178 = specloopname void @_ssdm_op_SpecLoopName, void @empty_2" [/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/hmac.hpp:178]   --->   Operation 34 'specloopname' 'specloopname_ln178' <Predicate = true> <Delay = 0.00>
+ST_2 : Operation 34 [1/1] (0.00ns)   --->   "%specloopname_ln178 = specloopname void @_ssdm_op_SpecLoopName, void @empty_3" [/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/hmac.hpp:178]   --->   Operation 34 'specloopname' 'specloopname_ln178' <Predicate = true> <Delay = 0.00>
 ST_2 : Operation 35 [1/1] (2.06ns)   --->   "%p_0 = sparsemux i32 @_ssdm_op_SparseMux.ap_auto.16i32.i32.i4, i4 0, i32 %kipad_words_read, i4 1, i32 %kipad_words_1_read, i4 2, i32 %kipad_words_2_read, i4 3, i32 %kipad_words_3_read, i4 4, i32 %kipad_words_4_read, i4 5, i32 %kipad_words_5_read, i4 6, i32 %kipad_words_6_read, i4 7, i32 %kipad_words_7_read, i4 8, i32 %kipad_words_8_read, i4 9, i32 %kipad_words_9_read, i4 10, i32 %kipad_words_15_read, i4 11, i32 %kipad_words_10_read, i4 12, i32 %kipad_words_11_read, i4 13, i32 %kipad_words_12_read, i4 14, i32 %kipad_words_13_read, i4 15, i32 %tmp, i32 0, i4 %trunc_ln178" [/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/hmac.hpp:180]   --->   Operation 35 'sparsemux' 'p_0' <Predicate = true> <Delay = 2.06> <CoreInst = "BinarySparseMux_DontCare">   --->   Core 137 'BinarySparseMux_DontCare' <Latency = 0> <II = 1> <Delay = 2.06> <FuncUnit> <Opcode : 'sparsemux'> <InPorts = 2> <OutPorts = 1>
-ST_2 : Operation 36 [1/1] ( I:1.14ns O:1.14ns )   --->   "%write_ln180 = write void @_ssdm_op_Write.ap_fifo.volatile.i32P0A, i32 %mergeKipadStrm, i32 %p_0" [/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/hmac.hpp:180]   --->   Operation 36 'write' 'write_ln180' <Predicate = true> <Delay = 1.14> <CoreInst = "FIFO_BRAM">   --->   Core 78 'FIFO_BRAM' <Latency = 0> <II = 1> <Delay = 3.52> <Storage> <Opcode : 'read' 'write' 'nbread' 'nbwrite'> <Ports = 0> <Width = 32> <Depth = 128> <FIFO>
+ST_2 : Operation 36 [1/1] ( I:1.14ns O:1.14ns )   --->   "%write_ln180 = write void @_ssdm_op_Write.ap_fifo.volatile.i32P0A, i32 %mergeKipadStrm, i32 %p_0" [/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/hmac.hpp:180]   --->   Operation 36 'write' 'write_ln180' <Predicate = true> <Delay = 1.14> <CoreInst = "FIFO_LUTRAM">   --->   Core 79 'FIFO_LUTRAM' <Latency = 0> <II = 1> <Delay = 3.95> <Storage> <Opcode : 'read' 'write' 'nbread' 'nbwrite'> <Ports = 0> <Width = 32> <Depth = 128> <FIFO>
 ST_2 : Operation 37 [1/1] (0.00ns)   --->   "%br_ln178 = br void %for.inc12" [/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/hmac.hpp:178]   --->   Operation 37 'br' 'br_ln178' <Predicate = true> <Delay = 0.00>
 
 
@@ -635,7 +635,7 @@ ret_ln0                 (ret              ) [ 000]
 <pin id="71" dir="1" index="0" bw="1" slack="2147483647"/>
 </pin_list>
 <bind>
-<StgValue><ssdm name="empty_2"/></StgValue>
+<StgValue><ssdm name="empty_3"/></StgValue>
 </bind>
 </comp>
 

@@ -1346,15 +1346,15 @@
             <item_version>0</item_version>
             <item class_id="48" tracking_level="0" version="0">
               <first>DSP</first>
-              <second>16</second>
+              <second>33</second>
             </item>
             <item>
               <first>FF</first>
-              <second>9969</second>
+              <second>11600</second>
             </item>
             <item>
               <first>LUT</first>
-              <second>6370</second>
+              <second>7304</second>
             </item>
           </second>
         </item>

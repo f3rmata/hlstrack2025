@@ -13,7 +13,7 @@ set hasInterrupt 0
 set DLRegFirstOffset 0
 set DLRegItemOffset 0
 set svuvm_can_support 1
-set cdfgNum 28
+set cdfgNum 29
 set C_modelName {generateMsgSchedule_Pipeline_LOOP_SHA256_PREPARE_WT64}
 set C_modelType { void 0 }
 set ap_memory_interface_dict [dict create]
@@ -34,7 +34,7 @@ set C_modelArgList {
 	{ W_2_reload int 32 regular  }
 	{ W_1_reload int 32 regular  }
 	{ W_reload int 32 regular  }
-	{ w_pair_strm int 64 regular {fifo 1 volatile }  }
+	{ w_quad_strm int 128 regular {fifo 1 volatile }  }
 }
 set hasAXIMCache 0
 set l_AXIML2Cache [list]
@@ -56,7 +56,7 @@ set C_modelArgMapList {[
  	{ "Name" : "W_2_reload", "interface" : "wire", "bitwidth" : 32, "direction" : "READONLY"} , 
  	{ "Name" : "W_1_reload", "interface" : "wire", "bitwidth" : 32, "direction" : "READONLY"} , 
  	{ "Name" : "W_reload", "interface" : "wire", "bitwidth" : 32, "direction" : "READONLY"} , 
- 	{ "Name" : "w_pair_strm", "interface" : "fifo", "bitwidth" : 64, "direction" : "WRITEONLY"} ]}
+ 	{ "Name" : "w_quad_strm", "interface" : "fifo", "bitwidth" : 128, "direction" : "WRITEONLY"} ]}
 # RTL Port declarations: 
 set portNum 27
 set portList { 
@@ -66,11 +66,11 @@ set portList {
 	{ ap_done sc_out sc_logic 1 predone -1 } 
 	{ ap_idle sc_out sc_logic 1 done -1 } 
 	{ ap_ready sc_out sc_logic 1 ready -1 } 
-	{ w_pair_strm_din sc_out sc_lv 64 signal 16 } 
-	{ w_pair_strm_full_n sc_in sc_logic 1 signal 16 } 
-	{ w_pair_strm_write sc_out sc_logic 1 signal 16 } 
-	{ w_pair_strm_num_data_valid sc_in sc_lv 32 signal 16 } 
-	{ w_pair_strm_fifo_cap sc_in sc_lv 32 signal 16 } 
+	{ w_quad_strm_din sc_out sc_lv 128 signal 16 } 
+	{ w_quad_strm_full_n sc_in sc_logic 1 signal 16 } 
+	{ w_quad_strm_write sc_out sc_logic 1 signal 16 } 
+	{ w_quad_strm_num_data_valid sc_in sc_lv 32 signal 16 } 
+	{ w_quad_strm_fifo_cap sc_in sc_lv 32 signal 16 } 
 	{ W_15_reload sc_in sc_lv 32 signal 0 } 
 	{ W_14_reload sc_in sc_lv 32 signal 1 } 
 	{ W_13_reload sc_in sc_lv 32 signal 2 } 
@@ -95,11 +95,11 @@ set NewPortList {[
  	{ "name": "ap_done", "direction": "out", "datatype": "sc_logic", "bitwidth":1, "type": "predone", "bundle":{"name": "ap_done", "role": "default" }} , 
  	{ "name": "ap_idle", "direction": "out", "datatype": "sc_logic", "bitwidth":1, "type": "done", "bundle":{"name": "ap_idle", "role": "default" }} , 
  	{ "name": "ap_ready", "direction": "out", "datatype": "sc_logic", "bitwidth":1, "type": "ready", "bundle":{"name": "ap_ready", "role": "default" }} , 
- 	{ "name": "w_pair_strm_din", "direction": "out", "datatype": "sc_lv", "bitwidth":64, "type": "signal", "bundle":{"name": "w_pair_strm", "role": "din" }} , 
- 	{ "name": "w_pair_strm_full_n", "direction": "in", "datatype": "sc_logic", "bitwidth":1, "type": "signal", "bundle":{"name": "w_pair_strm", "role": "full_n" }} , 
- 	{ "name": "w_pair_strm_write", "direction": "out", "datatype": "sc_logic", "bitwidth":1, "type": "signal", "bundle":{"name": "w_pair_strm", "role": "write" }} , 
- 	{ "name": "w_pair_strm_num_data_valid", "direction": "in", "datatype": "sc_lv", "bitwidth":32, "type": "signal", "bundle":{"name": "w_pair_strm", "role": "num_data_valid" }} , 
- 	{ "name": "w_pair_strm_fifo_cap", "direction": "in", "datatype": "sc_lv", "bitwidth":32, "type": "signal", "bundle":{"name": "w_pair_strm", "role": "fifo_cap" }} , 
+ 	{ "name": "w_quad_strm_din", "direction": "out", "datatype": "sc_lv", "bitwidth":128, "type": "signal", "bundle":{"name": "w_quad_strm", "role": "din" }} , 
+ 	{ "name": "w_quad_strm_full_n", "direction": "in", "datatype": "sc_logic", "bitwidth":1, "type": "signal", "bundle":{"name": "w_quad_strm", "role": "full_n" }} , 
+ 	{ "name": "w_quad_strm_write", "direction": "out", "datatype": "sc_logic", "bitwidth":1, "type": "signal", "bundle":{"name": "w_quad_strm", "role": "write" }} , 
+ 	{ "name": "w_quad_strm_num_data_valid", "direction": "in", "datatype": "sc_lv", "bitwidth":32, "type": "signal", "bundle":{"name": "w_quad_strm", "role": "num_data_valid" }} , 
+ 	{ "name": "w_quad_strm_fifo_cap", "direction": "in", "datatype": "sc_lv", "bitwidth":32, "type": "signal", "bundle":{"name": "w_quad_strm", "role": "fifo_cap" }} , 
  	{ "name": "W_15_reload", "direction": "in", "datatype": "sc_lv", "bitwidth":32, "type": "signal", "bundle":{"name": "W_15_reload", "role": "default" }} , 
  	{ "name": "W_14_reload", "direction": "in", "datatype": "sc_lv", "bitwidth":32, "type": "signal", "bundle":{"name": "W_14_reload", "role": "default" }} , 
  	{ "name": "W_13_reload", "direction": "in", "datatype": "sc_lv", "bitwidth":32, "type": "signal", "bundle":{"name": "W_13_reload", "role": "default" }} , 
@@ -118,13 +118,13 @@ set NewPortList {[
  	{ "name": "W_reload", "direction": "in", "datatype": "sc_lv", "bitwidth":32, "type": "signal", "bundle":{"name": "W_reload", "role": "default" }}  ]}
 
 set RtlHierarchyInfo {[
-	{"ID" : "0", "Level" : "0", "Path" : "`AUTOTB_DUT_INST", "Parent" : "", "Child" : ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12", "13", "14", "15"],
+	{"ID" : "0", "Level" : "0", "Path" : "`AUTOTB_DUT_INST", "Parent" : "", "Child" : ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12", "13", "14", "15", "16", "17", "18", "19", "20", "21", "22", "23", "24", "25", "26", "27"],
 		"CDFG" : "generateMsgSchedule_Pipeline_LOOP_SHA256_PREPARE_WT64",
 		"Protocol" : "ap_ctrl_hs",
 		"ControlExist" : "1", "ap_start" : "1", "ap_ready" : "1", "ap_done" : "1", "ap_continue" : "0", "ap_idle" : "1", "real_start" : "0",
 		"Pipeline" : "None", "UnalignedPipeline" : "0", "RewindPipeline" : "0", "ProcessNetwork" : "0",
 		"II" : "0",
-		"VariableLatency" : "1", "ExactLatency" : "-1", "EstimateLatencyMin" : "26", "EstimateLatencyMax" : "26",
+		"VariableLatency" : "1", "ExactLatency" : "-1", "EstimateLatencyMin" : "15", "EstimateLatencyMax" : "15",
 		"Combinational" : "0",
 		"Datapath" : "0",
 		"ClockEnable" : "0",
@@ -149,27 +149,39 @@ set RtlHierarchyInfo {[
 			{"Name" : "W_2_reload", "Type" : "None", "Direction" : "I"},
 			{"Name" : "W_1_reload", "Type" : "None", "Direction" : "I"},
 			{"Name" : "W_reload", "Type" : "None", "Direction" : "I"},
-			{"Name" : "w_pair_strm", "Type" : "Fifo", "Direction" : "O",
+			{"Name" : "w_quad_strm", "Type" : "Fifo", "Direction" : "O",
 				"BlockSignal" : [
-					{"Name" : "w_pair_strm_blk_n", "Type" : "RtlSignal"}]}],
+					{"Name" : "w_quad_strm_blk_n", "Type" : "RtlSignal"}]}],
 		"Loop" : [
 			{"Name" : "LOOP_SHA256_PREPARE_WT64", "PipelineType" : "UPC",
-				"LoopDec" : {"FSMBitwidth" : "1", "FirstState" : "ap_ST_fsm_pp0_stage0", "FirstStateIter" : "ap_enable_reg_pp0_iter0", "FirstStateBlock" : "ap_block_pp0_stage0_subdone", "LastState" : "ap_ST_fsm_pp0_stage0", "LastStateIter" : "ap_enable_reg_pp0_iter2", "LastStateBlock" : "ap_block_pp0_stage0_subdone", "QuitState" : "ap_ST_fsm_pp0_stage0", "QuitStateIter" : "ap_enable_reg_pp0_iter2", "QuitStateBlock" : "ap_block_pp0_stage0_subdone", "OneDepthLoop" : "0", "has_ap_ctrl" : "1", "has_continue" : "0"}}]},
-	{"ID" : "1", "Level" : "1", "Path" : "`AUTOTB_DUT_INST.sparsemux_17_4_32_1_1_U145", "Parent" : "0"},
-	{"ID" : "2", "Level" : "1", "Path" : "`AUTOTB_DUT_INST.sparsemux_17_4_32_1_1_U146", "Parent" : "0"},
-	{"ID" : "3", "Level" : "1", "Path" : "`AUTOTB_DUT_INST.sparsemux_17_4_32_1_1_U147", "Parent" : "0"},
-	{"ID" : "4", "Level" : "1", "Path" : "`AUTOTB_DUT_INST.sparsemux_17_4_32_1_1_U148", "Parent" : "0"},
-	{"ID" : "5", "Level" : "1", "Path" : "`AUTOTB_DUT_INST.add_32ns_32ns_32_1_1_U149", "Parent" : "0"},
-	{"ID" : "6", "Level" : "1", "Path" : "`AUTOTB_DUT_INST.add_32ns_32ns_32_1_1_U150", "Parent" : "0"},
-	{"ID" : "7", "Level" : "1", "Path" : "`AUTOTB_DUT_INST.add_32ns_32ns_32_1_1_U151", "Parent" : "0"},
-	{"ID" : "8", "Level" : "1", "Path" : "`AUTOTB_DUT_INST.sparsemux_17_4_32_1_1_U152", "Parent" : "0"},
-	{"ID" : "9", "Level" : "1", "Path" : "`AUTOTB_DUT_INST.sparsemux_17_4_32_1_1_U153", "Parent" : "0"},
-	{"ID" : "10", "Level" : "1", "Path" : "`AUTOTB_DUT_INST.sparsemux_17_4_32_1_1_U154", "Parent" : "0"},
-	{"ID" : "11", "Level" : "1", "Path" : "`AUTOTB_DUT_INST.sparsemux_17_4_32_1_1_U155", "Parent" : "0"},
-	{"ID" : "12", "Level" : "1", "Path" : "`AUTOTB_DUT_INST.add_32ns_32ns_32_2_1_U156", "Parent" : "0"},
-	{"ID" : "13", "Level" : "1", "Path" : "`AUTOTB_DUT_INST.add_32ns_32ns_32_2_1_U157", "Parent" : "0"},
-	{"ID" : "14", "Level" : "1", "Path" : "`AUTOTB_DUT_INST.add_32ns_32ns_32_1_1_U158", "Parent" : "0"},
-	{"ID" : "15", "Level" : "1", "Path" : "`AUTOTB_DUT_INST.flow_control_loop_pipe_sequential_init_U", "Parent" : "0"}]}
+				"LoopDec" : {"FSMBitwidth" : "1", "FirstState" : "ap_ST_fsm_pp0_stage0", "FirstStateIter" : "ap_enable_reg_pp0_iter0", "FirstStateBlock" : "ap_block_pp0_stage0_subdone", "LastState" : "ap_ST_fsm_pp0_stage0", "LastStateIter" : "ap_enable_reg_pp0_iter3", "LastStateBlock" : "ap_block_pp0_stage0_subdone", "QuitState" : "ap_ST_fsm_pp0_stage0", "QuitStateIter" : "ap_enable_reg_pp0_iter3", "QuitStateBlock" : "ap_block_pp0_stage0_subdone", "OneDepthLoop" : "0", "has_ap_ctrl" : "1", "has_continue" : "0"}}]},
+	{"ID" : "1", "Level" : "1", "Path" : "`AUTOTB_DUT_INST.sparsemux_9_4_32_1_1_U176", "Parent" : "0"},
+	{"ID" : "2", "Level" : "1", "Path" : "`AUTOTB_DUT_INST.sparsemux_9_4_32_1_1_U177", "Parent" : "0"},
+	{"ID" : "3", "Level" : "1", "Path" : "`AUTOTB_DUT_INST.sparsemux_9_4_32_1_1_U178", "Parent" : "0"},
+	{"ID" : "4", "Level" : "1", "Path" : "`AUTOTB_DUT_INST.sparsemux_9_4_32_1_1_U179", "Parent" : "0"},
+	{"ID" : "5", "Level" : "1", "Path" : "`AUTOTB_DUT_INST.add_32ns_32ns_32_2_1_U180", "Parent" : "0"},
+	{"ID" : "6", "Level" : "1", "Path" : "`AUTOTB_DUT_INST.add_32ns_32ns_32_2_1_U181", "Parent" : "0"},
+	{"ID" : "7", "Level" : "1", "Path" : "`AUTOTB_DUT_INST.sparsemux_9_4_32_1_1_U182", "Parent" : "0"},
+	{"ID" : "8", "Level" : "1", "Path" : "`AUTOTB_DUT_INST.add_32ns_32ns_32_2_1_U183", "Parent" : "0"},
+	{"ID" : "9", "Level" : "1", "Path" : "`AUTOTB_DUT_INST.add_32ns_32ns_32_1_1_U184", "Parent" : "0"},
+	{"ID" : "10", "Level" : "1", "Path" : "`AUTOTB_DUT_INST.sparsemux_9_4_32_1_1_U185", "Parent" : "0"},
+	{"ID" : "11", "Level" : "1", "Path" : "`AUTOTB_DUT_INST.sparsemux_9_4_32_1_1_U186", "Parent" : "0"},
+	{"ID" : "12", "Level" : "1", "Path" : "`AUTOTB_DUT_INST.add_32ns_32ns_32_1_1_U187", "Parent" : "0"},
+	{"ID" : "13", "Level" : "1", "Path" : "`AUTOTB_DUT_INST.add_32ns_32ns_32_1_1_U188", "Parent" : "0"},
+	{"ID" : "14", "Level" : "1", "Path" : "`AUTOTB_DUT_INST.sparsemux_9_4_32_1_1_U189", "Parent" : "0"},
+	{"ID" : "15", "Level" : "1", "Path" : "`AUTOTB_DUT_INST.sparsemux_9_4_32_1_1_U190", "Parent" : "0"},
+	{"ID" : "16", "Level" : "1", "Path" : "`AUTOTB_DUT_INST.sparsemux_9_4_32_1_1_U191", "Parent" : "0"},
+	{"ID" : "17", "Level" : "1", "Path" : "`AUTOTB_DUT_INST.add_32ns_32ns_32_1_1_U192", "Parent" : "0"},
+	{"ID" : "18", "Level" : "1", "Path" : "`AUTOTB_DUT_INST.add_32ns_32ns_32_1_1_U193", "Parent" : "0"},
+	{"ID" : "19", "Level" : "1", "Path" : "`AUTOTB_DUT_INST.add_32ns_32ns_32_1_1_U194", "Parent" : "0"},
+	{"ID" : "20", "Level" : "1", "Path" : "`AUTOTB_DUT_INST.sparsemux_9_4_32_1_1_U195", "Parent" : "0"},
+	{"ID" : "21", "Level" : "1", "Path" : "`AUTOTB_DUT_INST.sparsemux_9_4_32_1_1_U196", "Parent" : "0"},
+	{"ID" : "22", "Level" : "1", "Path" : "`AUTOTB_DUT_INST.sparsemux_9_4_32_1_1_U197", "Parent" : "0"},
+	{"ID" : "23", "Level" : "1", "Path" : "`AUTOTB_DUT_INST.sparsemux_9_4_32_1_1_U198", "Parent" : "0"},
+	{"ID" : "24", "Level" : "1", "Path" : "`AUTOTB_DUT_INST.add_32ns_32ns_32_2_1_U199", "Parent" : "0"},
+	{"ID" : "25", "Level" : "1", "Path" : "`AUTOTB_DUT_INST.add_32ns_32ns_32_2_1_U200", "Parent" : "0"},
+	{"ID" : "26", "Level" : "1", "Path" : "`AUTOTB_DUT_INST.add_32ns_32ns_32_1_1_U201", "Parent" : "0"},
+	{"ID" : "27", "Level" : "1", "Path" : "`AUTOTB_DUT_INST.flow_control_loop_pipe_sequential_init_U", "Parent" : "0"}]}
 
 
 set ArgLastReadFirstWriteLatency {
@@ -190,13 +202,13 @@ set ArgLastReadFirstWriteLatency {
 		W_2_reload {Type I LastRead 0 FirstWrite -1}
 		W_1_reload {Type I LastRead 0 FirstWrite -1}
 		W_reload {Type I LastRead 0 FirstWrite -1}
-		w_pair_strm {Type O LastRead -1 FirstWrite 2}}}
+		w_quad_strm {Type O LastRead -1 FirstWrite 3}}}
 
 set hasDtUnsupportedChannel 0
 
 set PerformanceInfo {[
-	{"Name" : "Latency", "Min" : "26", "Max" : "26"}
-	, {"Name" : "Interval", "Min" : "26", "Max" : "26"}
+	{"Name" : "Latency", "Min" : "15", "Max" : "15"}
+	, {"Name" : "Interval", "Min" : "15", "Max" : "15"}
 ]}
 
 set PipelineEnableSignalInfo {[
@@ -220,5 +232,5 @@ set Spec2ImplPortList {
 	W_2_reload { ap_none {  { W_2_reload in_data 0 32 } } }
 	W_1_reload { ap_none {  { W_1_reload in_data 0 32 } } }
 	W_reload { ap_none {  { W_reload in_data 0 32 } } }
-	w_pair_strm { ap_fifo {  { w_pair_strm_din fifo_data_in 1 64 }  { w_pair_strm_full_n fifo_status 0 1 }  { w_pair_strm_write fifo_port_we 1 1 }  { w_pair_strm_num_data_valid fifo_status_num_data_valid 0 32 }  { w_pair_strm_fifo_cap fifo_update 0 32 } } }
+	w_quad_strm { ap_fifo {  { w_quad_strm_din fifo_data_in 1 128 }  { w_quad_strm_full_n fifo_status 0 1 }  { w_quad_strm_write fifo_port_we 1 1 }  { w_quad_strm_num_data_valid fifo_status_num_data_valid 0 32 }  { w_quad_strm_fifo_cap fifo_update 0 32 } } }
 }

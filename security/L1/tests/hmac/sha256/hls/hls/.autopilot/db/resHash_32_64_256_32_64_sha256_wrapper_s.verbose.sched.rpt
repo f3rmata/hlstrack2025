@@ -3,7 +3,7 @@
 ================================================================
 == Vitis HLS Report for 'resHash_32_64_256_32_64_sha256_wrapper_s'
 ================================================================
-* Date:           Mon Oct 20 12:40:57 2025
+* Date:           Mon Oct 20 14:43:56 2025
 
 * Version:        2024.2 (Build 5238294 on Nov  8 2024)
 * Project:        hls
@@ -20,7 +20,7 @@
     +--------+---------+-----------+------------+
     |  Clock |  Target | Estimated | Uncertainty|
     +--------+---------+-----------+------------+
-    |ap_clk  |  3.33 ns|  38.618 ns|     1.05 ns|
+    |ap_clk  |  3.33 ns|  63.601 ns|     1.05 ns|
     +--------+---------+-----------+------------+
 
 + Latency: 
@@ -104,9 +104,9 @@ ST_4 : Operation 20 [1/1] (0.00ns)   --->   "%specinterface_ln0 = specinterface 
 ST_4 : Operation 21 [1/1] (0.00ns)   --->   "%specinterface_ln0 = specinterface void @_ssdm_op_SpecInterface, i1 %eHshStrm, void @empty_15, i32 0, i32 0, void @empty_17, i32 0, i32 0, void @empty_17, void @empty_17, void @empty_17, i32 0, i32 0, i32 0, i32 0, void @empty_17, void @empty_17, i32 4294967295, i32 0, i32 0"   --->   Operation 21 'specinterface' 'specinterface_ln0' <Predicate = true> <Delay = 0.00>
 ST_4 : Operation 22 [1/1] (0.00ns)   --->   "%empty = specchannel i32 @_ssdm_op_SpecChannel, void @mergeKopadStrm_str, i32 1, void @p_str, void @p_str, i32 4, i32 4, i32 %mergeKopadStrm, i32 %mergeKopadStrm"   --->   Operation 22 'specchannel' 'empty' <Predicate = true> <Delay = 0.00>
 ST_4 : Operation 23 [1/1] (0.00ns)   --->   "%specinterface_ln0 = specinterface void @_ssdm_op_SpecInterface, i32 %mergeKopadStrm, void @empty_15, i32 0, i32 0, void @empty_17, i32 0, i32 0, void @empty_17, void @empty_17, void @empty_17, i32 0, i32 0, i32 0, i32 0, void @empty_17, void @empty_17, i32 4294967295, i32 0, i32 0"   --->   Operation 23 'specinterface' 'specinterface_ln0' <Predicate = true> <Delay = 0.00>
-ST_4 : Operation 24 [1/1] (0.00ns)   --->   "%empty_51 = specchannel i32 @_ssdm_op_SpecChannel, void @mergeKopadLenStrm_str, i32 1, void @p_str, void @p_str, i32 4, i32 4, i64 %mergeKopadLenStrm, i64 %mergeKopadLenStrm"   --->   Operation 24 'specchannel' 'empty_51' <Predicate = true> <Delay = 0.00>
+ST_4 : Operation 24 [1/1] (0.00ns)   --->   "%empty_55 = specchannel i32 @_ssdm_op_SpecChannel, void @mergeKopadLenStrm_str, i32 1, void @p_str, void @p_str, i32 4, i32 4, i64 %mergeKopadLenStrm, i64 %mergeKopadLenStrm"   --->   Operation 24 'specchannel' 'empty_55' <Predicate = true> <Delay = 0.00>
 ST_4 : Operation 25 [1/1] (0.00ns)   --->   "%specinterface_ln0 = specinterface void @_ssdm_op_SpecInterface, i64 %mergeKopadLenStrm, void @empty_15, i32 0, i32 0, void @empty_17, i32 0, i32 0, void @empty_17, void @empty_17, void @empty_17, i32 0, i32 0, i32 0, i32 0, void @empty_17, void @empty_17, i32 4294967295, i32 0, i32 0"   --->   Operation 25 'specinterface' 'specinterface_ln0' <Predicate = true> <Delay = 0.00>
-ST_4 : Operation 26 [1/1] (0.00ns)   --->   "%empty_52 = specchannel i32 @_ssdm_op_SpecChannel, void @eMergeKopadLenStrm_str, i32 1, void @p_str, void @p_str, i32 4, i32 4, i1 %eMergeKopadLenStrm, i1 %eMergeKopadLenStrm"   --->   Operation 26 'specchannel' 'empty_52' <Predicate = true> <Delay = 0.00>
+ST_4 : Operation 26 [1/1] (0.00ns)   --->   "%empty_56 = specchannel i32 @_ssdm_op_SpecChannel, void @eMergeKopadLenStrm_str, i32 1, void @p_str, void @p_str, i32 4, i32 4, i1 %eMergeKopadLenStrm, i1 %eMergeKopadLenStrm"   --->   Operation 26 'specchannel' 'empty_56' <Predicate = true> <Delay = 0.00>
 ST_4 : Operation 27 [1/1] (0.00ns)   --->   "%specinterface_ln0 = specinterface void @_ssdm_op_SpecInterface, i1 %eMergeKopadLenStrm, void @empty_15, i32 0, i32 0, void @empty_17, i32 0, i32 0, void @empty_17, void @empty_17, void @empty_17, i32 0, i32 0, i32 0, i32 0, void @empty_17, void @empty_17, i32 4294967295, i32 0, i32 0"   --->   Operation 27 'specinterface' 'specinterface_ln0' <Predicate = true> <Delay = 0.00>
 ST_4 : Operation 28 [1/1] (0.00ns)   --->   "%specmemcore_ln288 = specmemcore void @_ssdm_op_SpecMemCore, i32 %mergeKopadStrm, i64 666, i64 9, i64 18446744073709551615" [/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/hmac.hpp:288]   --->   Operation 28 'specmemcore' 'specmemcore_ln288' <Predicate = true> <Delay = 0.00>
 ST_4 : Operation 29 [1/1] (0.00ns)   --->   "%specmemcore_ln291 = specmemcore void @_ssdm_op_SpecMemCore, i64 %mergeKopadLenStrm, i64 666, i64 9, i64 18446744073709551615" [/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/hmac.hpp:291]   --->   Operation 29 'specmemcore' 'specmemcore_ln291' <Predicate = true> <Delay = 0.00>

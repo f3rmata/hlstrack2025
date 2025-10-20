@@ -49,42 +49,50 @@ module test_hmac_sha256_preProcessing (
         end_nblk_strm_fifo_cap
 );
 
-parameter    ap_ST_fsm_state1 = 36'd1;
-parameter    ap_ST_fsm_state2 = 36'd2;
-parameter    ap_ST_fsm_state3 = 36'd4;
-parameter    ap_ST_fsm_state4 = 36'd8;
-parameter    ap_ST_fsm_state5 = 36'd16;
-parameter    ap_ST_fsm_state6 = 36'd32;
-parameter    ap_ST_fsm_state7 = 36'd64;
-parameter    ap_ST_fsm_state8 = 36'd128;
-parameter    ap_ST_fsm_state9 = 36'd256;
-parameter    ap_ST_fsm_state10 = 36'd512;
-parameter    ap_ST_fsm_state11 = 36'd1024;
-parameter    ap_ST_fsm_state12 = 36'd2048;
-parameter    ap_ST_fsm_state13 = 36'd4096;
-parameter    ap_ST_fsm_state14 = 36'd8192;
-parameter    ap_ST_fsm_state15 = 36'd16384;
-parameter    ap_ST_fsm_state16 = 36'd32768;
-parameter    ap_ST_fsm_state17 = 36'd65536;
-parameter    ap_ST_fsm_state18 = 36'd131072;
-parameter    ap_ST_fsm_state19 = 36'd262144;
-parameter    ap_ST_fsm_state20 = 36'd524288;
-parameter    ap_ST_fsm_state21 = 36'd1048576;
-parameter    ap_ST_fsm_state22 = 36'd2097152;
-parameter    ap_ST_fsm_state23 = 36'd4194304;
-parameter    ap_ST_fsm_state24 = 36'd8388608;
-parameter    ap_ST_fsm_state25 = 36'd16777216;
-parameter    ap_ST_fsm_state26 = 36'd33554432;
-parameter    ap_ST_fsm_state27 = 36'd67108864;
-parameter    ap_ST_fsm_state28 = 36'd134217728;
-parameter    ap_ST_fsm_state29 = 36'd268435456;
-parameter    ap_ST_fsm_state30 = 36'd536870912;
-parameter    ap_ST_fsm_state31 = 36'd1073741824;
-parameter    ap_ST_fsm_state32 = 36'd2147483648;
-parameter    ap_ST_fsm_state33 = 36'd4294967296;
-parameter    ap_ST_fsm_state34 = 36'd8589934592;
-parameter    ap_ST_fsm_state35 = 36'd17179869184;
-parameter    ap_ST_fsm_state36 = 36'd34359738368;
+parameter    ap_ST_fsm_state1 = 44'd1;
+parameter    ap_ST_fsm_state2 = 44'd2;
+parameter    ap_ST_fsm_state3 = 44'd4;
+parameter    ap_ST_fsm_state4 = 44'd8;
+parameter    ap_ST_fsm_state5 = 44'd16;
+parameter    ap_ST_fsm_state6 = 44'd32;
+parameter    ap_ST_fsm_state7 = 44'd64;
+parameter    ap_ST_fsm_state8 = 44'd128;
+parameter    ap_ST_fsm_state9 = 44'd256;
+parameter    ap_ST_fsm_state10 = 44'd512;
+parameter    ap_ST_fsm_state11 = 44'd1024;
+parameter    ap_ST_fsm_state12 = 44'd2048;
+parameter    ap_ST_fsm_state13 = 44'd4096;
+parameter    ap_ST_fsm_state14 = 44'd8192;
+parameter    ap_ST_fsm_state15 = 44'd16384;
+parameter    ap_ST_fsm_state16 = 44'd32768;
+parameter    ap_ST_fsm_state17 = 44'd65536;
+parameter    ap_ST_fsm_state18 = 44'd131072;
+parameter    ap_ST_fsm_state19 = 44'd262144;
+parameter    ap_ST_fsm_state20 = 44'd524288;
+parameter    ap_ST_fsm_state21 = 44'd1048576;
+parameter    ap_ST_fsm_state22 = 44'd2097152;
+parameter    ap_ST_fsm_state23 = 44'd4194304;
+parameter    ap_ST_fsm_state24 = 44'd8388608;
+parameter    ap_ST_fsm_state25 = 44'd16777216;
+parameter    ap_ST_fsm_state26 = 44'd33554432;
+parameter    ap_ST_fsm_state27 = 44'd67108864;
+parameter    ap_ST_fsm_state28 = 44'd134217728;
+parameter    ap_ST_fsm_state29 = 44'd268435456;
+parameter    ap_ST_fsm_state30 = 44'd536870912;
+parameter    ap_ST_fsm_state31 = 44'd1073741824;
+parameter    ap_ST_fsm_state32 = 44'd2147483648;
+parameter    ap_ST_fsm_state33 = 44'd4294967296;
+parameter    ap_ST_fsm_state34 = 44'd8589934592;
+parameter    ap_ST_fsm_state35 = 44'd17179869184;
+parameter    ap_ST_fsm_state36 = 44'd34359738368;
+parameter    ap_ST_fsm_state37 = 44'd68719476736;
+parameter    ap_ST_fsm_state38 = 44'd137438953472;
+parameter    ap_ST_fsm_state39 = 44'd274877906944;
+parameter    ap_ST_fsm_state40 = 44'd549755813888;
+parameter    ap_ST_fsm_state41 = 44'd1099511627776;
+parameter    ap_ST_fsm_state42 = 44'd2199023255552;
+parameter    ap_ST_fsm_state43 = 44'd4398046511104;
+parameter    ap_ST_fsm_state44 = 44'd8796093022208;
 
 input   ap_clk;
 input   ap_rst;
@@ -142,12 +150,15 @@ reg end_nblk_strm_write;
 reg    real_start;
 reg    start_once_reg;
 reg    ap_done_reg;
-(* fsm_encoding = "none" *) reg   [35:0] ap_CS_fsm;
+(* fsm_encoding = "none" *) reg   [43:0] ap_CS_fsm;
 wire    ap_CS_fsm_state1;
 reg    internal_ap_ready;
 reg    mergeKipadStrm_blk_n;
+wire    ap_CS_fsm_state37;
+reg   [0:0] hasPartial_reg_1732;
+wire    ap_CS_fsm_state27;
 wire    ap_CS_fsm_state12;
-reg   [0:0] icmp_ln152_reg_1000;
+reg   [0:0] icmp_ln166_reg_1728;
 wire    ap_CS_fsm_state13;
 wire    ap_CS_fsm_state14;
 wire    ap_CS_fsm_state15;
@@ -161,221 +172,301 @@ wire    ap_CS_fsm_state22;
 wire    ap_CS_fsm_state23;
 wire    ap_CS_fsm_state24;
 wire    ap_CS_fsm_state25;
-wire    ap_CS_fsm_state26;
-reg   [0:0] cmp275_reg_1271;
 wire    ap_CS_fsm_state28;
-wire    ap_CS_fsm_state30;
-reg   [0:0] or_ln223_reg_1363;
+reg   [0:0] icmp_ln222_reg_2100;
+wire    ap_CS_fsm_state31;
+reg   [0:0] or_ln230_reg_2139;
 reg    mergeKipadLenStrm_blk_n;
 wire    ap_CS_fsm_state3;
 reg    eMergeKipadLenStrm_blk_n;
-wire    ap_CS_fsm_state33;
+wire    ap_CS_fsm_state34;
 reg    blk_strm_blk_n;
-wire    ap_CS_fsm_state36;
-wire    ap_CS_fsm_state35;
-wire    ap_CS_fsm_state32;
-reg   [0:0] icmp_ln129_reg_996;
+wire    ap_CS_fsm_state44;
+wire    ap_CS_fsm_state43;
+wire    ap_CS_fsm_state33;
+reg   [0:0] icmp_ln129_reg_1712;
+reg   [0:0] icmp_ln152_reg_1716;
 reg    nblk_strm_blk_n;
 wire    ap_CS_fsm_state8;
 reg    end_nblk_strm_blk_n;
-reg   [0:0] end_flag_reg_937;
+wire   [7:0] grp_fu_707_p4;
+reg   [7:0] reg_736;
+reg    ap_block_state12;
+reg    ap_block_state37;
+wire   [7:0] grp_fu_717_p4;
+reg   [7:0] reg_740;
+reg   [31:0] reg_744;
+reg    ap_predicate_op235_read_state28;
+reg    ap_block_state28;
+reg    ap_block_state31;
+reg   [0:0] end_flag_reg_1654;
 reg    ap_block_state1;
-reg   [63:0] len_reg_942;
+reg   [63:0] len_reg_1659;
 reg    ap_block_state3;
-wire   [1:0] trunc_ln91_fu_341_p1;
-reg   [1:0] trunc_ln91_reg_948;
-wire   [5:0] left_fu_345_p1;
-reg   [5:0] left_reg_956;
-wire   [28:0] trunc_ln264_fu_349_p1;
-reg   [28:0] trunc_ln264_reg_963;
-reg   [57:0] trunc_ln_reg_970;
-wire   [0:0] icmp_ln95_fu_363_p2;
-reg   [0:0] icmp_ln95_reg_976;
+wire   [5:0] left_fu_768_p1;
+reg   [5:0] left_reg_1665;
+wire   [28:0] trunc_ln271_fu_772_p1;
+reg   [28:0] trunc_ln271_reg_1672;
+reg   [57:0] trunc_ln_reg_1679;
+wire   [1:0] trunc_ln125_fu_786_p1;
+reg   [1:0] trunc_ln125_reg_1685;
+wire   [0:0] icmp_ln95_fu_790_p2;
+reg   [0:0] icmp_ln95_reg_1692;
 wire    ap_CS_fsm_state4;
-wire   [58:0] select_ln95_fu_368_p3;
-reg   [58:0] select_ln95_reg_981;
+wire   [58:0] select_ln95_fu_795_p3;
+reg   [58:0] select_ln95_reg_1697;
 wire    ap_CS_fsm_state5;
 wire    ap_CS_fsm_state6;
-wire   [58:0] grp_fu_378_p2;
-reg   [58:0] blk_num_reg_991;
+wire   [58:0] grp_fu_805_p2;
+reg   [58:0] blk_num_reg_1707;
 wire    ap_CS_fsm_state7;
-wire   [0:0] icmp_ln129_fu_419_p2;
+wire   [0:0] icmp_ln129_fu_846_p2;
 wire    ap_CS_fsm_state11;
-wire   [0:0] icmp_ln152_fu_424_p2;
-reg   [3:0] p_cast_reg_1004;
-reg    ap_block_state12;
-wire   [7:0] empty_fu_439_p1;
-reg   [7:0] empty_reg_1011;
-reg   [7:0] p_s_reg_1016;
-reg   [7:0] p_50_reg_1021;
-reg   [7:0] p_51_reg_1026;
-wire   [7:0] empty_68_fu_461_p1;
-reg   [7:0] empty_68_reg_1031;
-reg   [7:0] p_52_reg_1036;
-reg   [7:0] p_53_reg_1041;
-reg   [7:0] p_54_reg_1046;
-wire   [7:0] empty_69_fu_465_p1;
-reg   [7:0] empty_69_reg_1051;
-reg   [7:0] p_55_reg_1056;
-reg   [7:0] p_56_reg_1061;
-reg   [7:0] p_57_reg_1066;
-wire   [7:0] empty_70_fu_469_p1;
-reg   [7:0] empty_70_reg_1071;
-reg   [7:0] p_58_reg_1076;
-reg   [7:0] p_59_reg_1081;
-reg   [7:0] p_60_reg_1086;
-wire   [7:0] empty_71_fu_473_p1;
-reg   [7:0] empty_71_reg_1091;
-reg   [7:0] p_61_reg_1096;
-reg   [7:0] p_62_reg_1101;
-reg   [7:0] p_63_reg_1106;
-wire   [7:0] empty_72_fu_477_p1;
-reg   [7:0] empty_72_reg_1111;
-reg   [7:0] p_64_reg_1116;
-reg   [7:0] p_65_reg_1121;
-reg   [7:0] p_66_reg_1126;
-wire   [7:0] empty_73_fu_481_p1;
-reg   [7:0] empty_73_reg_1131;
-reg   [7:0] p_67_reg_1136;
-reg   [7:0] p_68_reg_1141;
-reg   [7:0] p_69_reg_1146;
-wire   [7:0] empty_74_fu_485_p1;
-reg   [7:0] empty_74_reg_1151;
-reg   [7:0] p_70_reg_1156;
-reg   [7:0] p_71_reg_1161;
-reg   [7:0] p_72_reg_1166;
-wire   [7:0] empty_75_fu_489_p1;
-reg   [7:0] empty_75_reg_1171;
-reg   [7:0] p_73_reg_1176;
-reg   [7:0] p_74_reg_1181;
-reg   [7:0] p_75_reg_1186;
-wire   [7:0] empty_76_fu_493_p1;
-reg   [7:0] empty_76_reg_1191;
-reg   [7:0] p_76_reg_1196;
-reg   [7:0] p_77_reg_1201;
-reg   [7:0] p_78_reg_1206;
-wire   [7:0] empty_77_fu_497_p1;
-reg   [7:0] empty_77_reg_1211;
-reg   [7:0] p_79_reg_1216;
-reg   [7:0] p_80_reg_1221;
-reg   [7:0] p_81_reg_1226;
-wire   [7:0] empty_78_fu_501_p1;
-reg   [7:0] empty_78_reg_1231;
-reg   [7:0] p_82_reg_1236;
-reg   [7:0] p_83_reg_1241;
-reg   [7:0] p_84_reg_1246;
-wire   [7:0] empty_79_fu_505_p1;
-reg   [7:0] empty_79_reg_1251;
-reg   [7:0] p_85_reg_1256;
-reg   [7:0] p_86_reg_1261;
-reg   [7:0] p_87_reg_1266;
-wire   [0:0] cmp275_fu_509_p2;
-wire   [0:0] cmp281_fu_514_p2;
-reg   [0:0] cmp281_reg_1276;
-wire   [0:0] cmp298_fu_519_p2;
-reg   [0:0] cmp298_reg_1280;
-wire   [7:0] empty_80_fu_524_p1;
-reg   [7:0] empty_80_reg_1284;
-reg   [7:0] p_88_reg_1289;
-reg   [7:0] p_89_reg_1294;
-reg   [7:0] p_90_reg_1299;
-wire   [0:0] icmp_ln215_fu_528_p2;
-reg   [0:0] icmp_ln215_reg_1304;
-reg   [31:0] l_44_reg_1308;
-reg    ap_block_state26;
-wire   [31:0] or_ln3_fu_554_p5;
-wire    ap_CS_fsm_state27;
-wire   [31:0] or_ln2_fu_569_p4;
-wire   [31:0] or_ln_fu_582_p3;
-wire   [31:0] l_43_fu_590_p5;
-wire   [0:0] icmp_ln223_fu_598_p2;
-reg   [0:0] icmp_ln223_reg_1337;
-wire   [7:0] empty_81_fu_603_p1;
-reg   [7:0] empty_81_reg_1343;
-reg   [7:0] p_91_reg_1348;
-reg   [7:0] p_92_reg_1353;
-reg   [7:0] p_93_reg_1358;
-wire   [0:0] or_ln223_fu_607_p2;
+wire   [0:0] icmp_ln152_fu_851_p2;
+wire   [3:0] trunc_ln2_fu_856_p4;
+reg   [3:0] trunc_ln2_reg_1720;
+wire   [0:0] icmp_ln166_fu_865_p2;
+wire   [0:0] hasPartial_fu_871_p2;
+wire   [0:0] cmp250_fu_876_p2;
+reg   [0:0] cmp250_reg_1737;
+wire   [0:0] cmp267_fu_881_p2;
+reg   [0:0] cmp267_reg_1741;
+wire   [7:0] empty_fu_886_p1;
+reg   [7:0] empty_reg_1745;
+wire   [7:0] grp_fu_697_p4;
+reg   [7:0] p_s_reg_1750;
+wire   [7:0] empty_72_fu_890_p1;
+reg   [7:0] empty_72_reg_1755;
+reg   [7:0] p_50_reg_1760;
+reg   [7:0] p_51_reg_1765;
+reg   [7:0] p_52_reg_1770;
+wire   [7:0] empty_73_fu_894_p1;
+reg   [7:0] empty_73_reg_1775;
+reg   [7:0] p_53_reg_1780;
+reg   [7:0] p_54_reg_1785;
+reg   [7:0] p_55_reg_1790;
+wire   [7:0] empty_74_fu_898_p1;
+reg   [7:0] empty_74_reg_1795;
+reg   [7:0] p_56_reg_1800;
+reg   [7:0] p_57_reg_1805;
+reg   [7:0] p_58_reg_1810;
+wire   [7:0] empty_75_fu_902_p1;
+reg   [7:0] empty_75_reg_1815;
+reg   [7:0] p_59_reg_1820;
+reg   [7:0] p_60_reg_1825;
+reg   [7:0] p_61_reg_1830;
+wire   [7:0] empty_76_fu_906_p1;
+reg   [7:0] empty_76_reg_1835;
+reg   [7:0] p_62_reg_1840;
+reg   [7:0] p_63_reg_1845;
+reg   [7:0] p_64_reg_1850;
+wire   [7:0] empty_77_fu_910_p1;
+reg   [7:0] empty_77_reg_1855;
+reg   [7:0] p_65_reg_1860;
+reg   [7:0] p_66_reg_1865;
+reg   [7:0] p_67_reg_1870;
+wire   [7:0] empty_78_fu_914_p1;
+reg   [7:0] empty_78_reg_1875;
+reg   [7:0] p_68_reg_1880;
+reg   [7:0] p_69_reg_1885;
+reg   [7:0] p_70_reg_1890;
+wire   [7:0] empty_79_fu_918_p1;
+reg   [7:0] empty_79_reg_1895;
+reg   [7:0] p_71_reg_1900;
+reg   [7:0] p_72_reg_1905;
+reg   [7:0] p_73_reg_1910;
+wire   [7:0] empty_80_fu_922_p1;
+reg   [7:0] empty_80_reg_1915;
+reg   [7:0] p_74_reg_1920;
+reg   [7:0] p_75_reg_1925;
+reg   [7:0] p_76_reg_1930;
+wire   [7:0] empty_81_fu_926_p1;
+reg   [7:0] empty_81_reg_1935;
+reg   [7:0] p_77_reg_1940;
+reg   [7:0] p_78_reg_1945;
+reg   [7:0] p_79_reg_1950;
+wire   [7:0] empty_82_fu_930_p1;
+reg   [7:0] empty_82_reg_1955;
+reg   [7:0] p_80_reg_1960;
+reg   [7:0] p_81_reg_1965;
+reg   [7:0] p_82_reg_1970;
+wire   [7:0] empty_83_fu_934_p1;
+reg   [7:0] empty_83_reg_1975;
+reg   [7:0] p_83_reg_1980;
+reg   [7:0] p_84_reg_1985;
+reg   [7:0] p_85_reg_1990;
+wire   [7:0] empty_84_fu_938_p1;
+reg   [7:0] empty_84_reg_1995;
+reg   [7:0] p_86_reg_2000;
+reg   [7:0] p_87_reg_2005;
+reg   [7:0] p_88_reg_2010;
+wire   [31:0] l_24_fu_942_p5;
+wire    ap_CS_fsm_state26;
+wire   [31:0] l_26_fu_952_p5;
+wire   [31:0] l_28_fu_960_p5;
+wire   [31:0] l_30_fu_968_p5;
+wire   [31:0] l_32_fu_976_p5;
+wire   [31:0] l_34_fu_984_p5;
+wire   [31:0] l_36_fu_992_p5;
+wire   [31:0] l_38_fu_1000_p5;
+wire   [31:0] l_40_fu_1008_p5;
+wire   [31:0] l_42_fu_1016_p5;
+wire   [31:0] l_44_fu_1024_p5;
+wire   [31:0] l_46_fu_1032_p5;
+wire   [31:0] l_48_fu_1040_p5;
+wire   [31:0] l_50_fu_1048_p5;
+wire   [31:0] or_ln4_fu_1077_p5;
+wire   [31:0] or_ln3_fu_1092_p4;
+wire   [31:0] or_ln_fu_1105_p3;
+wire   [0:0] icmp_ln222_fu_1113_p2;
+reg   [31:0] l_51_reg_2104;
+wire   [31:0] l_53_fu_1122_p5;
+reg   [31:0] l_53_reg_2113;
+wire   [31:0] or_ln252_1_fu_1138_p5;
 wire    ap_CS_fsm_state29;
-wire   [31:0] select_ln223_fu_611_p3;
-reg   [31:0] select_ln223_reg_1367;
-reg   [31:0] l_45_reg_1372;
-reg    ap_block_state30;
-wire   [31:0] or_ln245_2_fu_639_p5;
-wire    ap_CS_fsm_state31;
-wire   [31:0] or_ln240_1_fu_654_p4;
-wire   [31:0] or_ln235_1_fu_667_p3;
-wire   [31:0] grp_fu_332_p4;
-reg   [31:0] tmp_7_reg_1396;
-reg    ap_predicate_op215_write_state33;
-reg    ap_block_state33;
-wire    grp_preProcessing_Pipeline_LOOP_SHA256_GEN_FULL_BLKS_fu_271_ap_start;
-wire    grp_preProcessing_Pipeline_LOOP_SHA256_GEN_FULL_BLKS_fu_271_ap_done;
-wire    grp_preProcessing_Pipeline_LOOP_SHA256_GEN_FULL_BLKS_fu_271_ap_idle;
-wire    grp_preProcessing_Pipeline_LOOP_SHA256_GEN_FULL_BLKS_fu_271_ap_ready;
-wire    grp_preProcessing_Pipeline_LOOP_SHA256_GEN_FULL_BLKS_fu_271_mergeKipadStrm_read;
-wire   [511:0] grp_preProcessing_Pipeline_LOOP_SHA256_GEN_FULL_BLKS_fu_271_blk_strm_din;
-wire    grp_preProcessing_Pipeline_LOOP_SHA256_GEN_FULL_BLKS_fu_271_blk_strm_write;
-wire    grp_preProcessing_Pipeline_LOOP_SHA256_GEN_COPY_TAIL_AND_ONE_fu_280_ap_start;
-wire    grp_preProcessing_Pipeline_LOOP_SHA256_GEN_COPY_TAIL_AND_ONE_fu_280_ap_done;
-wire    grp_preProcessing_Pipeline_LOOP_SHA256_GEN_COPY_TAIL_AND_ONE_fu_280_ap_idle;
-wire    grp_preProcessing_Pipeline_LOOP_SHA256_GEN_COPY_TAIL_AND_ONE_fu_280_ap_ready;
-wire    grp_preProcessing_Pipeline_LOOP_SHA256_GEN_COPY_TAIL_AND_ONE_fu_280_mergeKipadStrm_read;
-wire   [31:0] grp_preProcessing_Pipeline_LOOP_SHA256_GEN_COPY_TAIL_AND_ONE_fu_280_b_17_out;
-wire    grp_preProcessing_Pipeline_LOOP_SHA256_GEN_COPY_TAIL_AND_ONE_fu_280_b_17_out_ap_vld;
-wire   [31:0] grp_preProcessing_Pipeline_LOOP_SHA256_GEN_COPY_TAIL_AND_ONE_fu_280_b_16_out;
-wire    grp_preProcessing_Pipeline_LOOP_SHA256_GEN_COPY_TAIL_AND_ONE_fu_280_b_16_out_ap_vld;
-wire   [31:0] grp_preProcessing_Pipeline_LOOP_SHA256_GEN_COPY_TAIL_AND_ONE_fu_280_b_15_out;
-wire    grp_preProcessing_Pipeline_LOOP_SHA256_GEN_COPY_TAIL_AND_ONE_fu_280_b_15_out_ap_vld;
-wire   [31:0] grp_preProcessing_Pipeline_LOOP_SHA256_GEN_COPY_TAIL_AND_ONE_fu_280_b_14_out;
-wire    grp_preProcessing_Pipeline_LOOP_SHA256_GEN_COPY_TAIL_AND_ONE_fu_280_b_14_out_ap_vld;
-wire   [31:0] grp_preProcessing_Pipeline_LOOP_SHA256_GEN_COPY_TAIL_AND_ONE_fu_280_b_13_out;
-wire    grp_preProcessing_Pipeline_LOOP_SHA256_GEN_COPY_TAIL_AND_ONE_fu_280_b_13_out_ap_vld;
-wire   [31:0] grp_preProcessing_Pipeline_LOOP_SHA256_GEN_COPY_TAIL_AND_ONE_fu_280_b_12_out;
-wire    grp_preProcessing_Pipeline_LOOP_SHA256_GEN_COPY_TAIL_AND_ONE_fu_280_b_12_out_ap_vld;
-wire   [31:0] grp_preProcessing_Pipeline_LOOP_SHA256_GEN_COPY_TAIL_AND_ONE_fu_280_b_11_out;
-wire    grp_preProcessing_Pipeline_LOOP_SHA256_GEN_COPY_TAIL_AND_ONE_fu_280_b_11_out_ap_vld;
-wire   [31:0] grp_preProcessing_Pipeline_LOOP_SHA256_GEN_COPY_TAIL_AND_ONE_fu_280_b_10_out;
-wire    grp_preProcessing_Pipeline_LOOP_SHA256_GEN_COPY_TAIL_AND_ONE_fu_280_b_10_out_ap_vld;
-wire   [31:0] grp_preProcessing_Pipeline_LOOP_SHA256_GEN_COPY_TAIL_AND_ONE_fu_280_b_9_out;
-wire    grp_preProcessing_Pipeline_LOOP_SHA256_GEN_COPY_TAIL_AND_ONE_fu_280_b_9_out_ap_vld;
-wire   [31:0] grp_preProcessing_Pipeline_LOOP_SHA256_GEN_COPY_TAIL_AND_ONE_fu_280_b_8_out;
-wire    grp_preProcessing_Pipeline_LOOP_SHA256_GEN_COPY_TAIL_AND_ONE_fu_280_b_8_out_ap_vld;
-wire   [31:0] grp_preProcessing_Pipeline_LOOP_SHA256_GEN_COPY_TAIL_AND_ONE_fu_280_b_7_out;
-wire    grp_preProcessing_Pipeline_LOOP_SHA256_GEN_COPY_TAIL_AND_ONE_fu_280_b_7_out_ap_vld;
-wire   [31:0] grp_preProcessing_Pipeline_LOOP_SHA256_GEN_COPY_TAIL_AND_ONE_fu_280_b_6_out;
-wire    grp_preProcessing_Pipeline_LOOP_SHA256_GEN_COPY_TAIL_AND_ONE_fu_280_b_6_out_ap_vld;
-wire   [31:0] grp_preProcessing_Pipeline_LOOP_SHA256_GEN_COPY_TAIL_AND_ONE_fu_280_b_5_out;
-wire    grp_preProcessing_Pipeline_LOOP_SHA256_GEN_COPY_TAIL_AND_ONE_fu_280_b_5_out_ap_vld;
-wire   [31:0] grp_preProcessing_Pipeline_LOOP_SHA256_GEN_COPY_TAIL_AND_ONE_fu_280_b_out;
-wire    grp_preProcessing_Pipeline_LOOP_SHA256_GEN_COPY_TAIL_AND_ONE_fu_280_b_out_ap_vld;
-reg   [0:0] end_flag_3_reg_231;
+wire   [31:0] or_ln247_1_fu_1154_p4;
+wire   [31:0] or_ln242_1_fu_1168_p3;
+wire   [0:0] icmp_ln230_fu_1176_p2;
+reg   [0:0] icmp_ln230_reg_2133;
+wire   [0:0] or_ln230_fu_1181_p2;
+wire    ap_CS_fsm_state30;
+wire   [31:0] select_ln230_fu_1185_p3;
+reg   [31:0] select_ln230_reg_2143;
+wire   [31:0] or_ln252_3_fu_1196_p5;
+wire    ap_CS_fsm_state32;
+wire   [31:0] or_ln247_3_fu_1212_p4;
+wire   [31:0] or_ln242_2_fu_1226_p3;
+wire   [31:0] grp_fu_727_p4;
+reg   [31:0] tmp_8_reg_2163;
+reg    ap_predicate_op280_write_state34;
+reg    ap_block_state34;
+wire   [7:0] trunc_ln177_fu_1351_p1;
+reg   [7:0] trunc_ln177_reg_2212;
+wire   [31:0] pad_word_2_fu_1355_p4;
+wire    ap_CS_fsm_state38;
+wire   [31:0] pad_word_1_fu_1364_p3;
+wire    ap_CS_fsm_state39;
+wire   [31:0] pad_word_fu_1371_p5;
+wire    ap_CS_fsm_state40;
+wire    grp_preProcessing_Pipeline_LOOP_SHA256_GEN_FULL_BLKS_fu_634_ap_start;
+wire    grp_preProcessing_Pipeline_LOOP_SHA256_GEN_FULL_BLKS_fu_634_ap_done;
+wire    grp_preProcessing_Pipeline_LOOP_SHA256_GEN_FULL_BLKS_fu_634_ap_idle;
+wire    grp_preProcessing_Pipeline_LOOP_SHA256_GEN_FULL_BLKS_fu_634_ap_ready;
+wire    grp_preProcessing_Pipeline_LOOP_SHA256_GEN_FULL_BLKS_fu_634_mergeKipadStrm_read;
+wire   [511:0] grp_preProcessing_Pipeline_LOOP_SHA256_GEN_FULL_BLKS_fu_634_blk_strm_din;
+wire    grp_preProcessing_Pipeline_LOOP_SHA256_GEN_FULL_BLKS_fu_634_blk_strm_write;
+wire    grp_preProcessing_Pipeline_LOOP_SHA256_READ_TAIL_FULL_fu_643_ap_start;
+wire    grp_preProcessing_Pipeline_LOOP_SHA256_READ_TAIL_FULL_fu_643_ap_done;
+wire    grp_preProcessing_Pipeline_LOOP_SHA256_READ_TAIL_FULL_fu_643_ap_idle;
+wire    grp_preProcessing_Pipeline_LOOP_SHA256_READ_TAIL_FULL_fu_643_ap_ready;
+wire    grp_preProcessing_Pipeline_LOOP_SHA256_READ_TAIL_FULL_fu_643_mergeKipadStrm_read;
+wire   [31:0] grp_preProcessing_Pipeline_LOOP_SHA256_READ_TAIL_FULL_fu_643_full_words_12_out;
+wire    grp_preProcessing_Pipeline_LOOP_SHA256_READ_TAIL_FULL_fu_643_full_words_12_out_ap_vld;
+wire   [31:0] grp_preProcessing_Pipeline_LOOP_SHA256_READ_TAIL_FULL_fu_643_full_words_11_out;
+wire    grp_preProcessing_Pipeline_LOOP_SHA256_READ_TAIL_FULL_fu_643_full_words_11_out_ap_vld;
+wire   [31:0] grp_preProcessing_Pipeline_LOOP_SHA256_READ_TAIL_FULL_fu_643_full_words_10_out;
+wire    grp_preProcessing_Pipeline_LOOP_SHA256_READ_TAIL_FULL_fu_643_full_words_10_out_ap_vld;
+wire   [31:0] grp_preProcessing_Pipeline_LOOP_SHA256_READ_TAIL_FULL_fu_643_full_words_9_out;
+wire    grp_preProcessing_Pipeline_LOOP_SHA256_READ_TAIL_FULL_fu_643_full_words_9_out_ap_vld;
+wire   [31:0] grp_preProcessing_Pipeline_LOOP_SHA256_READ_TAIL_FULL_fu_643_full_words_8_out;
+wire    grp_preProcessing_Pipeline_LOOP_SHA256_READ_TAIL_FULL_fu_643_full_words_8_out_ap_vld;
+wire   [31:0] grp_preProcessing_Pipeline_LOOP_SHA256_READ_TAIL_FULL_fu_643_full_words_7_out;
+wire    grp_preProcessing_Pipeline_LOOP_SHA256_READ_TAIL_FULL_fu_643_full_words_7_out_ap_vld;
+wire   [31:0] grp_preProcessing_Pipeline_LOOP_SHA256_READ_TAIL_FULL_fu_643_full_words_6_out;
+wire    grp_preProcessing_Pipeline_LOOP_SHA256_READ_TAIL_FULL_fu_643_full_words_6_out_ap_vld;
+wire   [31:0] grp_preProcessing_Pipeline_LOOP_SHA256_READ_TAIL_FULL_fu_643_full_words_5_out;
+wire    grp_preProcessing_Pipeline_LOOP_SHA256_READ_TAIL_FULL_fu_643_full_words_5_out_ap_vld;
+wire   [31:0] grp_preProcessing_Pipeline_LOOP_SHA256_READ_TAIL_FULL_fu_643_full_words_4_out;
+wire    grp_preProcessing_Pipeline_LOOP_SHA256_READ_TAIL_FULL_fu_643_full_words_4_out_ap_vld;
+wire   [31:0] grp_preProcessing_Pipeline_LOOP_SHA256_READ_TAIL_FULL_fu_643_full_words_3_out;
+wire    grp_preProcessing_Pipeline_LOOP_SHA256_READ_TAIL_FULL_fu_643_full_words_3_out_ap_vld;
+wire   [31:0] grp_preProcessing_Pipeline_LOOP_SHA256_READ_TAIL_FULL_fu_643_full_words_2_out;
+wire    grp_preProcessing_Pipeline_LOOP_SHA256_READ_TAIL_FULL_fu_643_full_words_2_out_ap_vld;
+wire   [31:0] grp_preProcessing_Pipeline_LOOP_SHA256_READ_TAIL_FULL_fu_643_full_words_1_out;
+wire    grp_preProcessing_Pipeline_LOOP_SHA256_READ_TAIL_FULL_fu_643_full_words_1_out_ap_vld;
+wire   [31:0] grp_preProcessing_Pipeline_LOOP_SHA256_READ_TAIL_FULL_fu_643_full_words_out;
+wire    grp_preProcessing_Pipeline_LOOP_SHA256_READ_TAIL_FULL_fu_643_full_words_out_ap_vld;
+wire    grp_preProcessing_Pipeline_LOOP_SHA256_GEN_COPY_TAIL_AND_ONE_fu_663_ap_start;
+wire    grp_preProcessing_Pipeline_LOOP_SHA256_GEN_COPY_TAIL_AND_ONE_fu_663_ap_done;
+wire    grp_preProcessing_Pipeline_LOOP_SHA256_GEN_COPY_TAIL_AND_ONE_fu_663_ap_idle;
+wire    grp_preProcessing_Pipeline_LOOP_SHA256_GEN_COPY_TAIL_AND_ONE_fu_663_ap_ready;
+wire   [31:0] grp_preProcessing_Pipeline_LOOP_SHA256_GEN_COPY_TAIL_AND_ONE_fu_663_b_19_out;
+wire    grp_preProcessing_Pipeline_LOOP_SHA256_GEN_COPY_TAIL_AND_ONE_fu_663_b_19_out_ap_vld;
+wire   [31:0] grp_preProcessing_Pipeline_LOOP_SHA256_GEN_COPY_TAIL_AND_ONE_fu_663_b_18_out;
+wire    grp_preProcessing_Pipeline_LOOP_SHA256_GEN_COPY_TAIL_AND_ONE_fu_663_b_18_out_ap_vld;
+wire   [31:0] grp_preProcessing_Pipeline_LOOP_SHA256_GEN_COPY_TAIL_AND_ONE_fu_663_b_17_out;
+wire    grp_preProcessing_Pipeline_LOOP_SHA256_GEN_COPY_TAIL_AND_ONE_fu_663_b_17_out_ap_vld;
+wire   [31:0] grp_preProcessing_Pipeline_LOOP_SHA256_GEN_COPY_TAIL_AND_ONE_fu_663_b_16_out;
+wire    grp_preProcessing_Pipeline_LOOP_SHA256_GEN_COPY_TAIL_AND_ONE_fu_663_b_16_out_ap_vld;
+wire   [31:0] grp_preProcessing_Pipeline_LOOP_SHA256_GEN_COPY_TAIL_AND_ONE_fu_663_b_15_out;
+wire    grp_preProcessing_Pipeline_LOOP_SHA256_GEN_COPY_TAIL_AND_ONE_fu_663_b_15_out_ap_vld;
+wire   [31:0] grp_preProcessing_Pipeline_LOOP_SHA256_GEN_COPY_TAIL_AND_ONE_fu_663_b_14_out;
+wire    grp_preProcessing_Pipeline_LOOP_SHA256_GEN_COPY_TAIL_AND_ONE_fu_663_b_14_out_ap_vld;
+wire   [31:0] grp_preProcessing_Pipeline_LOOP_SHA256_GEN_COPY_TAIL_AND_ONE_fu_663_b_13_out;
+wire    grp_preProcessing_Pipeline_LOOP_SHA256_GEN_COPY_TAIL_AND_ONE_fu_663_b_13_out_ap_vld;
+wire   [31:0] grp_preProcessing_Pipeline_LOOP_SHA256_GEN_COPY_TAIL_AND_ONE_fu_663_b_12_out;
+wire    grp_preProcessing_Pipeline_LOOP_SHA256_GEN_COPY_TAIL_AND_ONE_fu_663_b_12_out_ap_vld;
+wire   [31:0] grp_preProcessing_Pipeline_LOOP_SHA256_GEN_COPY_TAIL_AND_ONE_fu_663_b_11_out;
+wire    grp_preProcessing_Pipeline_LOOP_SHA256_GEN_COPY_TAIL_AND_ONE_fu_663_b_11_out_ap_vld;
+wire   [31:0] grp_preProcessing_Pipeline_LOOP_SHA256_GEN_COPY_TAIL_AND_ONE_fu_663_b_10_out;
+wire    grp_preProcessing_Pipeline_LOOP_SHA256_GEN_COPY_TAIL_AND_ONE_fu_663_b_10_out_ap_vld;
+wire   [31:0] grp_preProcessing_Pipeline_LOOP_SHA256_GEN_COPY_TAIL_AND_ONE_fu_663_b_9_out;
+wire    grp_preProcessing_Pipeline_LOOP_SHA256_GEN_COPY_TAIL_AND_ONE_fu_663_b_9_out_ap_vld;
+wire   [31:0] grp_preProcessing_Pipeline_LOOP_SHA256_GEN_COPY_TAIL_AND_ONE_fu_663_b_8_out;
+wire    grp_preProcessing_Pipeline_LOOP_SHA256_GEN_COPY_TAIL_AND_ONE_fu_663_b_8_out_ap_vld;
+wire   [31:0] grp_preProcessing_Pipeline_LOOP_SHA256_GEN_COPY_TAIL_AND_ONE_fu_663_b_7_out;
+wire    grp_preProcessing_Pipeline_LOOP_SHA256_GEN_COPY_TAIL_AND_ONE_fu_663_b_7_out_ap_vld;
+wire   [31:0] grp_preProcessing_Pipeline_LOOP_SHA256_GEN_COPY_TAIL_AND_ONE_fu_663_b_out;
+wire    grp_preProcessing_Pipeline_LOOP_SHA256_GEN_COPY_TAIL_AND_ONE_fu_663_b_out_ap_vld;
+reg   [0:0] end_flag_3_reg_287;
 wire    ap_CS_fsm_state2;
-reg   [31:0] b225_0_14_load_reg_240;
-reg   [31:0] storemerge93_reg_258;
-reg    grp_preProcessing_Pipeline_LOOP_SHA256_GEN_FULL_BLKS_fu_271_ap_start_reg;
+reg   [31:0] b195_0_12_load306_reg_296;
+reg   [31:0] b195_0_10_load256258304_reg_317;
+reg   [31:0] b195_0_8_load214216254260302_reg_338;
+reg   [31:0] b195_0_6_load180182212218252262300_reg_359;
+reg   [31:0] b195_0_4_load154156178184210220250264298_reg_380;
+reg   [31:0] b195_0_2_load136138152158176186208222248266296_reg_401;
+reg   [31:0] b195_0_0_load126128134140150160174188206224246268294_reg_422;
+reg   [31:0] b195_0_1_load130132142148162172190204226244270292_reg_440;
+reg   [31:0] b195_0_3_load144146164170192202228242272290_reg_461;
+reg   [31:0] b195_0_5_load166168194200230240274288_reg_482;
+reg   [31:0] b195_0_7_load196198232238276286_reg_503;
+reg   [31:0] b195_0_9_load234236278284_reg_524;
+reg   [31:0] b195_0_11_load280282_reg_545;
+reg   [31:0] b195_0_13_load_reg_566;
+reg   [31:0] b195_0_14_load_reg_587;
+reg   [31:0] storemerge93_reg_605;
+reg   [31:0] pad_word_3_reg_618;
+reg    grp_preProcessing_Pipeline_LOOP_SHA256_GEN_FULL_BLKS_fu_634_ap_start_reg;
 wire    ap_CS_fsm_state9;
 wire    ap_CS_fsm_state10;
-reg    grp_preProcessing_Pipeline_LOOP_SHA256_GEN_COPY_TAIL_AND_ONE_fu_280_ap_start_reg;
-reg    ap_block_state12_ignore_call1;
-wire    ap_CS_fsm_state34;
+reg    grp_preProcessing_Pipeline_LOOP_SHA256_READ_TAIL_FULL_fu_643_ap_start_reg;
+wire    ap_CS_fsm_state35;
+wire    ap_CS_fsm_state36;
+reg    grp_preProcessing_Pipeline_LOOP_SHA256_GEN_COPY_TAIL_AND_ONE_fu_663_ap_start_reg;
+wire    ap_CS_fsm_state41;
+wire    ap_CS_fsm_state42;
 reg    ap_block_state8;
-wire   [511:0] or_ln250_s_fu_675_p59;
-wire   [511:0] or_ln268_s_fu_740_p5;
-wire   [511:0] or_ln203_s_fu_803_p18;
-wire   [511:0] or_ln151_1_fu_841_p5;
-wire   [58:0] grp_fu_378_p1;
-wire   [7:0] trunc_ln245_fu_551_p1;
-wire   [7:0] tmp_4_fu_533_p4;
-wire   [7:0] tmp_5_fu_542_p4;
-wire   [7:0] trunc_ln240_fu_566_p1;
-wire   [7:0] trunc_ln234_fu_579_p1;
-wire   [7:0] trunc_ln245_1_fu_636_p1;
-wire   [7:0] tmp_6_fu_618_p4;
-wire   [7:0] tmp_8_fu_627_p4;
-wire   [7:0] trunc_ln240_1_fu_651_p1;
-wire   [7:0] trunc_ln234_1_fu_664_p1;
-reg   [35:0] ap_NS_fsm;
+wire   [511:0] or_ln257_s_fu_1234_p17;
+wire   [511:0] or_ln275_s_fu_1271_p5;
+wire   [511:0] or_ln210_s_fu_1442_p18;
+wire   [511:0] or_ln151_1_fu_1480_p5;
+wire   [58:0] grp_fu_805_p1;
+wire   [7:0] trunc_ln252_fu_1074_p1;
+wire   [7:0] tmp_4_fu_1056_p4;
+wire   [7:0] tmp_5_fu_1065_p4;
+wire   [7:0] trunc_ln247_fu_1089_p1;
+wire   [7:0] trunc_ln241_fu_1102_p1;
+wire   [7:0] empty_85_fu_1118_p1;
+wire   [7:0] trunc_ln252_1_fu_1134_p1;
+wire   [7:0] grp_fu_748_p4;
+wire   [7:0] grp_fu_758_p4;
+wire   [7:0] trunc_ln247_1_fu_1150_p1;
+wire   [7:0] trunc_ln241_1_fu_1164_p1;
+wire   [7:0] trunc_ln252_2_fu_1192_p1;
+wire   [7:0] trunc_ln247_2_fu_1208_p1;
+wire   [7:0] trunc_ln241_2_fu_1222_p1;
+reg   [43:0] ap_NS_fsm;
 reg    ap_ST_fsm_state1_blk;
 wire    ap_ST_fsm_state2_blk;
 reg    ap_ST_fsm_state3_blk;
@@ -401,90 +492,148 @@ reg    ap_ST_fsm_state22_blk;
 reg    ap_ST_fsm_state23_blk;
 reg    ap_ST_fsm_state24_blk;
 reg    ap_ST_fsm_state25_blk;
-reg    ap_ST_fsm_state26_blk;
-wire    ap_ST_fsm_state27_blk;
+wire    ap_ST_fsm_state26_blk;
+reg    ap_ST_fsm_state27_blk;
 reg    ap_ST_fsm_state28_blk;
 wire    ap_ST_fsm_state29_blk;
-reg    ap_ST_fsm_state30_blk;
-wire    ap_ST_fsm_state31_blk;
-reg    ap_ST_fsm_state32_blk;
+wire    ap_ST_fsm_state30_blk;
+reg    ap_ST_fsm_state31_blk;
+wire    ap_ST_fsm_state32_blk;
 reg    ap_ST_fsm_state33_blk;
 reg    ap_ST_fsm_state34_blk;
-reg    ap_ST_fsm_state35_blk;
+wire    ap_ST_fsm_state35_blk;
 reg    ap_ST_fsm_state36_blk;
+reg    ap_ST_fsm_state37_blk;
+wire    ap_ST_fsm_state38_blk;
+wire    ap_ST_fsm_state39_blk;
+wire    ap_ST_fsm_state40_blk;
+wire    ap_ST_fsm_state41_blk;
+reg    ap_ST_fsm_state42_blk;
+reg    ap_ST_fsm_state43_blk;
+reg    ap_ST_fsm_state44_blk;
 wire    ap_ce_reg;
 
 // power-on initialization
 initial begin
 #0 start_once_reg = 1'b0;
 #0 ap_done_reg = 1'b0;
-#0 ap_CS_fsm = 36'd1;
-#0 grp_preProcessing_Pipeline_LOOP_SHA256_GEN_FULL_BLKS_fu_271_ap_start_reg = 1'b0;
-#0 grp_preProcessing_Pipeline_LOOP_SHA256_GEN_COPY_TAIL_AND_ONE_fu_280_ap_start_reg = 1'b0;
+#0 ap_CS_fsm = 44'd1;
+#0 grp_preProcessing_Pipeline_LOOP_SHA256_GEN_FULL_BLKS_fu_634_ap_start_reg = 1'b0;
+#0 grp_preProcessing_Pipeline_LOOP_SHA256_READ_TAIL_FULL_fu_643_ap_start_reg = 1'b0;
+#0 grp_preProcessing_Pipeline_LOOP_SHA256_GEN_COPY_TAIL_AND_ONE_fu_663_ap_start_reg = 1'b0;
 end
 
-test_hmac_sha256_preProcessing_Pipeline_LOOP_SHA256_GEN_FULL_BLKS grp_preProcessing_Pipeline_LOOP_SHA256_GEN_FULL_BLKS_fu_271(
+test_hmac_sha256_preProcessing_Pipeline_LOOP_SHA256_GEN_FULL_BLKS grp_preProcessing_Pipeline_LOOP_SHA256_GEN_FULL_BLKS_fu_634(
     .ap_clk(ap_clk),
     .ap_rst(ap_rst),
-    .ap_start(grp_preProcessing_Pipeline_LOOP_SHA256_GEN_FULL_BLKS_fu_271_ap_start),
-    .ap_done(grp_preProcessing_Pipeline_LOOP_SHA256_GEN_FULL_BLKS_fu_271_ap_done),
-    .ap_idle(grp_preProcessing_Pipeline_LOOP_SHA256_GEN_FULL_BLKS_fu_271_ap_idle),
-    .ap_ready(grp_preProcessing_Pipeline_LOOP_SHA256_GEN_FULL_BLKS_fu_271_ap_ready),
+    .ap_start(grp_preProcessing_Pipeline_LOOP_SHA256_GEN_FULL_BLKS_fu_634_ap_start),
+    .ap_done(grp_preProcessing_Pipeline_LOOP_SHA256_GEN_FULL_BLKS_fu_634_ap_done),
+    .ap_idle(grp_preProcessing_Pipeline_LOOP_SHA256_GEN_FULL_BLKS_fu_634_ap_idle),
+    .ap_ready(grp_preProcessing_Pipeline_LOOP_SHA256_GEN_FULL_BLKS_fu_634_ap_ready),
     .mergeKipadStrm_dout(mergeKipadStrm_dout),
     .mergeKipadStrm_empty_n(mergeKipadStrm_empty_n),
-    .mergeKipadStrm_read(grp_preProcessing_Pipeline_LOOP_SHA256_GEN_FULL_BLKS_fu_271_mergeKipadStrm_read),
+    .mergeKipadStrm_read(grp_preProcessing_Pipeline_LOOP_SHA256_GEN_FULL_BLKS_fu_634_mergeKipadStrm_read),
     .mergeKipadStrm_num_data_valid(8'd0),
     .mergeKipadStrm_fifo_cap(8'd0),
-    .blk_strm_din(grp_preProcessing_Pipeline_LOOP_SHA256_GEN_FULL_BLKS_fu_271_blk_strm_din),
+    .blk_strm_din(grp_preProcessing_Pipeline_LOOP_SHA256_GEN_FULL_BLKS_fu_634_blk_strm_din),
     .blk_strm_full_n(blk_strm_full_n),
-    .blk_strm_write(grp_preProcessing_Pipeline_LOOP_SHA256_GEN_FULL_BLKS_fu_271_blk_strm_write),
+    .blk_strm_write(grp_preProcessing_Pipeline_LOOP_SHA256_GEN_FULL_BLKS_fu_634_blk_strm_write),
     .blk_strm_num_data_valid(6'd0),
     .blk_strm_fifo_cap(6'd0),
-    .trunc_ln(trunc_ln_reg_970)
+    .trunc_ln(trunc_ln_reg_1679)
 );
 
-test_hmac_sha256_preProcessing_Pipeline_LOOP_SHA256_GEN_COPY_TAIL_AND_ONE grp_preProcessing_Pipeline_LOOP_SHA256_GEN_COPY_TAIL_AND_ONE_fu_280(
+test_hmac_sha256_preProcessing_Pipeline_LOOP_SHA256_READ_TAIL_FULL grp_preProcessing_Pipeline_LOOP_SHA256_READ_TAIL_FULL_fu_643(
     .ap_clk(ap_clk),
     .ap_rst(ap_rst),
-    .ap_start(grp_preProcessing_Pipeline_LOOP_SHA256_GEN_COPY_TAIL_AND_ONE_fu_280_ap_start),
-    .ap_done(grp_preProcessing_Pipeline_LOOP_SHA256_GEN_COPY_TAIL_AND_ONE_fu_280_ap_done),
-    .ap_idle(grp_preProcessing_Pipeline_LOOP_SHA256_GEN_COPY_TAIL_AND_ONE_fu_280_ap_idle),
-    .ap_ready(grp_preProcessing_Pipeline_LOOP_SHA256_GEN_COPY_TAIL_AND_ONE_fu_280_ap_ready),
+    .ap_start(grp_preProcessing_Pipeline_LOOP_SHA256_READ_TAIL_FULL_fu_643_ap_start),
+    .ap_done(grp_preProcessing_Pipeline_LOOP_SHA256_READ_TAIL_FULL_fu_643_ap_done),
+    .ap_idle(grp_preProcessing_Pipeline_LOOP_SHA256_READ_TAIL_FULL_fu_643_ap_idle),
+    .ap_ready(grp_preProcessing_Pipeline_LOOP_SHA256_READ_TAIL_FULL_fu_643_ap_ready),
     .mergeKipadStrm_dout(mergeKipadStrm_dout),
     .mergeKipadStrm_empty_n(mergeKipadStrm_empty_n),
-    .mergeKipadStrm_read(grp_preProcessing_Pipeline_LOOP_SHA256_GEN_COPY_TAIL_AND_ONE_fu_280_mergeKipadStrm_read),
+    .mergeKipadStrm_read(grp_preProcessing_Pipeline_LOOP_SHA256_READ_TAIL_FULL_fu_643_mergeKipadStrm_read),
     .mergeKipadStrm_num_data_valid(8'd0),
     .mergeKipadStrm_fifo_cap(8'd0),
-    .p_cast(p_cast_reg_1004),
-    .len(trunc_ln91_reg_948),
-    .b_17_out(grp_preProcessing_Pipeline_LOOP_SHA256_GEN_COPY_TAIL_AND_ONE_fu_280_b_17_out),
-    .b_17_out_ap_vld(grp_preProcessing_Pipeline_LOOP_SHA256_GEN_COPY_TAIL_AND_ONE_fu_280_b_17_out_ap_vld),
-    .b_16_out(grp_preProcessing_Pipeline_LOOP_SHA256_GEN_COPY_TAIL_AND_ONE_fu_280_b_16_out),
-    .b_16_out_ap_vld(grp_preProcessing_Pipeline_LOOP_SHA256_GEN_COPY_TAIL_AND_ONE_fu_280_b_16_out_ap_vld),
-    .b_15_out(grp_preProcessing_Pipeline_LOOP_SHA256_GEN_COPY_TAIL_AND_ONE_fu_280_b_15_out),
-    .b_15_out_ap_vld(grp_preProcessing_Pipeline_LOOP_SHA256_GEN_COPY_TAIL_AND_ONE_fu_280_b_15_out_ap_vld),
-    .b_14_out(grp_preProcessing_Pipeline_LOOP_SHA256_GEN_COPY_TAIL_AND_ONE_fu_280_b_14_out),
-    .b_14_out_ap_vld(grp_preProcessing_Pipeline_LOOP_SHA256_GEN_COPY_TAIL_AND_ONE_fu_280_b_14_out_ap_vld),
-    .b_13_out(grp_preProcessing_Pipeline_LOOP_SHA256_GEN_COPY_TAIL_AND_ONE_fu_280_b_13_out),
-    .b_13_out_ap_vld(grp_preProcessing_Pipeline_LOOP_SHA256_GEN_COPY_TAIL_AND_ONE_fu_280_b_13_out_ap_vld),
-    .b_12_out(grp_preProcessing_Pipeline_LOOP_SHA256_GEN_COPY_TAIL_AND_ONE_fu_280_b_12_out),
-    .b_12_out_ap_vld(grp_preProcessing_Pipeline_LOOP_SHA256_GEN_COPY_TAIL_AND_ONE_fu_280_b_12_out_ap_vld),
-    .b_11_out(grp_preProcessing_Pipeline_LOOP_SHA256_GEN_COPY_TAIL_AND_ONE_fu_280_b_11_out),
-    .b_11_out_ap_vld(grp_preProcessing_Pipeline_LOOP_SHA256_GEN_COPY_TAIL_AND_ONE_fu_280_b_11_out_ap_vld),
-    .b_10_out(grp_preProcessing_Pipeline_LOOP_SHA256_GEN_COPY_TAIL_AND_ONE_fu_280_b_10_out),
-    .b_10_out_ap_vld(grp_preProcessing_Pipeline_LOOP_SHA256_GEN_COPY_TAIL_AND_ONE_fu_280_b_10_out_ap_vld),
-    .b_9_out(grp_preProcessing_Pipeline_LOOP_SHA256_GEN_COPY_TAIL_AND_ONE_fu_280_b_9_out),
-    .b_9_out_ap_vld(grp_preProcessing_Pipeline_LOOP_SHA256_GEN_COPY_TAIL_AND_ONE_fu_280_b_9_out_ap_vld),
-    .b_8_out(grp_preProcessing_Pipeline_LOOP_SHA256_GEN_COPY_TAIL_AND_ONE_fu_280_b_8_out),
-    .b_8_out_ap_vld(grp_preProcessing_Pipeline_LOOP_SHA256_GEN_COPY_TAIL_AND_ONE_fu_280_b_8_out_ap_vld),
-    .b_7_out(grp_preProcessing_Pipeline_LOOP_SHA256_GEN_COPY_TAIL_AND_ONE_fu_280_b_7_out),
-    .b_7_out_ap_vld(grp_preProcessing_Pipeline_LOOP_SHA256_GEN_COPY_TAIL_AND_ONE_fu_280_b_7_out_ap_vld),
-    .b_6_out(grp_preProcessing_Pipeline_LOOP_SHA256_GEN_COPY_TAIL_AND_ONE_fu_280_b_6_out),
-    .b_6_out_ap_vld(grp_preProcessing_Pipeline_LOOP_SHA256_GEN_COPY_TAIL_AND_ONE_fu_280_b_6_out_ap_vld),
-    .b_5_out(grp_preProcessing_Pipeline_LOOP_SHA256_GEN_COPY_TAIL_AND_ONE_fu_280_b_5_out),
-    .b_5_out_ap_vld(grp_preProcessing_Pipeline_LOOP_SHA256_GEN_COPY_TAIL_AND_ONE_fu_280_b_5_out_ap_vld),
-    .b_out(grp_preProcessing_Pipeline_LOOP_SHA256_GEN_COPY_TAIL_AND_ONE_fu_280_b_out),
-    .b_out_ap_vld(grp_preProcessing_Pipeline_LOOP_SHA256_GEN_COPY_TAIL_AND_ONE_fu_280_b_out_ap_vld)
+    .trunc_ln2(trunc_ln2_reg_1720),
+    .full_words_12_out(grp_preProcessing_Pipeline_LOOP_SHA256_READ_TAIL_FULL_fu_643_full_words_12_out),
+    .full_words_12_out_ap_vld(grp_preProcessing_Pipeline_LOOP_SHA256_READ_TAIL_FULL_fu_643_full_words_12_out_ap_vld),
+    .full_words_11_out(grp_preProcessing_Pipeline_LOOP_SHA256_READ_TAIL_FULL_fu_643_full_words_11_out),
+    .full_words_11_out_ap_vld(grp_preProcessing_Pipeline_LOOP_SHA256_READ_TAIL_FULL_fu_643_full_words_11_out_ap_vld),
+    .full_words_10_out(grp_preProcessing_Pipeline_LOOP_SHA256_READ_TAIL_FULL_fu_643_full_words_10_out),
+    .full_words_10_out_ap_vld(grp_preProcessing_Pipeline_LOOP_SHA256_READ_TAIL_FULL_fu_643_full_words_10_out_ap_vld),
+    .full_words_9_out(grp_preProcessing_Pipeline_LOOP_SHA256_READ_TAIL_FULL_fu_643_full_words_9_out),
+    .full_words_9_out_ap_vld(grp_preProcessing_Pipeline_LOOP_SHA256_READ_TAIL_FULL_fu_643_full_words_9_out_ap_vld),
+    .full_words_8_out(grp_preProcessing_Pipeline_LOOP_SHA256_READ_TAIL_FULL_fu_643_full_words_8_out),
+    .full_words_8_out_ap_vld(grp_preProcessing_Pipeline_LOOP_SHA256_READ_TAIL_FULL_fu_643_full_words_8_out_ap_vld),
+    .full_words_7_out(grp_preProcessing_Pipeline_LOOP_SHA256_READ_TAIL_FULL_fu_643_full_words_7_out),
+    .full_words_7_out_ap_vld(grp_preProcessing_Pipeline_LOOP_SHA256_READ_TAIL_FULL_fu_643_full_words_7_out_ap_vld),
+    .full_words_6_out(grp_preProcessing_Pipeline_LOOP_SHA256_READ_TAIL_FULL_fu_643_full_words_6_out),
+    .full_words_6_out_ap_vld(grp_preProcessing_Pipeline_LOOP_SHA256_READ_TAIL_FULL_fu_643_full_words_6_out_ap_vld),
+    .full_words_5_out(grp_preProcessing_Pipeline_LOOP_SHA256_READ_TAIL_FULL_fu_643_full_words_5_out),
+    .full_words_5_out_ap_vld(grp_preProcessing_Pipeline_LOOP_SHA256_READ_TAIL_FULL_fu_643_full_words_5_out_ap_vld),
+    .full_words_4_out(grp_preProcessing_Pipeline_LOOP_SHA256_READ_TAIL_FULL_fu_643_full_words_4_out),
+    .full_words_4_out_ap_vld(grp_preProcessing_Pipeline_LOOP_SHA256_READ_TAIL_FULL_fu_643_full_words_4_out_ap_vld),
+    .full_words_3_out(grp_preProcessing_Pipeline_LOOP_SHA256_READ_TAIL_FULL_fu_643_full_words_3_out),
+    .full_words_3_out_ap_vld(grp_preProcessing_Pipeline_LOOP_SHA256_READ_TAIL_FULL_fu_643_full_words_3_out_ap_vld),
+    .full_words_2_out(grp_preProcessing_Pipeline_LOOP_SHA256_READ_TAIL_FULL_fu_643_full_words_2_out),
+    .full_words_2_out_ap_vld(grp_preProcessing_Pipeline_LOOP_SHA256_READ_TAIL_FULL_fu_643_full_words_2_out_ap_vld),
+    .full_words_1_out(grp_preProcessing_Pipeline_LOOP_SHA256_READ_TAIL_FULL_fu_643_full_words_1_out),
+    .full_words_1_out_ap_vld(grp_preProcessing_Pipeline_LOOP_SHA256_READ_TAIL_FULL_fu_643_full_words_1_out_ap_vld),
+    .full_words_out(grp_preProcessing_Pipeline_LOOP_SHA256_READ_TAIL_FULL_fu_643_full_words_out),
+    .full_words_out_ap_vld(grp_preProcessing_Pipeline_LOOP_SHA256_READ_TAIL_FULL_fu_643_full_words_out_ap_vld)
+);
+
+test_hmac_sha256_preProcessing_Pipeline_LOOP_SHA256_GEN_COPY_TAIL_AND_ONE grp_preProcessing_Pipeline_LOOP_SHA256_GEN_COPY_TAIL_AND_ONE_fu_663(
+    .ap_clk(ap_clk),
+    .ap_rst(ap_rst),
+    .ap_start(grp_preProcessing_Pipeline_LOOP_SHA256_GEN_COPY_TAIL_AND_ONE_fu_663_ap_start),
+    .ap_done(grp_preProcessing_Pipeline_LOOP_SHA256_GEN_COPY_TAIL_AND_ONE_fu_663_ap_done),
+    .ap_idle(grp_preProcessing_Pipeline_LOOP_SHA256_GEN_COPY_TAIL_AND_ONE_fu_663_ap_idle),
+    .ap_ready(grp_preProcessing_Pipeline_LOOP_SHA256_GEN_COPY_TAIL_AND_ONE_fu_663_ap_ready),
+    .trunc_ln2(trunc_ln2_reg_1720),
+    .full_words_reload(grp_preProcessing_Pipeline_LOOP_SHA256_READ_TAIL_FULL_fu_643_full_words_out),
+    .full_words_1_reload(grp_preProcessing_Pipeline_LOOP_SHA256_READ_TAIL_FULL_fu_643_full_words_1_out),
+    .full_words_2_reload(grp_preProcessing_Pipeline_LOOP_SHA256_READ_TAIL_FULL_fu_643_full_words_2_out),
+    .full_words_3_reload(grp_preProcessing_Pipeline_LOOP_SHA256_READ_TAIL_FULL_fu_643_full_words_3_out),
+    .full_words_4_reload(grp_preProcessing_Pipeline_LOOP_SHA256_READ_TAIL_FULL_fu_643_full_words_4_out),
+    .full_words_5_reload(grp_preProcessing_Pipeline_LOOP_SHA256_READ_TAIL_FULL_fu_643_full_words_5_out),
+    .full_words_6_reload(grp_preProcessing_Pipeline_LOOP_SHA256_READ_TAIL_FULL_fu_643_full_words_6_out),
+    .full_words_7_reload(grp_preProcessing_Pipeline_LOOP_SHA256_READ_TAIL_FULL_fu_643_full_words_7_out),
+    .full_words_8_reload(grp_preProcessing_Pipeline_LOOP_SHA256_READ_TAIL_FULL_fu_643_full_words_8_out),
+    .full_words_9_reload(grp_preProcessing_Pipeline_LOOP_SHA256_READ_TAIL_FULL_fu_643_full_words_9_out),
+    .full_words_10_reload(grp_preProcessing_Pipeline_LOOP_SHA256_READ_TAIL_FULL_fu_643_full_words_10_out),
+    .full_words_11_reload(grp_preProcessing_Pipeline_LOOP_SHA256_READ_TAIL_FULL_fu_643_full_words_11_out),
+    .full_words_12_reload(grp_preProcessing_Pipeline_LOOP_SHA256_READ_TAIL_FULL_fu_643_full_words_12_out),
+    .pad_word_4(pad_word_3_reg_618),
+    .b_19_out(grp_preProcessing_Pipeline_LOOP_SHA256_GEN_COPY_TAIL_AND_ONE_fu_663_b_19_out),
+    .b_19_out_ap_vld(grp_preProcessing_Pipeline_LOOP_SHA256_GEN_COPY_TAIL_AND_ONE_fu_663_b_19_out_ap_vld),
+    .b_18_out(grp_preProcessing_Pipeline_LOOP_SHA256_GEN_COPY_TAIL_AND_ONE_fu_663_b_18_out),
+    .b_18_out_ap_vld(grp_preProcessing_Pipeline_LOOP_SHA256_GEN_COPY_TAIL_AND_ONE_fu_663_b_18_out_ap_vld),
+    .b_17_out(grp_preProcessing_Pipeline_LOOP_SHA256_GEN_COPY_TAIL_AND_ONE_fu_663_b_17_out),
+    .b_17_out_ap_vld(grp_preProcessing_Pipeline_LOOP_SHA256_GEN_COPY_TAIL_AND_ONE_fu_663_b_17_out_ap_vld),
+    .b_16_out(grp_preProcessing_Pipeline_LOOP_SHA256_GEN_COPY_TAIL_AND_ONE_fu_663_b_16_out),
+    .b_16_out_ap_vld(grp_preProcessing_Pipeline_LOOP_SHA256_GEN_COPY_TAIL_AND_ONE_fu_663_b_16_out_ap_vld),
+    .b_15_out(grp_preProcessing_Pipeline_LOOP_SHA256_GEN_COPY_TAIL_AND_ONE_fu_663_b_15_out),
+    .b_15_out_ap_vld(grp_preProcessing_Pipeline_LOOP_SHA256_GEN_COPY_TAIL_AND_ONE_fu_663_b_15_out_ap_vld),
+    .b_14_out(grp_preProcessing_Pipeline_LOOP_SHA256_GEN_COPY_TAIL_AND_ONE_fu_663_b_14_out),
+    .b_14_out_ap_vld(grp_preProcessing_Pipeline_LOOP_SHA256_GEN_COPY_TAIL_AND_ONE_fu_663_b_14_out_ap_vld),
+    .b_13_out(grp_preProcessing_Pipeline_LOOP_SHA256_GEN_COPY_TAIL_AND_ONE_fu_663_b_13_out),
+    .b_13_out_ap_vld(grp_preProcessing_Pipeline_LOOP_SHA256_GEN_COPY_TAIL_AND_ONE_fu_663_b_13_out_ap_vld),
+    .b_12_out(grp_preProcessing_Pipeline_LOOP_SHA256_GEN_COPY_TAIL_AND_ONE_fu_663_b_12_out),
+    .b_12_out_ap_vld(grp_preProcessing_Pipeline_LOOP_SHA256_GEN_COPY_TAIL_AND_ONE_fu_663_b_12_out_ap_vld),
+    .b_11_out(grp_preProcessing_Pipeline_LOOP_SHA256_GEN_COPY_TAIL_AND_ONE_fu_663_b_11_out),
+    .b_11_out_ap_vld(grp_preProcessing_Pipeline_LOOP_SHA256_GEN_COPY_TAIL_AND_ONE_fu_663_b_11_out_ap_vld),
+    .b_10_out(grp_preProcessing_Pipeline_LOOP_SHA256_GEN_COPY_TAIL_AND_ONE_fu_663_b_10_out),
+    .b_10_out_ap_vld(grp_preProcessing_Pipeline_LOOP_SHA256_GEN_COPY_TAIL_AND_ONE_fu_663_b_10_out_ap_vld),
+    .b_9_out(grp_preProcessing_Pipeline_LOOP_SHA256_GEN_COPY_TAIL_AND_ONE_fu_663_b_9_out),
+    .b_9_out_ap_vld(grp_preProcessing_Pipeline_LOOP_SHA256_GEN_COPY_TAIL_AND_ONE_fu_663_b_9_out_ap_vld),
+    .b_8_out(grp_preProcessing_Pipeline_LOOP_SHA256_GEN_COPY_TAIL_AND_ONE_fu_663_b_8_out),
+    .b_8_out_ap_vld(grp_preProcessing_Pipeline_LOOP_SHA256_GEN_COPY_TAIL_AND_ONE_fu_663_b_8_out_ap_vld),
+    .b_7_out(grp_preProcessing_Pipeline_LOOP_SHA256_GEN_COPY_TAIL_AND_ONE_fu_663_b_7_out),
+    .b_7_out_ap_vld(grp_preProcessing_Pipeline_LOOP_SHA256_GEN_COPY_TAIL_AND_ONE_fu_663_b_7_out_ap_vld),
+    .b_out(grp_preProcessing_Pipeline_LOOP_SHA256_GEN_COPY_TAIL_AND_ONE_fu_663_b_out),
+    .b_out_ap_vld(grp_preProcessing_Pipeline_LOOP_SHA256_GEN_COPY_TAIL_AND_ONE_fu_663_b_out_ap_vld)
 );
 
 test_hmac_sha256_add_59ns_59ns_59_2_1 #(
@@ -493,13 +642,13 @@ test_hmac_sha256_add_59ns_59ns_59_2_1 #(
     .din0_WIDTH( 59 ),
     .din1_WIDTH( 59 ),
     .dout_WIDTH( 59 ))
-add_59ns_59ns_59_2_1_U71(
+add_59ns_59ns_59_2_1_U100(
     .clk(ap_clk),
     .reset(ap_rst),
-    .din0(select_ln95_reg_981),
-    .din1(grp_fu_378_p1),
+    .din0(select_ln95_reg_1697),
+    .din1(grp_fu_805_p1),
     .ce(1'b1),
-    .dout(grp_fu_378_p2)
+    .dout(grp_fu_805_p2)
 );
 
 always @ (posedge ap_clk) begin
@@ -516,7 +665,7 @@ always @ (posedge ap_clk) begin
     end else begin
         if ((ap_continue == 1'b1)) begin
             ap_done_reg <= 1'b0;
-        end else if (((1'b0 == ap_block_state3) & (end_flag_3_reg_231 == 1'd1) & (1'b1 == ap_CS_fsm_state3))) begin
+        end else if (((1'b0 == ap_block_state3) & (end_flag_3_reg_287 == 1'd1) & (1'b1 == ap_CS_fsm_state3))) begin
             ap_done_reg <= 1'b1;
         end
     end
@@ -524,24 +673,36 @@ end
 
 always @ (posedge ap_clk) begin
     if (ap_rst == 1'b1) begin
-        grp_preProcessing_Pipeline_LOOP_SHA256_GEN_COPY_TAIL_AND_ONE_fu_280_ap_start_reg <= 1'b0;
+        grp_preProcessing_Pipeline_LOOP_SHA256_GEN_COPY_TAIL_AND_ONE_fu_663_ap_start_reg <= 1'b0;
     end else begin
-        if (((1'b0 == ap_block_state12_ignore_call1) & (1'b1 == ap_CS_fsm_state12) & (icmp_ln152_reg_1000 == 1'd1))) begin
-            grp_preProcessing_Pipeline_LOOP_SHA256_GEN_COPY_TAIL_AND_ONE_fu_280_ap_start_reg <= 1'b1;
-        end else if ((grp_preProcessing_Pipeline_LOOP_SHA256_GEN_COPY_TAIL_AND_ONE_fu_280_ap_ready == 1'b1)) begin
-            grp_preProcessing_Pipeline_LOOP_SHA256_GEN_COPY_TAIL_AND_ONE_fu_280_ap_start_reg <= 1'b0;
+        if ((1'b1 == ap_CS_fsm_state41)) begin
+            grp_preProcessing_Pipeline_LOOP_SHA256_GEN_COPY_TAIL_AND_ONE_fu_663_ap_start_reg <= 1'b1;
+        end else if ((grp_preProcessing_Pipeline_LOOP_SHA256_GEN_COPY_TAIL_AND_ONE_fu_663_ap_ready == 1'b1)) begin
+            grp_preProcessing_Pipeline_LOOP_SHA256_GEN_COPY_TAIL_AND_ONE_fu_663_ap_start_reg <= 1'b0;
         end
     end
 end
 
 always @ (posedge ap_clk) begin
     if (ap_rst == 1'b1) begin
-        grp_preProcessing_Pipeline_LOOP_SHA256_GEN_FULL_BLKS_fu_271_ap_start_reg <= 1'b0;
+        grp_preProcessing_Pipeline_LOOP_SHA256_GEN_FULL_BLKS_fu_634_ap_start_reg <= 1'b0;
     end else begin
         if ((1'b1 == ap_CS_fsm_state9)) begin
-            grp_preProcessing_Pipeline_LOOP_SHA256_GEN_FULL_BLKS_fu_271_ap_start_reg <= 1'b1;
-        end else if ((grp_preProcessing_Pipeline_LOOP_SHA256_GEN_FULL_BLKS_fu_271_ap_ready == 1'b1)) begin
-            grp_preProcessing_Pipeline_LOOP_SHA256_GEN_FULL_BLKS_fu_271_ap_start_reg <= 1'b0;
+            grp_preProcessing_Pipeline_LOOP_SHA256_GEN_FULL_BLKS_fu_634_ap_start_reg <= 1'b1;
+        end else if ((grp_preProcessing_Pipeline_LOOP_SHA256_GEN_FULL_BLKS_fu_634_ap_ready == 1'b1)) begin
+            grp_preProcessing_Pipeline_LOOP_SHA256_GEN_FULL_BLKS_fu_634_ap_start_reg <= 1'b0;
+        end
+    end
+end
+
+always @ (posedge ap_clk) begin
+    if (ap_rst == 1'b1) begin
+        grp_preProcessing_Pipeline_LOOP_SHA256_READ_TAIL_FULL_fu_643_ap_start_reg <= 1'b0;
+    end else begin
+        if ((1'b1 == ap_CS_fsm_state35)) begin
+            grp_preProcessing_Pipeline_LOOP_SHA256_READ_TAIL_FULL_fu_643_ap_start_reg <= 1'b1;
+        end else if ((grp_preProcessing_Pipeline_LOOP_SHA256_READ_TAIL_FULL_fu_643_ap_ready == 1'b1)) begin
+            grp_preProcessing_Pipeline_LOOP_SHA256_READ_TAIL_FULL_fu_643_ap_start_reg <= 1'b0;
         end
     end
 end
@@ -559,253 +720,421 @@ always @ (posedge ap_clk) begin
 end
 
 always @ (posedge ap_clk) begin
-    if (((1'b0 == ap_block_state26) & (cmp275_reg_1271 == 1'd1) & (1'b1 == ap_CS_fsm_state26))) begin
-        b225_0_14_load_reg_240 <= 32'd2147483648;
-    end else if (((icmp_ln215_reg_1304 == 1'd0) & (cmp298_reg_1280 == 1'd1) & (cmp281_reg_1276 == 1'd0) & (cmp275_reg_1271 == 1'd0) & (1'b1 == ap_CS_fsm_state27))) begin
-        b225_0_14_load_reg_240 <= or_ln2_fu_569_p4;
-    end else if (((icmp_ln215_reg_1304 == 1'd0) & (cmp298_reg_1280 == 1'd0) & (cmp281_reg_1276 == 1'd0) & (cmp275_reg_1271 == 1'd0) & (1'b1 == ap_CS_fsm_state27))) begin
-        b225_0_14_load_reg_240 <= or_ln3_fu_554_p5;
-    end else if (((icmp_ln215_reg_1304 == 1'd0) & (cmp281_reg_1276 == 1'd1) & (cmp275_reg_1271 == 1'd0) & (1'b1 == ap_CS_fsm_state27))) begin
-        b225_0_14_load_reg_240 <= or_ln_fu_582_p3;
-    end else if (((icmp_ln215_reg_1304 == 1'd1) & (1'b1 == ap_CS_fsm_state27))) begin
-        b225_0_14_load_reg_240 <= l_43_fu_590_p5;
+    if (((1'b0 == ap_block_state12) & (1'b1 == ap_CS_fsm_state12) & (icmp_ln166_reg_1728 == 1'd1) & (hasPartial_reg_1732 == 1'd1))) begin
+        b195_0_0_load126128134140150160174188206224246268294_reg_422 <= 32'd2147483648;
+    end else if (((cmp250_reg_1737 == 1'd1) & (1'b1 == ap_CS_fsm_state26) & (icmp_ln166_reg_1728 == 1'd1) & (hasPartial_reg_1732 == 1'd0))) begin
+        b195_0_0_load126128134140150160174188206224246268294_reg_422 <= or_ln_fu_1105_p3;
+    end else if (((cmp267_reg_1741 == 1'd0) & (cmp250_reg_1737 == 1'd0) & (1'b1 == ap_CS_fsm_state26) & (icmp_ln166_reg_1728 == 1'd1) & (hasPartial_reg_1732 == 1'd0))) begin
+        b195_0_0_load126128134140150160174188206224246268294_reg_422 <= or_ln4_fu_1077_p5;
+    end else if (((cmp267_reg_1741 == 1'd1) & (cmp250_reg_1737 == 1'd0) & (1'b1 == ap_CS_fsm_state26) & (icmp_ln166_reg_1728 == 1'd1) & (hasPartial_reg_1732 == 1'd0))) begin
+        b195_0_0_load126128134140150160174188206224246268294_reg_422 <= or_ln3_fu_1092_p4;
+    end else if (((1'b1 == ap_CS_fsm_state26) & (icmp_ln166_reg_1728 == 1'd0))) begin
+        b195_0_0_load126128134140150160174188206224246268294_reg_422 <= l_24_fu_942_p5;
     end
 end
 
 always @ (posedge ap_clk) begin
-    if (((1'b0 == ap_block_state33) & (1'b1 == ap_CS_fsm_state33))) begin
-        end_flag_3_reg_231 <= eMergeKipadLenStrm_dout;
+    if ((((cmp250_reg_1737 == 1'd1) & (1'b1 == ap_CS_fsm_state26) & (icmp_ln166_reg_1728 == 1'd1) & (hasPartial_reg_1732 == 1'd0)) | ((cmp267_reg_1741 == 1'd0) & (cmp250_reg_1737 == 1'd0) & (1'b1 == ap_CS_fsm_state26) & (icmp_ln166_reg_1728 == 1'd1) & (hasPartial_reg_1732 == 1'd0)) | ((cmp267_reg_1741 == 1'd1) & (cmp250_reg_1737 == 1'd0) & (1'b1 == ap_CS_fsm_state26) & (icmp_ln166_reg_1728 == 1'd1) & (hasPartial_reg_1732 == 1'd0)) | ((1'b0 == ap_block_state12) & (1'b1 == ap_CS_fsm_state12) & (icmp_ln166_reg_1728 == 1'd1) & (hasPartial_reg_1732 == 1'd1)))) begin
+        b195_0_10_load256258304_reg_317 <= 32'd0;
+    end else if (((1'b1 == ap_CS_fsm_state26) & (icmp_ln166_reg_1728 == 1'd0))) begin
+        b195_0_10_load256258304_reg_317 <= l_44_fu_1024_p5;
+    end
+end
+
+always @ (posedge ap_clk) begin
+    if ((((cmp250_reg_1737 == 1'd1) & (1'b1 == ap_CS_fsm_state26) & (icmp_ln166_reg_1728 == 1'd1) & (hasPartial_reg_1732 == 1'd0)) | ((cmp267_reg_1741 == 1'd0) & (cmp250_reg_1737 == 1'd0) & (1'b1 == ap_CS_fsm_state26) & (icmp_ln166_reg_1728 == 1'd1) & (hasPartial_reg_1732 == 1'd0)) | ((cmp267_reg_1741 == 1'd1) & (cmp250_reg_1737 == 1'd0) & (1'b1 == ap_CS_fsm_state26) & (icmp_ln166_reg_1728 == 1'd1) & (hasPartial_reg_1732 == 1'd0)) | ((1'b0 == ap_block_state12) & (1'b1 == ap_CS_fsm_state12) & (icmp_ln166_reg_1728 == 1'd1) & (hasPartial_reg_1732 == 1'd1)))) begin
+        b195_0_11_load280282_reg_545 <= 32'd0;
+    end else if (((1'b1 == ap_CS_fsm_state26) & (icmp_ln166_reg_1728 == 1'd0))) begin
+        b195_0_11_load280282_reg_545 <= l_46_fu_1032_p5;
+    end
+end
+
+always @ (posedge ap_clk) begin
+    if ((((cmp250_reg_1737 == 1'd1) & (1'b1 == ap_CS_fsm_state26) & (icmp_ln166_reg_1728 == 1'd1) & (hasPartial_reg_1732 == 1'd0)) | ((cmp267_reg_1741 == 1'd0) & (cmp250_reg_1737 == 1'd0) & (1'b1 == ap_CS_fsm_state26) & (icmp_ln166_reg_1728 == 1'd1) & (hasPartial_reg_1732 == 1'd0)) | ((cmp267_reg_1741 == 1'd1) & (cmp250_reg_1737 == 1'd0) & (1'b1 == ap_CS_fsm_state26) & (icmp_ln166_reg_1728 == 1'd1) & (hasPartial_reg_1732 == 1'd0)) | ((1'b0 == ap_block_state12) & (1'b1 == ap_CS_fsm_state12) & (icmp_ln166_reg_1728 == 1'd1) & (hasPartial_reg_1732 == 1'd1)))) begin
+        b195_0_12_load306_reg_296 <= 32'd0;
+    end else if (((1'b1 == ap_CS_fsm_state26) & (icmp_ln166_reg_1728 == 1'd0))) begin
+        b195_0_12_load306_reg_296 <= l_48_fu_1040_p5;
+    end
+end
+
+always @ (posedge ap_clk) begin
+    if ((((cmp250_reg_1737 == 1'd1) & (1'b1 == ap_CS_fsm_state26) & (icmp_ln166_reg_1728 == 1'd1) & (hasPartial_reg_1732 == 1'd0)) | ((cmp267_reg_1741 == 1'd0) & (cmp250_reg_1737 == 1'd0) & (1'b1 == ap_CS_fsm_state26) & (icmp_ln166_reg_1728 == 1'd1) & (hasPartial_reg_1732 == 1'd0)) | ((cmp267_reg_1741 == 1'd1) & (cmp250_reg_1737 == 1'd0) & (1'b1 == ap_CS_fsm_state26) & (icmp_ln166_reg_1728 == 1'd1) & (hasPartial_reg_1732 == 1'd0)) | ((1'b0 == ap_block_state12) & (1'b1 == ap_CS_fsm_state12) & (icmp_ln166_reg_1728 == 1'd1) & (hasPartial_reg_1732 == 1'd1)))) begin
+        b195_0_13_load_reg_566 <= 32'd0;
+    end else if (((1'b1 == ap_CS_fsm_state26) & (icmp_ln166_reg_1728 == 1'd0))) begin
+        b195_0_13_load_reg_566 <= l_50_fu_1048_p5;
+    end
+end
+
+always @ (posedge ap_clk) begin
+    if (((1'b0 == ap_block_state28) & (icmp_ln222_reg_2100 == 1'd0) & (1'b1 == ap_CS_fsm_state28) & (hasPartial_reg_1732 == 1'd1))) begin
+        b195_0_14_load_reg_587 <= 32'd2147483648;
+    end else if (((cmp267_reg_1741 == 1'd1) & (cmp250_reg_1737 == 1'd0) & (icmp_ln222_reg_2100 == 1'd0) & (1'b1 == ap_CS_fsm_state29) & (hasPartial_reg_1732 == 1'd0))) begin
+        b195_0_14_load_reg_587 <= or_ln247_1_fu_1154_p4;
+    end else if (((cmp267_reg_1741 == 1'd0) & (cmp250_reg_1737 == 1'd0) & (icmp_ln222_reg_2100 == 1'd0) & (1'b1 == ap_CS_fsm_state29) & (hasPartial_reg_1732 == 1'd0))) begin
+        b195_0_14_load_reg_587 <= or_ln252_1_fu_1138_p5;
+    end else if (((cmp250_reg_1737 == 1'd1) & (icmp_ln222_reg_2100 == 1'd0) & (1'b1 == ap_CS_fsm_state29) & (hasPartial_reg_1732 == 1'd0))) begin
+        b195_0_14_load_reg_587 <= or_ln242_1_fu_1168_p3;
+    end else if (((icmp_ln222_reg_2100 == 1'd1) & (1'b1 == ap_CS_fsm_state29))) begin
+        b195_0_14_load_reg_587 <= l_53_reg_2113;
+    end
+end
+
+always @ (posedge ap_clk) begin
+    if ((((cmp250_reg_1737 == 1'd1) & (1'b1 == ap_CS_fsm_state26) & (icmp_ln166_reg_1728 == 1'd1) & (hasPartial_reg_1732 == 1'd0)) | ((cmp267_reg_1741 == 1'd0) & (cmp250_reg_1737 == 1'd0) & (1'b1 == ap_CS_fsm_state26) & (icmp_ln166_reg_1728 == 1'd1) & (hasPartial_reg_1732 == 1'd0)) | ((cmp267_reg_1741 == 1'd1) & (cmp250_reg_1737 == 1'd0) & (1'b1 == ap_CS_fsm_state26) & (icmp_ln166_reg_1728 == 1'd1) & (hasPartial_reg_1732 == 1'd0)) | ((1'b0 == ap_block_state12) & (1'b1 == ap_CS_fsm_state12) & (icmp_ln166_reg_1728 == 1'd1) & (hasPartial_reg_1732 == 1'd1)))) begin
+        b195_0_1_load130132142148162172190204226244270292_reg_440 <= 32'd0;
+    end else if (((1'b1 == ap_CS_fsm_state26) & (icmp_ln166_reg_1728 == 1'd0))) begin
+        b195_0_1_load130132142148162172190204226244270292_reg_440 <= l_26_fu_952_p5;
+    end
+end
+
+always @ (posedge ap_clk) begin
+    if ((((cmp250_reg_1737 == 1'd1) & (1'b1 == ap_CS_fsm_state26) & (icmp_ln166_reg_1728 == 1'd1) & (hasPartial_reg_1732 == 1'd0)) | ((cmp267_reg_1741 == 1'd0) & (cmp250_reg_1737 == 1'd0) & (1'b1 == ap_CS_fsm_state26) & (icmp_ln166_reg_1728 == 1'd1) & (hasPartial_reg_1732 == 1'd0)) | ((cmp267_reg_1741 == 1'd1) & (cmp250_reg_1737 == 1'd0) & (1'b1 == ap_CS_fsm_state26) & (icmp_ln166_reg_1728 == 1'd1) & (hasPartial_reg_1732 == 1'd0)) | ((1'b0 == ap_block_state12) & (1'b1 == ap_CS_fsm_state12) & (icmp_ln166_reg_1728 == 1'd1) & (hasPartial_reg_1732 == 1'd1)))) begin
+        b195_0_2_load136138152158176186208222248266296_reg_401 <= 32'd0;
+    end else if (((1'b1 == ap_CS_fsm_state26) & (icmp_ln166_reg_1728 == 1'd0))) begin
+        b195_0_2_load136138152158176186208222248266296_reg_401 <= l_28_fu_960_p5;
+    end
+end
+
+always @ (posedge ap_clk) begin
+    if ((((cmp250_reg_1737 == 1'd1) & (1'b1 == ap_CS_fsm_state26) & (icmp_ln166_reg_1728 == 1'd1) & (hasPartial_reg_1732 == 1'd0)) | ((cmp267_reg_1741 == 1'd0) & (cmp250_reg_1737 == 1'd0) & (1'b1 == ap_CS_fsm_state26) & (icmp_ln166_reg_1728 == 1'd1) & (hasPartial_reg_1732 == 1'd0)) | ((cmp267_reg_1741 == 1'd1) & (cmp250_reg_1737 == 1'd0) & (1'b1 == ap_CS_fsm_state26) & (icmp_ln166_reg_1728 == 1'd1) & (hasPartial_reg_1732 == 1'd0)) | ((1'b0 == ap_block_state12) & (1'b1 == ap_CS_fsm_state12) & (icmp_ln166_reg_1728 == 1'd1) & (hasPartial_reg_1732 == 1'd1)))) begin
+        b195_0_3_load144146164170192202228242272290_reg_461 <= 32'd0;
+    end else if (((1'b1 == ap_CS_fsm_state26) & (icmp_ln166_reg_1728 == 1'd0))) begin
+        b195_0_3_load144146164170192202228242272290_reg_461 <= l_30_fu_968_p5;
+    end
+end
+
+always @ (posedge ap_clk) begin
+    if ((((cmp250_reg_1737 == 1'd1) & (1'b1 == ap_CS_fsm_state26) & (icmp_ln166_reg_1728 == 1'd1) & (hasPartial_reg_1732 == 1'd0)) | ((cmp267_reg_1741 == 1'd0) & (cmp250_reg_1737 == 1'd0) & (1'b1 == ap_CS_fsm_state26) & (icmp_ln166_reg_1728 == 1'd1) & (hasPartial_reg_1732 == 1'd0)) | ((cmp267_reg_1741 == 1'd1) & (cmp250_reg_1737 == 1'd0) & (1'b1 == ap_CS_fsm_state26) & (icmp_ln166_reg_1728 == 1'd1) & (hasPartial_reg_1732 == 1'd0)) | ((1'b0 == ap_block_state12) & (1'b1 == ap_CS_fsm_state12) & (icmp_ln166_reg_1728 == 1'd1) & (hasPartial_reg_1732 == 1'd1)))) begin
+        b195_0_4_load154156178184210220250264298_reg_380 <= 32'd0;
+    end else if (((1'b1 == ap_CS_fsm_state26) & (icmp_ln166_reg_1728 == 1'd0))) begin
+        b195_0_4_load154156178184210220250264298_reg_380 <= l_32_fu_976_p5;
+    end
+end
+
+always @ (posedge ap_clk) begin
+    if ((((cmp250_reg_1737 == 1'd1) & (1'b1 == ap_CS_fsm_state26) & (icmp_ln166_reg_1728 == 1'd1) & (hasPartial_reg_1732 == 1'd0)) | ((cmp267_reg_1741 == 1'd0) & (cmp250_reg_1737 == 1'd0) & (1'b1 == ap_CS_fsm_state26) & (icmp_ln166_reg_1728 == 1'd1) & (hasPartial_reg_1732 == 1'd0)) | ((cmp267_reg_1741 == 1'd1) & (cmp250_reg_1737 == 1'd0) & (1'b1 == ap_CS_fsm_state26) & (icmp_ln166_reg_1728 == 1'd1) & (hasPartial_reg_1732 == 1'd0)) | ((1'b0 == ap_block_state12) & (1'b1 == ap_CS_fsm_state12) & (icmp_ln166_reg_1728 == 1'd1) & (hasPartial_reg_1732 == 1'd1)))) begin
+        b195_0_5_load166168194200230240274288_reg_482 <= 32'd0;
+    end else if (((1'b1 == ap_CS_fsm_state26) & (icmp_ln166_reg_1728 == 1'd0))) begin
+        b195_0_5_load166168194200230240274288_reg_482 <= l_34_fu_984_p5;
+    end
+end
+
+always @ (posedge ap_clk) begin
+    if ((((cmp250_reg_1737 == 1'd1) & (1'b1 == ap_CS_fsm_state26) & (icmp_ln166_reg_1728 == 1'd1) & (hasPartial_reg_1732 == 1'd0)) | ((cmp267_reg_1741 == 1'd0) & (cmp250_reg_1737 == 1'd0) & (1'b1 == ap_CS_fsm_state26) & (icmp_ln166_reg_1728 == 1'd1) & (hasPartial_reg_1732 == 1'd0)) | ((cmp267_reg_1741 == 1'd1) & (cmp250_reg_1737 == 1'd0) & (1'b1 == ap_CS_fsm_state26) & (icmp_ln166_reg_1728 == 1'd1) & (hasPartial_reg_1732 == 1'd0)) | ((1'b0 == ap_block_state12) & (1'b1 == ap_CS_fsm_state12) & (icmp_ln166_reg_1728 == 1'd1) & (hasPartial_reg_1732 == 1'd1)))) begin
+        b195_0_6_load180182212218252262300_reg_359 <= 32'd0;
+    end else if (((1'b1 == ap_CS_fsm_state26) & (icmp_ln166_reg_1728 == 1'd0))) begin
+        b195_0_6_load180182212218252262300_reg_359 <= l_36_fu_992_p5;
+    end
+end
+
+always @ (posedge ap_clk) begin
+    if ((((cmp250_reg_1737 == 1'd1) & (1'b1 == ap_CS_fsm_state26) & (icmp_ln166_reg_1728 == 1'd1) & (hasPartial_reg_1732 == 1'd0)) | ((cmp267_reg_1741 == 1'd0) & (cmp250_reg_1737 == 1'd0) & (1'b1 == ap_CS_fsm_state26) & (icmp_ln166_reg_1728 == 1'd1) & (hasPartial_reg_1732 == 1'd0)) | ((cmp267_reg_1741 == 1'd1) & (cmp250_reg_1737 == 1'd0) & (1'b1 == ap_CS_fsm_state26) & (icmp_ln166_reg_1728 == 1'd1) & (hasPartial_reg_1732 == 1'd0)) | ((1'b0 == ap_block_state12) & (1'b1 == ap_CS_fsm_state12) & (icmp_ln166_reg_1728 == 1'd1) & (hasPartial_reg_1732 == 1'd1)))) begin
+        b195_0_7_load196198232238276286_reg_503 <= 32'd0;
+    end else if (((1'b1 == ap_CS_fsm_state26) & (icmp_ln166_reg_1728 == 1'd0))) begin
+        b195_0_7_load196198232238276286_reg_503 <= l_38_fu_1000_p5;
+    end
+end
+
+always @ (posedge ap_clk) begin
+    if ((((cmp250_reg_1737 == 1'd1) & (1'b1 == ap_CS_fsm_state26) & (icmp_ln166_reg_1728 == 1'd1) & (hasPartial_reg_1732 == 1'd0)) | ((cmp267_reg_1741 == 1'd0) & (cmp250_reg_1737 == 1'd0) & (1'b1 == ap_CS_fsm_state26) & (icmp_ln166_reg_1728 == 1'd1) & (hasPartial_reg_1732 == 1'd0)) | ((cmp267_reg_1741 == 1'd1) & (cmp250_reg_1737 == 1'd0) & (1'b1 == ap_CS_fsm_state26) & (icmp_ln166_reg_1728 == 1'd1) & (hasPartial_reg_1732 == 1'd0)) | ((1'b0 == ap_block_state12) & (1'b1 == ap_CS_fsm_state12) & (icmp_ln166_reg_1728 == 1'd1) & (hasPartial_reg_1732 == 1'd1)))) begin
+        b195_0_8_load214216254260302_reg_338 <= 32'd0;
+    end else if (((1'b1 == ap_CS_fsm_state26) & (icmp_ln166_reg_1728 == 1'd0))) begin
+        b195_0_8_load214216254260302_reg_338 <= l_40_fu_1008_p5;
+    end
+end
+
+always @ (posedge ap_clk) begin
+    if ((((cmp250_reg_1737 == 1'd1) & (1'b1 == ap_CS_fsm_state26) & (icmp_ln166_reg_1728 == 1'd1) & (hasPartial_reg_1732 == 1'd0)) | ((cmp267_reg_1741 == 1'd0) & (cmp250_reg_1737 == 1'd0) & (1'b1 == ap_CS_fsm_state26) & (icmp_ln166_reg_1728 == 1'd1) & (hasPartial_reg_1732 == 1'd0)) | ((cmp267_reg_1741 == 1'd1) & (cmp250_reg_1737 == 1'd0) & (1'b1 == ap_CS_fsm_state26) & (icmp_ln166_reg_1728 == 1'd1) & (hasPartial_reg_1732 == 1'd0)) | ((1'b0 == ap_block_state12) & (1'b1 == ap_CS_fsm_state12) & (icmp_ln166_reg_1728 == 1'd1) & (hasPartial_reg_1732 == 1'd1)))) begin
+        b195_0_9_load234236278284_reg_524 <= 32'd0;
+    end else if (((1'b1 == ap_CS_fsm_state26) & (icmp_ln166_reg_1728 == 1'd0))) begin
+        b195_0_9_load234236278284_reg_524 <= l_42_fu_1016_p5;
+    end
+end
+
+always @ (posedge ap_clk) begin
+    if (((1'b0 == ap_block_state34) & (1'b1 == ap_CS_fsm_state34))) begin
+        end_flag_3_reg_287 <= eMergeKipadLenStrm_dout;
     end else if ((1'b1 == ap_CS_fsm_state2)) begin
-        end_flag_3_reg_231 <= end_flag_reg_937;
+        end_flag_3_reg_287 <= end_flag_reg_1654;
     end
 end
 
 always @ (posedge ap_clk) begin
-    if (((1'b0 == ap_block_state30) & (or_ln223_reg_1363 == 1'd1) & (1'b1 == ap_CS_fsm_state30))) begin
-                storemerge93_reg_258[31 : 7] <= select_ln223_reg_1367[31 : 7];
-    end else if (((cmp298_reg_1280 == 1'd1) & (cmp281_reg_1276 == 1'd0) & (or_ln223_reg_1363 == 1'd0) & (1'b1 == ap_CS_fsm_state31))) begin
-                storemerge93_reg_258[31 : 7] <= or_ln240_1_fu_654_p4[31 : 7];
-    end else if (((cmp298_reg_1280 == 1'd0) & (cmp281_reg_1276 == 1'd0) & (or_ln223_reg_1363 == 1'd0) & (1'b1 == ap_CS_fsm_state31))) begin
-                storemerge93_reg_258[31 : 7] <= or_ln245_2_fu_639_p5[31 : 7];
-    end else if (((cmp281_reg_1276 == 1'd1) & (or_ln223_reg_1363 == 1'd0) & (1'b1 == ap_CS_fsm_state31))) begin
-                storemerge93_reg_258[31 : 7] <= or_ln235_1_fu_667_p3[31 : 7];
+    if (((1'b0 == ap_block_state37) & (1'b1 == ap_CS_fsm_state37) & (hasPartial_reg_1732 == 1'd1))) begin
+                pad_word_3_reg_618[7] <= 1'b0;
+        pad_word_3_reg_618[8] <= 1'b0;
+        pad_word_3_reg_618[9] <= 1'b0;
+        pad_word_3_reg_618[10] <= 1'b0;
+        pad_word_3_reg_618[11] <= 1'b0;
+        pad_word_3_reg_618[12] <= 1'b0;
+        pad_word_3_reg_618[13] <= 1'b0;
+        pad_word_3_reg_618[14] <= 1'b0;
+        pad_word_3_reg_618[15] <= 1'b0;
+        pad_word_3_reg_618[16] <= 1'b0;
+        pad_word_3_reg_618[17] <= 1'b0;
+        pad_word_3_reg_618[18] <= 1'b0;
+        pad_word_3_reg_618[19] <= 1'b0;
+        pad_word_3_reg_618[20] <= 1'b0;
+        pad_word_3_reg_618[21] <= 1'b0;
+        pad_word_3_reg_618[22] <= 1'b0;
+        pad_word_3_reg_618[23] <= 1'b0;
+        pad_word_3_reg_618[24] <= 1'b0;
+        pad_word_3_reg_618[25] <= 1'b0;
+        pad_word_3_reg_618[26] <= 1'b0;
+        pad_word_3_reg_618[27] <= 1'b0;
+        pad_word_3_reg_618[28] <= 1'b0;
+        pad_word_3_reg_618[29] <= 1'b0;
+        pad_word_3_reg_618[30] <= 1'b0;
+        pad_word_3_reg_618[31] <= 1'b1;
+    end else if ((1'b1 == ap_CS_fsm_state40)) begin
+                pad_word_3_reg_618[31 : 7] <= pad_word_fu_1371_p5[31 : 7];
+    end else if ((1'b1 == ap_CS_fsm_state38)) begin
+                pad_word_3_reg_618[31 : 7] <= pad_word_2_fu_1355_p4[31 : 7];
+    end else if ((1'b1 == ap_CS_fsm_state39)) begin
+                pad_word_3_reg_618[31 : 7] <= pad_word_1_fu_1364_p3[31 : 7];
+    end
+end
+
+always @ (posedge ap_clk) begin
+    if (((1'b0 == ap_block_state31) & (or_ln230_reg_2139 == 1'd1) & (1'b1 == ap_CS_fsm_state31))) begin
+                storemerge93_reg_605[31 : 7] <= select_ln230_reg_2143[31 : 7];
+    end else if (((cmp267_reg_1741 == 1'd1) & (cmp250_reg_1737 == 1'd0) & (or_ln230_reg_2139 == 1'd0) & (1'b1 == ap_CS_fsm_state32))) begin
+                storemerge93_reg_605[31 : 7] <= or_ln247_3_fu_1212_p4[31 : 7];
+    end else if (((cmp267_reg_1741 == 1'd0) & (cmp250_reg_1737 == 1'd0) & (or_ln230_reg_2139 == 1'd0) & (1'b1 == ap_CS_fsm_state32))) begin
+                storemerge93_reg_605[31 : 7] <= or_ln252_3_fu_1196_p5[31 : 7];
+    end else if (((cmp250_reg_1737 == 1'd1) & (or_ln230_reg_2139 == 1'd0) & (1'b1 == ap_CS_fsm_state32))) begin
+                storemerge93_reg_605[31 : 7] <= or_ln242_2_fu_1226_p3[31 : 7];
     end
 end
 
 always @ (posedge ap_clk) begin
     if ((1'b1 == ap_CS_fsm_state7)) begin
-        blk_num_reg_991 <= grp_fu_378_p2;
-    end
-end
-
-always @ (posedge ap_clk) begin
-    if (((mergeKipadStrm_empty_n == 1'b1) & (1'b1 == ap_CS_fsm_state25))) begin
-        cmp275_reg_1271 <= cmp275_fu_509_p2;
-        cmp281_reg_1276 <= cmp281_fu_514_p2;
-        cmp298_reg_1280 <= cmp298_fu_519_p2;
-        empty_80_reg_1284 <= empty_80_fu_524_p1;
-        icmp_ln215_reg_1304 <= icmp_ln215_fu_528_p2;
-        p_88_reg_1289 <= {{mergeKipadStrm_dout[31:24]}};
-        p_89_reg_1294 <= {{mergeKipadStrm_dout[15:8]}};
-        p_90_reg_1299 <= {{mergeKipadStrm_dout[23:16]}};
-    end
-end
-
-always @ (posedge ap_clk) begin
-    if (((mergeKipadStrm_empty_n == 1'b1) & (1'b1 == ap_CS_fsm_state13))) begin
-        empty_68_reg_1031 <= empty_68_fu_461_p1;
-        p_52_reg_1036 <= {{mergeKipadStrm_dout[31:24]}};
-        p_53_reg_1041 <= {{mergeKipadStrm_dout[15:8]}};
-        p_54_reg_1046 <= {{mergeKipadStrm_dout[23:16]}};
-    end
-end
-
-always @ (posedge ap_clk) begin
-    if (((mergeKipadStrm_empty_n == 1'b1) & (1'b1 == ap_CS_fsm_state14))) begin
-        empty_69_reg_1051 <= empty_69_fu_465_p1;
-        p_55_reg_1056 <= {{mergeKipadStrm_dout[31:24]}};
-        p_56_reg_1061 <= {{mergeKipadStrm_dout[15:8]}};
-        p_57_reg_1066 <= {{mergeKipadStrm_dout[23:16]}};
-    end
-end
-
-always @ (posedge ap_clk) begin
-    if (((mergeKipadStrm_empty_n == 1'b1) & (1'b1 == ap_CS_fsm_state15))) begin
-        empty_70_reg_1071 <= empty_70_fu_469_p1;
-        p_58_reg_1076 <= {{mergeKipadStrm_dout[31:24]}};
-        p_59_reg_1081 <= {{mergeKipadStrm_dout[15:8]}};
-        p_60_reg_1086 <= {{mergeKipadStrm_dout[23:16]}};
-    end
-end
-
-always @ (posedge ap_clk) begin
-    if (((mergeKipadStrm_empty_n == 1'b1) & (1'b1 == ap_CS_fsm_state16))) begin
-        empty_71_reg_1091 <= empty_71_fu_473_p1;
-        p_61_reg_1096 <= {{mergeKipadStrm_dout[31:24]}};
-        p_62_reg_1101 <= {{mergeKipadStrm_dout[15:8]}};
-        p_63_reg_1106 <= {{mergeKipadStrm_dout[23:16]}};
-    end
-end
-
-always @ (posedge ap_clk) begin
-    if (((mergeKipadStrm_empty_n == 1'b1) & (1'b1 == ap_CS_fsm_state17))) begin
-        empty_72_reg_1111 <= empty_72_fu_477_p1;
-        p_64_reg_1116 <= {{mergeKipadStrm_dout[31:24]}};
-        p_65_reg_1121 <= {{mergeKipadStrm_dout[15:8]}};
-        p_66_reg_1126 <= {{mergeKipadStrm_dout[23:16]}};
-    end
-end
-
-always @ (posedge ap_clk) begin
-    if (((mergeKipadStrm_empty_n == 1'b1) & (1'b1 == ap_CS_fsm_state18))) begin
-        empty_73_reg_1131 <= empty_73_fu_481_p1;
-        p_67_reg_1136 <= {{mergeKipadStrm_dout[31:24]}};
-        p_68_reg_1141 <= {{mergeKipadStrm_dout[15:8]}};
-        p_69_reg_1146 <= {{mergeKipadStrm_dout[23:16]}};
-    end
-end
-
-always @ (posedge ap_clk) begin
-    if (((mergeKipadStrm_empty_n == 1'b1) & (1'b1 == ap_CS_fsm_state19))) begin
-        empty_74_reg_1151 <= empty_74_fu_485_p1;
-        p_70_reg_1156 <= {{mergeKipadStrm_dout[31:24]}};
-        p_71_reg_1161 <= {{mergeKipadStrm_dout[15:8]}};
-        p_72_reg_1166 <= {{mergeKipadStrm_dout[23:16]}};
-    end
-end
-
-always @ (posedge ap_clk) begin
-    if (((mergeKipadStrm_empty_n == 1'b1) & (1'b1 == ap_CS_fsm_state20))) begin
-        empty_75_reg_1171 <= empty_75_fu_489_p1;
-        p_73_reg_1176 <= {{mergeKipadStrm_dout[31:24]}};
-        p_74_reg_1181 <= {{mergeKipadStrm_dout[15:8]}};
-        p_75_reg_1186 <= {{mergeKipadStrm_dout[23:16]}};
-    end
-end
-
-always @ (posedge ap_clk) begin
-    if (((mergeKipadStrm_empty_n == 1'b1) & (1'b1 == ap_CS_fsm_state21))) begin
-        empty_76_reg_1191 <= empty_76_fu_493_p1;
-        p_76_reg_1196 <= {{mergeKipadStrm_dout[31:24]}};
-        p_77_reg_1201 <= {{mergeKipadStrm_dout[15:8]}};
-        p_78_reg_1206 <= {{mergeKipadStrm_dout[23:16]}};
-    end
-end
-
-always @ (posedge ap_clk) begin
-    if (((mergeKipadStrm_empty_n == 1'b1) & (1'b1 == ap_CS_fsm_state22))) begin
-        empty_77_reg_1211 <= empty_77_fu_497_p1;
-        p_79_reg_1216 <= {{mergeKipadStrm_dout[31:24]}};
-        p_80_reg_1221 <= {{mergeKipadStrm_dout[15:8]}};
-        p_81_reg_1226 <= {{mergeKipadStrm_dout[23:16]}};
-    end
-end
-
-always @ (posedge ap_clk) begin
-    if (((mergeKipadStrm_empty_n == 1'b1) & (1'b1 == ap_CS_fsm_state23))) begin
-        empty_78_reg_1231 <= empty_78_fu_501_p1;
-        p_82_reg_1236 <= {{mergeKipadStrm_dout[31:24]}};
-        p_83_reg_1241 <= {{mergeKipadStrm_dout[15:8]}};
-        p_84_reg_1246 <= {{mergeKipadStrm_dout[23:16]}};
-    end
-end
-
-always @ (posedge ap_clk) begin
-    if (((mergeKipadStrm_empty_n == 1'b1) & (1'b1 == ap_CS_fsm_state24))) begin
-        empty_79_reg_1251 <= empty_79_fu_505_p1;
-        p_85_reg_1256 <= {{mergeKipadStrm_dout[31:24]}};
-        p_86_reg_1261 <= {{mergeKipadStrm_dout[15:8]}};
-        p_87_reg_1266 <= {{mergeKipadStrm_dout[23:16]}};
-    end
-end
-
-always @ (posedge ap_clk) begin
-    if (((mergeKipadStrm_empty_n == 1'b1) & (1'b1 == ap_CS_fsm_state28))) begin
-        empty_81_reg_1343 <= empty_81_fu_603_p1;
-        p_91_reg_1348 <= {{mergeKipadStrm_dout[31:24]}};
-        p_92_reg_1353 <= {{mergeKipadStrm_dout[15:8]}};
-        p_93_reg_1358 <= {{mergeKipadStrm_dout[23:16]}};
+        blk_num_reg_1707 <= grp_fu_805_p2;
     end
 end
 
 always @ (posedge ap_clk) begin
     if (((1'b0 == ap_block_state12) & (1'b1 == ap_CS_fsm_state12))) begin
-        empty_reg_1011 <= empty_fu_439_p1;
-        p_50_reg_1021 <= {{mergeKipadStrm_dout[15:8]}};
-        p_51_reg_1026 <= {{mergeKipadStrm_dout[23:16]}};
-        p_cast_reg_1004 <= {{len_reg_942[5:2]}};
-        p_s_reg_1016 <= {{mergeKipadStrm_dout[31:24]}};
+        cmp250_reg_1737 <= cmp250_fu_876_p2;
+        cmp267_reg_1741 <= cmp267_fu_881_p2;
+        empty_reg_1745 <= empty_fu_886_p1;
+        p_s_reg_1750 <= {{mergeKipadStrm_dout[31:24]}};
+    end
+end
+
+always @ (posedge ap_clk) begin
+    if (((mergeKipadStrm_empty_n == 1'b1) & (1'b1 == ap_CS_fsm_state13))) begin
+        empty_72_reg_1755 <= empty_72_fu_890_p1;
+        p_50_reg_1760 <= {{mergeKipadStrm_dout[31:24]}};
+        p_51_reg_1765 <= {{mergeKipadStrm_dout[15:8]}};
+        p_52_reg_1770 <= {{mergeKipadStrm_dout[23:16]}};
+    end
+end
+
+always @ (posedge ap_clk) begin
+    if (((mergeKipadStrm_empty_n == 1'b1) & (1'b1 == ap_CS_fsm_state14))) begin
+        empty_73_reg_1775 <= empty_73_fu_894_p1;
+        p_53_reg_1780 <= {{mergeKipadStrm_dout[31:24]}};
+        p_54_reg_1785 <= {{mergeKipadStrm_dout[15:8]}};
+        p_55_reg_1790 <= {{mergeKipadStrm_dout[23:16]}};
+    end
+end
+
+always @ (posedge ap_clk) begin
+    if (((mergeKipadStrm_empty_n == 1'b1) & (1'b1 == ap_CS_fsm_state15))) begin
+        empty_74_reg_1795 <= empty_74_fu_898_p1;
+        p_56_reg_1800 <= {{mergeKipadStrm_dout[31:24]}};
+        p_57_reg_1805 <= {{mergeKipadStrm_dout[15:8]}};
+        p_58_reg_1810 <= {{mergeKipadStrm_dout[23:16]}};
+    end
+end
+
+always @ (posedge ap_clk) begin
+    if (((mergeKipadStrm_empty_n == 1'b1) & (1'b1 == ap_CS_fsm_state16))) begin
+        empty_75_reg_1815 <= empty_75_fu_902_p1;
+        p_59_reg_1820 <= {{mergeKipadStrm_dout[31:24]}};
+        p_60_reg_1825 <= {{mergeKipadStrm_dout[15:8]}};
+        p_61_reg_1830 <= {{mergeKipadStrm_dout[23:16]}};
+    end
+end
+
+always @ (posedge ap_clk) begin
+    if (((mergeKipadStrm_empty_n == 1'b1) & (1'b1 == ap_CS_fsm_state17))) begin
+        empty_76_reg_1835 <= empty_76_fu_906_p1;
+        p_62_reg_1840 <= {{mergeKipadStrm_dout[31:24]}};
+        p_63_reg_1845 <= {{mergeKipadStrm_dout[15:8]}};
+        p_64_reg_1850 <= {{mergeKipadStrm_dout[23:16]}};
+    end
+end
+
+always @ (posedge ap_clk) begin
+    if (((mergeKipadStrm_empty_n == 1'b1) & (1'b1 == ap_CS_fsm_state18))) begin
+        empty_77_reg_1855 <= empty_77_fu_910_p1;
+        p_65_reg_1860 <= {{mergeKipadStrm_dout[31:24]}};
+        p_66_reg_1865 <= {{mergeKipadStrm_dout[15:8]}};
+        p_67_reg_1870 <= {{mergeKipadStrm_dout[23:16]}};
+    end
+end
+
+always @ (posedge ap_clk) begin
+    if (((mergeKipadStrm_empty_n == 1'b1) & (1'b1 == ap_CS_fsm_state19))) begin
+        empty_78_reg_1875 <= empty_78_fu_914_p1;
+        p_68_reg_1880 <= {{mergeKipadStrm_dout[31:24]}};
+        p_69_reg_1885 <= {{mergeKipadStrm_dout[15:8]}};
+        p_70_reg_1890 <= {{mergeKipadStrm_dout[23:16]}};
+    end
+end
+
+always @ (posedge ap_clk) begin
+    if (((mergeKipadStrm_empty_n == 1'b1) & (1'b1 == ap_CS_fsm_state20))) begin
+        empty_79_reg_1895 <= empty_79_fu_918_p1;
+        p_71_reg_1900 <= {{mergeKipadStrm_dout[31:24]}};
+        p_72_reg_1905 <= {{mergeKipadStrm_dout[15:8]}};
+        p_73_reg_1910 <= {{mergeKipadStrm_dout[23:16]}};
+    end
+end
+
+always @ (posedge ap_clk) begin
+    if (((mergeKipadStrm_empty_n == 1'b1) & (1'b1 == ap_CS_fsm_state21))) begin
+        empty_80_reg_1915 <= empty_80_fu_922_p1;
+        p_74_reg_1920 <= {{mergeKipadStrm_dout[31:24]}};
+        p_75_reg_1925 <= {{mergeKipadStrm_dout[15:8]}};
+        p_76_reg_1930 <= {{mergeKipadStrm_dout[23:16]}};
+    end
+end
+
+always @ (posedge ap_clk) begin
+    if (((mergeKipadStrm_empty_n == 1'b1) & (1'b1 == ap_CS_fsm_state22))) begin
+        empty_81_reg_1935 <= empty_81_fu_926_p1;
+        p_77_reg_1940 <= {{mergeKipadStrm_dout[31:24]}};
+        p_78_reg_1945 <= {{mergeKipadStrm_dout[15:8]}};
+        p_79_reg_1950 <= {{mergeKipadStrm_dout[23:16]}};
+    end
+end
+
+always @ (posedge ap_clk) begin
+    if (((mergeKipadStrm_empty_n == 1'b1) & (1'b1 == ap_CS_fsm_state23))) begin
+        empty_82_reg_1955 <= empty_82_fu_930_p1;
+        p_80_reg_1960 <= {{mergeKipadStrm_dout[31:24]}};
+        p_81_reg_1965 <= {{mergeKipadStrm_dout[15:8]}};
+        p_82_reg_1970 <= {{mergeKipadStrm_dout[23:16]}};
+    end
+end
+
+always @ (posedge ap_clk) begin
+    if (((mergeKipadStrm_empty_n == 1'b1) & (1'b1 == ap_CS_fsm_state24))) begin
+        empty_83_reg_1975 <= empty_83_fu_934_p1;
+        p_83_reg_1980 <= {{mergeKipadStrm_dout[31:24]}};
+        p_84_reg_1985 <= {{mergeKipadStrm_dout[15:8]}};
+        p_85_reg_1990 <= {{mergeKipadStrm_dout[23:16]}};
+    end
+end
+
+always @ (posedge ap_clk) begin
+    if (((mergeKipadStrm_empty_n == 1'b1) & (1'b1 == ap_CS_fsm_state25))) begin
+        empty_84_reg_1995 <= empty_84_fu_938_p1;
+        p_86_reg_2000 <= {{mergeKipadStrm_dout[31:24]}};
+        p_87_reg_2005 <= {{mergeKipadStrm_dout[15:8]}};
+        p_88_reg_2010 <= {{mergeKipadStrm_dout[23:16]}};
     end
 end
 
 always @ (posedge ap_clk) begin
     if (((1'b0 == ap_block_state1) & (1'b1 == ap_CS_fsm_state1))) begin
-        end_flag_reg_937 <= eMergeKipadLenStrm_dout;
+        end_flag_reg_1654 <= eMergeKipadLenStrm_dout;
     end
 end
 
 always @ (posedge ap_clk) begin
     if ((1'b1 == ap_CS_fsm_state11)) begin
-        icmp_ln129_reg_996 <= icmp_ln129_fu_419_p2;
-        icmp_ln152_reg_1000 <= icmp_ln152_fu_424_p2;
+        hasPartial_reg_1732 <= hasPartial_fu_871_p2;
+        icmp_ln129_reg_1712 <= icmp_ln129_fu_846_p2;
+        icmp_ln152_reg_1716 <= icmp_ln152_fu_851_p2;
+        icmp_ln166_reg_1728 <= icmp_ln166_fu_865_p2;
+        trunc_ln2_reg_1720 <= {{len_reg_1659[5:2]}};
     end
 end
 
 always @ (posedge ap_clk) begin
-    if ((1'b1 == ap_CS_fsm_state27)) begin
-        icmp_ln223_reg_1337 <= icmp_ln223_fu_598_p2;
-    end
-end
-
-always @ (posedge ap_clk) begin
-    if ((1'b1 == ap_CS_fsm_state4)) begin
-        icmp_ln95_reg_976 <= icmp_ln95_fu_363_p2;
-    end
-end
-
-always @ (posedge ap_clk) begin
-    if (((1'b0 == ap_block_state26) & (1'b1 == ap_CS_fsm_state26))) begin
-        l_44_reg_1308 <= mergeKipadStrm_dout;
-    end
-end
-
-always @ (posedge ap_clk) begin
-    if (((1'b0 == ap_block_state30) & (1'b1 == ap_CS_fsm_state30))) begin
-        l_45_reg_1372 <= mergeKipadStrm_dout;
-    end
-end
-
-always @ (posedge ap_clk) begin
-    if (((1'b0 == ap_block_state3) & (1'b1 == ap_CS_fsm_state3))) begin
-        left_reg_956 <= left_fu_345_p1;
-        len_reg_942 <= mergeKipadLenStrm_dout;
-        trunc_ln264_reg_963 <= trunc_ln264_fu_349_p1;
-        trunc_ln91_reg_948 <= trunc_ln91_fu_341_p1;
-        trunc_ln_reg_970 <= {{mergeKipadLenStrm_dout[63:6]}};
+    if ((1'b1 == ap_CS_fsm_state26)) begin
+        icmp_ln222_reg_2100 <= icmp_ln222_fu_1113_p2;
     end
 end
 
 always @ (posedge ap_clk) begin
     if ((1'b1 == ap_CS_fsm_state29)) begin
-        or_ln223_reg_1363 <= or_ln223_fu_607_p2;
-        select_ln223_reg_1367[31] <= select_ln223_fu_611_p3[31];
+        icmp_ln230_reg_2133 <= icmp_ln230_fu_1176_p2;
+    end
+end
+
+always @ (posedge ap_clk) begin
+    if ((1'b1 == ap_CS_fsm_state4)) begin
+        icmp_ln95_reg_1692 <= icmp_ln95_fu_790_p2;
+    end
+end
+
+always @ (posedge ap_clk) begin
+    if (((mergeKipadStrm_empty_n == 1'b1) & (1'b1 == ap_CS_fsm_state27))) begin
+        l_51_reg_2104 <= mergeKipadStrm_dout;
+    end
+end
+
+always @ (posedge ap_clk) begin
+    if (((1'b0 == ap_block_state28) & (1'b1 == ap_CS_fsm_state28))) begin
+        l_53_reg_2113 <= l_53_fu_1122_p5;
+    end
+end
+
+always @ (posedge ap_clk) begin
+    if (((1'b0 == ap_block_state3) & (1'b1 == ap_CS_fsm_state3))) begin
+        left_reg_1665 <= left_fu_768_p1;
+        len_reg_1659 <= mergeKipadLenStrm_dout;
+        trunc_ln125_reg_1685 <= trunc_ln125_fu_786_p1;
+        trunc_ln271_reg_1672 <= trunc_ln271_fu_772_p1;
+        trunc_ln_reg_1679 <= {{mergeKipadLenStrm_dout[63:6]}};
+    end
+end
+
+always @ (posedge ap_clk) begin
+    if ((1'b1 == ap_CS_fsm_state30)) begin
+        or_ln230_reg_2139 <= or_ln230_fu_1181_p2;
+        select_ln230_reg_2143[31] <= select_ln230_fu_1185_p3[31];
+    end
+end
+
+always @ (posedge ap_clk) begin
+    if ((((1'b0 == ap_block_state37) & (1'b1 == ap_CS_fsm_state37)) | ((1'b0 == ap_block_state12) & (1'b1 == ap_CS_fsm_state12)))) begin
+        reg_736 <= {{mergeKipadStrm_dout[15:8]}};
+        reg_740 <= {{mergeKipadStrm_dout[23:16]}};
+    end
+end
+
+always @ (posedge ap_clk) begin
+    if ((((1'b0 == ap_block_state31) & (1'b1 == ap_CS_fsm_state31)) | ((1'b0 == ap_block_state28) & (1'b1 == ap_CS_fsm_state28)))) begin
+        reg_744 <= mergeKipadStrm_dout;
     end
 end
 
 always @ (posedge ap_clk) begin
     if ((1'b1 == ap_CS_fsm_state5)) begin
-        select_ln95_reg_981[1 : 0] <= select_ln95_fu_368_p3[1 : 0];
+        select_ln95_reg_1697[1 : 0] <= select_ln95_fu_795_p3[1 : 0];
     end
 end
 
 always @ (posedge ap_clk) begin
-    if ((1'b1 == ap_CS_fsm_state31)) begin
-        tmp_7_reg_1396 <= {{len_reg_942[60:29]}};
+    if ((1'b1 == ap_CS_fsm_state32)) begin
+        tmp_8_reg_2163 <= {{len_reg_1659[60:29]}};
+    end
+end
+
+always @ (posedge ap_clk) begin
+    if (((1'b0 == ap_block_state37) & (1'b1 == ap_CS_fsm_state37))) begin
+        trunc_ln177_reg_2212 <= trunc_ln177_fu_1351_p1;
     end
 end
 
 always @ (*) begin
-    if ((grp_preProcessing_Pipeline_LOOP_SHA256_GEN_FULL_BLKS_fu_271_ap_done == 1'b0)) begin
+    if ((grp_preProcessing_Pipeline_LOOP_SHA256_GEN_FULL_BLKS_fu_634_ap_done == 1'b0)) begin
         ap_ST_fsm_state10_blk = 1'b1;
     end else begin
         ap_ST_fsm_state10_blk = 1'b0;
@@ -934,18 +1263,18 @@ always @ (*) begin
     end
 end
 
-always @ (*) begin
-    if ((1'b1 == ap_block_state26)) begin
-        ap_ST_fsm_state26_blk = 1'b1;
-    end else begin
-        ap_ST_fsm_state26_blk = 1'b0;
-    end
-end
-
-assign ap_ST_fsm_state27_blk = 1'b0;
+assign ap_ST_fsm_state26_blk = 1'b0;
 
 always @ (*) begin
     if ((mergeKipadStrm_empty_n == 1'b0)) begin
+        ap_ST_fsm_state27_blk = 1'b1;
+    end else begin
+        ap_ST_fsm_state27_blk = 1'b0;
+    end
+end
+
+always @ (*) begin
+    if ((1'b1 == ap_block_state28)) begin
         ap_ST_fsm_state28_blk = 1'b1;
     end else begin
         ap_ST_fsm_state28_blk = 1'b0;
@@ -956,26 +1285,20 @@ assign ap_ST_fsm_state29_blk = 1'b0;
 
 assign ap_ST_fsm_state2_blk = 1'b0;
 
+assign ap_ST_fsm_state30_blk = 1'b0;
+
 always @ (*) begin
-    if ((1'b1 == ap_block_state30)) begin
-        ap_ST_fsm_state30_blk = 1'b1;
+    if ((1'b1 == ap_block_state31)) begin
+        ap_ST_fsm_state31_blk = 1'b1;
     end else begin
-        ap_ST_fsm_state30_blk = 1'b0;
+        ap_ST_fsm_state31_blk = 1'b0;
     end
 end
 
-assign ap_ST_fsm_state31_blk = 1'b0;
+assign ap_ST_fsm_state32_blk = 1'b0;
 
 always @ (*) begin
     if ((blk_strm_full_n == 1'b0)) begin
-        ap_ST_fsm_state32_blk = 1'b1;
-    end else begin
-        ap_ST_fsm_state32_blk = 1'b0;
-    end
-end
-
-always @ (*) begin
-    if ((1'b1 == ap_block_state33)) begin
         ap_ST_fsm_state33_blk = 1'b1;
     end else begin
         ap_ST_fsm_state33_blk = 1'b0;
@@ -983,23 +1306,17 @@ always @ (*) begin
 end
 
 always @ (*) begin
-    if ((grp_preProcessing_Pipeline_LOOP_SHA256_GEN_COPY_TAIL_AND_ONE_fu_280_ap_done == 1'b0)) begin
+    if ((1'b1 == ap_block_state34)) begin
         ap_ST_fsm_state34_blk = 1'b1;
     end else begin
         ap_ST_fsm_state34_blk = 1'b0;
     end
 end
 
-always @ (*) begin
-    if ((blk_strm_full_n == 1'b0)) begin
-        ap_ST_fsm_state35_blk = 1'b1;
-    end else begin
-        ap_ST_fsm_state35_blk = 1'b0;
-    end
-end
+assign ap_ST_fsm_state35_blk = 1'b0;
 
 always @ (*) begin
-    if ((blk_strm_full_n == 1'b0)) begin
+    if ((grp_preProcessing_Pipeline_LOOP_SHA256_READ_TAIL_FULL_fu_643_ap_done == 1'b0)) begin
         ap_ST_fsm_state36_blk = 1'b1;
     end else begin
         ap_ST_fsm_state36_blk = 1'b0;
@@ -1007,10 +1324,50 @@ always @ (*) begin
 end
 
 always @ (*) begin
+    if ((1'b1 == ap_block_state37)) begin
+        ap_ST_fsm_state37_blk = 1'b1;
+    end else begin
+        ap_ST_fsm_state37_blk = 1'b0;
+    end
+end
+
+assign ap_ST_fsm_state38_blk = 1'b0;
+
+assign ap_ST_fsm_state39_blk = 1'b0;
+
+always @ (*) begin
     if ((1'b1 == ap_block_state3)) begin
         ap_ST_fsm_state3_blk = 1'b1;
     end else begin
         ap_ST_fsm_state3_blk = 1'b0;
+    end
+end
+
+assign ap_ST_fsm_state40_blk = 1'b0;
+
+assign ap_ST_fsm_state41_blk = 1'b0;
+
+always @ (*) begin
+    if ((grp_preProcessing_Pipeline_LOOP_SHA256_GEN_COPY_TAIL_AND_ONE_fu_663_ap_done == 1'b0)) begin
+        ap_ST_fsm_state42_blk = 1'b1;
+    end else begin
+        ap_ST_fsm_state42_blk = 1'b0;
+    end
+end
+
+always @ (*) begin
+    if ((blk_strm_full_n == 1'b0)) begin
+        ap_ST_fsm_state43_blk = 1'b1;
+    end else begin
+        ap_ST_fsm_state43_blk = 1'b0;
+    end
+end
+
+always @ (*) begin
+    if ((blk_strm_full_n == 1'b0)) begin
+        ap_ST_fsm_state44_blk = 1'b1;
+    end else begin
+        ap_ST_fsm_state44_blk = 1'b0;
     end
 end
 
@@ -1033,7 +1390,7 @@ end
 assign ap_ST_fsm_state9_blk = 1'b0;
 
 always @ (*) begin
-    if (((1'b0 == ap_block_state3) & (end_flag_3_reg_231 == 1'd1) & (1'b1 == ap_CS_fsm_state3))) begin
+    if (((1'b0 == ap_block_state3) & (end_flag_3_reg_287 == 1'd1) & (1'b1 == ap_CS_fsm_state3))) begin
         ap_done = 1'b1;
     end else begin
         ap_done = ap_done_reg;
@@ -1049,7 +1406,7 @@ always @ (*) begin
 end
 
 always @ (*) begin
-    if (((1'b1 == ap_CS_fsm_state32) | (1'b1 == ap_CS_fsm_state35) | (1'b1 == ap_CS_fsm_state36) | ((icmp_ln129_reg_996 == 1'd0) & (1'b1 == ap_CS_fsm_state33) & (icmp_ln152_reg_1000 == 1'd0)))) begin
+    if (((1'b1 == ap_CS_fsm_state33) | (1'b1 == ap_CS_fsm_state43) | (1'b1 == ap_CS_fsm_state44) | ((icmp_ln152_reg_1716 == 1'd0) & (icmp_ln129_reg_1712 == 1'd0) & (1'b1 == ap_CS_fsm_state34)))) begin
         blk_strm_blk_n = blk_strm_full_n;
     end else begin
         blk_strm_blk_n = 1'b1;
@@ -1057,33 +1414,33 @@ always @ (*) begin
 end
 
 always @ (*) begin
-    if (((blk_strm_full_n == 1'b1) & (1'b1 == ap_CS_fsm_state36))) begin
-        blk_strm_din = or_ln151_1_fu_841_p5;
-    end else if (((blk_strm_full_n == 1'b1) & (1'b1 == ap_CS_fsm_state35))) begin
-        blk_strm_din = or_ln203_s_fu_803_p18;
-    end else if (((ap_predicate_op215_write_state33 == 1'b1) & (1'b0 == ap_block_state33) & (1'b1 == ap_CS_fsm_state33))) begin
-        blk_strm_din = or_ln268_s_fu_740_p5;
-    end else if (((blk_strm_full_n == 1'b1) & (1'b1 == ap_CS_fsm_state32))) begin
-        blk_strm_din = or_ln250_s_fu_675_p59;
+    if (((1'b1 == ap_CS_fsm_state44) & (blk_strm_full_n == 1'b1))) begin
+        blk_strm_din = or_ln151_1_fu_1480_p5;
+    end else if (((1'b1 == ap_CS_fsm_state43) & (blk_strm_full_n == 1'b1))) begin
+        blk_strm_din = or_ln210_s_fu_1442_p18;
+    end else if (((ap_predicate_op280_write_state34 == 1'b1) & (1'b0 == ap_block_state34) & (1'b1 == ap_CS_fsm_state34))) begin
+        blk_strm_din = or_ln275_s_fu_1271_p5;
+    end else if (((1'b1 == ap_CS_fsm_state33) & (blk_strm_full_n == 1'b1))) begin
+        blk_strm_din = or_ln257_s_fu_1234_p17;
     end else if ((1'b1 == ap_CS_fsm_state10)) begin
-        blk_strm_din = grp_preProcessing_Pipeline_LOOP_SHA256_GEN_FULL_BLKS_fu_271_blk_strm_din;
+        blk_strm_din = grp_preProcessing_Pipeline_LOOP_SHA256_GEN_FULL_BLKS_fu_634_blk_strm_din;
     end else begin
-        blk_strm_din = grp_preProcessing_Pipeline_LOOP_SHA256_GEN_FULL_BLKS_fu_271_blk_strm_din;
+        blk_strm_din = grp_preProcessing_Pipeline_LOOP_SHA256_GEN_FULL_BLKS_fu_634_blk_strm_din;
     end
 end
 
 always @ (*) begin
-    if ((((blk_strm_full_n == 1'b1) & (1'b1 == ap_CS_fsm_state32)) | ((blk_strm_full_n == 1'b1) & (1'b1 == ap_CS_fsm_state35)) | ((blk_strm_full_n == 1'b1) & (1'b1 == ap_CS_fsm_state36)) | ((ap_predicate_op215_write_state33 == 1'b1) & (1'b0 == ap_block_state33) & (1'b1 == ap_CS_fsm_state33)))) begin
+    if ((((ap_predicate_op280_write_state34 == 1'b1) & (1'b0 == ap_block_state34) & (1'b1 == ap_CS_fsm_state34)) | ((1'b1 == ap_CS_fsm_state33) & (blk_strm_full_n == 1'b1)) | ((1'b1 == ap_CS_fsm_state43) & (blk_strm_full_n == 1'b1)) | ((1'b1 == ap_CS_fsm_state44) & (blk_strm_full_n == 1'b1)))) begin
         blk_strm_write = 1'b1;
     end else if ((1'b1 == ap_CS_fsm_state10)) begin
-        blk_strm_write = grp_preProcessing_Pipeline_LOOP_SHA256_GEN_FULL_BLKS_fu_271_blk_strm_write;
+        blk_strm_write = grp_preProcessing_Pipeline_LOOP_SHA256_GEN_FULL_BLKS_fu_634_blk_strm_write;
     end else begin
         blk_strm_write = 1'b0;
     end
 end
 
 always @ (*) begin
-    if (((1'b1 == ap_CS_fsm_state33) | (~((ap_done_reg == 1'b1) | (real_start == 1'b0)) & (1'b1 == ap_CS_fsm_state1)))) begin
+    if (((1'b1 == ap_CS_fsm_state34) | (~((ap_done_reg == 1'b1) | (real_start == 1'b0)) & (1'b1 == ap_CS_fsm_state1)))) begin
         eMergeKipadLenStrm_blk_n = eMergeKipadLenStrm_empty_n;
     end else begin
         eMergeKipadLenStrm_blk_n = 1'b1;
@@ -1091,7 +1448,7 @@ always @ (*) begin
 end
 
 always @ (*) begin
-    if ((((1'b0 == ap_block_state33) & (1'b1 == ap_CS_fsm_state33)) | ((1'b0 == ap_block_state1) & (1'b1 == ap_CS_fsm_state1)))) begin
+    if ((((1'b0 == ap_block_state34) & (1'b1 == ap_CS_fsm_state34)) | ((1'b0 == ap_block_state1) & (1'b1 == ap_CS_fsm_state1)))) begin
         eMergeKipadLenStrm_read = 1'b1;
     end else begin
         eMergeKipadLenStrm_read = 1'b0;
@@ -1099,7 +1456,7 @@ always @ (*) begin
 end
 
 always @ (*) begin
-    if (((1'b1 == ap_CS_fsm_state8) | ((end_flag_3_reg_231 == 1'd1) & (1'b1 == ap_CS_fsm_state3)))) begin
+    if (((1'b1 == ap_CS_fsm_state8) | ((end_flag_3_reg_287 == 1'd1) & (1'b1 == ap_CS_fsm_state3)))) begin
         end_nblk_strm_blk_n = end_nblk_strm_full_n;
     end else begin
         end_nblk_strm_blk_n = 1'b1;
@@ -1109,7 +1466,7 @@ end
 always @ (*) begin
     if (((1'b0 == ap_block_state8) & (1'b1 == ap_CS_fsm_state8))) begin
         end_nblk_strm_din = 1'd0;
-    end else if (((1'b0 == ap_block_state3) & (end_flag_3_reg_231 == 1'd1) & (1'b1 == ap_CS_fsm_state3))) begin
+    end else if (((1'b0 == ap_block_state3) & (end_flag_3_reg_287 == 1'd1) & (1'b1 == ap_CS_fsm_state3))) begin
         end_nblk_strm_din = 1'd1;
     end else begin
         end_nblk_strm_din = 'bx;
@@ -1117,7 +1474,7 @@ always @ (*) begin
 end
 
 always @ (*) begin
-    if ((((1'b0 == ap_block_state8) & (1'b1 == ap_CS_fsm_state8)) | ((1'b0 == ap_block_state3) & (end_flag_3_reg_231 == 1'd1) & (1'b1 == ap_CS_fsm_state3)))) begin
+    if ((((1'b0 == ap_block_state8) & (1'b1 == ap_CS_fsm_state8)) | ((1'b0 == ap_block_state3) & (end_flag_3_reg_287 == 1'd1) & (1'b1 == ap_CS_fsm_state3)))) begin
         end_nblk_strm_write = 1'b1;
     end else begin
         end_nblk_strm_write = 1'b0;
@@ -1125,7 +1482,7 @@ always @ (*) begin
 end
 
 always @ (*) begin
-    if (((1'b0 == ap_block_state3) & (end_flag_3_reg_231 == 1'd1) & (1'b1 == ap_CS_fsm_state3))) begin
+    if (((1'b0 == ap_block_state3) & (end_flag_3_reg_287 == 1'd1) & (1'b1 == ap_CS_fsm_state3))) begin
         internal_ap_ready = 1'b1;
     end else begin
         internal_ap_ready = 1'b0;
@@ -1133,7 +1490,7 @@ always @ (*) begin
 end
 
 always @ (*) begin
-    if (((end_flag_3_reg_231 == 1'd0) & (1'b1 == ap_CS_fsm_state3))) begin
+    if (((end_flag_3_reg_287 == 1'd0) & (1'b1 == ap_CS_fsm_state3))) begin
         mergeKipadLenStrm_blk_n = mergeKipadLenStrm_empty_n;
     end else begin
         mergeKipadLenStrm_blk_n = 1'b1;
@@ -1141,7 +1498,7 @@ always @ (*) begin
 end
 
 always @ (*) begin
-    if (((1'b0 == ap_block_state3) & (end_flag_3_reg_231 == 1'd0) & (1'b1 == ap_CS_fsm_state3))) begin
+    if (((1'b0 == ap_block_state3) & (end_flag_3_reg_287 == 1'd0) & (1'b1 == ap_CS_fsm_state3))) begin
         mergeKipadLenStrm_read = 1'b1;
     end else begin
         mergeKipadLenStrm_read = 1'b0;
@@ -1149,7 +1506,7 @@ always @ (*) begin
 end
 
 always @ (*) begin
-    if (((1'b1 == ap_CS_fsm_state28) | (1'b1 == ap_CS_fsm_state25) | (1'b1 == ap_CS_fsm_state24) | (1'b1 == ap_CS_fsm_state23) | (1'b1 == ap_CS_fsm_state22) | (1'b1 == ap_CS_fsm_state21) | (1'b1 == ap_CS_fsm_state20) | (1'b1 == ap_CS_fsm_state19) | (1'b1 == ap_CS_fsm_state18) | (1'b1 == ap_CS_fsm_state17) | (1'b1 == ap_CS_fsm_state16) | (1'b1 == ap_CS_fsm_state15) | (1'b1 == ap_CS_fsm_state14) | (1'b1 == ap_CS_fsm_state13) | ((or_ln223_reg_1363 == 1'd0) & (1'b1 == ap_CS_fsm_state30)) | ((cmp275_reg_1271 == 1'd0) & (1'b1 == ap_CS_fsm_state26)) | ((1'b1 == ap_CS_fsm_state12) & (icmp_ln152_reg_1000 == 1'd0)))) begin
+    if (((1'b1 == ap_CS_fsm_state25) | (1'b1 == ap_CS_fsm_state24) | (1'b1 == ap_CS_fsm_state23) | (1'b1 == ap_CS_fsm_state22) | (1'b1 == ap_CS_fsm_state21) | (1'b1 == ap_CS_fsm_state20) | (1'b1 == ap_CS_fsm_state19) | (1'b1 == ap_CS_fsm_state18) | (1'b1 == ap_CS_fsm_state17) | (1'b1 == ap_CS_fsm_state16) | (1'b1 == ap_CS_fsm_state15) | (1'b1 == ap_CS_fsm_state14) | (1'b1 == ap_CS_fsm_state13) | (1'b1 == ap_CS_fsm_state27) | ((or_ln230_reg_2139 == 1'd0) & (1'b1 == ap_CS_fsm_state31)) | ((icmp_ln222_reg_2100 == 1'd1) & (1'b1 == ap_CS_fsm_state28)) | ((icmp_ln222_reg_2100 == 1'd0) & (1'b1 == ap_CS_fsm_state28) & (hasPartial_reg_1732 == 1'd0)) | ((1'b1 == ap_CS_fsm_state12) & (icmp_ln166_reg_1728 == 1'd0)) | ((1'b1 == ap_CS_fsm_state37) & (hasPartial_reg_1732 == 1'd0)))) begin
         mergeKipadStrm_blk_n = mergeKipadStrm_empty_n;
     end else begin
         mergeKipadStrm_blk_n = 1'b1;
@@ -1157,13 +1514,13 @@ always @ (*) begin
 end
 
 always @ (*) begin
-    if ((((1'b0 == ap_block_state30) & (or_ln223_reg_1363 == 1'd0) & (1'b1 == ap_CS_fsm_state30)) | ((1'b0 == ap_block_state26) & (cmp275_reg_1271 == 1'd0) & (1'b1 == ap_CS_fsm_state26)) | ((1'b0 == ap_block_state12) & (1'b1 == ap_CS_fsm_state12) & (icmp_ln152_reg_1000 == 1'd0)) | ((mergeKipadStrm_empty_n == 1'b1) & (1'b1 == ap_CS_fsm_state28)) | ((mergeKipadStrm_empty_n == 1'b1) & (1'b1 == ap_CS_fsm_state25)) | ((mergeKipadStrm_empty_n == 1'b1) & (1'b1 == ap_CS_fsm_state24)) | ((mergeKipadStrm_empty_n == 1'b1) & (1'b1 == ap_CS_fsm_state23)) | ((mergeKipadStrm_empty_n == 1'b1) & (1'b1 == ap_CS_fsm_state22)) | ((mergeKipadStrm_empty_n == 1'b1) & (1'b1 == ap_CS_fsm_state21)) | ((mergeKipadStrm_empty_n == 1'b1) & (1'b1 == ap_CS_fsm_state20)) | ((mergeKipadStrm_empty_n == 1'b1) & (1'b1 == ap_CS_fsm_state19)) | ((mergeKipadStrm_empty_n == 1'b1) & (1'b1 == ap_CS_fsm_state18)) | ((mergeKipadStrm_empty_n == 1'b1) & (1'b1 == ap_CS_fsm_state17)) | ((mergeKipadStrm_empty_n == 1'b1) & (1'b1 == ap_CS_fsm_state16)) | ((mergeKipadStrm_empty_n 
-    == 1'b1) & (1'b1 == ap_CS_fsm_state15)) | ((mergeKipadStrm_empty_n == 1'b1) & (1'b1 == ap_CS_fsm_state14)) | ((mergeKipadStrm_empty_n == 1'b1) & (1'b1 == ap_CS_fsm_state13)))) begin
+    if ((((1'b0 == ap_block_state31) & (or_ln230_reg_2139 == 1'd0) & (1'b1 == ap_CS_fsm_state31)) | ((1'b0 == ap_block_state28) & (icmp_ln222_reg_2100 == 1'd1) & (1'b1 == ap_CS_fsm_state28)) | ((ap_predicate_op235_read_state28 == 1'b1) & (1'b0 == ap_block_state28) & (1'b1 == ap_CS_fsm_state28)) | ((1'b0 == ap_block_state37) & (1'b1 == ap_CS_fsm_state37) & (hasPartial_reg_1732 == 1'd0)) | ((1'b0 == ap_block_state12) & (1'b1 == ap_CS_fsm_state12) & (icmp_ln166_reg_1728 == 1'd0)) | ((mergeKipadStrm_empty_n == 1'b1) & (1'b1 == ap_CS_fsm_state25)) | ((mergeKipadStrm_empty_n == 1'b1) & (1'b1 == ap_CS_fsm_state24)) | ((mergeKipadStrm_empty_n == 1'b1) & (1'b1 == ap_CS_fsm_state23)) | ((mergeKipadStrm_empty_n == 1'b1) & (1'b1 == ap_CS_fsm_state22)) | ((mergeKipadStrm_empty_n == 1'b1) & (1'b1 == ap_CS_fsm_state21)) | ((mergeKipadStrm_empty_n == 1'b1) & (1'b1 == ap_CS_fsm_state20)) | ((mergeKipadStrm_empty_n == 1'b1) & (1'b1 == ap_CS_fsm_state19)) | ((mergeKipadStrm_empty_n == 1'b1) & (1'b1 == ap_CS_fsm_state18)) | ((mergeKipadStrm_empty_n 
+    == 1'b1) & (1'b1 == ap_CS_fsm_state17)) | ((mergeKipadStrm_empty_n == 1'b1) & (1'b1 == ap_CS_fsm_state16)) | ((mergeKipadStrm_empty_n == 1'b1) & (1'b1 == ap_CS_fsm_state15)) | ((mergeKipadStrm_empty_n == 1'b1) & (1'b1 == ap_CS_fsm_state14)) | ((mergeKipadStrm_empty_n == 1'b1) & (1'b1 == ap_CS_fsm_state13)) | ((mergeKipadStrm_empty_n == 1'b1) & (1'b1 == ap_CS_fsm_state27)))) begin
         mergeKipadStrm_read = 1'b1;
-    end else if ((1'b1 == ap_CS_fsm_state34)) begin
-        mergeKipadStrm_read = grp_preProcessing_Pipeline_LOOP_SHA256_GEN_COPY_TAIL_AND_ONE_fu_280_mergeKipadStrm_read;
+    end else if ((1'b1 == ap_CS_fsm_state36)) begin
+        mergeKipadStrm_read = grp_preProcessing_Pipeline_LOOP_SHA256_READ_TAIL_FULL_fu_643_mergeKipadStrm_read;
     end else if ((1'b1 == ap_CS_fsm_state10)) begin
-        mergeKipadStrm_read = grp_preProcessing_Pipeline_LOOP_SHA256_GEN_FULL_BLKS_fu_271_mergeKipadStrm_read;
+        mergeKipadStrm_read = grp_preProcessing_Pipeline_LOOP_SHA256_GEN_FULL_BLKS_fu_634_mergeKipadStrm_read;
     end else begin
         mergeKipadStrm_read = 1'b0;
     end
@@ -1214,9 +1571,9 @@ always @ (*) begin
             ap_NS_fsm = ap_ST_fsm_state3;
         end
         ap_ST_fsm_state3 : begin
-            if (((1'b0 == ap_block_state3) & (end_flag_3_reg_231 == 1'd1) & (1'b1 == ap_CS_fsm_state3))) begin
+            if (((1'b0 == ap_block_state3) & (end_flag_3_reg_287 == 1'd1) & (1'b1 == ap_CS_fsm_state3))) begin
                 ap_NS_fsm = ap_ST_fsm_state1;
-            end else if (((1'b0 == ap_block_state3) & (end_flag_3_reg_231 == 1'd0) & (1'b1 == ap_CS_fsm_state3))) begin
+            end else if (((1'b0 == ap_block_state3) & (end_flag_3_reg_287 == 1'd0) & (1'b1 == ap_CS_fsm_state3))) begin
                 ap_NS_fsm = ap_ST_fsm_state4;
             end else begin
                 ap_NS_fsm = ap_ST_fsm_state3;
@@ -1245,23 +1602,27 @@ always @ (*) begin
             ap_NS_fsm = ap_ST_fsm_state10;
         end
         ap_ST_fsm_state10 : begin
-            if (((grp_preProcessing_Pipeline_LOOP_SHA256_GEN_FULL_BLKS_fu_271_ap_done == 1'b1) & (1'b1 == ap_CS_fsm_state10))) begin
+            if (((grp_preProcessing_Pipeline_LOOP_SHA256_GEN_FULL_BLKS_fu_634_ap_done == 1'b1) & (1'b1 == ap_CS_fsm_state10))) begin
                 ap_NS_fsm = ap_ST_fsm_state11;
             end else begin
                 ap_NS_fsm = ap_ST_fsm_state10;
             end
         end
         ap_ST_fsm_state11 : begin
-            if (((icmp_ln129_fu_419_p2 == 1'd1) & (1'b1 == ap_CS_fsm_state11))) begin
-                ap_NS_fsm = ap_ST_fsm_state36;
-            end else begin
+            if (((icmp_ln152_fu_851_p2 == 1'd1) & (icmp_ln129_fu_846_p2 == 1'd0) & (1'b1 == ap_CS_fsm_state11))) begin
+                ap_NS_fsm = ap_ST_fsm_state35;
+            end else if (((icmp_ln152_fu_851_p2 == 1'd0) & (icmp_ln129_fu_846_p2 == 1'd0) & (1'b1 == ap_CS_fsm_state11))) begin
                 ap_NS_fsm = ap_ST_fsm_state12;
+            end else begin
+                ap_NS_fsm = ap_ST_fsm_state44;
             end
         end
         ap_ST_fsm_state12 : begin
-            if (((1'b0 == ap_block_state12) & (1'b1 == ap_CS_fsm_state12) & (icmp_ln152_reg_1000 == 1'd1))) begin
-                ap_NS_fsm = ap_ST_fsm_state34;
-            end else if (((1'b0 == ap_block_state12) & (1'b1 == ap_CS_fsm_state12) & (icmp_ln152_reg_1000 == 1'd0))) begin
+            if (((1'b0 == ap_block_state12) & (1'b1 == ap_CS_fsm_state12) & (icmp_ln166_reg_1728 == 1'd1) & (hasPartial_reg_1732 == 1'd0))) begin
+                ap_NS_fsm = ap_ST_fsm_state27;
+            end else if (((1'b0 == ap_block_state12) & (1'b1 == ap_CS_fsm_state12) & (icmp_ln166_reg_1728 == 1'd1) & (hasPartial_reg_1732 == 1'd1))) begin
+                ap_NS_fsm = ap_ST_fsm_state26;
+            end else if (((1'b0 == ap_block_state12) & (1'b1 == ap_CS_fsm_state12) & (icmp_ln166_reg_1728 == 1'd0))) begin
                 ap_NS_fsm = ap_ST_fsm_state13;
             end else begin
                 ap_NS_fsm = ap_ST_fsm_state12;
@@ -1352,27 +1713,25 @@ always @ (*) begin
             end
         end
         ap_ST_fsm_state25 : begin
-            if (((mergeKipadStrm_empty_n == 1'b1) & (icmp_ln215_fu_528_p2 == 1'd1) & (1'b1 == ap_CS_fsm_state25))) begin
-                ap_NS_fsm = ap_ST_fsm_state28;
-            end else if (((mergeKipadStrm_empty_n == 1'b1) & (icmp_ln215_fu_528_p2 == 1'd0) & (1'b1 == ap_CS_fsm_state25))) begin
+            if (((mergeKipadStrm_empty_n == 1'b1) & (1'b1 == ap_CS_fsm_state25))) begin
                 ap_NS_fsm = ap_ST_fsm_state26;
             end else begin
                 ap_NS_fsm = ap_ST_fsm_state25;
             end
         end
         ap_ST_fsm_state26 : begin
-            if (((1'b0 == ap_block_state26) & (1'b1 == ap_CS_fsm_state26))) begin
-                ap_NS_fsm = ap_ST_fsm_state27;
-            end else begin
-                ap_NS_fsm = ap_ST_fsm_state26;
-            end
+            ap_NS_fsm = ap_ST_fsm_state28;
         end
         ap_ST_fsm_state27 : begin
-            ap_NS_fsm = ap_ST_fsm_state29;
+            if (((mergeKipadStrm_empty_n == 1'b1) & (1'b1 == ap_CS_fsm_state27))) begin
+                ap_NS_fsm = ap_ST_fsm_state26;
+            end else begin
+                ap_NS_fsm = ap_ST_fsm_state27;
+            end
         end
         ap_ST_fsm_state28 : begin
-            if (((mergeKipadStrm_empty_n == 1'b1) & (1'b1 == ap_CS_fsm_state28))) begin
-                ap_NS_fsm = ap_ST_fsm_state27;
+            if (((1'b0 == ap_block_state28) & (1'b1 == ap_CS_fsm_state28))) begin
+                ap_NS_fsm = ap_ST_fsm_state29;
             end else begin
                 ap_NS_fsm = ap_ST_fsm_state28;
             end
@@ -1381,48 +1740,86 @@ always @ (*) begin
             ap_NS_fsm = ap_ST_fsm_state30;
         end
         ap_ST_fsm_state30 : begin
-            if (((1'b0 == ap_block_state30) & (1'b1 == ap_CS_fsm_state30))) begin
-                ap_NS_fsm = ap_ST_fsm_state31;
-            end else begin
-                ap_NS_fsm = ap_ST_fsm_state30;
-            end
+            ap_NS_fsm = ap_ST_fsm_state31;
         end
         ap_ST_fsm_state31 : begin
-            ap_NS_fsm = ap_ST_fsm_state32;
-        end
-        ap_ST_fsm_state32 : begin
-            if (((blk_strm_full_n == 1'b1) & (1'b1 == ap_CS_fsm_state32))) begin
-                ap_NS_fsm = ap_ST_fsm_state33;
-            end else begin
+            if (((1'b0 == ap_block_state31) & (1'b1 == ap_CS_fsm_state31))) begin
                 ap_NS_fsm = ap_ST_fsm_state32;
+            end else begin
+                ap_NS_fsm = ap_ST_fsm_state31;
             end
         end
+        ap_ST_fsm_state32 : begin
+            ap_NS_fsm = ap_ST_fsm_state33;
+        end
         ap_ST_fsm_state33 : begin
-            if (((1'b0 == ap_block_state33) & (1'b1 == ap_CS_fsm_state33))) begin
-                ap_NS_fsm = ap_ST_fsm_state3;
+            if (((1'b1 == ap_CS_fsm_state33) & (blk_strm_full_n == 1'b1))) begin
+                ap_NS_fsm = ap_ST_fsm_state34;
             end else begin
                 ap_NS_fsm = ap_ST_fsm_state33;
             end
         end
         ap_ST_fsm_state34 : begin
-            if (((grp_preProcessing_Pipeline_LOOP_SHA256_GEN_COPY_TAIL_AND_ONE_fu_280_ap_done == 1'b1) & (1'b1 == ap_CS_fsm_state34))) begin
-                ap_NS_fsm = ap_ST_fsm_state35;
+            if (((1'b0 == ap_block_state34) & (1'b1 == ap_CS_fsm_state34))) begin
+                ap_NS_fsm = ap_ST_fsm_state3;
             end else begin
                 ap_NS_fsm = ap_ST_fsm_state34;
             end
         end
         ap_ST_fsm_state35 : begin
-            if (((blk_strm_full_n == 1'b1) & (1'b1 == ap_CS_fsm_state35))) begin
-                ap_NS_fsm = ap_ST_fsm_state33;
-            end else begin
-                ap_NS_fsm = ap_ST_fsm_state35;
-            end
+            ap_NS_fsm = ap_ST_fsm_state36;
         end
         ap_ST_fsm_state36 : begin
-            if (((blk_strm_full_n == 1'b1) & (1'b1 == ap_CS_fsm_state36))) begin
-                ap_NS_fsm = ap_ST_fsm_state33;
+            if (((grp_preProcessing_Pipeline_LOOP_SHA256_READ_TAIL_FULL_fu_643_ap_done == 1'b1) & (1'b1 == ap_CS_fsm_state36))) begin
+                ap_NS_fsm = ap_ST_fsm_state37;
             end else begin
                 ap_NS_fsm = ap_ST_fsm_state36;
+            end
+        end
+        ap_ST_fsm_state37 : begin
+            if ((~(trunc_ln125_reg_1685 == 2'd1) & ~(trunc_ln125_reg_1685 == 2'd2) & (1'b0 == ap_block_state37) & (1'b1 == ap_CS_fsm_state37) & (hasPartial_reg_1732 == 1'd0))) begin
+                ap_NS_fsm = ap_ST_fsm_state40;
+            end else if (((trunc_ln125_reg_1685 == 2'd1) & (1'b0 == ap_block_state37) & (1'b1 == ap_CS_fsm_state37) & (hasPartial_reg_1732 == 1'd0))) begin
+                ap_NS_fsm = ap_ST_fsm_state39;
+            end else if (((trunc_ln125_reg_1685 == 2'd2) & (1'b0 == ap_block_state37) & (1'b1 == ap_CS_fsm_state37) & (hasPartial_reg_1732 == 1'd0))) begin
+                ap_NS_fsm = ap_ST_fsm_state38;
+            end else if (((1'b0 == ap_block_state37) & (1'b1 == ap_CS_fsm_state37) & (hasPartial_reg_1732 == 1'd1))) begin
+                ap_NS_fsm = ap_ST_fsm_state41;
+            end else begin
+                ap_NS_fsm = ap_ST_fsm_state37;
+            end
+        end
+        ap_ST_fsm_state38 : begin
+            ap_NS_fsm = ap_ST_fsm_state41;
+        end
+        ap_ST_fsm_state39 : begin
+            ap_NS_fsm = ap_ST_fsm_state41;
+        end
+        ap_ST_fsm_state40 : begin
+            ap_NS_fsm = ap_ST_fsm_state41;
+        end
+        ap_ST_fsm_state41 : begin
+            ap_NS_fsm = ap_ST_fsm_state42;
+        end
+        ap_ST_fsm_state42 : begin
+            if (((grp_preProcessing_Pipeline_LOOP_SHA256_GEN_COPY_TAIL_AND_ONE_fu_663_ap_done == 1'b1) & (1'b1 == ap_CS_fsm_state42))) begin
+                ap_NS_fsm = ap_ST_fsm_state43;
+            end else begin
+                ap_NS_fsm = ap_ST_fsm_state42;
+            end
+        end
+        ap_ST_fsm_state43 : begin
+            if (((1'b1 == ap_CS_fsm_state43) & (blk_strm_full_n == 1'b1))) begin
+                ap_NS_fsm = ap_ST_fsm_state34;
+            end else begin
+                ap_NS_fsm = ap_ST_fsm_state43;
+            end
+        end
+        ap_ST_fsm_state44 : begin
+            if (((1'b1 == ap_CS_fsm_state44) & (blk_strm_full_n == 1'b1))) begin
+                ap_NS_fsm = ap_ST_fsm_state34;
+            end else begin
+                ap_NS_fsm = ap_ST_fsm_state44;
             end
         end
         default : begin
@@ -1491,7 +1888,23 @@ assign ap_CS_fsm_state35 = ap_CS_fsm[32'd34];
 
 assign ap_CS_fsm_state36 = ap_CS_fsm[32'd35];
 
+assign ap_CS_fsm_state37 = ap_CS_fsm[32'd36];
+
+assign ap_CS_fsm_state38 = ap_CS_fsm[32'd37];
+
+assign ap_CS_fsm_state39 = ap_CS_fsm[32'd38];
+
 assign ap_CS_fsm_state4 = ap_CS_fsm[32'd3];
+
+assign ap_CS_fsm_state40 = ap_CS_fsm[32'd39];
+
+assign ap_CS_fsm_state41 = ap_CS_fsm[32'd40];
+
+assign ap_CS_fsm_state42 = ap_CS_fsm[32'd41];
+
+assign ap_CS_fsm_state43 = ap_CS_fsm[32'd42];
+
+assign ap_CS_fsm_state44 = ap_CS_fsm[32'd43];
 
 assign ap_CS_fsm_state5 = ap_CS_fsm[32'd4];
 
@@ -1508,157 +1921,221 @@ always @ (*) begin
 end
 
 always @ (*) begin
-    ap_block_state12 = ((mergeKipadStrm_empty_n == 1'b0) & (icmp_ln152_reg_1000 == 1'd0));
+    ap_block_state12 = ((mergeKipadStrm_empty_n == 1'b0) & (icmp_ln166_reg_1728 == 1'd0));
 end
 
 always @ (*) begin
-    ap_block_state12_ignore_call1 = ((mergeKipadStrm_empty_n == 1'b0) & (icmp_ln152_reg_1000 == 1'd0));
+    ap_block_state28 = (((mergeKipadStrm_empty_n == 1'b0) & (ap_predicate_op235_read_state28 == 1'b1)) | ((mergeKipadStrm_empty_n == 1'b0) & (icmp_ln222_reg_2100 == 1'd1)));
 end
 
 always @ (*) begin
-    ap_block_state26 = ((mergeKipadStrm_empty_n == 1'b0) & (cmp275_reg_1271 == 1'd0));
+    ap_block_state3 = (((mergeKipadLenStrm_empty_n == 1'b0) & (end_flag_3_reg_287 == 1'd0)) | ((end_flag_3_reg_287 == 1'd1) & (end_nblk_strm_full_n == 1'b0)));
 end
 
 always @ (*) begin
-    ap_block_state3 = (((mergeKipadLenStrm_empty_n == 1'b0) & (end_flag_3_reg_231 == 1'd0)) | ((end_flag_3_reg_231 == 1'd1) & (end_nblk_strm_full_n == 1'b0)));
+    ap_block_state31 = ((mergeKipadStrm_empty_n == 1'b0) & (or_ln230_reg_2139 == 1'd0));
 end
 
 always @ (*) begin
-    ap_block_state30 = ((mergeKipadStrm_empty_n == 1'b0) & (or_ln223_reg_1363 == 1'd0));
+    ap_block_state34 = ((eMergeKipadLenStrm_empty_n == 1'b0) | ((ap_predicate_op280_write_state34 == 1'b1) & (blk_strm_full_n == 1'b0)));
 end
 
 always @ (*) begin
-    ap_block_state33 = ((eMergeKipadLenStrm_empty_n == 1'b0) | ((blk_strm_full_n == 1'b0) & (ap_predicate_op215_write_state33 == 1'b1)));
+    ap_block_state37 = ((mergeKipadStrm_empty_n == 1'b0) & (hasPartial_reg_1732 == 1'd0));
 end
 
 always @ (*) begin
-    ap_block_state8 = ((nblk_strm_full_n == 1'b0) | (end_nblk_strm_full_n == 1'b0));
+    ap_block_state8 = ((end_nblk_strm_full_n == 1'b0) | (nblk_strm_full_n == 1'b0));
 end
 
 always @ (*) begin
-    ap_predicate_op215_write_state33 = ((icmp_ln129_reg_996 == 1'd0) & (icmp_ln152_reg_1000 == 1'd0));
+    ap_predicate_op235_read_state28 = ((icmp_ln222_reg_2100 == 1'd0) & (hasPartial_reg_1732 == 1'd0));
+end
+
+always @ (*) begin
+    ap_predicate_op280_write_state34 = ((icmp_ln152_reg_1716 == 1'd0) & (icmp_ln129_reg_1712 == 1'd0));
 end
 
 assign ap_ready = internal_ap_ready;
 
-assign cmp275_fu_509_p2 = ((trunc_ln91_reg_948 == 2'd0) ? 1'b1 : 1'b0);
+assign cmp250_fu_876_p2 = ((trunc_ln125_reg_1685 == 2'd1) ? 1'b1 : 1'b0);
 
-assign cmp281_fu_514_p2 = ((trunc_ln91_reg_948 == 2'd1) ? 1'b1 : 1'b0);
+assign cmp267_fu_881_p2 = ((trunc_ln125_reg_1685 == 2'd2) ? 1'b1 : 1'b0);
 
-assign cmp298_fu_519_p2 = ((trunc_ln91_reg_948 == 2'd2) ? 1'b1 : 1'b0);
+assign empty_72_fu_890_p1 = mergeKipadStrm_dout[7:0];
 
-assign empty_68_fu_461_p1 = mergeKipadStrm_dout[7:0];
+assign empty_73_fu_894_p1 = mergeKipadStrm_dout[7:0];
 
-assign empty_69_fu_465_p1 = mergeKipadStrm_dout[7:0];
+assign empty_74_fu_898_p1 = mergeKipadStrm_dout[7:0];
 
-assign empty_70_fu_469_p1 = mergeKipadStrm_dout[7:0];
+assign empty_75_fu_902_p1 = mergeKipadStrm_dout[7:0];
 
-assign empty_71_fu_473_p1 = mergeKipadStrm_dout[7:0];
+assign empty_76_fu_906_p1 = mergeKipadStrm_dout[7:0];
 
-assign empty_72_fu_477_p1 = mergeKipadStrm_dout[7:0];
+assign empty_77_fu_910_p1 = mergeKipadStrm_dout[7:0];
 
-assign empty_73_fu_481_p1 = mergeKipadStrm_dout[7:0];
+assign empty_78_fu_914_p1 = mergeKipadStrm_dout[7:0];
 
-assign empty_74_fu_485_p1 = mergeKipadStrm_dout[7:0];
+assign empty_79_fu_918_p1 = mergeKipadStrm_dout[7:0];
 
-assign empty_75_fu_489_p1 = mergeKipadStrm_dout[7:0];
+assign empty_80_fu_922_p1 = mergeKipadStrm_dout[7:0];
 
-assign empty_76_fu_493_p1 = mergeKipadStrm_dout[7:0];
+assign empty_81_fu_926_p1 = mergeKipadStrm_dout[7:0];
 
-assign empty_77_fu_497_p1 = mergeKipadStrm_dout[7:0];
+assign empty_82_fu_930_p1 = mergeKipadStrm_dout[7:0];
 
-assign empty_78_fu_501_p1 = mergeKipadStrm_dout[7:0];
+assign empty_83_fu_934_p1 = mergeKipadStrm_dout[7:0];
 
-assign empty_79_fu_505_p1 = mergeKipadStrm_dout[7:0];
+assign empty_84_fu_938_p1 = mergeKipadStrm_dout[7:0];
 
-assign empty_80_fu_524_p1 = mergeKipadStrm_dout[7:0];
+assign empty_85_fu_1118_p1 = mergeKipadStrm_dout[7:0];
 
-assign empty_81_fu_603_p1 = mergeKipadStrm_dout[7:0];
+assign empty_fu_886_p1 = mergeKipadStrm_dout[7:0];
 
-assign empty_fu_439_p1 = mergeKipadStrm_dout[7:0];
+assign grp_fu_697_p4 = {{mergeKipadStrm_dout[31:24]}};
 
-assign grp_fu_332_p4 = {{len_reg_942[60:29]}};
+assign grp_fu_707_p4 = {{mergeKipadStrm_dout[15:8]}};
 
-assign grp_fu_378_p1 = trunc_ln_reg_970;
+assign grp_fu_717_p4 = {{mergeKipadStrm_dout[23:16]}};
 
-assign grp_preProcessing_Pipeline_LOOP_SHA256_GEN_COPY_TAIL_AND_ONE_fu_280_ap_start = grp_preProcessing_Pipeline_LOOP_SHA256_GEN_COPY_TAIL_AND_ONE_fu_280_ap_start_reg;
+assign grp_fu_727_p4 = {{len_reg_1659[60:29]}};
 
-assign grp_preProcessing_Pipeline_LOOP_SHA256_GEN_FULL_BLKS_fu_271_ap_start = grp_preProcessing_Pipeline_LOOP_SHA256_GEN_FULL_BLKS_fu_271_ap_start_reg;
+assign grp_fu_748_p4 = {{reg_744[15:8]}};
 
-assign icmp_ln129_fu_419_p2 = ((left_reg_956 == 6'd0) ? 1'b1 : 1'b0);
+assign grp_fu_758_p4 = {{reg_744[23:16]}};
 
-assign icmp_ln152_fu_424_p2 = ((left_reg_956 < 6'd56) ? 1'b1 : 1'b0);
+assign grp_fu_805_p1 = trunc_ln_reg_1679;
 
-assign icmp_ln215_fu_528_p2 = ((p_cast_reg_1004 == 4'd15) ? 1'b1 : 1'b0);
+assign grp_preProcessing_Pipeline_LOOP_SHA256_GEN_COPY_TAIL_AND_ONE_fu_663_ap_start = grp_preProcessing_Pipeline_LOOP_SHA256_GEN_COPY_TAIL_AND_ONE_fu_663_ap_start_reg;
 
-assign icmp_ln223_fu_598_p2 = ((p_cast_reg_1004 != 4'd15) ? 1'b1 : 1'b0);
+assign grp_preProcessing_Pipeline_LOOP_SHA256_GEN_FULL_BLKS_fu_634_ap_start = grp_preProcessing_Pipeline_LOOP_SHA256_GEN_FULL_BLKS_fu_634_ap_start_reg;
 
-assign icmp_ln95_fu_363_p2 = ((left_reg_956 > 6'd55) ? 1'b1 : 1'b0);
+assign grp_preProcessing_Pipeline_LOOP_SHA256_READ_TAIL_FULL_fu_643_ap_start = grp_preProcessing_Pipeline_LOOP_SHA256_READ_TAIL_FULL_fu_643_ap_start_reg;
 
-assign l_43_fu_590_p5 = {{{{empty_81_reg_1343}, {p_92_reg_1353}}, {p_93_reg_1358}}, {p_91_reg_1348}};
+assign hasPartial_fu_871_p2 = ((trunc_ln125_reg_1685 == 2'd0) ? 1'b1 : 1'b0);
 
-assign left_fu_345_p1 = mergeKipadLenStrm_dout[5:0];
+assign icmp_ln129_fu_846_p2 = ((left_reg_1665 == 6'd0) ? 1'b1 : 1'b0);
 
-assign nblk_strm_din = blk_num_reg_991;
+assign icmp_ln152_fu_851_p2 = ((left_reg_1665 < 6'd56) ? 1'b1 : 1'b0);
 
-assign or_ln151_1_fu_841_p5 = {{{{trunc_ln264_reg_963}, {3'd0}}, {grp_fu_332_p4}}, {448'd2147483648}};
+assign icmp_ln166_fu_865_p2 = ((trunc_ln2_fu_856_p4 == 4'd0) ? 1'b1 : 1'b0);
 
-assign or_ln203_s_fu_803_p18 = {{{{{{{{{{{{{{{{{trunc_ln264_reg_963}, {3'd0}}, {grp_fu_332_p4}}, {grp_preProcessing_Pipeline_LOOP_SHA256_GEN_COPY_TAIL_AND_ONE_fu_280_b_17_out}}, {grp_preProcessing_Pipeline_LOOP_SHA256_GEN_COPY_TAIL_AND_ONE_fu_280_b_16_out}}, {grp_preProcessing_Pipeline_LOOP_SHA256_GEN_COPY_TAIL_AND_ONE_fu_280_b_15_out}}, {grp_preProcessing_Pipeline_LOOP_SHA256_GEN_COPY_TAIL_AND_ONE_fu_280_b_14_out}}, {grp_preProcessing_Pipeline_LOOP_SHA256_GEN_COPY_TAIL_AND_ONE_fu_280_b_13_out}}, {grp_preProcessing_Pipeline_LOOP_SHA256_GEN_COPY_TAIL_AND_ONE_fu_280_b_12_out}}, {grp_preProcessing_Pipeline_LOOP_SHA256_GEN_COPY_TAIL_AND_ONE_fu_280_b_11_out}}, {grp_preProcessing_Pipeline_LOOP_SHA256_GEN_COPY_TAIL_AND_ONE_fu_280_b_10_out}}, {grp_preProcessing_Pipeline_LOOP_SHA256_GEN_COPY_TAIL_AND_ONE_fu_280_b_9_out}}, {grp_preProcessing_Pipeline_LOOP_SHA256_GEN_COPY_TAIL_AND_ONE_fu_280_b_8_out}}, {grp_preProcessing_Pipeline_LOOP_SHA256_GEN_COPY_TAIL_AND_ONE_fu_280_b_7_out}}, {grp_preProcessing_Pipeline_LOOP_SHA256_GEN_COPY_TAIL_AND_ONE_fu_280_b_6_out}}, 
-    {grp_preProcessing_Pipeline_LOOP_SHA256_GEN_COPY_TAIL_AND_ONE_fu_280_b_5_out}}, {grp_preProcessing_Pipeline_LOOP_SHA256_GEN_COPY_TAIL_AND_ONE_fu_280_b_out}};
+assign icmp_ln222_fu_1113_p2 = ((trunc_ln2_reg_1720 == 4'd15) ? 1'b1 : 1'b0);
 
-assign or_ln223_fu_607_p2 = (icmp_ln223_reg_1337 | cmp275_reg_1271);
+assign icmp_ln230_fu_1176_p2 = ((trunc_ln2_reg_1720 != 4'd15) ? 1'b1 : 1'b0);
 
-assign or_ln235_1_fu_667_p3 = {{trunc_ln234_1_fu_664_p1}, {24'd8388608}};
+assign icmp_ln95_fu_790_p2 = ((left_reg_1665 > 6'd55) ? 1'b1 : 1'b0);
 
-assign or_ln240_1_fu_654_p4 = {{{trunc_ln240_1_fu_651_p1}, {tmp_6_fu_618_p4}}, {16'd32768}};
+assign l_24_fu_942_p5 = {{{{empty_reg_1745}, {reg_736}}, {reg_740}}, {p_s_reg_1750}};
 
-assign or_ln245_2_fu_639_p5 = {{{{trunc_ln245_1_fu_636_p1}, {tmp_6_fu_618_p4}}, {tmp_8_fu_627_p4}}, {8'd128}};
+assign l_26_fu_952_p5 = {{{{empty_72_reg_1755}, {p_51_reg_1765}}, {p_52_reg_1770}}, {p_50_reg_1760}};
 
-assign or_ln250_s_fu_675_p59 = {{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{storemerge93_reg_258}, {b225_0_14_load_reg_240}}, {empty_80_reg_1284}}, {p_89_reg_1294}}, {p_90_reg_1299}}, {p_88_reg_1289}}, {empty_79_reg_1251}}, {p_86_reg_1261}}, {p_87_reg_1266}}, {p_85_reg_1256}}, {empty_78_reg_1231}}, {p_83_reg_1241}}, {p_84_reg_1246}}, {p_82_reg_1236}}, {empty_77_reg_1211}}, {p_80_reg_1221}}, {p_81_reg_1226}}, {p_79_reg_1216}}, {empty_76_reg_1191}}, {p_77_reg_1201}}, {p_78_reg_1206}}, {p_76_reg_1196}}, {empty_75_reg_1171}}, {p_74_reg_1181}}, {p_75_reg_1186}}, {p_73_reg_1176}}, {empty_74_reg_1151}}, {p_71_reg_1161}}, {p_72_reg_1166}}, {p_70_reg_1156}}, {empty_73_reg_1131}}, {p_68_reg_1141}}, {p_69_reg_1146}}, {p_67_reg_1136}}, {empty_72_reg_1111}}, {p_65_reg_1121}}, {p_66_reg_1126}}, {p_64_reg_1116}}, {empty_71_reg_1091}}, {p_62_reg_1101}}, {p_63_reg_1106}}, {p_61_reg_1096}}, {empty_70_reg_1071}}, {p_59_reg_1081}}, {p_60_reg_1086}}, {p_58_reg_1076}}, {empty_69_reg_1051}}, {p_56_reg_1061}}, {p_57_reg_1066}}, {p_55_reg_1056}}, {empty_68_reg_1031}}, 
-    {p_53_reg_1041}}, {p_54_reg_1046}}, {p_52_reg_1036}}, {empty_reg_1011}}, {p_50_reg_1021}}, {p_51_reg_1026}}, {p_s_reg_1016}};
+assign l_28_fu_960_p5 = {{{{empty_73_reg_1775}, {p_54_reg_1785}}, {p_55_reg_1790}}, {p_53_reg_1780}};
 
-assign or_ln268_s_fu_740_p5 = {{{{trunc_ln264_reg_963}, {3'd0}}, {tmp_7_reg_1396}}, {448'd0}};
+assign l_30_fu_968_p5 = {{{{empty_74_reg_1795}, {p_57_reg_1805}}, {p_58_reg_1810}}, {p_56_reg_1800}};
 
-assign or_ln2_fu_569_p4 = {{{trunc_ln240_fu_566_p1}, {tmp_4_fu_533_p4}}, {16'd32768}};
+assign l_32_fu_976_p5 = {{{{empty_75_reg_1815}, {p_60_reg_1825}}, {p_61_reg_1830}}, {p_59_reg_1820}};
 
-assign or_ln3_fu_554_p5 = {{{{trunc_ln245_fu_551_p1}, {tmp_4_fu_533_p4}}, {tmp_5_fu_542_p4}}, {8'd128}};
+assign l_34_fu_984_p5 = {{{{empty_76_reg_1835}, {p_63_reg_1845}}, {p_64_reg_1850}}, {p_62_reg_1840}};
 
-assign or_ln_fu_582_p3 = {{trunc_ln234_fu_579_p1}, {24'd8388608}};
+assign l_36_fu_992_p5 = {{{{empty_77_reg_1855}, {p_66_reg_1865}}, {p_67_reg_1870}}, {p_65_reg_1860}};
 
-assign select_ln223_fu_611_p3 = ((icmp_ln223_reg_1337[0:0] == 1'b1) ? 32'd0 : 32'd2147483648);
+assign l_38_fu_1000_p5 = {{{{empty_78_reg_1875}, {p_69_reg_1885}}, {p_70_reg_1890}}, {p_68_reg_1880}};
 
-assign select_ln95_fu_368_p3 = ((icmp_ln95_reg_976[0:0] == 1'b1) ? 59'd2 : 59'd1);
+assign l_40_fu_1008_p5 = {{{{empty_79_reg_1895}, {p_72_reg_1905}}, {p_73_reg_1910}}, {p_71_reg_1900}};
+
+assign l_42_fu_1016_p5 = {{{{empty_80_reg_1915}, {p_75_reg_1925}}, {p_76_reg_1930}}, {p_74_reg_1920}};
+
+assign l_44_fu_1024_p5 = {{{{empty_81_reg_1935}, {p_78_reg_1945}}, {p_79_reg_1950}}, {p_77_reg_1940}};
+
+assign l_46_fu_1032_p5 = {{{{empty_82_reg_1955}, {p_81_reg_1965}}, {p_82_reg_1970}}, {p_80_reg_1960}};
+
+assign l_48_fu_1040_p5 = {{{{empty_83_reg_1975}, {p_84_reg_1985}}, {p_85_reg_1990}}, {p_83_reg_1980}};
+
+assign l_50_fu_1048_p5 = {{{{empty_84_reg_1995}, {p_87_reg_2005}}, {p_88_reg_2010}}, {p_86_reg_2000}};
+
+assign l_53_fu_1122_p5 = {{{{empty_85_fu_1118_p1}, {grp_fu_707_p4}}, {grp_fu_717_p4}}, {grp_fu_697_p4}};
+
+assign left_fu_768_p1 = mergeKipadLenStrm_dout[5:0];
+
+assign nblk_strm_din = blk_num_reg_1707;
+
+assign or_ln151_1_fu_1480_p5 = {{{{trunc_ln271_reg_1672}, {3'd0}}, {grp_fu_727_p4}}, {448'd2147483648}};
+
+assign or_ln210_s_fu_1442_p18 = {{{{{{{{{{{{{{{{{trunc_ln271_reg_1672}, {3'd0}}, {grp_fu_727_p4}}, {grp_preProcessing_Pipeline_LOOP_SHA256_GEN_COPY_TAIL_AND_ONE_fu_663_b_19_out}}, {grp_preProcessing_Pipeline_LOOP_SHA256_GEN_COPY_TAIL_AND_ONE_fu_663_b_18_out}}, {grp_preProcessing_Pipeline_LOOP_SHA256_GEN_COPY_TAIL_AND_ONE_fu_663_b_17_out}}, {grp_preProcessing_Pipeline_LOOP_SHA256_GEN_COPY_TAIL_AND_ONE_fu_663_b_16_out}}, {grp_preProcessing_Pipeline_LOOP_SHA256_GEN_COPY_TAIL_AND_ONE_fu_663_b_15_out}}, {grp_preProcessing_Pipeline_LOOP_SHA256_GEN_COPY_TAIL_AND_ONE_fu_663_b_14_out}}, {grp_preProcessing_Pipeline_LOOP_SHA256_GEN_COPY_TAIL_AND_ONE_fu_663_b_13_out}}, {grp_preProcessing_Pipeline_LOOP_SHA256_GEN_COPY_TAIL_AND_ONE_fu_663_b_12_out}}, {grp_preProcessing_Pipeline_LOOP_SHA256_GEN_COPY_TAIL_AND_ONE_fu_663_b_11_out}}, {grp_preProcessing_Pipeline_LOOP_SHA256_GEN_COPY_TAIL_AND_ONE_fu_663_b_10_out}}, {grp_preProcessing_Pipeline_LOOP_SHA256_GEN_COPY_TAIL_AND_ONE_fu_663_b_9_out}}, {grp_preProcessing_Pipeline_LOOP_SHA256_GEN_COPY_TAIL_AND_ONE_fu_663_b_8_out}}, 
+    {grp_preProcessing_Pipeline_LOOP_SHA256_GEN_COPY_TAIL_AND_ONE_fu_663_b_7_out}}, {grp_preProcessing_Pipeline_LOOP_SHA256_GEN_COPY_TAIL_AND_ONE_fu_663_b_out}};
+
+assign or_ln230_fu_1181_p2 = (icmp_ln230_reg_2133 | hasPartial_reg_1732);
+
+assign or_ln242_1_fu_1168_p3 = {{trunc_ln241_1_fu_1164_p1}, {24'd8388608}};
+
+assign or_ln242_2_fu_1226_p3 = {{trunc_ln241_2_fu_1222_p1}, {24'd8388608}};
+
+assign or_ln247_1_fu_1154_p4 = {{{trunc_ln247_1_fu_1150_p1}, {grp_fu_748_p4}}, {16'd32768}};
+
+assign or_ln247_3_fu_1212_p4 = {{{trunc_ln247_2_fu_1208_p1}, {grp_fu_748_p4}}, {16'd32768}};
+
+assign or_ln252_1_fu_1138_p5 = {{{{trunc_ln252_1_fu_1134_p1}, {grp_fu_748_p4}}, {grp_fu_758_p4}}, {8'd128}};
+
+assign or_ln252_3_fu_1196_p5 = {{{{trunc_ln252_2_fu_1192_p1}, {grp_fu_748_p4}}, {grp_fu_758_p4}}, {8'd128}};
+
+assign or_ln257_s_fu_1234_p17 = {{{{{{{{{{{{{{{{storemerge93_reg_605}, {b195_0_14_load_reg_587}}, {b195_0_13_load_reg_566}}, {b195_0_12_load306_reg_296}}, {b195_0_11_load280282_reg_545}}, {b195_0_10_load256258304_reg_317}}, {b195_0_9_load234236278284_reg_524}}, {b195_0_8_load214216254260302_reg_338}}, {b195_0_7_load196198232238276286_reg_503}}, {b195_0_6_load180182212218252262300_reg_359}}, {b195_0_5_load166168194200230240274288_reg_482}}, {b195_0_4_load154156178184210220250264298_reg_380}}, {b195_0_3_load144146164170192202228242272290_reg_461}}, {b195_0_2_load136138152158176186208222248266296_reg_401}}, {b195_0_1_load130132142148162172190204226244270292_reg_440}}, {b195_0_0_load126128134140150160174188206224246268294_reg_422}};
+
+assign or_ln275_s_fu_1271_p5 = {{{{trunc_ln271_reg_1672}, {3'd0}}, {tmp_8_reg_2163}}, {448'd0}};
+
+assign or_ln3_fu_1092_p4 = {{{trunc_ln247_fu_1089_p1}, {tmp_4_fu_1056_p4}}, {16'd32768}};
+
+assign or_ln4_fu_1077_p5 = {{{{trunc_ln252_fu_1074_p1}, {tmp_4_fu_1056_p4}}, {tmp_5_fu_1065_p4}}, {8'd128}};
+
+assign or_ln_fu_1105_p3 = {{trunc_ln241_fu_1102_p1}, {24'd8388608}};
+
+assign pad_word_1_fu_1364_p3 = {{trunc_ln177_reg_2212}, {24'd8388608}};
+
+assign pad_word_2_fu_1355_p4 = {{{trunc_ln177_reg_2212}, {reg_736}}, {16'd32768}};
+
+assign pad_word_fu_1371_p5 = {{{{trunc_ln177_reg_2212}, {reg_736}}, {reg_740}}, {8'd128}};
+
+assign select_ln230_fu_1185_p3 = ((icmp_ln230_reg_2133[0:0] == 1'b1) ? 32'd0 : 32'd2147483648);
+
+assign select_ln95_fu_795_p3 = ((icmp_ln95_reg_1692[0:0] == 1'b1) ? 59'd2 : 59'd1);
 
 assign start_out = real_start;
 
-assign tmp_4_fu_533_p4 = {{l_44_reg_1308[15:8]}};
+assign tmp_4_fu_1056_p4 = {{l_51_reg_2104[15:8]}};
 
-assign tmp_5_fu_542_p4 = {{l_44_reg_1308[23:16]}};
+assign tmp_5_fu_1065_p4 = {{l_51_reg_2104[23:16]}};
 
-assign tmp_6_fu_618_p4 = {{l_45_reg_1372[15:8]}};
+assign trunc_ln125_fu_786_p1 = mergeKipadLenStrm_dout[1:0];
 
-assign tmp_8_fu_627_p4 = {{l_45_reg_1372[23:16]}};
+assign trunc_ln177_fu_1351_p1 = mergeKipadStrm_dout[7:0];
 
-assign trunc_ln234_1_fu_664_p1 = l_45_reg_1372[7:0];
+assign trunc_ln241_1_fu_1164_p1 = reg_744[7:0];
 
-assign trunc_ln234_fu_579_p1 = l_44_reg_1308[7:0];
+assign trunc_ln241_2_fu_1222_p1 = reg_744[7:0];
 
-assign trunc_ln240_1_fu_651_p1 = l_45_reg_1372[7:0];
+assign trunc_ln241_fu_1102_p1 = l_51_reg_2104[7:0];
 
-assign trunc_ln240_fu_566_p1 = l_44_reg_1308[7:0];
+assign trunc_ln247_1_fu_1150_p1 = reg_744[7:0];
 
-assign trunc_ln245_1_fu_636_p1 = l_45_reg_1372[7:0];
+assign trunc_ln247_2_fu_1208_p1 = reg_744[7:0];
 
-assign trunc_ln245_fu_551_p1 = l_44_reg_1308[7:0];
+assign trunc_ln247_fu_1089_p1 = l_51_reg_2104[7:0];
 
-assign trunc_ln264_fu_349_p1 = mergeKipadLenStrm_dout[28:0];
+assign trunc_ln252_1_fu_1134_p1 = reg_744[7:0];
 
-assign trunc_ln91_fu_341_p1 = mergeKipadLenStrm_dout[1:0];
+assign trunc_ln252_2_fu_1192_p1 = reg_744[7:0];
+
+assign trunc_ln252_fu_1074_p1 = l_51_reg_2104[7:0];
+
+assign trunc_ln271_fu_772_p1 = mergeKipadLenStrm_dout[28:0];
+
+assign trunc_ln2_fu_856_p4 = {{len_reg_1659[5:2]}};
 
 always @ (posedge ap_clk) begin
-    select_ln95_reg_981[58:2] <= 57'b000000000000000000000000000000000000000000000000000000000;
-    select_ln223_reg_1367[30:0] <= 31'b0000000000000000000000000000000;
-    storemerge93_reg_258[6:0] <= 7'b0000000;
+    select_ln95_reg_1697[58:2] <= 57'b000000000000000000000000000000000000000000000000000000000;
+    select_ln230_reg_2143[30:0] <= 31'b0000000000000000000000000000000;
+    storemerge93_reg_605[6:0] <= 7'b0000000;
+    pad_word_3_reg_618[6:0] <= 7'b0000000;
 end
 
 endmodule //test_hmac_sha256_preProcessing

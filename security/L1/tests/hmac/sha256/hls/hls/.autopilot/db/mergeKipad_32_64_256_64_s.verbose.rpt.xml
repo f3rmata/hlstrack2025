@@ -1,7 +1,7 @@
 <profile>
 
 <section name = "Vitis HLS Report for 'mergeKipad_32_64_256_64_s'" level="0">
-<item name = "Date">Mon Oct 20 12:40:58 2025
+<item name = "Date">Mon Oct 20 14:43:57 2025
 </item>
 <item name = "Version">2024.2 (Build 5238294 on Nov  8 2024)</item>
 <item name = "Project">hls</item>
@@ -31,8 +31,8 @@
 <section name = "" level="1">
 <item name = "Instance"><table name="" hasTotal="0">
 <keys size="9">Instance, Module, min, max, min, max, min, max, Type</keys>
-<column name="grp_mergeKipad_32_64_256_64_Pipeline_LOOP_MERGE_KIPAD_PAD_WRITE_fu_154">mergeKipad_32_64_256_64_Pipeline_LOOP_MERGE_KIPAD_PAD_WRITE, 18, 18, 89.208 ns, 89.208 ns, 17, 17, loop auto-rewind stp (delay=0 clock cycles(s))</column>
-<column name="grp_mergeKipad_32_64_256_64_Pipeline_LOOP_MERGE_KIPAD_MSG_WRITE_fu_176">mergeKipad_32_64_256_64_Pipeline_LOOP_MERGE_KIPAD_MSG_WRITE, ?, ?, ?, ?, 0, 0, loop auto-rewind stp (delay=0 clock cycles(s))</column>
+<column name="grp_mergeKipad_32_64_256_64_Pipeline_LOOP_MERGE_KIPAD_PAD_WRITE_fu_152">mergeKipad_32_64_256_64_Pipeline_LOOP_MERGE_KIPAD_PAD_WRITE, 18, 18, 89.208 ns, 89.208 ns, 17, 17, loop auto-rewind stp (delay=0 clock cycles(s))</column>
+<column name="grp_mergeKipad_32_64_256_64_Pipeline_LOOP_MERGE_KIPAD_MSG_WRITE_fu_174">mergeKipad_32_64_256_64_Pipeline_LOOP_MERGE_KIPAD_MSG_WRITE, ?, ?, ?, ?, 0, 0, loop auto-rewind stp (delay=0 clock cycles(s))</column>
 </table>
 </item>
 <item name = "Loop"><table name="" hasTotal="0">
@@ -66,8 +66,8 @@
 <keys size="7">Instance, Module, BRAM_18K, DSP, FF, LUT, URAM</keys>
 <column name="add_34ns_34ns_34_2_1_U35">add_34ns_34ns_34_2_1, 0, 0, 157, 38, 0</column>
 <column name="add_64ns_64ns_64_3_1_U34">add_64ns_64ns_64_3_1, 0, 0, 389, 66, 0</column>
-<column name="grp_mergeKipad_32_64_256_64_Pipeline_LOOP_MERGE_KIPAD_MSG_WRITE_fu_176">mergeKipad_32_64_256_64_Pipeline_LOOP_MERGE_KIPAD_MSG_WRITE, 0, 0, 334, 155, 0</column>
-<column name="grp_mergeKipad_32_64_256_64_Pipeline_LOOP_MERGE_KIPAD_PAD_WRITE_fu_154">mergeKipad_32_64_256_64_Pipeline_LOOP_MERGE_KIPAD_PAD_WRITE, 0, 0, 12, 141, 0</column>
+<column name="grp_mergeKipad_32_64_256_64_Pipeline_LOOP_MERGE_KIPAD_MSG_WRITE_fu_174">mergeKipad_32_64_256_64_Pipeline_LOOP_MERGE_KIPAD_MSG_WRITE, 0, 0, 334, 155, 0</column>
+<column name="grp_mergeKipad_32_64_256_64_Pipeline_LOOP_MERGE_KIPAD_PAD_WRITE_fu_152">mergeKipad_32_64_256_64_Pipeline_LOOP_MERGE_KIPAD_PAD_WRITE, 0, 0, 12, 141, 0</column>
 </table>
 </item>
 <item name = "DSP"><table name="" hasTotal="0">
@@ -111,29 +111,29 @@
 <keys size="5">Name, FF, LUT, Bits, Const Bits</keys>
 <column name="ap_CS_fsm">11, 0, 11, 0</column>
 <column name="ap_done_reg">1, 0, 1, 0</column>
-<column name="grp_mergeKipad_32_64_256_64_Pipeline_LOOP_MERGE_KIPAD_MSG_WRITE_fu_176_ap_start_reg">1, 0, 1, 0</column>
-<column name="grp_mergeKipad_32_64_256_64_Pipeline_LOOP_MERGE_KIPAD_PAD_WRITE_fu_154_ap_start_reg">1, 0, 1, 0</column>
-<column name="kipad_words_10_reg_461">32, 0, 32, 0</column>
-<column name="kipad_words_11_reg_466">32, 0, 32, 0</column>
-<column name="kipad_words_12_reg_471">32, 0, 32, 0</column>
-<column name="kipad_words_13_reg_476">32, 0, 32, 0</column>
-<column name="kipad_words_14_reg_456">32, 0, 32, 0</column>
-<column name="kipad_words_15_reg_481">32, 0, 32, 0</column>
-<column name="kipad_words_1_reg_411">32, 0, 32, 0</column>
-<column name="kipad_words_2_reg_416">32, 0, 32, 0</column>
-<column name="kipad_words_3_reg_421">32, 0, 32, 0</column>
-<column name="kipad_words_4_reg_426">32, 0, 32, 0</column>
-<column name="kipad_words_5_reg_431">32, 0, 32, 0</column>
-<column name="kipad_words_6_reg_436">32, 0, 32, 0</column>
-<column name="kipad_words_7_reg_441">32, 0, 32, 0</column>
-<column name="kipad_words_8_reg_446">32, 0, 32, 0</column>
-<column name="kipad_words_9_reg_451">32, 0, 32, 0</column>
-<column name="kipad_words_reg_406">32, 0, 32, 0</column>
-<column name="mergeKipadLen_reg_491">64, 0, 64, 0</column>
-<column name="ml_reg_396">64, 0, 64, 0</column>
-<column name="msgWordCnt_reg_486">32, 0, 32, 0</column>
+<column name="grp_mergeKipad_32_64_256_64_Pipeline_LOOP_MERGE_KIPAD_MSG_WRITE_fu_174_ap_start_reg">1, 0, 1, 0</column>
+<column name="grp_mergeKipad_32_64_256_64_Pipeline_LOOP_MERGE_KIPAD_PAD_WRITE_fu_152_ap_start_reg">1, 0, 1, 0</column>
+<column name="kipad_words_10_reg_459">32, 0, 32, 0</column>
+<column name="kipad_words_11_reg_464">32, 0, 32, 0</column>
+<column name="kipad_words_12_reg_469">32, 0, 32, 0</column>
+<column name="kipad_words_13_reg_474">32, 0, 32, 0</column>
+<column name="kipad_words_14_reg_454">32, 0, 32, 0</column>
+<column name="kipad_words_15_reg_479">32, 0, 32, 0</column>
+<column name="kipad_words_1_reg_409">32, 0, 32, 0</column>
+<column name="kipad_words_2_reg_414">32, 0, 32, 0</column>
+<column name="kipad_words_3_reg_419">32, 0, 32, 0</column>
+<column name="kipad_words_4_reg_424">32, 0, 32, 0</column>
+<column name="kipad_words_5_reg_429">32, 0, 32, 0</column>
+<column name="kipad_words_6_reg_434">32, 0, 32, 0</column>
+<column name="kipad_words_7_reg_439">32, 0, 32, 0</column>
+<column name="kipad_words_8_reg_444">32, 0, 32, 0</column>
+<column name="kipad_words_9_reg_449">32, 0, 32, 0</column>
+<column name="kipad_words_reg_404">32, 0, 32, 0</column>
+<column name="mergeKipadLen_reg_489">64, 0, 64, 0</column>
+<column name="ml_reg_394">64, 0, 64, 0</column>
+<column name="msgWordCnt_reg_484">32, 0, 32, 0</column>
 <column name="start_once_reg">1, 0, 1, 0</column>
-<column name="trunc_ln161_reg_401">34, 0, 34, 0</column>
+<column name="trunc_ln161_reg_399">34, 0, 34, 0</column>
 </table>
 </item>
 </section>

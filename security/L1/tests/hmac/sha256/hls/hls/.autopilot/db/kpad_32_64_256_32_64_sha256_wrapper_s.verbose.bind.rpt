@@ -3,7 +3,7 @@
 ================================================================
 == Vitis HLS Report for 'kpad_32_64_256_32_64_sha256_wrapper_s'
 ================================================================
-* Date:           Mon Oct 20 12:40:55 2025
+* Date:           Mon Oct 20 14:43:53 2025
 
 * Version:        2024.2 (Build 5238294 on Nov  8 2024)
 * Project:        hls
@@ -114,7 +114,7 @@ State 4 <SV = 3> <Delay = 4.91>
 ST_4 : Operation 22 [1/2] (4.91ns)   --->   "%call_ln0 = call void @kpad<32, 64, 256, 32, 64, sha256_wrapper>_Pipeline_VITIS_LOOP_120_2, i32 %keyStrm, i512 %k1_loc"   --->   Operation 22 'call' 'call_ln0' <Predicate = true> <Delay = 4.91> <CoreType = "Generic">   --->   Generic Core
 
 State 5 <SV = 4> <Delay = 2.13>
-ST_5 : Operation 23 [1/1] (0.00ns)   --->   "%specloopname_ln118 = specloopname void @_ssdm_op_SpecLoopName, void @empty_23" [/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/hmac.hpp:118]   --->   Operation 23 'specloopname' 'specloopname_ln118' <Predicate = true> <Delay = 0.00>
+ST_5 : Operation 23 [1/1] (0.00ns)   --->   "%specloopname_ln118 = specloopname void @_ssdm_op_SpecLoopName, void @empty_11" [/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/hmac.hpp:118]   --->   Operation 23 'specloopname' 'specloopname_ln118' <Predicate = true> <Delay = 0.00>
 ST_5 : Operation 24 [1/1] (0.00ns)   --->   "%fence_ln131 = fence void @_ssdm_op_Fence, i32 %keyStrm, i32 4294967295, i512 %kipadStrm, i512 %kopadStrm, i1 %eKipadStrm" [/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/hmac.hpp:131]   --->   Operation 24 'fence' 'fence_ln131' <Predicate = true> <Delay = 0.00>
 ST_5 : Operation 25 [1/1] (0.00ns)   --->   "%k1_loc_load = load i512 %k1_loc"   --->   Operation 25 'load' 'k1_loc_load' <Predicate = true> <Delay = 0.00>
 ST_5 : Operation 26 [1/1] (0.00ns)   --->   "%tmp_s = partselect i8 @_ssdm_op_PartSelect.i8.i512.i32, i512 %k1_loc_load, i32 8" [/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/hmac.hpp:131]   --->   Operation 26 'partselect' 'tmp_s' <Predicate = true> <Delay = 0.00>
@@ -749,7 +749,7 @@ br_ln118           (br            ) [ 000000]
 <pin id="43" dir="1" index="0" bw="1" slack="2147483647"/>
 </pin_list>
 <bind>
-<StgValue><ssdm name="empty_23"/></StgValue>
+<StgValue><ssdm name="empty_11"/></StgValue>
 </bind>
 </comp>
 

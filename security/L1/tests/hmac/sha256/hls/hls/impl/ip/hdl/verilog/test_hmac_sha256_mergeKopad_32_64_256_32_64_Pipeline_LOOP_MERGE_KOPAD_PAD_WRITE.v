@@ -165,7 +165,7 @@ end
     .def_WIDTH( 32 ),
     .sel_WIDTH( 4 ),
     .dout_WIDTH( 32 ))
-sparsemux_33_4_32_1_1_U267(
+sparsemux_33_4_32_1_1_U328(
     .din0(kopad_words),
     .din1(kopad_words_1),
     .din2(kopad_words_2),

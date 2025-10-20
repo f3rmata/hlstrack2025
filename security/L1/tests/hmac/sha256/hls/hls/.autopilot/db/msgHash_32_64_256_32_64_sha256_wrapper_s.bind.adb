@@ -336,11 +336,11 @@
 						<rtlName></rtlName>
 						<control>pragma</control>
 						<opType>fifo</opType>
-						<implIndex>bram</implIndex>
-						<coreName>FIFO_BRAM</coreName>
+						<implIndex>lutram</implIndex>
+						<coreName>FIFO_LUTRAM</coreName>
 						<isStorage>0</isStorage>
 						<storageDepth>0</storageDepth>
-						<coreId>78</coreId>
+						<coreId>79</coreId>
 						<rtlModuleName></rtlModuleName>
 					</Obj>
 					<bitwidth>32</bitwidth>
@@ -587,8 +587,8 @@
 					<item>59</item>
 					<item>60</item>
 					<item>61</item>
+					<item>376</item>
 					<item>377</item>
-					<item>378</item>
 				</oprand_edges>
 				<opcode>call</opcode>
 				<m_Display>0</m_Display>
@@ -929,14 +929,14 @@
 				<is_back_edge>0</is_back_edge>
 			</item>
 			<item class_id_reference="20" object_id="_38">
-				<id>377</id>
+				<id>376</id>
 				<edge_type>4</edge_type>
 				<source_obj>36</source_obj>
 				<sink_obj>37</sink_obj>
 				<is_back_edge>0</is_back_edge>
 			</item>
 			<item class_id_reference="20" object_id="_39">
-				<id>378</id>
+				<id>377</id>
 				<edge_type>4</edge_type>
 				<source_obj>36</source_obj>
 				<sink_obj>37</sink_obj>
@@ -1660,7 +1660,7 @@
 		<count>5</count>
 		<item_version>0</item_version>
 		<item class_id="55" tracking_level="0" version="0">
-			<first>60</first>
+			<first>58</first>
 			<second>
 				<count>1</count>
 				<item_version>0</item_version>
@@ -1668,7 +1668,7 @@
 			</second>
 		</item>
 		<item>
-			<first>64</first>
+			<first>62</first>
 			<second>
 				<count>1</count>
 				<item_version>0</item_version>
@@ -1676,7 +1676,7 @@
 			</second>
 		</item>
 		<item>
-			<first>68</first>
+			<first>66</first>
 			<second>
 				<count>1</count>
 				<item_version>0</item_version>
@@ -1684,7 +1684,7 @@
 			</second>
 		</item>
 		<item>
-			<first>72</first>
+			<first>70</first>
 			<second>
 				<count>2</count>
 				<item_version>0</item_version>
@@ -1693,7 +1693,7 @@
 			</second>
 		</item>
 		<item>
-			<first>91</first>
+			<first>89</first>
 			<second>
 				<count>2</count>
 				<item_version>0</item_version>
@@ -1706,7 +1706,7 @@
 		<count>3</count>
 		<item_version>0</item_version>
 		<item class_id="58" tracking_level="0" version="0">
-			<first>eMergeKipadLenStrm_fu_68</first>
+			<first>eMergeKipadLenStrm_fu_66</first>
 			<second>
 				<count>1</count>
 				<item_version>0</item_version>
@@ -1714,7 +1714,7 @@
 			</second>
 		</item>
 		<item>
-			<first>mergeKipadLenStrm_fu_64</first>
+			<first>mergeKipadLenStrm_fu_62</first>
 			<second>
 				<count>1</count>
 				<item_version>0</item_version>
@@ -1722,7 +1722,7 @@
 			</second>
 		</item>
 		<item>
-			<first>mergeKipadStrm_fu_60</first>
+			<first>mergeKipadStrm_fu_58</first>
 			<second>
 				<count>1</count>
 				<item_version>0</item_version>
@@ -1734,7 +1734,7 @@
 		<count>2</count>
 		<item_version>0</item_version>
 		<item>
-			<first>grp_hash_fu_91</first>
+			<first>grp_hash_fu_89</first>
 			<second>
 				<count>2</count>
 				<item_version>0</item_version>
@@ -1743,7 +1743,7 @@
 			</second>
 		</item>
 		<item>
-			<first>grp_mergeKipad_32_64_256_64_s_fu_72</first>
+			<first>grp_mergeKipad_32_64_256_64_s_fu_70</first>
 			<second>
 				<count>2</count>
 				<item_version>0</item_version>
@@ -1768,7 +1768,7 @@
 		<count>3</count>
 		<item_version>0</item_version>
 		<item>
-			<first>102</first>
+			<first>100</first>
 			<second>
 				<count>1</count>
 				<item_version>0</item_version>
@@ -1776,7 +1776,7 @@
 			</second>
 		</item>
 		<item>
-			<first>108</first>
+			<first>106</first>
 			<second>
 				<count>1</count>
 				<item_version>0</item_version>
@@ -1784,7 +1784,7 @@
 			</second>
 		</item>
 		<item>
-			<first>114</first>
+			<first>112</first>
 			<second>
 				<count>1</count>
 				<item_version>0</item_version>
@@ -1796,7 +1796,7 @@
 		<count>3</count>
 		<item_version>0</item_version>
 		<item>
-			<first>eMergeKipadLenStrm_reg_114</first>
+			<first>eMergeKipadLenStrm_reg_112</first>
 			<second>
 				<count>1</count>
 				<item_version>0</item_version>
@@ -1804,7 +1804,7 @@
 			</second>
 		</item>
 		<item>
-			<first>mergeKipadLenStrm_reg_108</first>
+			<first>mergeKipadLenStrm_reg_106</first>
 			<second>
 				<count>1</count>
 				<item_version>0</item_version>
@@ -1812,7 +1812,7 @@
 			</second>
 		</item>
 		<item>
-			<first>mergeKipadStrm_reg_102</first>
+			<first>mergeKipadStrm_reg_100</first>
 			<second>
 				<count>1</count>
 				<item_version>0</item_version>
@@ -2005,7 +2005,7 @@
 			<first>24</first>
 			<second>
 				<first>666</first>
-				<second>8</second>
+				<second>9</second>
 			</second>
 		</item>
 		<item>

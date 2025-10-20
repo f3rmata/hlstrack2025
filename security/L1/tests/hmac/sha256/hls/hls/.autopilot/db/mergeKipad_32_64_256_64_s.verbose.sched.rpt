@@ -3,7 +3,7 @@
 ================================================================
 == Vitis HLS Report for 'mergeKipad_32_64_256_64_s'
 ================================================================
-* Date:           Mon Oct 20 12:40:55 2025
+* Date:           Mon Oct 20 14:43:53 2025
 
 * Version:        2024.2 (Build 5238294 on Nov  8 2024)
 * Project:        hls
@@ -92,7 +92,7 @@ IsGatedGlobalClock: 0
 State 1 <SV = 0> <Delay = 0.00>
 ST_1 : Operation 12 [1/1] (0.00ns)   --->   "%specmemcore_ln0 = specmemcore void @_ssdm_op_SpecMemCore, i1 %eMergeKipadLenStrm, i64 666, i64 9, i64 18446744073709551615"   --->   Operation 12 'specmemcore' 'specmemcore_ln0' <Predicate = true> <Delay = 0.00>
 ST_1 : Operation 13 [1/1] (0.00ns)   --->   "%specmemcore_ln0 = specmemcore void @_ssdm_op_SpecMemCore, i64 %mergeKipadLenStrm, i64 666, i64 9, i64 18446744073709551615"   --->   Operation 13 'specmemcore' 'specmemcore_ln0' <Predicate = true> <Delay = 0.00>
-ST_1 : Operation 14 [1/1] (0.00ns)   --->   "%specmemcore_ln0 = specmemcore void @_ssdm_op_SpecMemCore, i32 %mergeKipadStrm, i64 666, i64 8, i64 18446744073709551615"   --->   Operation 14 'specmemcore' 'specmemcore_ln0' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 14 [1/1] (0.00ns)   --->   "%specmemcore_ln0 = specmemcore void @_ssdm_op_SpecMemCore, i32 %mergeKipadStrm, i64 666, i64 9, i64 18446744073709551615"   --->   Operation 14 'specmemcore' 'specmemcore_ln0' <Predicate = true> <Delay = 0.00>
 ST_1 : Operation 15 [1/1] (0.00ns)   --->   "%specmemcore_ln0 = specmemcore void @_ssdm_op_SpecMemCore, i1 %eKipadStrm, i64 666, i64 9, i64 18446744073709551615"   --->   Operation 15 'specmemcore' 'specmemcore_ln0' <Predicate = true> <Delay = 0.00>
 ST_1 : Operation 16 [1/1] (0.00ns)   --->   "%specmemcore_ln0 = specmemcore void @_ssdm_op_SpecMemCore, i512 %kipadStrm, i64 666, i64 9, i64 18446744073709551615"   --->   Operation 16 'specmemcore' 'specmemcore_ln0' <Predicate = true> <Delay = 0.00>
 ST_1 : Operation 17 [1/1] (0.00ns)   --->   "%specmemcore_ln0 = specmemcore void @_ssdm_op_SpecMemCore, i512 %kopadStrm, i64 666, i64 9, i64 18446744073709551615"   --->   Operation 17 'specmemcore' 'specmemcore_ln0' <Predicate = true> <Delay = 0.00>
@@ -166,7 +166,7 @@ ST_10 : Operation 66 [1/1] (0.00ns)   --->   "%fence_ln189 = fence void @_ssdm_o
 ST_10 : Operation 67 [2/2] (2.23ns)   --->   "%call_ln186 = call void @mergeKipad<32, 64, 256, 64>_Pipeline_LOOP_MERGE_KIPAD_MSG_WRITE, i32 %msgWordCnt, i32 %msgStrm, i32 %mergeKipadStrm" [/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/hmac.hpp:186]   --->   Operation 67 'call' 'call_ln186' <Predicate = true> <Delay = 2.23> <CoreType = "Generic">   --->   Generic Core
 
 State 11 <SV = 10> <Delay = 3.82>
-ST_11 : Operation 68 [1/1] (0.00ns)   --->   "%specloopname_ln158 = specloopname void @_ssdm_op_SpecLoopName, void @empty" [/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/hmac.hpp:158]   --->   Operation 68 'specloopname' 'specloopname_ln158' <Predicate = true> <Delay = 0.00>
+ST_11 : Operation 68 [1/1] (0.00ns)   --->   "%specloopname_ln158 = specloopname void @_ssdm_op_SpecLoopName, void @empty_13" [/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/hmac.hpp:158]   --->   Operation 68 'specloopname' 'specloopname_ln158' <Predicate = true> <Delay = 0.00>
 ST_11 : Operation 69 [1/2] (3.82ns)   --->   "%call_ln186 = call void @mergeKipad<32, 64, 256, 64>_Pipeline_LOOP_MERGE_KIPAD_MSG_WRITE, i32 %msgWordCnt, i32 %msgStrm, i32 %mergeKipadStrm" [/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/hmac.hpp:186]   --->   Operation 69 'call' 'call_ln186' <Predicate = true> <Delay = 3.82> <CoreType = "Generic">   --->   Generic Core
 ST_11 : Operation 70 [1/1] (0.00ns)   --->   "%br_ln158 = br void %while.cond" [/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/hmac.hpp:158]   --->   Operation 70 'br' 'br_ln158' <Predicate = true> <Delay = 0.00>
 

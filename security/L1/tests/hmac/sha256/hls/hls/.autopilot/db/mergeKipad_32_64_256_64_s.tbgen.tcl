@@ -13,7 +13,7 @@ set hasInterrupt 0
 set DLRegFirstOffset 0
 set DLRegItemOffset 0
 set svuvm_can_support 1
-set cdfgNum 28
+set cdfgNum 29
 set C_modelName {mergeKipad<32, 64, 256, 64>}
 set C_modelType { void 0 }
 set ap_memory_interface_dict [dict create]
@@ -173,7 +173,7 @@ set RtlHierarchyInfo {[
 					{"Name" : "kopadStrm_blk_n", "Type" : "RtlSignal"}]},
 			{"Name" : "msgStrm", "Type" : "Fifo", "Direction" : "I",
 				"SubConnect" : [
-					{"ID" : "4", "SubInstance" : "grp_mergeKipad_32_64_256_64_Pipeline_LOOP_MERGE_KIPAD_MSG_WRITE_fu_176", "Port" : "msgStrm", "Inst_start_state" : "10", "Inst_end_state" : "11"}]},
+					{"ID" : "4", "SubInstance" : "grp_mergeKipad_32_64_256_64_Pipeline_LOOP_MERGE_KIPAD_MSG_WRITE_fu_174", "Port" : "msgStrm", "Inst_start_state" : "10", "Inst_end_state" : "11"}]},
 			{"Name" : "lenStrm", "Type" : "Fifo", "Direction" : "I",
 				"BlockSignal" : [
 					{"Name" : "lenStrm_blk_n", "Type" : "RtlSignal"}]},
@@ -182,8 +182,8 @@ set RtlHierarchyInfo {[
 					{"Name" : "eKipadStrm_blk_n", "Type" : "RtlSignal"}]},
 			{"Name" : "mergeKipadStrm", "Type" : "Fifo", "Direction" : "O", "DependentProc" : ["0"], "DependentChan" : "0", "DependentChanDepth" : "128", "DependentChanType" : "0",
 				"SubConnect" : [
-					{"ID" : "1", "SubInstance" : "grp_mergeKipad_32_64_256_64_Pipeline_LOOP_MERGE_KIPAD_PAD_WRITE_fu_154", "Port" : "mergeKipadStrm", "Inst_start_state" : "7", "Inst_end_state" : "8"},
-					{"ID" : "4", "SubInstance" : "grp_mergeKipad_32_64_256_64_Pipeline_LOOP_MERGE_KIPAD_MSG_WRITE_fu_176", "Port" : "mergeKipadStrm", "Inst_start_state" : "10", "Inst_end_state" : "11"}]},
+					{"ID" : "1", "SubInstance" : "grp_mergeKipad_32_64_256_64_Pipeline_LOOP_MERGE_KIPAD_PAD_WRITE_fu_152", "Port" : "mergeKipadStrm", "Inst_start_state" : "7", "Inst_end_state" : "8"},
+					{"ID" : "4", "SubInstance" : "grp_mergeKipad_32_64_256_64_Pipeline_LOOP_MERGE_KIPAD_MSG_WRITE_fu_174", "Port" : "mergeKipadStrm", "Inst_start_state" : "10", "Inst_end_state" : "11"}]},
 			{"Name" : "mergeKipadLenStrm", "Type" : "Fifo", "Direction" : "O", "DependentProc" : ["0"], "DependentChan" : "0", "DependentChanDepth" : "4", "DependentChanType" : "0",
 				"BlockSignal" : [
 					{"Name" : "mergeKipadLenStrm_blk_n", "Type" : "RtlSignal"}]},
@@ -196,7 +196,7 @@ set RtlHierarchyInfo {[
 		"Loop" : [
 			{"Name" : "VITIS_LOOP_158_1", "PipelineType" : "no",
 				"LoopDec" : {"FSMBitwidth" : "11", "FirstState" : "ap_ST_fsm_state2", "LastState" : ["ap_ST_fsm_state11"], "QuitState" : ["ap_ST_fsm_state2"], "PreState" : ["ap_ST_fsm_state1"], "PostState" : ["ap_ST_fsm_state1"], "OneDepthLoop" : "0", "OneStateBlock": ""}}]},
-	{"ID" : "1", "Level" : "1", "Path" : "`AUTOTB_DUT_INST.grp_mergeKipad_32_64_256_64_Pipeline_LOOP_MERGE_KIPAD_PAD_WRITE_fu_154", "Parent" : "0", "Child" : ["2", "3"],
+	{"ID" : "1", "Level" : "1", "Path" : "`AUTOTB_DUT_INST.grp_mergeKipad_32_64_256_64_Pipeline_LOOP_MERGE_KIPAD_PAD_WRITE_fu_152", "Parent" : "0", "Child" : ["2", "3"],
 		"CDFG" : "mergeKipad_32_64_256_64_Pipeline_LOOP_MERGE_KIPAD_PAD_WRITE",
 		"Protocol" : "ap_ctrl_hs",
 		"ControlExist" : "1", "ap_start" : "1", "ap_ready" : "1", "ap_done" : "1", "ap_continue" : "0", "ap_idle" : "1", "real_start" : "0",
@@ -233,9 +233,9 @@ set RtlHierarchyInfo {[
 		"Loop" : [
 			{"Name" : "LOOP_MERGE_KIPAD_PAD_WRITE", "PipelineType" : "UPC",
 				"LoopDec" : {"FSMBitwidth" : "1", "FirstState" : "ap_ST_fsm_pp0_stage0", "FirstStateIter" : "ap_enable_reg_pp0_iter0", "FirstStateBlock" : "ap_block_pp0_stage0_subdone", "LastState" : "ap_ST_fsm_pp0_stage0", "LastStateIter" : "ap_enable_reg_pp0_iter1", "LastStateBlock" : "ap_block_pp0_stage0_subdone", "QuitState" : "ap_ST_fsm_pp0_stage0", "QuitStateIter" : "ap_enable_reg_pp0_iter1", "QuitStateBlock" : "ap_block_pp0_stage0_subdone", "OneDepthLoop" : "0", "has_ap_ctrl" : "1", "has_continue" : "0"}}]},
-	{"ID" : "2", "Level" : "2", "Path" : "`AUTOTB_DUT_INST.grp_mergeKipad_32_64_256_64_Pipeline_LOOP_MERGE_KIPAD_PAD_WRITE_fu_154.sparsemux_33_4_32_1_1_U8", "Parent" : "1"},
-	{"ID" : "3", "Level" : "2", "Path" : "`AUTOTB_DUT_INST.grp_mergeKipad_32_64_256_64_Pipeline_LOOP_MERGE_KIPAD_PAD_WRITE_fu_154.flow_control_loop_pipe_sequential_init_U", "Parent" : "1"},
-	{"ID" : "4", "Level" : "1", "Path" : "`AUTOTB_DUT_INST.grp_mergeKipad_32_64_256_64_Pipeline_LOOP_MERGE_KIPAD_MSG_WRITE_fu_176", "Parent" : "0", "Child" : ["5", "6", "7"],
+	{"ID" : "2", "Level" : "2", "Path" : "`AUTOTB_DUT_INST.grp_mergeKipad_32_64_256_64_Pipeline_LOOP_MERGE_KIPAD_PAD_WRITE_fu_152.sparsemux_33_4_32_1_1_U8", "Parent" : "1"},
+	{"ID" : "3", "Level" : "2", "Path" : "`AUTOTB_DUT_INST.grp_mergeKipad_32_64_256_64_Pipeline_LOOP_MERGE_KIPAD_PAD_WRITE_fu_152.flow_control_loop_pipe_sequential_init_U", "Parent" : "1"},
+	{"ID" : "4", "Level" : "1", "Path" : "`AUTOTB_DUT_INST.grp_mergeKipad_32_64_256_64_Pipeline_LOOP_MERGE_KIPAD_MSG_WRITE_fu_174", "Parent" : "0", "Child" : ["5", "6", "7"],
 		"CDFG" : "mergeKipad_32_64_256_64_Pipeline_LOOP_MERGE_KIPAD_MSG_WRITE",
 		"Protocol" : "ap_ctrl_hs",
 		"ControlExist" : "1", "ap_start" : "1", "ap_ready" : "1", "ap_done" : "1", "ap_continue" : "0", "ap_idle" : "1", "real_start" : "0",
@@ -260,9 +260,9 @@ set RtlHierarchyInfo {[
 		"Loop" : [
 			{"Name" : "LOOP_MERGE_KIPAD_MSG_WRITE", "PipelineType" : "UPC",
 				"LoopDec" : {"FSMBitwidth" : "2", "FirstState" : "ap_ST_fsm_pp0_stage0", "FirstStateIter" : "ap_enable_reg_pp0_iter0", "FirstStateBlock" : "ap_block_pp0_stage0_subdone", "LastState" : "ap_ST_fsm_pp0_stage0", "LastStateIter" : "ap_enable_reg_pp0_iter1", "LastStateBlock" : "ap_block_pp0_stage0_subdone", "QuitState" : "ap_ST_fsm_pp0_stage1", "QuitStateIter" : "ap_enable_reg_pp0_iter0", "QuitStateBlock" : "ap_block_pp0_stage1_subdone", "OneDepthLoop" : "0", "has_ap_ctrl" : "1", "has_continue" : "0"}}]},
-	{"ID" : "5", "Level" : "2", "Path" : "`AUTOTB_DUT_INST.grp_mergeKipad_32_64_256_64_Pipeline_LOOP_MERGE_KIPAD_MSG_WRITE_fu_176.icmp_32ns_32ns_1_2_1_U27", "Parent" : "4"},
-	{"ID" : "6", "Level" : "2", "Path" : "`AUTOTB_DUT_INST.grp_mergeKipad_32_64_256_64_Pipeline_LOOP_MERGE_KIPAD_MSG_WRITE_fu_176.add_32ns_32ns_32_2_1_U28", "Parent" : "4"},
-	{"ID" : "7", "Level" : "2", "Path" : "`AUTOTB_DUT_INST.grp_mergeKipad_32_64_256_64_Pipeline_LOOP_MERGE_KIPAD_MSG_WRITE_fu_176.flow_control_loop_pipe_sequential_init_U", "Parent" : "4"},
+	{"ID" : "5", "Level" : "2", "Path" : "`AUTOTB_DUT_INST.grp_mergeKipad_32_64_256_64_Pipeline_LOOP_MERGE_KIPAD_MSG_WRITE_fu_174.icmp_32ns_32ns_1_2_1_U27", "Parent" : "4"},
+	{"ID" : "6", "Level" : "2", "Path" : "`AUTOTB_DUT_INST.grp_mergeKipad_32_64_256_64_Pipeline_LOOP_MERGE_KIPAD_MSG_WRITE_fu_174.add_32ns_32ns_32_2_1_U28", "Parent" : "4"},
+	{"ID" : "7", "Level" : "2", "Path" : "`AUTOTB_DUT_INST.grp_mergeKipad_32_64_256_64_Pipeline_LOOP_MERGE_KIPAD_MSG_WRITE_fu_174.flow_control_loop_pipe_sequential_init_U", "Parent" : "4"},
 	{"ID" : "8", "Level" : "1", "Path" : "`AUTOTB_DUT_INST.add_64ns_64ns_64_3_1_U34", "Parent" : "0"},
 	{"ID" : "9", "Level" : "1", "Path" : "`AUTOTB_DUT_INST.add_34ns_34ns_34_2_1_U35", "Parent" : "0"}]}
 

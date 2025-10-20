@@ -31,7 +31,7 @@
 						<control></control>
 						<opType></opType>
 						<implIndex></implIndex>
-						<coreName>FIFO_BRAM</coreName>
+						<coreName>FIFO_LUTRAM</coreName>
 						<isStorage>0</isStorage>
 						<storageDepth>0</storageDepth>
 						<coreId>4294967295</coreId>
@@ -200,10 +200,10 @@
 					<Obj>
 						<type>0</type>
 						<id>16</id>
-						<name>_ln857</name>
+						<name>_ln914</name>
 						<fileName>/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp</fileName>
 						<fileDirectory>/home/fermata/Development/FPGA/hlstrack2025/security/L1/tests/hmac/sha256</fileDirectory>
-						<lineNumber>857</lineNumber>
+						<lineNumber>914</lineNumber>
 						<contextFuncName>sha256&amp;lt;32&amp;gt;</contextFuncName>
 						<contextNormFuncName>sha256_32_s</contextNormFuncName>
 						<inlineStackInfo>
@@ -219,7 +219,7 @@
 											<first>/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp</first>
 											<second>sha256&amp;lt;32&amp;gt;</second>
 										</first>
-										<second>857</second>
+										<second>914</second>
 									</item>
 									<item>
 										<first>
@@ -606,7 +606,7 @@
 		<count>1</count>
 		<item_version>0</item_version>
 		<item class_id="43" tracking_level="0" version="0">
-			<first>32</first>
+			<first>30</first>
 			<second>
 				<count>2</count>
 				<item_version>0</item_version>
@@ -623,7 +623,7 @@
 		<count>1</count>
 		<item_version>0</item_version>
 		<item class_id="46" tracking_level="0" version="0">
-			<first>grp_sha256_top_32_256_s_fu_32</first>
+			<first>grp_sha256_top_32_256_s_fu_30</first>
 			<second>
 				<count>2</count>
 				<item_version>0</item_version>
@@ -746,7 +746,7 @@
 			<first>1</first>
 			<second>
 				<first>666</first>
-				<second>8</second>
+				<second>9</second>
 			</second>
 		</item>
 		<item>

@@ -46,7 +46,7 @@ newFuncRoot:0 %i_2 = alloca i32 1
 
 <Node id="5" bw="0" op_0_bw="0" op_1_bw="32" op_2_bw="64" op_3_bw="64" op_4_bw="64">
 <![CDATA[
-newFuncRoot:1 %specmemcore_ln0 = specmemcore void @_ssdm_op_SpecMemCore, i32 %mergeKipadStrm, i64 666, i64 8, i64 18446744073709551615
+newFuncRoot:1 %specmemcore_ln0 = specmemcore void @_ssdm_op_SpecMemCore, i32 %mergeKipadStrm, i64 666, i64 9, i64 18446744073709551615
 
 ]]></Node>
 <StgValue><ssdm name="specmemcore_ln0"/></StgValue>
@@ -279,7 +279,7 @@ for.inc25.split:0 %specpipeline_ln190 = specpipeline void @_ssdm_op_SpecPipeline
 
 <Node id="18" bw="0" op_0_bw="0" op_1_bw="0">
 <![CDATA[
-for.inc25.split:1 %specloopname_ln189 = specloopname void @_ssdm_op_SpecLoopName, void @empty_13
+for.inc25.split:1 %specloopname_ln189 = specloopname void @_ssdm_op_SpecLoopName, void @empty_2
 
 ]]></Node>
 <StgValue><ssdm name="specloopname_ln189"/></StgValue>
@@ -301,7 +301,7 @@ for.inc25.split:2 %msgStrm_read = read i32 @_ssdm_op_Read.ap_fifo.volatile.i32P0
 </operation>
 
 <operation id="23" st_id="3" stage="1" lat="1">
-<core>FIFO_BRAM</core>
+<core>FIFO_LUTRAM</core>
 <MemPortIdVec></MemPortIdVec>
 <condition id="-1">
 <or_exp><and_exp></and_exp></or_exp>
@@ -341,7 +341,7 @@ for.inc25.split:5 %br_ln189 = br void %for.inc25
 <core>FIFO</core><StgValue><ssdm name="msgStrm"/></StgValue>
 </port>
 <port id="39" name="mergeKipadStrm" dir="1" iftype="3">
-<core>FIFO_BRAM</core><StgValue><ssdm name="mergeKipadStrm"/></StgValue>
+<core>FIFO_LUTRAM</core><StgValue><ssdm name="mergeKipadStrm"/></StgValue>
 </port>
 </ports>
 
@@ -485,7 +485,7 @@ for.inc25.split:5 %br_ln189 = br void %for.inc25
 </dataflow>
 <dataflow id="121" from="_ssdm_op_SpecLoopName" to="specloopname_ln189" fromId="120" toId="21">
 </dataflow>
-<dataflow id="123" from="empty_13" to="specloopname_ln189" fromId="122" toId="21">
+<dataflow id="123" from="empty_2" to="specloopname_ln189" fromId="122" toId="21">
 </dataflow>
 <dataflow id="125" from="_ssdm_op_Read.ap_fifo.volatile.i32P0A" to="msgStrm_read" fromId="124" toId="22">
 </dataflow>

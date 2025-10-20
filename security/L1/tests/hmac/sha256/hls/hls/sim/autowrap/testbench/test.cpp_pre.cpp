@@ -84653,7 +84653,7 @@ void msgHash(hls::stream<ap_uint<blockSize * 8> >& kipadStrm,
 
     hls::stream<ap_uint<dataW> > mergeKipadStrm;
 #pragma HLS stream variable = mergeKipadStrm depth = 128
-#pragma HLS resource variable = mergeKipadStrm core = FIFO_BRAM
+#pragma HLS resource variable = mergeKipadStrm core = FIFO_LUTRAM
     hls::stream<ap_uint<lW> > mergeKipadLenStrm;
 #pragma HLS stream variable = mergeKipadLenStrm depth = 4
 #pragma HLS resource variable = mergeKipadLenStrm core = FIFO_LUTRAM
@@ -84942,43 +84942,50 @@ LOOP_SHA256_GENENERATE_MAIN:
             SHA256Block b;
 #pragma HLS array_partition variable = b.M complete
 
+            const int fullWordCnt = left >> 2;
+            const int partialBytes = left & 3;
+            const bool hasPartial = (partialBytes != 0);
+            uint32_t full_words[14];
+#pragma HLS array_partition variable = full_words complete
+
+        LOOP_SHA256_READ_TAIL_FULL:
+            for (int idx = 0; idx < fullWordCnt; ++idx) {
+#pragma HLS pipeline II = 1
+                uint32_t l = msg_strm.read();
+                uint32_t swapped = ((0x000000ffUL & l) << 24) | ((0x0000ff00UL & l) << 8) |
+                                   ((0x00ff0000UL & l) >> 8) | ((0xff000000UL & l) >> 24);
+                full_words[idx] = swapped;
+            }
+
+            uint32_t pad_word = 0;
+            if (hasPartial) {
+                uint32_t l = msg_strm.read();
+                uint32_t byte0 = ((0x000000ffUL & l) << 24);
+                uint32_t byte1 = ((0x0000ff00UL & l) << 8);
+                uint32_t byte2 = ((0x00ff0000UL & l) >> 8);
+                if (partialBytes == 1) {
+                    pad_word = byte0 | 0x00800000UL;
+                } else if (partialBytes == 2) {
+                    pad_word = byte0 | byte1 | 0x00008000UL;
+                } else {
+                    pad_word = byte0 | byte1 | byte2 | 0x00000080UL;
+                }
+            } else {
+                pad_word = 0x80000000UL;
+            }
+
         LOOP_SHA256_GEN_COPY_TAIL_AND_ONE:
             for (int i = 0; i < 14; ++i) {
-#pragma HLS pipeline
-                if (i < (left >> 2)) {
-                    uint32_t l = msg_strm.read();
-
-
-                    l = ((0x000000ffUL & l) << 24) | ((0x0000ff00UL & l) << 8) | ((0x00ff0000UL & l) >> 8) |
-                        ((0xff000000UL & l) >> 24);
-                    b.M[i] = l;
-                    do { if ((0)) printf("DEBUG: M[%d] =\t%08x (32b)\n", i, b.M[i]); } while (0);
-                } else if (i > (left >> 2)) {
-
-                    b.M[i] = 0UL;
+#pragma HLS pipeline II = 1
+                uint32_t word = 0;
+                if (i < fullWordCnt) {
+                    word = full_words[i];
+                } else if (i == fullWordCnt) {
+                    word = pad_word;
                 } else {
-
-                    uint32_t e = left & 3L;
-                    if (e == 0) {
-                        b.M[i] = 0x80000000UL;
-                    } else if (e == 1) {
-                        uint32_t l = msg_strm.read();
-
-                        l = ((0x000000ffUL & l) << 24);
-                        b.M[i] = l | 0x00800000UL;
-                    } else if (e == 2) {
-                        uint32_t l = msg_strm.read();
-
-                        l = ((0x000000ffUL & l) << 24) | ((0x0000ff00UL & l) << 8);
-                        b.M[i] = l | 0x00008000UL;
-                    } else {
-                        uint32_t l = msg_strm.read();
-
-                        l = ((0x000000ffUL & l) << 24) | ((0x0000ff00UL & l) << 8) | ((0x00ff0000UL & l) >> 8);
-                        b.M[i] = l | 0x00000080UL;
-                    }
-                    do { if ((0)) printf("DEBUG: M[%d] =\t%08x (pad 1)\n", i, b.M[i]); } while (0);
+                    word = 0UL;
                 }
+                b.M[i] = word;
             }
 
             b.M[14] = (uint32_t)(0xffffffffUL & (L >> 32));
@@ -85058,7 +85065,7 @@ LOOP_SHA256_GENENERATE_MAIN:
     end_nblk_strm.write(true);
 
 }
-# 285 "/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp"
+# 292 "/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp"
 inline void preProcessing(hls::stream<ap_uint<64> >& msg_strm,
                           hls::stream<ap_uint<64> >& len_strm,
                           hls::stream<bool>& end_len_strm,
@@ -85300,7 +85307,7 @@ inline void dup_strm(hls::stream<uint64_t>& in_strm,
 inline void generateMsgSchedule(hls::stream<SHA256Block>& blk_strm,
                                 hls::stream<uint64_t>& nblk_strm,
                                 hls::stream<bool>& end_nblk_strm,
-                                hls::stream<ap_uint<64> >& w_pair_strm) {
+                                hls::stream<ap_uint<128> >& w_quad_strm) {
     bool e = end_nblk_strm.read();
     while (!e) {
         uint64_t n = nblk_strm.read();
@@ -85323,40 +85330,78 @@ inline void generateMsgSchedule(hls::stream<SHA256Block>& blk_strm,
 
             unsigned char head = 0;
 
-        LOOP_SHA256_EMIT_INIT_PAIRS:
-            for (short t = 0; t < 16; t += 2) {
+        LOOP_SHA256_EMIT_INIT_QUADS:
+            for (short t = 0; t < 16; t += 4) {
 #pragma HLS pipeline II = 1
-                ap_uint<64> packed_word = 0;
+                ap_uint<128> packed_word = 0;
                 packed_word.range(31, 0) = W[t];
                 packed_word.range(63, 32) = W[t + 1];
-                w_pair_strm.write(packed_word);
+                packed_word.range(95, 64) = W[t + 2];
+                packed_word.range(127, 96) = W[t + 3];
+                w_quad_strm.write(packed_word);
             }
 
         LOOP_SHA256_PREPARE_WT64:
-            for (short t = 16; t < 64; t += 2) {
+            for (short t = 16; t < 64; t += 4) {
 #pragma HLS pipeline II = 1
-#pragma HLS loop_tripcount min = 24 max = 24
-                ap_uint<64> packed_word = 0;
+#pragma HLS loop_tripcount min = 12 max = 12
+                uint32_t W_vals[4];
+#pragma HLS array_partition variable = W_vals complete
 
                 unsigned char idx0 = head;
                 unsigned char idx0_p1 = (unsigned char)((idx0 + 1) & 0xF);
                 unsigned char idx0_p9 = (unsigned char)((idx0 + 9) & 0xF);
                 unsigned char idx0_p14 = (unsigned char)((idx0 + 14) & 0xF);
-                uint32_t Wt0 = (((W[idx0_p14] >> 17) | (W[idx0_p14] << (32 - 17))) ^ ((W[idx0_p14] >> 19) | (W[idx0_p14] << (32 - 19))) ^ (W[idx0_p14] >> 10)) + W[idx0_p9] + (((W[idx0_p1] >> 7) | (W[idx0_p1] << (32 - 7))) ^ ((W[idx0_p1] >> 18) | (W[idx0_p1] << (32 - 18))) ^ (W[idx0_p1] >> 3)) + W[idx0];
+                ap_uint<33> sum0 = (ap_uint<33>)(((W[idx0_p14] >> 17) | (W[idx0_p14] << (32 - 17))) ^ ((W[idx0_p14] >> 19) | (W[idx0_p14] << (32 - 19))) ^ (W[idx0_p14] >> 10)) + (ap_uint<33>)W[idx0_p9];
+                ap_uint<33> sum1 = (ap_uint<33>)(((W[idx0_p1] >> 7) | (W[idx0_p1] << (32 - 7))) ^ ((W[idx0_p1] >> 18) | (W[idx0_p1] << (32 - 18))) ^ (W[idx0_p1] >> 3)) + (ap_uint<33>)W[idx0];
+                ap_uint<33> Wt0_ext = sum0 + sum1;
+                uint32_t Wt0 = (uint32_t)Wt0_ext;
                 W[idx0] = Wt0;
                 head = (unsigned char)((head + 1) & 0xF);
+                W_vals[0] = Wt0;
 
                 unsigned char idx1 = head;
                 unsigned char idx1_p1 = (unsigned char)((idx1 + 1) & 0xF);
                 unsigned char idx1_p9 = (unsigned char)((idx1 + 9) & 0xF);
                 unsigned char idx1_p14 = (unsigned char)((idx1 + 14) & 0xF);
-                uint32_t Wt1 = (((W[idx1_p14] >> 17) | (W[idx1_p14] << (32 - 17))) ^ ((W[idx1_p14] >> 19) | (W[idx1_p14] << (32 - 19))) ^ (W[idx1_p14] >> 10)) + W[idx1_p9] + (((W[idx1_p1] >> 7) | (W[idx1_p1] << (32 - 7))) ^ ((W[idx1_p1] >> 18) | (W[idx1_p1] << (32 - 18))) ^ (W[idx1_p1] >> 3)) + W[idx1];
+                ap_uint<33> sum2 = (ap_uint<33>)(((W[idx1_p14] >> 17) | (W[idx1_p14] << (32 - 17))) ^ ((W[idx1_p14] >> 19) | (W[idx1_p14] << (32 - 19))) ^ (W[idx1_p14] >> 10)) + (ap_uint<33>)W[idx1_p9];
+                ap_uint<33> sum3 = (ap_uint<33>)(((W[idx1_p1] >> 7) | (W[idx1_p1] << (32 - 7))) ^ ((W[idx1_p1] >> 18) | (W[idx1_p1] << (32 - 18))) ^ (W[idx1_p1] >> 3)) + (ap_uint<33>)W[idx1];
+                ap_uint<33> Wt1_ext = sum2 + sum3;
+                uint32_t Wt1 = (uint32_t)Wt1_ext;
                 W[idx1] = Wt1;
                 head = (unsigned char)((head + 1) & 0xF);
+                W_vals[1] = Wt1;
 
-                packed_word.range(31, 0) = Wt0;
-                packed_word.range(63, 32) = Wt1;
-                w_pair_strm.write(packed_word);
+                unsigned char idx2 = head;
+                unsigned char idx2_p1 = (unsigned char)((idx2 + 1) & 0xF);
+                unsigned char idx2_p9 = (unsigned char)((idx2 + 9) & 0xF);
+                unsigned char idx2_p14 = (unsigned char)((idx2 + 14) & 0xF);
+                ap_uint<33> sum4 = (ap_uint<33>)(((W[idx2_p14] >> 17) | (W[idx2_p14] << (32 - 17))) ^ ((W[idx2_p14] >> 19) | (W[idx2_p14] << (32 - 19))) ^ (W[idx2_p14] >> 10)) + (ap_uint<33>)W[idx2_p9];
+                ap_uint<33> sum5 = (ap_uint<33>)(((W[idx2_p1] >> 7) | (W[idx2_p1] << (32 - 7))) ^ ((W[idx2_p1] >> 18) | (W[idx2_p1] << (32 - 18))) ^ (W[idx2_p1] >> 3)) + (ap_uint<33>)W[idx2];
+                ap_uint<33> Wt2_ext = sum4 + sum5;
+                uint32_t Wt2 = (uint32_t)Wt2_ext;
+                W[idx2] = Wt2;
+                head = (unsigned char)((head + 1) & 0xF);
+                W_vals[2] = Wt2;
+
+                unsigned char idx3 = head;
+                unsigned char idx3_p1 = (unsigned char)((idx3 + 1) & 0xF);
+                unsigned char idx3_p9 = (unsigned char)((idx3 + 9) & 0xF);
+                unsigned char idx3_p14 = (unsigned char)((idx3 + 14) & 0xF);
+                ap_uint<33> sum6 = (ap_uint<33>)(((W[idx3_p14] >> 17) | (W[idx3_p14] << (32 - 17))) ^ ((W[idx3_p14] >> 19) | (W[idx3_p14] << (32 - 19))) ^ (W[idx3_p14] >> 10)) + (ap_uint<33>)W[idx3_p9];
+                ap_uint<33> sum7 = (ap_uint<33>)(((W[idx3_p1] >> 7) | (W[idx3_p1] << (32 - 7))) ^ ((W[idx3_p1] >> 18) | (W[idx3_p1] << (32 - 18))) ^ (W[idx3_p1] >> 3)) + (ap_uint<33>)W[idx3];
+                ap_uint<33> Wt3_ext = sum6 + sum7;
+                uint32_t Wt3 = (uint32_t)Wt3_ext;
+                W[idx3] = Wt3;
+                head = (unsigned char)((head + 1) & 0xF);
+                W_vals[3] = Wt3;
+
+                ap_uint<128> packed_word = 0;
+                packed_word.range(31, 0) = W_vals[0];
+                packed_word.range(63, 32) = W_vals[1];
+                packed_word.range(95, 64) = W_vals[2];
+                packed_word.range(127, 96) = W_vals[3];
+                w_quad_strm.write(packed_word);
             }
         }
         e = end_nblk_strm.read();
@@ -85374,17 +85419,25 @@ inline void sha256_round(uint32_t& a,
                          uint32_t Wt,
                          uint32_t Kt) {
 #pragma HLS inline
-    uint32_t T1 = h + (((e >> 6) | (e << (32 - 6))) ^ ((e >> 11) | (e << (32 - 11))) ^ ((e >> 25) | (e << (32 - 25)))) + ((e & f) ^ ((~e) & g)) + Kt + Wt;
-    uint32_t T2 = (((a >> 2) | (a << (32 - 2))) ^ ((a >> 13) | (a << (32 - 13))) ^ ((a >> 22) | (a << (32 - 22)))) + ((a & b) ^ (a & c) ^ (b & c));
+    ap_uint<33> t1_sum0 = (ap_uint<33>)h + (ap_uint<33>)Wt;
+    ap_uint<33> t1_sum1 = (ap_uint<33>)Kt + (ap_uint<33>)(((e >> 6) | (e << (32 - 6))) ^ ((e >> 11) | (e << (32 - 11))) ^ ((e >> 25) | (e << (32 - 25))));
+    ap_uint<33> t1_mid = t1_sum0 + t1_sum1;
+    ap_uint<33> T1_ext = t1_mid + (ap_uint<33>)((e & f) ^ ((~e) & g));
+    uint32_t T1 = (uint32_t)T1_ext;
+
+    ap_uint<33> T2_ext = (ap_uint<33>)(((a >> 2) | (a << (32 - 2))) ^ ((a >> 13) | (a << (32 - 13))) ^ ((a >> 22) | (a << (32 - 22)))) + (ap_uint<33>)((a & b) ^ (a & c) ^ (b & c));
+    uint32_t T2 = (uint32_t)T2_ext;
 
     uint32_t new_h = g;
     uint32_t new_g = f;
     uint32_t new_f = e;
-    uint32_t new_e = d + T1;
+    ap_uint<33> new_e_ext = (ap_uint<33>)d + (ap_uint<33>)T1;
+    uint32_t new_e = (uint32_t)new_e_ext;
     uint32_t new_d = c;
     uint32_t new_c = b;
     uint32_t new_b = a;
-    uint32_t new_a = T1 + T2;
+    ap_uint<33> new_a_ext = (ap_uint<33>)T1 + (ap_uint<33>)T2;
+    uint32_t new_a = (uint32_t)new_a_ext;
 
     h = new_h;
     g = new_g;
@@ -85405,7 +85458,7 @@ inline void sha256_round(uint32_t& a,
 template <int h_width>
 void sha256Digest(hls::stream<uint64_t>& nblk_strm,
                   hls::stream<bool>& end_nblk_strm,
-                  hls::stream<ap_uint<64> >& w_pair_strm,
+                  hls::stream<ap_uint<128> >& w_quad_strm,
                   hls::stream<ap_uint<h_width> >& hash_strm,
                   hls::stream<bool>& end_hash_strm) {
 
@@ -85474,15 +85527,19 @@ LOOP_SHA256_DIGEST_MAIN:
             h = H[7];
 
         LOOP_SHA256_UPDATE_64_ROUNDS:
-            for (short t = 0; t < 64; t += 2) {
+            for (short t = 0; t < 64; t += 4) {
 #pragma HLS pipeline II = 1
-#pragma HLS loop_tripcount min = 32 max = 32
-                ap_uint<64> packed_w = w_pair_strm.read();
+#pragma HLS loop_tripcount min = 16 max = 16
+                ap_uint<128> packed_w = w_quad_strm.read();
                 uint32_t Wt0 = packed_w.range(31, 0);
                 uint32_t Wt1 = packed_w.range(63, 32);
+                uint32_t Wt2 = packed_w.range(95, 64);
+                uint32_t Wt3 = packed_w.range(127, 96);
 
                 sha256_round(a, b, c, d, e, f, g, h, Wt0, K[t]);
                 sha256_round(a, b, c, d, e, f, g, h, Wt1, K[t + 1]);
+                sha256_round(a, b, c, d, e, f, g, h, Wt2, K[t + 2]);
+                sha256_round(a, b, c, d, e, f, g, h, Wt3, K[t + 3]);
             }
 
 
@@ -85535,7 +85592,7 @@ LOOP_SHA256_DIGEST_MAIN:
     end_hash_strm.write(true);
 
 }
-# 770 "/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp"
+# 827 "/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp"
 template <int m_width, int h_width>
 inline void sha256_top(hls::stream<ap_uint<m_width> >& msg_strm,
                        hls::stream<ap_uint<64> >& len_strm,
@@ -85571,9 +85628,9 @@ inline void sha256_top(hls::stream<ap_uint<m_width> >& msg_strm,
 #pragma HLS RESOURCE variable = end_nblk_strm_digest core = FIFO_LUTRAM
 
 
-    hls::stream<ap_uint<64> > w_pair_strm("w_pair_strm");
-#pragma HLS STREAM variable = w_pair_strm depth = 64
-#pragma HLS RESOURCE variable = w_pair_strm core = FIFO_LUTRAM
+    hls::stream<ap_uint<128> > w_quad_strm("w_quad_strm");
+#pragma HLS STREAM variable = w_quad_strm depth = 64
+#pragma HLS RESOURCE variable = w_quad_strm core = FIFO_LUTRAM
 
 
     preProcessing(msg_strm, len_strm, end_len_strm,
@@ -85584,15 +85641,15 @@ inline void sha256_top(hls::stream<ap_uint<m_width> >& msg_strm,
              end_nblk_strm_digest);
 
 
-    generateMsgSchedule(blk_strm, nblk_strm_schedule, end_nblk_strm_schedule, w_pair_strm);
+    generateMsgSchedule(blk_strm, nblk_strm_schedule, end_nblk_strm_schedule, w_quad_strm);
 
 
 
-    sha256Digest(nblk_strm_digest, end_nblk_strm_digest, w_pair_strm,
+    sha256Digest(nblk_strm_digest, end_nblk_strm_digest, w_quad_strm,
                  hash_strm, end_hash_strm);
 }
 }
-# 834 "/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp"
+# 891 "/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp"
 template <int m_width>
 void sha224(hls::stream<ap_uint<m_width> >& msg_strm,
             hls::stream<ap_uint<64> >& len_strm,
@@ -85602,7 +85659,7 @@ void sha224(hls::stream<ap_uint<m_width> >& msg_strm,
     internal::sha256_top(msg_strm, len_strm, end_len_strm,
                          hash_strm, end_hash_strm);
 }
-# 851 "/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp"
+# 908 "/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp"
 template <int m_width>
 void sha256(hls::stream<ap_uint<m_width> >& msg_strm,
             hls::stream<ap_uint<64> >& len_strm,

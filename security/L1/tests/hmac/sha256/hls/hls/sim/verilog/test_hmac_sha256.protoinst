@@ -45,7 +45,7 @@
 						"AP_START": { "actual": "ap_start"}
 					}
 				},
-				"grp_hmacDataflow_32_64_256_32_64_sha256_wrapper_s_fu_38/msgHash_32_64_256_32_64_sha256_wrapper_U0/hash_U0/grp_sha256_top_32_256_s_fu_32/dup_strm_U0/dup_strm_U0_activity": {
+				"grp_hmacDataflow_32_64_256_32_64_sha256_wrapper_s_fu_38/msgHash_32_64_256_32_64_sha256_wrapper_U0/hash_U0/grp_sha256_top_32_256_s_fu_30/dup_strm_U0/dup_strm_U0_activity": {
 					"interface": "xilinx.com:interface:internal_hls_dataflow:1.0",
 					"ports": {
 						"AP_CLK": { "actual": "ap_clk"},
@@ -56,7 +56,7 @@
 						"AP_START": { "actual": "ap_start"}
 					}
 				},
-				"grp_hmacDataflow_32_64_256_32_64_sha256_wrapper_s_fu_38/msgHash_32_64_256_32_64_sha256_wrapper_U0/hash_U0/grp_sha256_top_32_256_s_fu_32/dup_strm_U0/grp_dup_strm_Pipeline_VITIS_LOOP_506_1_fu_62/grp_dup_strm_Pipeline_VITIS_LOOP_506_1_fu_62_activity": {
+				"grp_hmacDataflow_32_64_256_32_64_sha256_wrapper_s_fu_38/msgHash_32_64_256_32_64_sha256_wrapper_U0/hash_U0/grp_sha256_top_32_256_s_fu_30/dup_strm_U0/grp_dup_strm_Pipeline_VITIS_LOOP_513_1_fu_62/grp_dup_strm_Pipeline_VITIS_LOOP_513_1_fu_62_activity": {
 					"interface": "xilinx.com:interface:internal_hls_dataflow:1.0",
 					"ports": {
 						"AP_CLK": { "actual": "ap_clk"},
@@ -66,48 +66,7 @@
 						"AP_START": { "actual": "ap_start"}
 					}
 				},
-				"grp_hmacDataflow_32_64_256_32_64_sha256_wrapper_s_fu_38/msgHash_32_64_256_32_64_sha256_wrapper_U0/hash_U0/grp_sha256_top_32_256_s_fu_32/generateMsgSchedule_U0/generateMsgSchedule_U0_activity": {
-					"interface": "xilinx.com:interface:internal_hls_dataflow:1.0",
-					"ports": {
-						"AP_CLK": { "actual": "ap_clk"},
-						"AP_CONTINUE": { "actual": "ap_continue"},
-						"AP_DONE": { "actual": "ap_done"},
-						"AP_READY": { "actual": "ap_ready"},
-						"AP_RESET": { "actual": "ap_rst"},
-						"AP_START": { "actual": "ap_start"}
-					}
-				},
-				"grp_hmacDataflow_32_64_256_32_64_sha256_wrapper_s_fu_38/msgHash_32_64_256_32_64_sha256_wrapper_U0/hash_U0/grp_sha256_top_32_256_s_fu_32/generateMsgSchedule_U0/grp_generateMsgSchedule_Pipeline_LOOP_SHA256_EMIT_INIT_PAIRS_fu_261/grp_generateMsgSchedule_Pipeline_LOOP_SHA256_EMIT_INIT_PAIRS_fu_261_activity": {
-					"interface": "xilinx.com:interface:internal_hls_dataflow:1.0",
-					"ports": {
-						"AP_CLK": { "actual": "ap_clk"},
-						"AP_DONE": { "actual": "ap_done"},
-						"AP_READY": { "actual": "ap_ready"},
-						"AP_RESET": { "actual": "ap_rst"},
-						"AP_START": { "actual": "ap_start"}
-					}
-				},
-				"grp_hmacDataflow_32_64_256_32_64_sha256_wrapper_s_fu_38/msgHash_32_64_256_32_64_sha256_wrapper_U0/hash_U0/grp_sha256_top_32_256_s_fu_32/generateMsgSchedule_U0/grp_generateMsgSchedule_Pipeline_LOOP_SHA256_INIT_STORE_fu_225/grp_generateMsgSchedule_Pipeline_LOOP_SHA256_INIT_STORE_fu_225_activity": {
-					"interface": "xilinx.com:interface:internal_hls_dataflow:1.0",
-					"ports": {
-						"AP_CLK": { "actual": "ap_clk"},
-						"AP_DONE": { "actual": "ap_done"},
-						"AP_READY": { "actual": "ap_ready"},
-						"AP_RESET": { "actual": "ap_rst"},
-						"AP_START": { "actual": "ap_start"}
-					}
-				},
-				"grp_hmacDataflow_32_64_256_32_64_sha256_wrapper_s_fu_38/msgHash_32_64_256_32_64_sha256_wrapper_U0/hash_U0/grp_sha256_top_32_256_s_fu_32/generateMsgSchedule_U0/grp_generateMsgSchedule_Pipeline_LOOP_SHA256_PREPARE_WT64_fu_283/grp_generateMsgSchedule_Pipeline_LOOP_SHA256_PREPARE_WT64_fu_283_activity": {
-					"interface": "xilinx.com:interface:internal_hls_dataflow:1.0",
-					"ports": {
-						"AP_CLK": { "actual": "ap_clk"},
-						"AP_DONE": { "actual": "ap_done"},
-						"AP_READY": { "actual": "ap_ready"},
-						"AP_RESET": { "actual": "ap_rst"},
-						"AP_START": { "actual": "ap_start"}
-					}
-				},
-				"grp_hmacDataflow_32_64_256_32_64_sha256_wrapper_s_fu_38/msgHash_32_64_256_32_64_sha256_wrapper_U0/hash_U0/grp_sha256_top_32_256_s_fu_32/grp_sha256_top_32_256_s_fu_32_activity": {
+				"grp_hmacDataflow_32_64_256_32_64_sha256_wrapper_s_fu_38/msgHash_32_64_256_32_64_sha256_wrapper_U0/hash_U0/grp_sha256_top_32_256_s_fu_30/generateMsgSchedule_U0/generateMsgSchedule_U0_activity": {
 					"interface": "xilinx.com:interface:internal_hls_dataflow:1.0",
 					"ports": {
 						"AP_CLK": { "actual": "ap_clk"},
@@ -118,7 +77,7 @@
 						"AP_START": { "actual": "ap_start"}
 					}
 				},
-				"grp_hmacDataflow_32_64_256_32_64_sha256_wrapper_s_fu_38/msgHash_32_64_256_32_64_sha256_wrapper_U0/hash_U0/grp_sha256_top_32_256_s_fu_32/preProcessing_U0/grp_preProcessing_Pipeline_LOOP_SHA256_GEN_COPY_TAIL_AND_ONE_fu_280/grp_preProcessing_Pipeline_LOOP_SHA256_GEN_COPY_TAIL_AND_ONE_fu_280_activity": {
+				"grp_hmacDataflow_32_64_256_32_64_sha256_wrapper_s_fu_38/msgHash_32_64_256_32_64_sha256_wrapper_U0/hash_U0/grp_sha256_top_32_256_s_fu_30/generateMsgSchedule_U0/grp_generateMsgSchedule_Pipeline_LOOP_SHA256_EMIT_INIT_QUADS_fu_261/grp_generateMsgSchedule_Pipeline_LOOP_SHA256_EMIT_INIT_QUADS_fu_261_activity": {
 					"interface": "xilinx.com:interface:internal_hls_dataflow:1.0",
 					"ports": {
 						"AP_CLK": { "actual": "ap_clk"},
@@ -128,7 +87,7 @@
 						"AP_START": { "actual": "ap_start"}
 					}
 				},
-				"grp_hmacDataflow_32_64_256_32_64_sha256_wrapper_s_fu_38/msgHash_32_64_256_32_64_sha256_wrapper_U0/hash_U0/grp_sha256_top_32_256_s_fu_32/preProcessing_U0/grp_preProcessing_Pipeline_LOOP_SHA256_GEN_FULL_BLKS_fu_271/grp_preProcessing_Pipeline_LOOP_SHA256_GEN_FULL_BLKS_fu_271_activity": {
+				"grp_hmacDataflow_32_64_256_32_64_sha256_wrapper_s_fu_38/msgHash_32_64_256_32_64_sha256_wrapper_U0/hash_U0/grp_sha256_top_32_256_s_fu_30/generateMsgSchedule_U0/grp_generateMsgSchedule_Pipeline_LOOP_SHA256_INIT_STORE_fu_225/grp_generateMsgSchedule_Pipeline_LOOP_SHA256_INIT_STORE_fu_225_activity": {
 					"interface": "xilinx.com:interface:internal_hls_dataflow:1.0",
 					"ports": {
 						"AP_CLK": { "actual": "ap_clk"},
@@ -138,7 +97,17 @@
 						"AP_START": { "actual": "ap_start"}
 					}
 				},
-				"grp_hmacDataflow_32_64_256_32_64_sha256_wrapper_s_fu_38/msgHash_32_64_256_32_64_sha256_wrapper_U0/hash_U0/grp_sha256_top_32_256_s_fu_32/preProcessing_U0/preProcessing_U0_activity": {
+				"grp_hmacDataflow_32_64_256_32_64_sha256_wrapper_s_fu_38/msgHash_32_64_256_32_64_sha256_wrapper_U0/hash_U0/grp_sha256_top_32_256_s_fu_30/generateMsgSchedule_U0/grp_generateMsgSchedule_Pipeline_LOOP_SHA256_PREPARE_WT64_fu_283/grp_generateMsgSchedule_Pipeline_LOOP_SHA256_PREPARE_WT64_fu_283_activity": {
+					"interface": "xilinx.com:interface:internal_hls_dataflow:1.0",
+					"ports": {
+						"AP_CLK": { "actual": "ap_clk"},
+						"AP_DONE": { "actual": "ap_done"},
+						"AP_READY": { "actual": "ap_ready"},
+						"AP_RESET": { "actual": "ap_rst"},
+						"AP_START": { "actual": "ap_start"}
+					}
+				},
+				"grp_hmacDataflow_32_64_256_32_64_sha256_wrapper_s_fu_38/msgHash_32_64_256_32_64_sha256_wrapper_U0/hash_U0/grp_sha256_top_32_256_s_fu_30/grp_sha256_top_32_256_s_fu_30_activity": {
 					"interface": "xilinx.com:interface:internal_hls_dataflow:1.0",
 					"ports": {
 						"AP_CLK": { "actual": "ap_clk"},
@@ -149,7 +118,7 @@
 						"AP_START": { "actual": "ap_start"}
 					}
 				},
-				"grp_hmacDataflow_32_64_256_32_64_sha256_wrapper_s_fu_38/msgHash_32_64_256_32_64_sha256_wrapper_U0/hash_U0/grp_sha256_top_32_256_s_fu_32/sha256Digest_256_U0/grp_sha256Digest_256_Pipeline_LOOP_SHA256_UPDATE_64_ROUNDS_fu_273/grp_sha256Digest_256_Pipeline_LOOP_SHA256_UPDATE_64_ROUNDS_fu_273_activity": {
+				"grp_hmacDataflow_32_64_256_32_64_sha256_wrapper_s_fu_38/msgHash_32_64_256_32_64_sha256_wrapper_U0/hash_U0/grp_sha256_top_32_256_s_fu_30/preProcessing_U0/grp_preProcessing_Pipeline_LOOP_SHA256_GEN_COPY_TAIL_AND_ONE_fu_663/grp_preProcessing_Pipeline_LOOP_SHA256_GEN_COPY_TAIL_AND_ONE_fu_663_activity": {
 					"interface": "xilinx.com:interface:internal_hls_dataflow:1.0",
 					"ports": {
 						"AP_CLK": { "actual": "ap_clk"},
@@ -159,7 +128,48 @@
 						"AP_START": { "actual": "ap_start"}
 					}
 				},
-				"grp_hmacDataflow_32_64_256_32_64_sha256_wrapper_s_fu_38/msgHash_32_64_256_32_64_sha256_wrapper_U0/hash_U0/grp_sha256_top_32_256_s_fu_32/sha256Digest_256_U0/sha256Digest_256_U0_activity": {
+				"grp_hmacDataflow_32_64_256_32_64_sha256_wrapper_s_fu_38/msgHash_32_64_256_32_64_sha256_wrapper_U0/hash_U0/grp_sha256_top_32_256_s_fu_30/preProcessing_U0/grp_preProcessing_Pipeline_LOOP_SHA256_GEN_FULL_BLKS_fu_634/grp_preProcessing_Pipeline_LOOP_SHA256_GEN_FULL_BLKS_fu_634_activity": {
+					"interface": "xilinx.com:interface:internal_hls_dataflow:1.0",
+					"ports": {
+						"AP_CLK": { "actual": "ap_clk"},
+						"AP_DONE": { "actual": "ap_done"},
+						"AP_READY": { "actual": "ap_ready"},
+						"AP_RESET": { "actual": "ap_rst"},
+						"AP_START": { "actual": "ap_start"}
+					}
+				},
+				"grp_hmacDataflow_32_64_256_32_64_sha256_wrapper_s_fu_38/msgHash_32_64_256_32_64_sha256_wrapper_U0/hash_U0/grp_sha256_top_32_256_s_fu_30/preProcessing_U0/grp_preProcessing_Pipeline_LOOP_SHA256_READ_TAIL_FULL_fu_643/grp_preProcessing_Pipeline_LOOP_SHA256_READ_TAIL_FULL_fu_643_activity": {
+					"interface": "xilinx.com:interface:internal_hls_dataflow:1.0",
+					"ports": {
+						"AP_CLK": { "actual": "ap_clk"},
+						"AP_DONE": { "actual": "ap_done"},
+						"AP_READY": { "actual": "ap_ready"},
+						"AP_RESET": { "actual": "ap_rst"},
+						"AP_START": { "actual": "ap_start"}
+					}
+				},
+				"grp_hmacDataflow_32_64_256_32_64_sha256_wrapper_s_fu_38/msgHash_32_64_256_32_64_sha256_wrapper_U0/hash_U0/grp_sha256_top_32_256_s_fu_30/preProcessing_U0/preProcessing_U0_activity": {
+					"interface": "xilinx.com:interface:internal_hls_dataflow:1.0",
+					"ports": {
+						"AP_CLK": { "actual": "ap_clk"},
+						"AP_CONTINUE": { "actual": "ap_continue"},
+						"AP_DONE": { "actual": "ap_done"},
+						"AP_READY": { "actual": "ap_ready"},
+						"AP_RESET": { "actual": "ap_rst"},
+						"AP_START": { "actual": "ap_start"}
+					}
+				},
+				"grp_hmacDataflow_32_64_256_32_64_sha256_wrapper_s_fu_38/msgHash_32_64_256_32_64_sha256_wrapper_U0/hash_U0/grp_sha256_top_32_256_s_fu_30/sha256Digest_256_U0/grp_sha256Digest_256_Pipeline_LOOP_SHA256_UPDATE_64_ROUNDS_fu_273/grp_sha256Digest_256_Pipeline_LOOP_SHA256_UPDATE_64_ROUNDS_fu_273_activity": {
+					"interface": "xilinx.com:interface:internal_hls_dataflow:1.0",
+					"ports": {
+						"AP_CLK": { "actual": "ap_clk"},
+						"AP_DONE": { "actual": "ap_done"},
+						"AP_READY": { "actual": "ap_ready"},
+						"AP_RESET": { "actual": "ap_rst"},
+						"AP_START": { "actual": "ap_start"}
+					}
+				},
+				"grp_hmacDataflow_32_64_256_32_64_sha256_wrapper_s_fu_38/msgHash_32_64_256_32_64_sha256_wrapper_U0/hash_U0/grp_sha256_top_32_256_s_fu_30/sha256Digest_256_U0/sha256Digest_256_U0_activity": {
 					"interface": "xilinx.com:interface:internal_hls_dataflow:1.0",
 					"ports": {
 						"AP_CLK": { "actual": "ap_clk"},
@@ -181,7 +191,7 @@
 						"AP_START": { "actual": "ap_start"}
 					}
 				},
-				"grp_hmacDataflow_32_64_256_32_64_sha256_wrapper_s_fu_38/msgHash_32_64_256_32_64_sha256_wrapper_U0/mergeKipad_32_64_256_64_U0/grp_mergeKipad_32_64_256_64_Pipeline_LOOP_MERGE_KIPAD_MSG_WRITE_fu_176/grp_mergeKipad_32_64_256_64_Pipeline_LOOP_MERGE_KIPAD_MSG_WRITE_fu_176_activity": {
+				"grp_hmacDataflow_32_64_256_32_64_sha256_wrapper_s_fu_38/msgHash_32_64_256_32_64_sha256_wrapper_U0/mergeKipad_32_64_256_64_U0/grp_mergeKipad_32_64_256_64_Pipeline_LOOP_MERGE_KIPAD_MSG_WRITE_fu_174/grp_mergeKipad_32_64_256_64_Pipeline_LOOP_MERGE_KIPAD_MSG_WRITE_fu_174_activity": {
 					"interface": "xilinx.com:interface:internal_hls_dataflow:1.0",
 					"ports": {
 						"AP_CLK": { "actual": "ap_clk"},
@@ -191,7 +201,7 @@
 						"AP_START": { "actual": "ap_start"}
 					}
 				},
-				"grp_hmacDataflow_32_64_256_32_64_sha256_wrapper_s_fu_38/msgHash_32_64_256_32_64_sha256_wrapper_U0/mergeKipad_32_64_256_64_U0/grp_mergeKipad_32_64_256_64_Pipeline_LOOP_MERGE_KIPAD_PAD_WRITE_fu_154/grp_mergeKipad_32_64_256_64_Pipeline_LOOP_MERGE_KIPAD_PAD_WRITE_fu_154_activity": {
+				"grp_hmacDataflow_32_64_256_32_64_sha256_wrapper_s_fu_38/msgHash_32_64_256_32_64_sha256_wrapper_U0/mergeKipad_32_64_256_64_U0/grp_mergeKipad_32_64_256_64_Pipeline_LOOP_MERGE_KIPAD_PAD_WRITE_fu_152/grp_mergeKipad_32_64_256_64_Pipeline_LOOP_MERGE_KIPAD_PAD_WRITE_fu_152_activity": {
 					"interface": "xilinx.com:interface:internal_hls_dataflow:1.0",
 					"ports": {
 						"AP_CLK": { "actual": "ap_clk"},
@@ -234,7 +244,7 @@
 						"AP_START": { "actual": "ap_start"}
 					}
 				},
-				"grp_hmacDataflow_32_64_256_32_64_sha256_wrapper_s_fu_38/resHash_32_64_256_32_64_sha256_wrapper_U0/hash_1_U0/grp_sha256_top_32_256_s_fu_30/dup_strm_U0/grp_dup_strm_Pipeline_VITIS_LOOP_506_1_fu_62/grp_dup_strm_Pipeline_VITIS_LOOP_506_1_fu_62_activity": {
+				"grp_hmacDataflow_32_64_256_32_64_sha256_wrapper_s_fu_38/resHash_32_64_256_32_64_sha256_wrapper_U0/hash_1_U0/grp_sha256_top_32_256_s_fu_30/dup_strm_U0/grp_dup_strm_Pipeline_VITIS_LOOP_513_1_fu_62/grp_dup_strm_Pipeline_VITIS_LOOP_513_1_fu_62_activity": {
 					"interface": "xilinx.com:interface:internal_hls_dataflow:1.0",
 					"ports": {
 						"AP_CLK": { "actual": "ap_clk"},
@@ -255,7 +265,7 @@
 						"AP_START": { "actual": "ap_start"}
 					}
 				},
-				"grp_hmacDataflow_32_64_256_32_64_sha256_wrapper_s_fu_38/resHash_32_64_256_32_64_sha256_wrapper_U0/hash_1_U0/grp_sha256_top_32_256_s_fu_30/generateMsgSchedule_U0/grp_generateMsgSchedule_Pipeline_LOOP_SHA256_EMIT_INIT_PAIRS_fu_261/grp_generateMsgSchedule_Pipeline_LOOP_SHA256_EMIT_INIT_PAIRS_fu_261_activity": {
+				"grp_hmacDataflow_32_64_256_32_64_sha256_wrapper_s_fu_38/resHash_32_64_256_32_64_sha256_wrapper_U0/hash_1_U0/grp_sha256_top_32_256_s_fu_30/generateMsgSchedule_U0/grp_generateMsgSchedule_Pipeline_LOOP_SHA256_EMIT_INIT_QUADS_fu_261/grp_generateMsgSchedule_Pipeline_LOOP_SHA256_EMIT_INIT_QUADS_fu_261_activity": {
 					"interface": "xilinx.com:interface:internal_hls_dataflow:1.0",
 					"ports": {
 						"AP_CLK": { "actual": "ap_clk"},
@@ -296,7 +306,7 @@
 						"AP_START": { "actual": "ap_start"}
 					}
 				},
-				"grp_hmacDataflow_32_64_256_32_64_sha256_wrapper_s_fu_38/resHash_32_64_256_32_64_sha256_wrapper_U0/hash_1_U0/grp_sha256_top_32_256_s_fu_30/preProcessing_U0/grp_preProcessing_Pipeline_LOOP_SHA256_GEN_COPY_TAIL_AND_ONE_fu_280/grp_preProcessing_Pipeline_LOOP_SHA256_GEN_COPY_TAIL_AND_ONE_fu_280_activity": {
+				"grp_hmacDataflow_32_64_256_32_64_sha256_wrapper_s_fu_38/resHash_32_64_256_32_64_sha256_wrapper_U0/hash_1_U0/grp_sha256_top_32_256_s_fu_30/preProcessing_U0/grp_preProcessing_Pipeline_LOOP_SHA256_GEN_COPY_TAIL_AND_ONE_fu_663/grp_preProcessing_Pipeline_LOOP_SHA256_GEN_COPY_TAIL_AND_ONE_fu_663_activity": {
 					"interface": "xilinx.com:interface:internal_hls_dataflow:1.0",
 					"ports": {
 						"AP_CLK": { "actual": "ap_clk"},
@@ -306,7 +316,17 @@
 						"AP_START": { "actual": "ap_start"}
 					}
 				},
-				"grp_hmacDataflow_32_64_256_32_64_sha256_wrapper_s_fu_38/resHash_32_64_256_32_64_sha256_wrapper_U0/hash_1_U0/grp_sha256_top_32_256_s_fu_30/preProcessing_U0/grp_preProcessing_Pipeline_LOOP_SHA256_GEN_FULL_BLKS_fu_271/grp_preProcessing_Pipeline_LOOP_SHA256_GEN_FULL_BLKS_fu_271_activity": {
+				"grp_hmacDataflow_32_64_256_32_64_sha256_wrapper_s_fu_38/resHash_32_64_256_32_64_sha256_wrapper_U0/hash_1_U0/grp_sha256_top_32_256_s_fu_30/preProcessing_U0/grp_preProcessing_Pipeline_LOOP_SHA256_GEN_FULL_BLKS_fu_634/grp_preProcessing_Pipeline_LOOP_SHA256_GEN_FULL_BLKS_fu_634_activity": {
+					"interface": "xilinx.com:interface:internal_hls_dataflow:1.0",
+					"ports": {
+						"AP_CLK": { "actual": "ap_clk"},
+						"AP_DONE": { "actual": "ap_done"},
+						"AP_READY": { "actual": "ap_ready"},
+						"AP_RESET": { "actual": "ap_rst"},
+						"AP_START": { "actual": "ap_start"}
+					}
+				},
+				"grp_hmacDataflow_32_64_256_32_64_sha256_wrapper_s_fu_38/resHash_32_64_256_32_64_sha256_wrapper_U0/hash_1_U0/grp_sha256_top_32_256_s_fu_30/preProcessing_U0/grp_preProcessing_Pipeline_LOOP_SHA256_READ_TAIL_FULL_fu_643/grp_preProcessing_Pipeline_LOOP_SHA256_READ_TAIL_FULL_fu_643_activity": {
 					"interface": "xilinx.com:interface:internal_hls_dataflow:1.0",
 					"ports": {
 						"AP_CLK": { "actual": "ap_clk"},

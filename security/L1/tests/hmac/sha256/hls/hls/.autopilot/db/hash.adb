@@ -31,7 +31,7 @@
               <control/>
               <opType/>
               <implIndex/>
-              <coreName>FIFO_BRAM</coreName>
+              <coreName>FIFO_LUTRAM</coreName>
               <isStorage>0</isStorage>
               <storageDepth>0</storageDepth>
               <coreId>4294967295</coreId>
@@ -200,10 +200,10 @@
             <Obj>
               <type>0</type>
               <id>16</id>
-              <name>_ln857</name>
+              <name>_ln914</name>
               <fileName>/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp</fileName>
               <fileDirectory>../.</fileDirectory>
-              <lineNumber>857</lineNumber>
+              <lineNumber>914</lineNumber>
               <contextFuncName>sha256&amp;lt;32&amp;gt;</contextFuncName>
               <contextNormFuncName>sha256_32_s</contextNormFuncName>
               <inlineStackInfo>
@@ -219,7 +219,7 @@
                         <first>/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp</first>
                         <second>sha256&amp;lt;32&amp;gt;</second>
                       </first>
-                      <second>857</second>
+                      <second>914</second>
                     </item>
                     <item>
                       <first>
@@ -232,7 +232,7 @@
                 </item>
               </inlineStackInfo>
               <originalName/>
-              <rtlName>grp_sha256_top_32_256_s_fu_32</rtlName>
+              <rtlName>grp_sha256_top_32_256_s_fu_30</rtlName>
               <control/>
               <opType/>
               <implIndex/>
@@ -573,21 +573,21 @@
         <count>1</count>
         <item_version>0</item_version>
         <item class_id="36" tracking_level="0" version="0">
-          <first>grp_sha256_top_32_256_s_fu_32 (sha256_top_32_256_s)</first>
+          <first>grp_sha256_top_32_256_s_fu_30 (sha256_top_32_256_s)</first>
           <second class_id="37" tracking_level="0" version="0">
             <count>3</count>
             <item_version>0</item_version>
             <item class_id="38" tracking_level="0" version="0">
               <first>DSP</first>
-              <second>16</second>
+              <second>33</second>
             </item>
             <item>
               <first>FF</first>
-              <second>9963</second>
+              <second>11594</second>
             </item>
             <item>
               <first>LUT</first>
-              <second>6343</second>
+              <second>7277</second>
             </item>
           </second>
         </item>
@@ -619,7 +619,7 @@
           </second>
         </item>
         <item>
-          <first>ap_sync_grp_sha256_top_32_256_s_fu_32_ap_ready ( or ) </first>
+          <first>ap_sync_grp_sha256_top_32_256_s_fu_30_ap_ready ( or ) </first>
           <second>
             <count>4</count>
             <item_version>0</item_version>
@@ -750,7 +750,7 @@
           </second>
         </item>
         <item>
-          <first>ap_sync_reg_grp_sha256_top_32_256_s_fu_32_ap_done</first>
+          <first>ap_sync_reg_grp_sha256_top_32_256_s_fu_30_ap_done</first>
           <second>
             <count>3</count>
             <item_version>0</item_version>
@@ -769,7 +769,7 @@
           </second>
         </item>
         <item>
-          <first>ap_sync_reg_grp_sha256_top_32_256_s_fu_32_ap_ready</first>
+          <first>ap_sync_reg_grp_sha256_top_32_256_s_fu_30_ap_ready</first>
           <second>
             <count>3</count>
             <item_version>0</item_version>
@@ -788,7 +788,7 @@
           </second>
         </item>
         <item>
-          <first>grp_sha256_top_32_256_s_fu_32_ap_start_reg</first>
+          <first>grp_sha256_top_32_256_s_fu_30_ap_start_reg</first>
           <second>
             <count>3</count>
             <item_version>0</item_version>
@@ -811,7 +811,7 @@
         <count>1</count>
         <item_version>0</item_version>
         <item>
-          <first>grp_sha256_top_32_256_s_fu_32</first>
+          <first>grp_sha256_top_32_256_s_fu_30</first>
           <second>
             <count>0</count>
             <item_version>0</item_version>
@@ -822,7 +822,7 @@
         <count>1</count>
         <item_version>0</item_version>
         <item class_id="40" tracking_level="0" version="0">
-          <first>grp_sha256_top_32_256_s_fu_32 (sha256_top_32_256_s)</first>
+          <first>grp_sha256_top_32_256_s_fu_30 (sha256_top_32_256_s)</first>
           <second>
             <count>1</count>
             <item_version>0</item_version>
@@ -880,7 +880,7 @@
       <count>1</count>
       <item_version>0</item_version>
       <item class_id="49" tracking_level="0" version="0">
-        <first>32</first>
+        <first>30</first>
         <second>
           <count>2</count>
           <item_version>0</item_version>
@@ -897,7 +897,7 @@
       <count>1</count>
       <item_version>0</item_version>
       <item class_id="52" tracking_level="0" version="0">
-        <first>grp_sha256_top_32_256_s_fu_32</first>
+        <first>grp_sha256_top_32_256_s_fu_30</first>
         <second>
           <count>2</count>
           <item_version>0</item_version>
@@ -1020,7 +1020,7 @@
         <first>1</first>
         <second>
           <first>666</first>
-          <second>8</second>
+          <second>9</second>
         </second>
       </item>
       <item>

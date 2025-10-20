@@ -46,7 +46,7 @@ newFuncRoot:0 %i_2 = alloca i32 1
 
 <Node id="5" bw="0" op_0_bw="0" op_1_bw="32" op_2_bw="64" op_3_bw="64" op_4_bw="64">
 <![CDATA[
-newFuncRoot:1 %specmemcore_ln0 = specmemcore void @_ssdm_op_SpecMemCore, i32 %mergeKipadStrm, i64 666, i64 8, i64 18446744073709551615
+newFuncRoot:1 %specmemcore_ln0 = specmemcore void @_ssdm_op_SpecMemCore, i32 %mergeKipadStrm, i64 666, i64 9, i64 18446744073709551615
 
 ]]></Node>
 <StgValue><ssdm name="specmemcore_ln0"/></StgValue>
@@ -279,7 +279,7 @@ for.inc25.split:0 %specpipeline_ln190 = specpipeline void @_ssdm_op_SpecPipeline
 
 <Node id="18" bw="0" op_0_bw="0" op_1_bw="0">
 <![CDATA[
-for.inc25.split:1 %specloopname_ln189 = specloopname void @_ssdm_op_SpecLoopName, void @empty_13
+for.inc25.split:1 %specloopname_ln189 = specloopname void @_ssdm_op_SpecLoopName, void @empty_2
 
 ]]></Node>
 <StgValue><ssdm name="specloopname_ln189"/></StgValue>
@@ -301,7 +301,7 @@ for.inc25.split:2 %msgStrm_read = read i32 @_ssdm_op_Read.ap_fifo.volatile.i32P0
 </operation>
 
 <operation id="23" st_id="3" stage="1" lat="1">
-<core>FIFO_BRAM</core>
+<core>FIFO_LUTRAM</core>
 <MemPortIdVec></MemPortIdVec>
 <condition id="-1">
 <or_exp><and_exp></and_exp></or_exp>

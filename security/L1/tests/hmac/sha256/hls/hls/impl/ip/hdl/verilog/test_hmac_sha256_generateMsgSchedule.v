@@ -29,11 +29,11 @@ module test_hmac_sha256_generateMsgSchedule (
         end_nblk_strm_schedule_read,
         end_nblk_strm_schedule_num_data_valid,
         end_nblk_strm_schedule_fifo_cap,
-        w_pair_strm_din,
-        w_pair_strm_full_n,
-        w_pair_strm_write,
-        w_pair_strm_num_data_valid,
-        w_pair_strm_fifo_cap
+        w_quad_strm_din,
+        w_quad_strm_full_n,
+        w_quad_strm_write,
+        w_quad_strm_num_data_valid,
+        w_quad_strm_fifo_cap
 );
 
 parameter    ap_ST_fsm_state1 = 14'd1;
@@ -73,11 +73,11 @@ input   end_nblk_strm_schedule_empty_n;
 output   end_nblk_strm_schedule_read;
 input  [5:0] end_nblk_strm_schedule_num_data_valid;
 input  [5:0] end_nblk_strm_schedule_fifo_cap;
-output  [63:0] w_pair_strm_din;
-input   w_pair_strm_full_n;
-output   w_pair_strm_write;
-input  [31:0] w_pair_strm_num_data_valid;
-input  [31:0] w_pair_strm_fifo_cap;
+output  [127:0] w_quad_strm_din;
+input   w_quad_strm_full_n;
+output   w_quad_strm_write;
+input  [31:0] w_quad_strm_num_data_valid;
+input  [31:0] w_quad_strm_fifo_cap;
 
 reg ap_done;
 reg ap_idle;
@@ -85,8 +85,8 @@ reg ap_ready;
 reg blk_strm_read;
 reg nblk_strm_schedule_read;
 reg end_nblk_strm_schedule_read;
-reg[63:0] w_pair_strm_din;
-reg w_pair_strm_write;
+reg[127:0] w_quad_strm_din;
+reg w_quad_strm_write;
 
 reg    ap_done_reg;
 (* fsm_encoding = "none" *) reg   [13:0] ap_CS_fsm;
@@ -158,18 +158,18 @@ wire   [31:0] grp_generateMsgSchedule_Pipeline_LOOP_SHA256_INIT_STORE_fu_225_W_1
 wire    grp_generateMsgSchedule_Pipeline_LOOP_SHA256_INIT_STORE_fu_225_W_1_out_ap_vld;
 wire   [31:0] grp_generateMsgSchedule_Pipeline_LOOP_SHA256_INIT_STORE_fu_225_W_out;
 wire    grp_generateMsgSchedule_Pipeline_LOOP_SHA256_INIT_STORE_fu_225_W_out_ap_vld;
-wire    grp_generateMsgSchedule_Pipeline_LOOP_SHA256_EMIT_INIT_PAIRS_fu_261_ap_start;
-wire    grp_generateMsgSchedule_Pipeline_LOOP_SHA256_EMIT_INIT_PAIRS_fu_261_ap_done;
-wire    grp_generateMsgSchedule_Pipeline_LOOP_SHA256_EMIT_INIT_PAIRS_fu_261_ap_idle;
-wire    grp_generateMsgSchedule_Pipeline_LOOP_SHA256_EMIT_INIT_PAIRS_fu_261_ap_ready;
-wire   [63:0] grp_generateMsgSchedule_Pipeline_LOOP_SHA256_EMIT_INIT_PAIRS_fu_261_w_pair_strm_din;
-wire    grp_generateMsgSchedule_Pipeline_LOOP_SHA256_EMIT_INIT_PAIRS_fu_261_w_pair_strm_write;
+wire    grp_generateMsgSchedule_Pipeline_LOOP_SHA256_EMIT_INIT_QUADS_fu_261_ap_start;
+wire    grp_generateMsgSchedule_Pipeline_LOOP_SHA256_EMIT_INIT_QUADS_fu_261_ap_done;
+wire    grp_generateMsgSchedule_Pipeline_LOOP_SHA256_EMIT_INIT_QUADS_fu_261_ap_idle;
+wire    grp_generateMsgSchedule_Pipeline_LOOP_SHA256_EMIT_INIT_QUADS_fu_261_ap_ready;
+wire   [127:0] grp_generateMsgSchedule_Pipeline_LOOP_SHA256_EMIT_INIT_QUADS_fu_261_w_quad_strm_din;
+wire    grp_generateMsgSchedule_Pipeline_LOOP_SHA256_EMIT_INIT_QUADS_fu_261_w_quad_strm_write;
 wire    grp_generateMsgSchedule_Pipeline_LOOP_SHA256_PREPARE_WT64_fu_283_ap_start;
 wire    grp_generateMsgSchedule_Pipeline_LOOP_SHA256_PREPARE_WT64_fu_283_ap_done;
 wire    grp_generateMsgSchedule_Pipeline_LOOP_SHA256_PREPARE_WT64_fu_283_ap_idle;
 wire    grp_generateMsgSchedule_Pipeline_LOOP_SHA256_PREPARE_WT64_fu_283_ap_ready;
-wire   [63:0] grp_generateMsgSchedule_Pipeline_LOOP_SHA256_PREPARE_WT64_fu_283_w_pair_strm_din;
-wire    grp_generateMsgSchedule_Pipeline_LOOP_SHA256_PREPARE_WT64_fu_283_w_pair_strm_write;
+wire   [127:0] grp_generateMsgSchedule_Pipeline_LOOP_SHA256_PREPARE_WT64_fu_283_w_quad_strm_din;
+wire    grp_generateMsgSchedule_Pipeline_LOOP_SHA256_PREPARE_WT64_fu_283_w_quad_strm_write;
 reg   [0:0] e_5_reg_204;
 wire    ap_CS_fsm_state2;
 reg   [63:0] i_reg_213;
@@ -177,7 +177,7 @@ wire    ap_CS_fsm_state13;
 reg    grp_generateMsgSchedule_Pipeline_LOOP_SHA256_INIT_STORE_fu_225_ap_start_reg;
 wire    ap_CS_fsm_state8;
 wire    ap_CS_fsm_state9;
-reg    grp_generateMsgSchedule_Pipeline_LOOP_SHA256_EMIT_INIT_PAIRS_fu_261_ap_start_reg;
+reg    grp_generateMsgSchedule_Pipeline_LOOP_SHA256_EMIT_INIT_QUADS_fu_261_ap_start_reg;
 wire    ap_CS_fsm_state10;
 wire    ap_CS_fsm_state11;
 reg    grp_generateMsgSchedule_Pipeline_LOOP_SHA256_PREPARE_WT64_fu_283_ap_start_reg;
@@ -206,7 +206,7 @@ initial begin
 #0 ap_done_reg = 1'b0;
 #0 ap_CS_fsm = 14'd1;
 #0 grp_generateMsgSchedule_Pipeline_LOOP_SHA256_INIT_STORE_fu_225_ap_start_reg = 1'b0;
-#0 grp_generateMsgSchedule_Pipeline_LOOP_SHA256_EMIT_INIT_PAIRS_fu_261_ap_start_reg = 1'b0;
+#0 grp_generateMsgSchedule_Pipeline_LOOP_SHA256_EMIT_INIT_QUADS_fu_261_ap_start_reg = 1'b0;
 #0 grp_generateMsgSchedule_Pipeline_LOOP_SHA256_PREPARE_WT64_fu_283_ap_start_reg = 1'b0;
 end
 
@@ -267,33 +267,33 @@ test_hmac_sha256_generateMsgSchedule_Pipeline_LOOP_SHA256_INIT_STORE grp_generat
     .W_out_ap_vld(grp_generateMsgSchedule_Pipeline_LOOP_SHA256_INIT_STORE_fu_225_W_out_ap_vld)
 );
 
-test_hmac_sha256_generateMsgSchedule_Pipeline_LOOP_SHA256_EMIT_INIT_PAIRS grp_generateMsgSchedule_Pipeline_LOOP_SHA256_EMIT_INIT_PAIRS_fu_261(
+test_hmac_sha256_generateMsgSchedule_Pipeline_LOOP_SHA256_EMIT_INIT_QUADS grp_generateMsgSchedule_Pipeline_LOOP_SHA256_EMIT_INIT_QUADS_fu_261(
     .ap_clk(ap_clk),
     .ap_rst(ap_rst),
-    .ap_start(grp_generateMsgSchedule_Pipeline_LOOP_SHA256_EMIT_INIT_PAIRS_fu_261_ap_start),
-    .ap_done(grp_generateMsgSchedule_Pipeline_LOOP_SHA256_EMIT_INIT_PAIRS_fu_261_ap_done),
-    .ap_idle(grp_generateMsgSchedule_Pipeline_LOOP_SHA256_EMIT_INIT_PAIRS_fu_261_ap_idle),
-    .ap_ready(grp_generateMsgSchedule_Pipeline_LOOP_SHA256_EMIT_INIT_PAIRS_fu_261_ap_ready),
-    .w_pair_strm_din(grp_generateMsgSchedule_Pipeline_LOOP_SHA256_EMIT_INIT_PAIRS_fu_261_w_pair_strm_din),
-    .w_pair_strm_full_n(w_pair_strm_full_n),
-    .w_pair_strm_write(grp_generateMsgSchedule_Pipeline_LOOP_SHA256_EMIT_INIT_PAIRS_fu_261_w_pair_strm_write),
-    .w_pair_strm_num_data_valid(w_pair_strm_num_data_valid),
-    .w_pair_strm_fifo_cap(w_pair_strm_fifo_cap),
+    .ap_start(grp_generateMsgSchedule_Pipeline_LOOP_SHA256_EMIT_INIT_QUADS_fu_261_ap_start),
+    .ap_done(grp_generateMsgSchedule_Pipeline_LOOP_SHA256_EMIT_INIT_QUADS_fu_261_ap_done),
+    .ap_idle(grp_generateMsgSchedule_Pipeline_LOOP_SHA256_EMIT_INIT_QUADS_fu_261_ap_idle),
+    .ap_ready(grp_generateMsgSchedule_Pipeline_LOOP_SHA256_EMIT_INIT_QUADS_fu_261_ap_ready),
+    .w_quad_strm_din(grp_generateMsgSchedule_Pipeline_LOOP_SHA256_EMIT_INIT_QUADS_fu_261_w_quad_strm_din),
+    .w_quad_strm_full_n(w_quad_strm_full_n),
+    .w_quad_strm_write(grp_generateMsgSchedule_Pipeline_LOOP_SHA256_EMIT_INIT_QUADS_fu_261_w_quad_strm_write),
+    .w_quad_strm_num_data_valid(w_quad_strm_num_data_valid),
+    .w_quad_strm_fifo_cap(w_quad_strm_fifo_cap),
     .W_15_reload(grp_generateMsgSchedule_Pipeline_LOOP_SHA256_INIT_STORE_fu_225_W_15_out),
-    .W_13_reload(grp_generateMsgSchedule_Pipeline_LOOP_SHA256_INIT_STORE_fu_225_W_13_out),
     .W_11_reload(grp_generateMsgSchedule_Pipeline_LOOP_SHA256_INIT_STORE_fu_225_W_11_out),
-    .W_9_reload(grp_generateMsgSchedule_Pipeline_LOOP_SHA256_INIT_STORE_fu_225_W_9_out),
     .W_7_reload(grp_generateMsgSchedule_Pipeline_LOOP_SHA256_INIT_STORE_fu_225_W_7_out),
-    .W_5_reload(grp_generateMsgSchedule_Pipeline_LOOP_SHA256_INIT_STORE_fu_225_W_5_out),
     .W_3_reload(grp_generateMsgSchedule_Pipeline_LOOP_SHA256_INIT_STORE_fu_225_W_3_out),
-    .W_1_reload(grp_generateMsgSchedule_Pipeline_LOOP_SHA256_INIT_STORE_fu_225_W_1_out),
     .W_14_reload(grp_generateMsgSchedule_Pipeline_LOOP_SHA256_INIT_STORE_fu_225_W_14_out),
-    .W_12_reload(grp_generateMsgSchedule_Pipeline_LOOP_SHA256_INIT_STORE_fu_225_W_12_out),
     .W_10_reload(grp_generateMsgSchedule_Pipeline_LOOP_SHA256_INIT_STORE_fu_225_W_10_out),
-    .W_8_reload(grp_generateMsgSchedule_Pipeline_LOOP_SHA256_INIT_STORE_fu_225_W_8_out),
     .W_6_reload(grp_generateMsgSchedule_Pipeline_LOOP_SHA256_INIT_STORE_fu_225_W_6_out),
-    .W_4_reload(grp_generateMsgSchedule_Pipeline_LOOP_SHA256_INIT_STORE_fu_225_W_4_out),
     .W_2_reload(grp_generateMsgSchedule_Pipeline_LOOP_SHA256_INIT_STORE_fu_225_W_2_out),
+    .W_13_reload(grp_generateMsgSchedule_Pipeline_LOOP_SHA256_INIT_STORE_fu_225_W_13_out),
+    .W_9_reload(grp_generateMsgSchedule_Pipeline_LOOP_SHA256_INIT_STORE_fu_225_W_9_out),
+    .W_5_reload(grp_generateMsgSchedule_Pipeline_LOOP_SHA256_INIT_STORE_fu_225_W_5_out),
+    .W_1_reload(grp_generateMsgSchedule_Pipeline_LOOP_SHA256_INIT_STORE_fu_225_W_1_out),
+    .W_12_reload(grp_generateMsgSchedule_Pipeline_LOOP_SHA256_INIT_STORE_fu_225_W_12_out),
+    .W_8_reload(grp_generateMsgSchedule_Pipeline_LOOP_SHA256_INIT_STORE_fu_225_W_8_out),
+    .W_4_reload(grp_generateMsgSchedule_Pipeline_LOOP_SHA256_INIT_STORE_fu_225_W_4_out),
     .W_reload(grp_generateMsgSchedule_Pipeline_LOOP_SHA256_INIT_STORE_fu_225_W_out)
 );
 
@@ -304,11 +304,11 @@ test_hmac_sha256_generateMsgSchedule_Pipeline_LOOP_SHA256_PREPARE_WT64 grp_gener
     .ap_done(grp_generateMsgSchedule_Pipeline_LOOP_SHA256_PREPARE_WT64_fu_283_ap_done),
     .ap_idle(grp_generateMsgSchedule_Pipeline_LOOP_SHA256_PREPARE_WT64_fu_283_ap_idle),
     .ap_ready(grp_generateMsgSchedule_Pipeline_LOOP_SHA256_PREPARE_WT64_fu_283_ap_ready),
-    .w_pair_strm_din(grp_generateMsgSchedule_Pipeline_LOOP_SHA256_PREPARE_WT64_fu_283_w_pair_strm_din),
-    .w_pair_strm_full_n(w_pair_strm_full_n),
-    .w_pair_strm_write(grp_generateMsgSchedule_Pipeline_LOOP_SHA256_PREPARE_WT64_fu_283_w_pair_strm_write),
-    .w_pair_strm_num_data_valid(w_pair_strm_num_data_valid),
-    .w_pair_strm_fifo_cap(w_pair_strm_fifo_cap),
+    .w_quad_strm_din(grp_generateMsgSchedule_Pipeline_LOOP_SHA256_PREPARE_WT64_fu_283_w_quad_strm_din),
+    .w_quad_strm_full_n(w_quad_strm_full_n),
+    .w_quad_strm_write(grp_generateMsgSchedule_Pipeline_LOOP_SHA256_PREPARE_WT64_fu_283_w_quad_strm_write),
+    .w_quad_strm_num_data_valid(w_quad_strm_num_data_valid),
+    .w_quad_strm_fifo_cap(w_quad_strm_fifo_cap),
     .W_15_reload(grp_generateMsgSchedule_Pipeline_LOOP_SHA256_INIT_STORE_fu_225_W_15_out),
     .W_14_reload(grp_generateMsgSchedule_Pipeline_LOOP_SHA256_INIT_STORE_fu_225_W_14_out),
     .W_13_reload(grp_generateMsgSchedule_Pipeline_LOOP_SHA256_INIT_STORE_fu_225_W_13_out),
@@ -334,7 +334,7 @@ test_hmac_sha256_icmp_64ns_64ns_1_3_1 #(
     .din1_WIDTH( 64 ),
     .OP_CODE( 0 ),
     .dout_WIDTH( 1 ))
-icmp_64ns_64ns_1_3_1_U177(
+icmp_64ns_64ns_1_3_1_U220(
     .clk(ap_clk),
     .reset(ap_rst),
     .din0(i_reg_213),
@@ -349,7 +349,7 @@ test_hmac_sha256_add_64ns_64ns_64_3_1 #(
     .din0_WIDTH( 64 ),
     .din1_WIDTH( 64 ),
     .dout_WIDTH( 64 ))
-add_64ns_64ns_64_3_1_U178(
+add_64ns_64ns_64_3_1_U221(
     .clk(ap_clk),
     .reset(ap_rst),
     .din0(i_reg_213),
@@ -380,12 +380,12 @@ end
 
 always @ (posedge ap_clk) begin
     if (ap_rst == 1'b1) begin
-        grp_generateMsgSchedule_Pipeline_LOOP_SHA256_EMIT_INIT_PAIRS_fu_261_ap_start_reg <= 1'b0;
+        grp_generateMsgSchedule_Pipeline_LOOP_SHA256_EMIT_INIT_QUADS_fu_261_ap_start_reg <= 1'b0;
     end else begin
         if ((1'b1 == ap_CS_fsm_state10)) begin
-            grp_generateMsgSchedule_Pipeline_LOOP_SHA256_EMIT_INIT_PAIRS_fu_261_ap_start_reg <= 1'b1;
-        end else if ((grp_generateMsgSchedule_Pipeline_LOOP_SHA256_EMIT_INIT_PAIRS_fu_261_ap_ready == 1'b1)) begin
-            grp_generateMsgSchedule_Pipeline_LOOP_SHA256_EMIT_INIT_PAIRS_fu_261_ap_start_reg <= 1'b0;
+            grp_generateMsgSchedule_Pipeline_LOOP_SHA256_EMIT_INIT_QUADS_fu_261_ap_start_reg <= 1'b1;
+        end else if ((grp_generateMsgSchedule_Pipeline_LOOP_SHA256_EMIT_INIT_QUADS_fu_261_ap_ready == 1'b1)) begin
+            grp_generateMsgSchedule_Pipeline_LOOP_SHA256_EMIT_INIT_QUADS_fu_261_ap_start_reg <= 1'b0;
         end
     end
 end
@@ -472,7 +472,7 @@ end
 assign ap_ST_fsm_state10_blk = 1'b0;
 
 always @ (*) begin
-    if ((grp_generateMsgSchedule_Pipeline_LOOP_SHA256_EMIT_INIT_PAIRS_fu_261_ap_done == 1'b0)) begin
+    if ((grp_generateMsgSchedule_Pipeline_LOOP_SHA256_EMIT_INIT_QUADS_fu_261_ap_done == 1'b0)) begin
         ap_ST_fsm_state11_blk = 1'b1;
     end else begin
         ap_ST_fsm_state11_blk = 1'b0;
@@ -613,21 +613,21 @@ end
 
 always @ (*) begin
     if ((1'b1 == ap_CS_fsm_state13)) begin
-        w_pair_strm_din = grp_generateMsgSchedule_Pipeline_LOOP_SHA256_PREPARE_WT64_fu_283_w_pair_strm_din;
+        w_quad_strm_din = grp_generateMsgSchedule_Pipeline_LOOP_SHA256_PREPARE_WT64_fu_283_w_quad_strm_din;
     end else if ((1'b1 == ap_CS_fsm_state11)) begin
-        w_pair_strm_din = grp_generateMsgSchedule_Pipeline_LOOP_SHA256_EMIT_INIT_PAIRS_fu_261_w_pair_strm_din;
+        w_quad_strm_din = grp_generateMsgSchedule_Pipeline_LOOP_SHA256_EMIT_INIT_QUADS_fu_261_w_quad_strm_din;
     end else begin
-        w_pair_strm_din = grp_generateMsgSchedule_Pipeline_LOOP_SHA256_PREPARE_WT64_fu_283_w_pair_strm_din;
+        w_quad_strm_din = grp_generateMsgSchedule_Pipeline_LOOP_SHA256_PREPARE_WT64_fu_283_w_quad_strm_din;
     end
 end
 
 always @ (*) begin
     if ((1'b1 == ap_CS_fsm_state13)) begin
-        w_pair_strm_write = grp_generateMsgSchedule_Pipeline_LOOP_SHA256_PREPARE_WT64_fu_283_w_pair_strm_write;
+        w_quad_strm_write = grp_generateMsgSchedule_Pipeline_LOOP_SHA256_PREPARE_WT64_fu_283_w_quad_strm_write;
     end else if ((1'b1 == ap_CS_fsm_state11)) begin
-        w_pair_strm_write = grp_generateMsgSchedule_Pipeline_LOOP_SHA256_EMIT_INIT_PAIRS_fu_261_w_pair_strm_write;
+        w_quad_strm_write = grp_generateMsgSchedule_Pipeline_LOOP_SHA256_EMIT_INIT_QUADS_fu_261_w_quad_strm_write;
     end else begin
-        w_pair_strm_write = 1'b0;
+        w_quad_strm_write = 1'b0;
     end
 end
 
@@ -686,7 +686,7 @@ always @ (*) begin
             ap_NS_fsm = ap_ST_fsm_state11;
         end
         ap_ST_fsm_state11 : begin
-            if (((grp_generateMsgSchedule_Pipeline_LOOP_SHA256_EMIT_INIT_PAIRS_fu_261_ap_done == 1'b1) & (1'b1 == ap_CS_fsm_state11))) begin
+            if (((grp_generateMsgSchedule_Pipeline_LOOP_SHA256_EMIT_INIT_QUADS_fu_261_ap_done == 1'b1) & (1'b1 == ap_CS_fsm_state11))) begin
                 ap_NS_fsm = ap_ST_fsm_state12;
             end else begin
                 ap_NS_fsm = ap_ST_fsm_state11;
@@ -753,7 +753,7 @@ assign ap_phi_mux_e_5_phi_fu_207_p4 = e_5_reg_204;
 
 assign blk_fu_316_p1 = blk_strm_dout[31:0];
 
-assign grp_generateMsgSchedule_Pipeline_LOOP_SHA256_EMIT_INIT_PAIRS_fu_261_ap_start = grp_generateMsgSchedule_Pipeline_LOOP_SHA256_EMIT_INIT_PAIRS_fu_261_ap_start_reg;
+assign grp_generateMsgSchedule_Pipeline_LOOP_SHA256_EMIT_INIT_QUADS_fu_261_ap_start = grp_generateMsgSchedule_Pipeline_LOOP_SHA256_EMIT_INIT_QUADS_fu_261_ap_start_reg;
 
 assign grp_generateMsgSchedule_Pipeline_LOOP_SHA256_INIT_STORE_fu_225_ap_start = grp_generateMsgSchedule_Pipeline_LOOP_SHA256_INIT_STORE_fu_225_ap_start_reg;
 

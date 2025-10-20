@@ -188,7 +188,7 @@ attribute shreg_extract : string;
 
 
 begin
-    sparsemux_33_4_32_1_1_U267 : component test_hmac_sha256_sparsemux_33_4_32_1_1
+    sparsemux_33_4_32_1_1_U328 : component test_hmac_sha256_sparsemux_33_4_32_1_1
     generic map (
         ID => 1,
         NUM_STAGE => 1,

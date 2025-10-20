@@ -1,7 +1,7 @@
 <profile>
 
 <section name = "Vitis HLS Report for 'msgHash_32_64_256_32_64_sha256_wrapper_s'" level="0">
-<item name = "Date">Mon Oct 20 12:41:00 2025
+<item name = "Date">Mon Oct 20 14:43:59 2025
 </item>
 <item name = "Version">2024.2 (Build 5238294 on Nov  8 2024)</item>
 <item name = "Project">hls</item>
@@ -15,7 +15,7 @@
 <section name = "" level="1">
 <item name = "Summary"><table name="" hasTotal="0">
 <keys size="4">Clock, Target, Estimated, Uncertainty</keys>
-<column name="ap_clk">3.33 ns, 38.618 ns, 1.05 ns</column>
+<column name="ap_clk">3.33 ns, 63.601 ns, 1.05 ns</column>
 </table>
 </item>
 </section>
@@ -50,20 +50,20 @@
 <keys size="6">Name, BRAM_18K, DSP, FF, LUT, URAM</keys>
 <column name="DSP">-, -, -, -, -</column>
 <column name="Expression">-, -, 0, 6, -</column>
-<column name="FIFO">2, -, 355, 210, -</column>
-<column name="Instance">-, 16, 11582, 6961, -</column>
+<column name="FIFO">-, -, 297, 321, -</column>
+<column name="Instance">-, 33, 13213, 7895, -</column>
 <column name="Memory">-, -, -, -, -</column>
 <column name="Multiplexer">-, -, 0, 9, -</column>
 <column name="Register">-, -, 1, -, -</column>
 <specialColumn name="Available">280, 220, 106400, 53200, 0</specialColumn>
-<specialColumn name="Utilization (%)">~0, 7, 11, 13, 0</specialColumn>
+<specialColumn name="Utilization (%)">0, 15, 12, 15, 0</specialColumn>
 </table>
 </item>
 <item name = "Detail">
 <section name = "" level="1">
 <item name = "Instance"><table name="" hasTotal="1">
 <keys size="7">Instance, Module, BRAM_18K, DSP, FF, LUT, URAM</keys>
-<column name="hash_U0">hash, 0, 16, 9969, 6370, 0</column>
+<column name="hash_U0">hash, 0, 33, 11600, 7304, 0</column>
 <column name="mergeKipad_32_64_256_64_U0">mergeKipad_32_64_256_64_s, 0, 0, 1613, 591, 0</column>
 </table>
 </item>
@@ -79,7 +79,7 @@
 <keys size="8">Name, BRAM_18K, FF, LUT, URAM, Depth, Bits, Size:D*B</keys>
 <column name="eMergeKipadLenStrm_U">0, 99, 0, -, 4, 1, 4</column>
 <column name="mergeKipadLenStrm_U">0, 99, 0, -, 4, 64, 256</column>
-<column name="mergeKipadStrm_U">2, 157, 0, -, 128, 32, 4096</column>
+<column name="mergeKipadStrm_U">0, 99, 0, -, 128, 32, 4096</column>
 </table>
 </item>
 <item name = "Expression"><table name="" hasTotal="1">

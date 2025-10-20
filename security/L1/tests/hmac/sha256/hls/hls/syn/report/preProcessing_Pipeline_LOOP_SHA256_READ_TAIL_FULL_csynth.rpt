@@ -1,0 +1,183 @@
+
+
+================================================================
+== Vitis HLS Report for 'preProcessing_Pipeline_LOOP_SHA256_READ_TAIL_FULL'
+================================================================
+* Date:           Mon Oct 20 14:43:57 2025
+
+* Version:        2024.2 (Build 5238294 on Nov  8 2024)
+* Project:        hls
+* Solution:       hls (Vivado IP Flow Target)
+* Product family: zynq
+* Target device:  xc7z020-clg484-1
+
+
+================================================================
+== Performance Estimates
+================================================================
++ Timing: 
+    * Summary: 
+    +--------+---------+----------+------------+
+    |  Clock |  Target | Estimated| Uncertainty|
+    +--------+---------+----------+------------+
+    |ap_clk  |  3.33 ns|  4.911 ns|     1.05 ns|
+    +--------+---------+----------+------------+
+
++ Latency: 
+    * Summary: 
+    +---------+---------+----------+-----------+-----+-----+------------------------------------------------+
+    |  Latency (cycles) |  Latency (absolute)  |  Interval |                    Pipeline                    |
+    |   min   |   max   |    min   |    max    | min | max |                      Type                      |
+    +---------+---------+----------+-----------+-----+-----+------------------------------------------------+
+    |        2|       15|  9.822 ns|  73.665 ns|    1|   14|  loop auto-rewind stp (delay=0 clock cycles(s))|
+    +---------+---------+----------+-----------+-----+-----+------------------------------------------------+
+
+    + Detail: 
+        * Instance: 
+        N/A
+
+        * Loop: 
+        +------------------------------+---------+---------+----------+-----------+-----------+--------+----------+
+        |                              |  Latency (cycles) | Iteration|  Initiation Interval  |  Trip  |          |
+        |           Loop Name          |   min   |   max   |  Latency |  achieved |   target  |  Count | Pipelined|
+        +------------------------------+---------+---------+----------+-----------+-----------+--------+----------+
+        |- LOOP_SHA256_READ_TAIL_FULL  |        0|       13|         2|          1|          1|  0 ~ 13|       yes|
+        +------------------------------+---------+---------+----------+-----------+-----------+--------+----------+
+
+
+
+================================================================
+== Utilization Estimates
+================================================================
+* Summary: 
++-----------------+---------+-----+--------+-------+-----+
+|       Name      | BRAM_18K| DSP |   FF   |  LUT  | URAM|
++-----------------+---------+-----+--------+-------+-----+
+|DSP              |        -|    -|       -|      -|    -|
+|Expression       |        -|    -|       0|     30|    -|
+|FIFO             |        -|    -|       -|      -|    -|
+|Instance         |        -|    -|       -|      -|    -|
+|Memory           |        -|    -|       -|      -|    -|
+|Multiplexer      |        -|    -|       0|     45|    -|
+|Register         |        -|    -|     427|      -|    -|
++-----------------+---------+-----+--------+-------+-----+
+|Total            |        0|    0|     427|     75|    0|
++-----------------+---------+-----+--------+-------+-----+
+|Available        |      280|  220|  106400|  53200|    0|
++-----------------+---------+-----+--------+-------+-----+
+|Utilization (%)  |        0|    0|      ~0|     ~0|    0|
++-----------------+---------+-----+--------+-------+-----+
+
++ Detail: 
+    * Instance: 
+    N/A
+
+    * DSP: 
+    N/A
+
+    * Memory: 
+    N/A
+
+    * FIFO: 
+    N/A
+
+    * Expression: 
+    +--------------------------------+----------+----+---+----+------------+------------+
+    |          Variable Name         | Operation| DSP| FF| LUT| Bitwidth P0| Bitwidth P1|
+    +--------------------------------+----------+----+---+----+------------+------------+
+    |add_ln166_fu_285_p2             |         +|   0|  0|  13|           4|           1|
+    |ap_block_pp0_stage0_01001_grp1  |       and|   0|  0|   2|           1|           1|
+    |icmp_ln166_fu_279_p2            |      icmp|   0|  0|  13|           4|           4|
+    |ap_enable_pp0                   |       xor|   0|  0|   2|           1|           2|
+    +--------------------------------+----------+----+---+----+------------+------------+
+    |Total                           |          |   0|  0|  30|          10|           8|
+    +--------------------------------+----------+----+---+----+------------+------------+
+
+    * Multiplexer: 
+    +-------------------------+----+-----------+-----+-----------+
+    |           Name          | LUT| Input Size| Bits| Total Bits|
+    +-------------------------+----+-----------+-----+-----------+
+    |ap_done_int              |   9|          2|    1|          2|
+    |ap_enable_reg_pp0_iter1  |   9|          2|    1|          2|
+    |ap_sig_allocacmp_idx_1   |   9|          2|    4|          8|
+    |idx_fu_112               |   9|          2|    4|          8|
+    |mergeKipadStrm_blk_n     |   9|          2|    1|          2|
+    +-------------------------+----+-----------+-----+-----------+
+    |Total                    |  45|         10|   11|         22|
+    +-------------------------+----+-----------+-----+-----------+
+
+    * Register: 
+    +-------------------------+----+----+-----+-----------+
+    |           Name          | FF | LUT| Bits| Const Bits|
+    +-------------------------+----+----+-----+-----------+
+    |ap_CS_fsm                |   1|   0|    1|          0|
+    |ap_done_reg              |   1|   0|    1|          0|
+    |ap_enable_reg_pp0_iter1  |   1|   0|    1|          0|
+    |full_words_10_fu_156     |  32|   0|   32|          0|
+    |full_words_11_fu_160     |  32|   0|   32|          0|
+    |full_words_12_fu_164     |  32|   0|   32|          0|
+    |full_words_1_fu_120      |  32|   0|   32|          0|
+    |full_words_2_fu_124      |  32|   0|   32|          0|
+    |full_words_3_fu_128      |  32|   0|   32|          0|
+    |full_words_4_fu_132      |  32|   0|   32|          0|
+    |full_words_5_fu_136      |  32|   0|   32|          0|
+    |full_words_6_fu_140      |  32|   0|   32|          0|
+    |full_words_7_fu_144      |  32|   0|   32|          0|
+    |full_words_8_fu_148      |  32|   0|   32|          0|
+    |full_words_9_fu_152      |  32|   0|   32|          0|
+    |full_words_fu_116        |  32|   0|   32|          0|
+    |idx_1_reg_544            |   4|   0|    4|          0|
+    |idx_fu_112               |   4|   0|    4|          0|
+    +-------------------------+----+----+-----+-----------+
+    |Total                    | 427|   0|  427|          0|
+    +-------------------------+----+----+-----+-----------+
+
+
+
+================================================================
+== Interface
+================================================================
+* Summary: 
++-------------------------------+-----+-----+------------+---------------------------------------------------+--------------+
+|           RTL Ports           | Dir | Bits|  Protocol  |                   Source Object                   |    C Type    |
++-------------------------------+-----+-----+------------+---------------------------------------------------+--------------+
+|ap_clk                         |   in|    1|  ap_ctrl_hs|  preProcessing_Pipeline_LOOP_SHA256_READ_TAIL_FULL|  return value|
+|ap_rst                         |   in|    1|  ap_ctrl_hs|  preProcessing_Pipeline_LOOP_SHA256_READ_TAIL_FULL|  return value|
+|ap_start                       |   in|    1|  ap_ctrl_hs|  preProcessing_Pipeline_LOOP_SHA256_READ_TAIL_FULL|  return value|
+|ap_done                        |  out|    1|  ap_ctrl_hs|  preProcessing_Pipeline_LOOP_SHA256_READ_TAIL_FULL|  return value|
+|ap_idle                        |  out|    1|  ap_ctrl_hs|  preProcessing_Pipeline_LOOP_SHA256_READ_TAIL_FULL|  return value|
+|ap_ready                       |  out|    1|  ap_ctrl_hs|  preProcessing_Pipeline_LOOP_SHA256_READ_TAIL_FULL|  return value|
+|mergeKipadStrm_dout            |   in|   32|     ap_fifo|                                     mergeKipadStrm|       pointer|
+|mergeKipadStrm_empty_n         |   in|    1|     ap_fifo|                                     mergeKipadStrm|       pointer|
+|mergeKipadStrm_read            |  out|    1|     ap_fifo|                                     mergeKipadStrm|       pointer|
+|mergeKipadStrm_num_data_valid  |   in|    8|     ap_fifo|                                     mergeKipadStrm|       pointer|
+|mergeKipadStrm_fifo_cap        |   in|    8|     ap_fifo|                                     mergeKipadStrm|       pointer|
+|trunc_ln2                      |   in|    4|     ap_none|                                          trunc_ln2|        scalar|
+|full_words_12_out              |  out|   32|      ap_vld|                                  full_words_12_out|       pointer|
+|full_words_12_out_ap_vld       |  out|    1|      ap_vld|                                  full_words_12_out|       pointer|
+|full_words_11_out              |  out|   32|      ap_vld|                                  full_words_11_out|       pointer|
+|full_words_11_out_ap_vld       |  out|    1|      ap_vld|                                  full_words_11_out|       pointer|
+|full_words_10_out              |  out|   32|      ap_vld|                                  full_words_10_out|       pointer|
+|full_words_10_out_ap_vld       |  out|    1|      ap_vld|                                  full_words_10_out|       pointer|
+|full_words_9_out               |  out|   32|      ap_vld|                                   full_words_9_out|       pointer|
+|full_words_9_out_ap_vld        |  out|    1|      ap_vld|                                   full_words_9_out|       pointer|
+|full_words_8_out               |  out|   32|      ap_vld|                                   full_words_8_out|       pointer|
+|full_words_8_out_ap_vld        |  out|    1|      ap_vld|                                   full_words_8_out|       pointer|
+|full_words_7_out               |  out|   32|      ap_vld|                                   full_words_7_out|       pointer|
+|full_words_7_out_ap_vld        |  out|    1|      ap_vld|                                   full_words_7_out|       pointer|
+|full_words_6_out               |  out|   32|      ap_vld|                                   full_words_6_out|       pointer|
+|full_words_6_out_ap_vld        |  out|    1|      ap_vld|                                   full_words_6_out|       pointer|
+|full_words_5_out               |  out|   32|      ap_vld|                                   full_words_5_out|       pointer|
+|full_words_5_out_ap_vld        |  out|    1|      ap_vld|                                   full_words_5_out|       pointer|
+|full_words_4_out               |  out|   32|      ap_vld|                                   full_words_4_out|       pointer|
+|full_words_4_out_ap_vld        |  out|    1|      ap_vld|                                   full_words_4_out|       pointer|
+|full_words_3_out               |  out|   32|      ap_vld|                                   full_words_3_out|       pointer|
+|full_words_3_out_ap_vld        |  out|    1|      ap_vld|                                   full_words_3_out|       pointer|
+|full_words_2_out               |  out|   32|      ap_vld|                                   full_words_2_out|       pointer|
+|full_words_2_out_ap_vld        |  out|    1|      ap_vld|                                   full_words_2_out|       pointer|
+|full_words_1_out               |  out|   32|      ap_vld|                                   full_words_1_out|       pointer|
+|full_words_1_out_ap_vld        |  out|    1|      ap_vld|                                   full_words_1_out|       pointer|
+|full_words_out                 |  out|   32|      ap_vld|                                     full_words_out|       pointer|
+|full_words_out_ap_vld          |  out|    1|      ap_vld|                                     full_words_out|       pointer|
++-------------------------------+-----+-----+------------+---------------------------------------------------+--------------+
+

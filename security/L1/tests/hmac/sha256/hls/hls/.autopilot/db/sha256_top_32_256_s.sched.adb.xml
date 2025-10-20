@@ -164,12 +164,12 @@ entry:29 %end_nblk_strm_digest = alloca i64 1
 <or_exp><and_exp></and_exp></or_exp>
 </condition>
 
-<Node id="38" bw="64" op_0_bw="64">
+<Node id="38" bw="128" op_0_bw="64">
 <![CDATA[
-entry:32 %w_pair_strm = alloca i64 1
+entry:32 %w_quad_strm = alloca i64 1
 
 ]]></Node>
-<StgValue><ssdm name="w_pair_strm"/></StgValue>
+<StgValue><ssdm name="w_quad_strm"/></StgValue>
 </operation>
 
 <operation id="17" st_id="1" stage="2" lat="2">
@@ -181,10 +181,10 @@ entry:32 %w_pair_strm = alloca i64 1
 
 <Node id="49" bw="0" op_0_bw="0" op_1_bw="32" op_2_bw="64" op_3_bw="1" op_4_bw="512" op_5_bw="64" op_6_bw="1">
 <![CDATA[
-entry:43 %call_ln810 = call void @preProcessing, i32 %mergeKopadStrm, i64 %mergeKopadLenStrm, i1 %eMergeKopadLenStrm, i512 %blk_strm, i64 %nblk_strm, i1 %end_nblk_strm
+entry:43 %call_ln867 = call void @preProcessing, i32 %mergeKopadStrm, i64 %mergeKopadLenStrm, i1 %eMergeKopadLenStrm, i512 %blk_strm, i64 %nblk_strm, i1 %end_nblk_strm
 
 ]]></Node>
-<StgValue><ssdm name="call_ln810"/></StgValue>
+<StgValue><ssdm name="call_ln867"/></StgValue>
 </operation>
 </state>
 
@@ -199,10 +199,10 @@ entry:43 %call_ln810 = call void @preProcessing, i32 %mergeKopadStrm, i64 %merge
 
 <Node id="49" bw="0" op_0_bw="0" op_1_bw="32" op_2_bw="64" op_3_bw="1" op_4_bw="512" op_5_bw="64" op_6_bw="1">
 <![CDATA[
-entry:43 %call_ln810 = call void @preProcessing, i32 %mergeKopadStrm, i64 %mergeKopadLenStrm, i1 %eMergeKopadLenStrm, i512 %blk_strm, i64 %nblk_strm, i1 %end_nblk_strm
+entry:43 %call_ln867 = call void @preProcessing, i32 %mergeKopadStrm, i64 %mergeKopadLenStrm, i1 %eMergeKopadLenStrm, i512 %blk_strm, i64 %nblk_strm, i1 %end_nblk_strm
 
 ]]></Node>
-<StgValue><ssdm name="call_ln810"/></StgValue>
+<StgValue><ssdm name="call_ln867"/></StgValue>
 </operation>
 </state>
 
@@ -217,10 +217,10 @@ entry:43 %call_ln810 = call void @preProcessing, i32 %mergeKopadStrm, i64 %merge
 
 <Node id="50" bw="0" op_0_bw="0" op_1_bw="64" op_2_bw="1" op_3_bw="64" op_4_bw="1" op_5_bw="64" op_6_bw="1" op_7_bw="0" op_8_bw="0">
 <![CDATA[
-entry:44 %call_ln814 = call void @dup_strm, i64 %nblk_strm, i1 %end_nblk_strm, i64 %nblk_strm_schedule, i1 %end_nblk_strm_schedule, i64 %nblk_strm_digest, i1 %end_nblk_strm_digest
+entry:44 %call_ln871 = call void @dup_strm, i64 %nblk_strm, i1 %end_nblk_strm, i64 %nblk_strm_schedule, i1 %end_nblk_strm_schedule, i64 %nblk_strm_digest, i1 %end_nblk_strm_digest
 
 ]]></Node>
-<StgValue><ssdm name="call_ln814"/></StgValue>
+<StgValue><ssdm name="call_ln871"/></StgValue>
 </operation>
 </state>
 
@@ -235,10 +235,10 @@ entry:44 %call_ln814 = call void @dup_strm, i64 %nblk_strm, i1 %end_nblk_strm, i
 
 <Node id="50" bw="0" op_0_bw="0" op_1_bw="64" op_2_bw="1" op_3_bw="64" op_4_bw="1" op_5_bw="64" op_6_bw="1" op_7_bw="0" op_8_bw="0">
 <![CDATA[
-entry:44 %call_ln814 = call void @dup_strm, i64 %nblk_strm, i1 %end_nblk_strm, i64 %nblk_strm_schedule, i1 %end_nblk_strm_schedule, i64 %nblk_strm_digest, i1 %end_nblk_strm_digest
+entry:44 %call_ln871 = call void @dup_strm, i64 %nblk_strm, i1 %end_nblk_strm, i64 %nblk_strm_schedule, i1 %end_nblk_strm_schedule, i64 %nblk_strm_digest, i1 %end_nblk_strm_digest
 
 ]]></Node>
-<StgValue><ssdm name="call_ln814"/></StgValue>
+<StgValue><ssdm name="call_ln871"/></StgValue>
 </operation>
 </state>
 
@@ -251,12 +251,12 @@ entry:44 %call_ln814 = call void @dup_strm, i64 %nblk_strm, i1 %end_nblk_strm, i
 <or_exp><and_exp></and_exp></or_exp>
 </condition>
 
-<Node id="51" bw="0" op_0_bw="0" op_1_bw="512" op_2_bw="64" op_3_bw="1" op_4_bw="64" op_5_bw="0" op_6_bw="0">
+<Node id="51" bw="0" op_0_bw="0" op_1_bw="512" op_2_bw="64" op_3_bw="1" op_4_bw="128" op_5_bw="0" op_6_bw="0">
 <![CDATA[
-entry:45 %call_ln818 = call void @generateMsgSchedule, i512 %blk_strm, i64 %nblk_strm_schedule, i1 %end_nblk_strm_schedule, i64 %w_pair_strm
+entry:45 %call_ln875 = call void @generateMsgSchedule, i512 %blk_strm, i64 %nblk_strm_schedule, i1 %end_nblk_strm_schedule, i128 %w_quad_strm
 
 ]]></Node>
-<StgValue><ssdm name="call_ln818"/></StgValue>
+<StgValue><ssdm name="call_ln875"/></StgValue>
 </operation>
 </state>
 
@@ -269,12 +269,12 @@ entry:45 %call_ln818 = call void @generateMsgSchedule, i512 %blk_strm, i64 %nblk
 <or_exp><and_exp></and_exp></or_exp>
 </condition>
 
-<Node id="51" bw="0" op_0_bw="0" op_1_bw="512" op_2_bw="64" op_3_bw="1" op_4_bw="64" op_5_bw="0" op_6_bw="0">
+<Node id="51" bw="0" op_0_bw="0" op_1_bw="512" op_2_bw="64" op_3_bw="1" op_4_bw="128" op_5_bw="0" op_6_bw="0">
 <![CDATA[
-entry:45 %call_ln818 = call void @generateMsgSchedule, i512 %blk_strm, i64 %nblk_strm_schedule, i1 %end_nblk_strm_schedule, i64 %w_pair_strm
+entry:45 %call_ln875 = call void @generateMsgSchedule, i512 %blk_strm, i64 %nblk_strm_schedule, i1 %end_nblk_strm_schedule, i128 %w_quad_strm
 
 ]]></Node>
-<StgValue><ssdm name="call_ln818"/></StgValue>
+<StgValue><ssdm name="call_ln875"/></StgValue>
 </operation>
 </state>
 
@@ -287,12 +287,12 @@ entry:45 %call_ln818 = call void @generateMsgSchedule, i512 %blk_strm, i64 %nblk
 <or_exp><and_exp></and_exp></or_exp>
 </condition>
 
-<Node id="52" bw="0" op_0_bw="0" op_1_bw="64" op_2_bw="1" op_3_bw="64" op_4_bw="256" op_5_bw="1" op_6_bw="0" op_7_bw="0">
+<Node id="52" bw="0" op_0_bw="0" op_1_bw="64" op_2_bw="1" op_3_bw="128" op_4_bw="256" op_5_bw="1" op_6_bw="0" op_7_bw="0">
 <![CDATA[
-entry:46 %call_ln822 = call void @sha256Digest<256>, i64 %nblk_strm_digest, i1 %end_nblk_strm_digest, i64 %w_pair_strm, i256 %hshStrm, i1 %eHshStrm
+entry:46 %call_ln879 = call void @sha256Digest<256>, i64 %nblk_strm_digest, i1 %end_nblk_strm_digest, i128 %w_quad_strm, i256 %hshStrm, i1 %eHshStrm
 
 ]]></Node>
-<StgValue><ssdm name="call_ln822"/></StgValue>
+<StgValue><ssdm name="call_ln879"/></StgValue>
 </operation>
 </state>
 
@@ -307,10 +307,10 @@ entry:46 %call_ln822 = call void @sha256Digest<256>, i64 %nblk_strm_digest, i1 %
 
 <Node id="6" bw="0" op_0_bw="0" op_1_bw="32" op_2_bw="32" op_3_bw="0">
 <![CDATA[
-entry:0 %specdataflowpipeline_ln776 = specdataflowpipeline void @_ssdm_op_SpecDataflowPipeline, i32 4294967295, i32 0, void @empty_17
+entry:0 %specdataflowpipeline_ln833 = specdataflowpipeline void @_ssdm_op_SpecDataflowPipeline, i32 4294967295, i32 0, void @empty_17
 
 ]]></Node>
-<StgValue><ssdm name="specdataflowpipeline_ln776"/></StgValue>
+<StgValue><ssdm name="specdataflowpipeline_ln833"/></StgValue>
 </operation>
 
 <operation id="25" st_id="8" stage="1" lat="1">
@@ -502,10 +502,10 @@ entry:13 %specinterface_ln0 = specinterface void @_ssdm_op_SpecInterface, i512 %
 
 <Node id="21" bw="32" op_0_bw="32" op_1_bw="0" op_2_bw="32" op_3_bw="0" op_4_bw="0" op_5_bw="32" op_6_bw="32" op_7_bw="64" op_8_bw="64">
 <![CDATA[
-entry:15 %empty_44 = specchannel i32 @_ssdm_op_SpecChannel, void @nblk_strm_str, i32 1, void @p_str, void @p_str, i32 32, i32 32, i64 %nblk_strm, i64 %nblk_strm
+entry:15 %empty_48 = specchannel i32 @_ssdm_op_SpecChannel, void @nblk_strm_str, i32 1, void @p_str, void @p_str, i32 32, i32 32, i64 %nblk_strm, i64 %nblk_strm
 
 ]]></Node>
-<StgValue><ssdm name="empty_44"/></StgValue>
+<StgValue><ssdm name="empty_48"/></StgValue>
 </operation>
 
 <operation id="38" st_id="8" stage="1" lat="1">
@@ -532,10 +532,10 @@ entry:16 %specinterface_ln0 = specinterface void @_ssdm_op_SpecInterface, i64 %n
 
 <Node id="24" bw="32" op_0_bw="32" op_1_bw="0" op_2_bw="32" op_3_bw="0" op_4_bw="0" op_5_bw="32" op_6_bw="32" op_7_bw="64" op_8_bw="64">
 <![CDATA[
-entry:18 %empty_45 = specchannel i32 @_ssdm_op_SpecChannel, void @nblk_strm_schedule_str, i32 1, void @p_str, void @p_str, i32 32, i32 32, i64 %nblk_strm_schedule, i64 %nblk_strm_schedule
+entry:18 %empty_49 = specchannel i32 @_ssdm_op_SpecChannel, void @nblk_strm_schedule_str, i32 1, void @p_str, void @p_str, i32 32, i32 32, i64 %nblk_strm_schedule, i64 %nblk_strm_schedule
 
 ]]></Node>
-<StgValue><ssdm name="empty_45"/></StgValue>
+<StgValue><ssdm name="empty_49"/></StgValue>
 </operation>
 
 <operation id="40" st_id="8" stage="1" lat="1">
@@ -562,10 +562,10 @@ entry:19 %specinterface_ln0 = specinterface void @_ssdm_op_SpecInterface, i64 %n
 
 <Node id="27" bw="32" op_0_bw="32" op_1_bw="0" op_2_bw="32" op_3_bw="0" op_4_bw="0" op_5_bw="32" op_6_bw="32" op_7_bw="64" op_8_bw="64">
 <![CDATA[
-entry:21 %empty_46 = specchannel i32 @_ssdm_op_SpecChannel, void @nblk_strm_digest_str, i32 1, void @p_str, void @p_str, i32 32, i32 32, i64 %nblk_strm_digest, i64 %nblk_strm_digest
+entry:21 %empty_50 = specchannel i32 @_ssdm_op_SpecChannel, void @nblk_strm_digest_str, i32 1, void @p_str, void @p_str, i32 32, i32 32, i64 %nblk_strm_digest, i64 %nblk_strm_digest
 
 ]]></Node>
-<StgValue><ssdm name="empty_46"/></StgValue>
+<StgValue><ssdm name="empty_50"/></StgValue>
 </operation>
 
 <operation id="42" st_id="8" stage="1" lat="1">
@@ -592,10 +592,10 @@ entry:22 %specinterface_ln0 = specinterface void @_ssdm_op_SpecInterface, i64 %n
 
 <Node id="30" bw="32" op_0_bw="32" op_1_bw="0" op_2_bw="32" op_3_bw="0" op_4_bw="0" op_5_bw="32" op_6_bw="32" op_7_bw="1" op_8_bw="1">
 <![CDATA[
-entry:24 %empty_47 = specchannel i32 @_ssdm_op_SpecChannel, void @end_nblk_strm_str, i32 1, void @p_str, void @p_str, i32 32, i32 32, i1 %end_nblk_strm, i1 %end_nblk_strm
+entry:24 %empty_51 = specchannel i32 @_ssdm_op_SpecChannel, void @end_nblk_strm_str, i32 1, void @p_str, void @p_str, i32 32, i32 32, i1 %end_nblk_strm, i1 %end_nblk_strm
 
 ]]></Node>
-<StgValue><ssdm name="empty_47"/></StgValue>
+<StgValue><ssdm name="empty_51"/></StgValue>
 </operation>
 
 <operation id="44" st_id="8" stage="1" lat="1">
@@ -622,10 +622,10 @@ entry:25 %specinterface_ln0 = specinterface void @_ssdm_op_SpecInterface, i1 %en
 
 <Node id="33" bw="32" op_0_bw="32" op_1_bw="0" op_2_bw="32" op_3_bw="0" op_4_bw="0" op_5_bw="32" op_6_bw="32" op_7_bw="1" op_8_bw="1">
 <![CDATA[
-entry:27 %empty_48 = specchannel i32 @_ssdm_op_SpecChannel, void @end_nblk_strm_schedule_str, i32 1, void @p_str, void @p_str, i32 32, i32 32, i1 %end_nblk_strm_schedule, i1 %end_nblk_strm_schedule
+entry:27 %empty_52 = specchannel i32 @_ssdm_op_SpecChannel, void @end_nblk_strm_schedule_str, i32 1, void @p_str, void @p_str, i32 32, i32 32, i1 %end_nblk_strm_schedule, i1 %end_nblk_strm_schedule
 
 ]]></Node>
-<StgValue><ssdm name="empty_48"/></StgValue>
+<StgValue><ssdm name="empty_52"/></StgValue>
 </operation>
 
 <operation id="46" st_id="8" stage="1" lat="1">
@@ -652,10 +652,10 @@ entry:28 %specinterface_ln0 = specinterface void @_ssdm_op_SpecInterface, i1 %en
 
 <Node id="36" bw="32" op_0_bw="32" op_1_bw="0" op_2_bw="32" op_3_bw="0" op_4_bw="0" op_5_bw="32" op_6_bw="32" op_7_bw="1" op_8_bw="1">
 <![CDATA[
-entry:30 %empty_49 = specchannel i32 @_ssdm_op_SpecChannel, void @end_nblk_strm_digest_str, i32 1, void @p_str, void @p_str, i32 32, i32 32, i1 %end_nblk_strm_digest, i1 %end_nblk_strm_digest
+entry:30 %empty_53 = specchannel i32 @_ssdm_op_SpecChannel, void @end_nblk_strm_digest_str, i32 1, void @p_str, void @p_str, i32 32, i32 32, i1 %end_nblk_strm_digest, i1 %end_nblk_strm_digest
 
 ]]></Node>
-<StgValue><ssdm name="empty_49"/></StgValue>
+<StgValue><ssdm name="empty_53"/></StgValue>
 </operation>
 
 <operation id="48" st_id="8" stage="1" lat="1">
@@ -680,12 +680,12 @@ entry:31 %specinterface_ln0 = specinterface void @_ssdm_op_SpecInterface, i1 %en
 <or_exp><and_exp></and_exp></or_exp>
 </condition>
 
-<Node id="39" bw="32" op_0_bw="32" op_1_bw="0" op_2_bw="32" op_3_bw="0" op_4_bw="0" op_5_bw="32" op_6_bw="32" op_7_bw="64" op_8_bw="64">
+<Node id="39" bw="32" op_0_bw="32" op_1_bw="0" op_2_bw="32" op_3_bw="0" op_4_bw="0" op_5_bw="32" op_6_bw="32" op_7_bw="128" op_8_bw="128">
 <![CDATA[
-entry:33 %empty_50 = specchannel i32 @_ssdm_op_SpecChannel, void @w_pair_strm_str, i32 1, void @p_str, void @p_str, i32 64, i32 64, i64 %w_pair_strm, i64 %w_pair_strm
+entry:33 %empty_54 = specchannel i32 @_ssdm_op_SpecChannel, void @w_quad_strm_str, i32 1, void @p_str, void @p_str, i32 64, i32 64, i128 %w_quad_strm, i128 %w_quad_strm
 
 ]]></Node>
-<StgValue><ssdm name="empty_50"/></StgValue>
+<StgValue><ssdm name="empty_54"/></StgValue>
 </operation>
 
 <operation id="50" st_id="8" stage="1" lat="1">
@@ -695,9 +695,9 @@ entry:33 %empty_50 = specchannel i32 @_ssdm_op_SpecChannel, void @w_pair_strm_st
 <or_exp><and_exp></and_exp></or_exp>
 </condition>
 
-<Node id="40" bw="0" op_0_bw="0" op_1_bw="64" op_2_bw="0" op_3_bw="32" op_4_bw="32" op_5_bw="0" op_6_bw="32" op_7_bw="32" op_8_bw="0" op_9_bw="0" op_10_bw="0" op_11_bw="32" op_12_bw="32" op_13_bw="32" op_14_bw="32" op_15_bw="0" op_16_bw="0" op_17_bw="32" op_18_bw="32" op_19_bw="32">
+<Node id="40" bw="0" op_0_bw="0" op_1_bw="128" op_2_bw="0" op_3_bw="32" op_4_bw="32" op_5_bw="0" op_6_bw="32" op_7_bw="32" op_8_bw="0" op_9_bw="0" op_10_bw="0" op_11_bw="32" op_12_bw="32" op_13_bw="32" op_14_bw="32" op_15_bw="0" op_16_bw="0" op_17_bw="32" op_18_bw="32" op_19_bw="32">
 <![CDATA[
-entry:34 %specinterface_ln0 = specinterface void @_ssdm_op_SpecInterface, i64 %w_pair_strm, void @empty_15, i32 0, i32 0, void @empty_17, i32 0, i32 0, void @empty_17, void @empty_17, void @empty_17, i32 0, i32 0, i32 0, i32 0, void @empty_17, void @empty_17, i32 4294967295, i32 0, i32 0
+entry:34 %specinterface_ln0 = specinterface void @_ssdm_op_SpecInterface, i128 %w_quad_strm, void @empty_15, i32 0, i32 0, void @empty_17, i32 0, i32 0, void @empty_17, void @empty_17, void @empty_17, i32 0, i32 0, i32 0, i32 0, void @empty_17, void @empty_17, i32 4294967295, i32 0, i32 0
 
 ]]></Node>
 <StgValue><ssdm name="specinterface_ln0"/></StgValue>
@@ -712,10 +712,10 @@ entry:34 %specinterface_ln0 = specinterface void @_ssdm_op_SpecInterface, i64 %w
 
 <Node id="41" bw="0" op_0_bw="0" op_1_bw="512" op_2_bw="64" op_3_bw="64" op_4_bw="64">
 <![CDATA[
-entry:35 %specmemcore_ln780 = specmemcore void @_ssdm_op_SpecMemCore, i512 %blk_strm, i64 666, i64 9, i64 18446744073709551615
+entry:35 %specmemcore_ln837 = specmemcore void @_ssdm_op_SpecMemCore, i512 %blk_strm, i64 666, i64 9, i64 18446744073709551615
 
 ]]></Node>
-<StgValue><ssdm name="specmemcore_ln780"/></StgValue>
+<StgValue><ssdm name="specmemcore_ln837"/></StgValue>
 </operation>
 
 <operation id="52" st_id="8" stage="1" lat="1">
@@ -727,10 +727,10 @@ entry:35 %specmemcore_ln780 = specmemcore void @_ssdm_op_SpecMemCore, i512 %blk_
 
 <Node id="42" bw="0" op_0_bw="0" op_1_bw="64" op_2_bw="64" op_3_bw="64" op_4_bw="64">
 <![CDATA[
-entry:36 %specmemcore_ln785 = specmemcore void @_ssdm_op_SpecMemCore, i64 %nblk_strm, i64 666, i64 9, i64 18446744073709551615
+entry:36 %specmemcore_ln842 = specmemcore void @_ssdm_op_SpecMemCore, i64 %nblk_strm, i64 666, i64 9, i64 18446744073709551615
 
 ]]></Node>
-<StgValue><ssdm name="specmemcore_ln785"/></StgValue>
+<StgValue><ssdm name="specmemcore_ln842"/></StgValue>
 </operation>
 
 <operation id="53" st_id="8" stage="1" lat="1">
@@ -742,10 +742,10 @@ entry:36 %specmemcore_ln785 = specmemcore void @_ssdm_op_SpecMemCore, i64 %nblk_
 
 <Node id="43" bw="0" op_0_bw="0" op_1_bw="64" op_2_bw="64" op_3_bw="64" op_4_bw="64">
 <![CDATA[
-entry:37 %specmemcore_ln788 = specmemcore void @_ssdm_op_SpecMemCore, i64 %nblk_strm_schedule, i64 666, i64 9, i64 18446744073709551615
+entry:37 %specmemcore_ln845 = specmemcore void @_ssdm_op_SpecMemCore, i64 %nblk_strm_schedule, i64 666, i64 9, i64 18446744073709551615
 
 ]]></Node>
-<StgValue><ssdm name="specmemcore_ln788"/></StgValue>
+<StgValue><ssdm name="specmemcore_ln845"/></StgValue>
 </operation>
 
 <operation id="54" st_id="8" stage="1" lat="1">
@@ -757,10 +757,10 @@ entry:37 %specmemcore_ln788 = specmemcore void @_ssdm_op_SpecMemCore, i64 %nblk_
 
 <Node id="44" bw="0" op_0_bw="0" op_1_bw="64" op_2_bw="64" op_3_bw="64" op_4_bw="64">
 <![CDATA[
-entry:38 %specmemcore_ln791 = specmemcore void @_ssdm_op_SpecMemCore, i64 %nblk_strm_digest, i64 666, i64 9, i64 18446744073709551615
+entry:38 %specmemcore_ln848 = specmemcore void @_ssdm_op_SpecMemCore, i64 %nblk_strm_digest, i64 666, i64 9, i64 18446744073709551615
 
 ]]></Node>
-<StgValue><ssdm name="specmemcore_ln791"/></StgValue>
+<StgValue><ssdm name="specmemcore_ln848"/></StgValue>
 </operation>
 
 <operation id="55" st_id="8" stage="1" lat="1">
@@ -772,10 +772,10 @@ entry:38 %specmemcore_ln791 = specmemcore void @_ssdm_op_SpecMemCore, i64 %nblk_
 
 <Node id="45" bw="0" op_0_bw="0" op_1_bw="1" op_2_bw="64" op_3_bw="64" op_4_bw="64">
 <![CDATA[
-entry:39 %specmemcore_ln796 = specmemcore void @_ssdm_op_SpecMemCore, i1 %end_nblk_strm, i64 666, i64 9, i64 18446744073709551615
+entry:39 %specmemcore_ln853 = specmemcore void @_ssdm_op_SpecMemCore, i1 %end_nblk_strm, i64 666, i64 9, i64 18446744073709551615
 
 ]]></Node>
-<StgValue><ssdm name="specmemcore_ln796"/></StgValue>
+<StgValue><ssdm name="specmemcore_ln853"/></StgValue>
 </operation>
 
 <operation id="56" st_id="8" stage="1" lat="1">
@@ -787,10 +787,10 @@ entry:39 %specmemcore_ln796 = specmemcore void @_ssdm_op_SpecMemCore, i1 %end_nb
 
 <Node id="46" bw="0" op_0_bw="0" op_1_bw="1" op_2_bw="64" op_3_bw="64" op_4_bw="64">
 <![CDATA[
-entry:40 %specmemcore_ln799 = specmemcore void @_ssdm_op_SpecMemCore, i1 %end_nblk_strm_schedule, i64 666, i64 9, i64 18446744073709551615
+entry:40 %specmemcore_ln856 = specmemcore void @_ssdm_op_SpecMemCore, i1 %end_nblk_strm_schedule, i64 666, i64 9, i64 18446744073709551615
 
 ]]></Node>
-<StgValue><ssdm name="specmemcore_ln799"/></StgValue>
+<StgValue><ssdm name="specmemcore_ln856"/></StgValue>
 </operation>
 
 <operation id="57" st_id="8" stage="1" lat="1">
@@ -802,10 +802,10 @@ entry:40 %specmemcore_ln799 = specmemcore void @_ssdm_op_SpecMemCore, i1 %end_nb
 
 <Node id="47" bw="0" op_0_bw="0" op_1_bw="1" op_2_bw="64" op_3_bw="64" op_4_bw="64">
 <![CDATA[
-entry:41 %specmemcore_ln802 = specmemcore void @_ssdm_op_SpecMemCore, i1 %end_nblk_strm_digest, i64 666, i64 9, i64 18446744073709551615
+entry:41 %specmemcore_ln859 = specmemcore void @_ssdm_op_SpecMemCore, i1 %end_nblk_strm_digest, i64 666, i64 9, i64 18446744073709551615
 
 ]]></Node>
-<StgValue><ssdm name="specmemcore_ln802"/></StgValue>
+<StgValue><ssdm name="specmemcore_ln859"/></StgValue>
 </operation>
 
 <operation id="58" st_id="8" stage="1" lat="1">
@@ -815,12 +815,12 @@ entry:41 %specmemcore_ln802 = specmemcore void @_ssdm_op_SpecMemCore, i1 %end_nb
 <or_exp><and_exp></and_exp></or_exp>
 </condition>
 
-<Node id="48" bw="0" op_0_bw="0" op_1_bw="64" op_2_bw="64" op_3_bw="64" op_4_bw="64">
+<Node id="48" bw="0" op_0_bw="0" op_1_bw="128" op_2_bw="64" op_3_bw="64" op_4_bw="64">
 <![CDATA[
-entry:42 %specmemcore_ln807 = specmemcore void @_ssdm_op_SpecMemCore, i64 %w_pair_strm, i64 666, i64 9, i64 18446744073709551615
+entry:42 %specmemcore_ln864 = specmemcore void @_ssdm_op_SpecMemCore, i128 %w_quad_strm, i64 666, i64 9, i64 18446744073709551615
 
 ]]></Node>
-<StgValue><ssdm name="specmemcore_ln807"/></StgValue>
+<StgValue><ssdm name="specmemcore_ln864"/></StgValue>
 </operation>
 
 <operation id="59" st_id="8" stage="1" lat="2">
@@ -830,12 +830,12 @@ entry:42 %specmemcore_ln807 = specmemcore void @_ssdm_op_SpecMemCore, i64 %w_pai
 <or_exp><and_exp></and_exp></or_exp>
 </condition>
 
-<Node id="52" bw="0" op_0_bw="0" op_1_bw="64" op_2_bw="1" op_3_bw="64" op_4_bw="256" op_5_bw="1" op_6_bw="0" op_7_bw="0">
+<Node id="52" bw="0" op_0_bw="0" op_1_bw="64" op_2_bw="1" op_3_bw="128" op_4_bw="256" op_5_bw="1" op_6_bw="0" op_7_bw="0">
 <![CDATA[
-entry:46 %call_ln822 = call void @sha256Digest<256>, i64 %nblk_strm_digest, i1 %end_nblk_strm_digest, i64 %w_pair_strm, i256 %hshStrm, i1 %eHshStrm
+entry:46 %call_ln879 = call void @sha256Digest<256>, i64 %nblk_strm_digest, i1 %end_nblk_strm_digest, i128 %w_quad_strm, i256 %hshStrm, i1 %eHshStrm
 
 ]]></Node>
-<StgValue><ssdm name="call_ln822"/></StgValue>
+<StgValue><ssdm name="call_ln879"/></StgValue>
 </operation>
 
 <operation id="60" st_id="8" stage="1" lat="1">
@@ -847,10 +847,10 @@ entry:46 %call_ln822 = call void @sha256Digest<256>, i64 %nblk_strm_digest, i1 %
 
 <Node id="53" bw="0">
 <![CDATA[
-entry:47 %ret_ln824 = ret
+entry:47 %ret_ln881 = ret
 
 ]]></Node>
-<StgValue><ssdm name="ret_ln824"/></StgValue>
+<StgValue><ssdm name="ret_ln881"/></StgValue>
 </operation>
 </state>
 </state_list>

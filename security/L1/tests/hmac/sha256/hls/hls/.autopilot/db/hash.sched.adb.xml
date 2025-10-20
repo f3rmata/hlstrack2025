@@ -25,10 +25,10 @@
 
 <Node id="16" bw="0" op_0_bw="0" op_1_bw="32" op_2_bw="64" op_3_bw="1" op_4_bw="256" op_5_bw="1">
 <![CDATA[
-entry:10 %call_ln857 = call void @sha256_top<32, 256>, i32 %mergeKipadStrm, i64 %mergeKipadLenStrm, i1 %eMergeKipadLenStrm, i256 %msgHashStrm, i1 %eMsgHashStrm
+entry:10 %call_ln914 = call void @sha256_top<32, 256>, i32 %mergeKipadStrm, i64 %mergeKipadLenStrm, i1 %eMergeKipadLenStrm, i256 %msgHashStrm, i1 %eMsgHashStrm
 
 ]]></Node>
-<StgValue><ssdm name="call_ln857"/></StgValue>
+<StgValue><ssdm name="call_ln914"/></StgValue>
 </operation>
 </state>
 
@@ -73,7 +73,7 @@ entry:1 %specmemcore_ln0 = specmemcore void @_ssdm_op_SpecMemCore, i64 %mergeKip
 
 <Node id="8" bw="0" op_0_bw="0" op_1_bw="32" op_2_bw="64" op_3_bw="64" op_4_bw="64">
 <![CDATA[
-entry:2 %specmemcore_ln0 = specmemcore void @_ssdm_op_SpecMemCore, i32 %mergeKipadStrm, i64 666, i64 8, i64 18446744073709551615
+entry:2 %specmemcore_ln0 = specmemcore void @_ssdm_op_SpecMemCore, i32 %mergeKipadStrm, i64 666, i64 9, i64 18446744073709551615
 
 ]]></Node>
 <StgValue><ssdm name="specmemcore_ln0"/></StgValue>
@@ -193,10 +193,10 @@ entry:9 %specinterface_ln0 = specinterface void @_ssdm_op_SpecInterface, i1 %eMs
 
 <Node id="16" bw="0" op_0_bw="0" op_1_bw="32" op_2_bw="64" op_3_bw="1" op_4_bw="256" op_5_bw="1">
 <![CDATA[
-entry:10 %call_ln857 = call void @sha256_top<32, 256>, i32 %mergeKipadStrm, i64 %mergeKipadLenStrm, i1 %eMergeKipadLenStrm, i256 %msgHashStrm, i1 %eMsgHashStrm
+entry:10 %call_ln914 = call void @sha256_top<32, 256>, i32 %mergeKipadStrm, i64 %mergeKipadLenStrm, i1 %eMergeKipadLenStrm, i256 %msgHashStrm, i1 %eMsgHashStrm
 
 ]]></Node>
-<StgValue><ssdm name="call_ln857"/></StgValue>
+<StgValue><ssdm name="call_ln914"/></StgValue>
 </operation>
 
 <operation id="15" st_id="2" stage="1" lat="1">

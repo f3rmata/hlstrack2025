@@ -3,7 +3,7 @@
 ================================================================
 == Vitis HLS Report for 'sha256_top_32_256_s'
 ================================================================
-* Date:           Mon Oct 20 12:41:00 2025
+* Date:           Mon Oct 20 14:43:59 2025
 
 * Version:        2024.2 (Build 5238294 on Nov  8 2024)
 * Project:        hls
@@ -20,7 +20,7 @@
     +--------+---------+-----------+------------+
     |  Clock |  Target | Estimated | Uncertainty|
     +--------+---------+-----------+------------+
-    |ap_clk  |  3.33 ns|  38.618 ns|     1.05 ns|
+    |ap_clk  |  3.33 ns|  63.601 ns|     1.05 ns|
     +--------+---------+-----------+------------+
 
 + Latency: 
@@ -59,16 +59,16 @@
 |DSP              |        -|    -|       -|      -|    -|
 |Expression       |        -|    -|       0|      4|    -|
 |FIFO             |        -|    -|     792|    714|    -|
-|Instance         |        -|   16|    9171|   5625|    -|
+|Instance         |        -|   33|   10802|   6559|    -|
 |Memory           |        -|    -|       -|      -|    -|
 |Multiplexer      |        -|    -|       -|      -|    -|
 |Register         |        -|    -|       -|      -|    -|
 +-----------------+---------+-----+--------+-------+-----+
-|Total            |        0|   16|    9963|   6343|    0|
+|Total            |        0|   33|   11594|   7277|    0|
 +-----------------+---------+-----+--------+-------+-----+
 |Available        |      280|  220|  106400|  53200|    0|
 +-----------------+---------+-----+--------+-------+-----+
-|Utilization (%)  |        0|    7|       9|     11|    0|
+|Utilization (%)  |        0|   15|      10|     13|    0|
 +-----------------+---------+-----+--------+-------+-----+
 
 + Detail: 
@@ -77,11 +77,11 @@
     |        Instance        |        Module       | BRAM_18K| DSP|  FF  |  LUT | URAM|
     +------------------------+---------------------+---------+----+------+------+-----+
     |dup_strm_U0             |dup_strm             |        0|   0|    15|   249|    0|
-    |generateMsgSchedule_U0  |generateMsgSchedule  |        0|   4|  2925|  1767|    0|
-    |preProcessing_U0        |preProcessing        |        0|   0|  2912|  1702|    0|
-    |sha256Digest_256_U0     |sha256Digest_256_s   |        0|  12|  3319|  1907|    0|
+    |generateMsgSchedule_U0  |generateMsgSchedule  |        0|   7|  3612|  2244|    0|
+    |preProcessing_U0        |preProcessing        |        0|   0|  3696|  1376|    0|
+    |sha256Digest_256_U0     |sha256Digest_256_s   |        0|  26|  3479|  2690|    0|
     +------------------------+---------------------+---------+----+------+------+-----+
-    |Total                   |                     |        0|  16|  9171|  5625|    0|
+    |Total                   |                     |        0|  33| 10802|  6559|    0|
     +------------------------+---------------------+---------+----+------+------+-----+
 
     * DSP: 
@@ -101,9 +101,9 @@
     |nblk_strm_U               |        0|  99|   0|    -|    32|   64|     2048|
     |nblk_strm_digest_U        |        0|  99|   0|    -|    32|   64|     2048|
     |nblk_strm_schedule_U      |        0|  99|   0|    -|    32|   64|     2048|
-    |w_pair_strm_U             |        0|  99|   0|    -|    64|   64|     4096|
+    |w_quad_strm_U             |        0|  99|   0|    -|    64|  128|     8192|
     +--------------------------+---------+----+----+-----+------+-----+---------+
-    |Total                     |        0| 792|   0|    0|   288|  771|    26720|
+    |Total                     |        0| 792|   0|    0|   288|  835|    30816|
     +--------------------------+---------+----+----+-----+------+-----+---------+
 
     * Expression: 
@@ -200,35 +200,35 @@ IsGatedGlobalClock: 0
 
 State 1 <SV = 0> <Delay = 0.00>
 ST_1 : Operation 9 [1/1] (0.00ns)   --->   "%blk_strm = alloca i64 1"   --->   Operation 9 'alloca' 'blk_strm' <Predicate = true> <Delay = 0.00> <CoreInst = "FIFO_LUTRAM">   --->   Core 79 'FIFO_LUTRAM' <Latency = 0> <II = 1> <Delay = 3.72> <Storage> <Opcode : 'read' 'write' 'nbread' 'nbwrite'> <Ports = 0> <Width = 512> <Depth = 32> <FIFO>
-ST_1 : Operation 10 [1/1] (0.00ns)   --->   "%nblk_strm = alloca i64 1" [/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp:783]   --->   Operation 10 'alloca' 'nblk_strm' <Predicate = true> <Delay = 0.00> <CoreInst = "FIFO_LUTRAM">   --->   Core 79 'FIFO_LUTRAM' <Latency = 0> <II = 1> <Delay = 3.72> <Storage> <Opcode : 'read' 'write' 'nbread' 'nbwrite'> <Ports = 0> <Width = 64> <Depth = 32> <FIFO>
-ST_1 : Operation 11 [1/1] (0.00ns)   --->   "%nblk_strm_schedule = alloca i64 1" [/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp:786]   --->   Operation 11 'alloca' 'nblk_strm_schedule' <Predicate = true> <Delay = 0.00> <CoreInst = "FIFO_LUTRAM">   --->   Core 79 'FIFO_LUTRAM' <Latency = 0> <II = 1> <Delay = 3.72> <Storage> <Opcode : 'read' 'write' 'nbread' 'nbwrite'> <Ports = 0> <Width = 64> <Depth = 32> <FIFO>
-ST_1 : Operation 12 [1/1] (0.00ns)   --->   "%nblk_strm_digest = alloca i64 1" [/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp:789]   --->   Operation 12 'alloca' 'nblk_strm_digest' <Predicate = true> <Delay = 0.00> <CoreInst = "FIFO_LUTRAM">   --->   Core 79 'FIFO_LUTRAM' <Latency = 0> <II = 1> <Delay = 3.72> <Storage> <Opcode : 'read' 'write' 'nbread' 'nbwrite'> <Ports = 0> <Width = 64> <Depth = 32> <FIFO>
-ST_1 : Operation 13 [1/1] (0.00ns)   --->   "%end_nblk_strm = alloca i64 1" [/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp:794]   --->   Operation 13 'alloca' 'end_nblk_strm' <Predicate = true> <Delay = 0.00> <CoreInst = "FIFO_LUTRAM">   --->   Core 79 'FIFO_LUTRAM' <Latency = 0> <II = 1> <Delay = 3.72> <Storage> <Opcode : 'read' 'write' 'nbread' 'nbwrite'> <Ports = 0> <Width = 1> <Depth = 32> <FIFO>
-ST_1 : Operation 14 [1/1] (0.00ns)   --->   "%end_nblk_strm_schedule = alloca i64 1" [/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp:797]   --->   Operation 14 'alloca' 'end_nblk_strm_schedule' <Predicate = true> <Delay = 0.00> <CoreInst = "FIFO_LUTRAM">   --->   Core 79 'FIFO_LUTRAM' <Latency = 0> <II = 1> <Delay = 3.72> <Storage> <Opcode : 'read' 'write' 'nbread' 'nbwrite'> <Ports = 0> <Width = 1> <Depth = 32> <FIFO>
-ST_1 : Operation 15 [1/1] (0.00ns)   --->   "%end_nblk_strm_digest = alloca i64 1" [/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp:800]   --->   Operation 15 'alloca' 'end_nblk_strm_digest' <Predicate = true> <Delay = 0.00> <CoreInst = "FIFO_LUTRAM">   --->   Core 79 'FIFO_LUTRAM' <Latency = 0> <II = 1> <Delay = 3.72> <Storage> <Opcode : 'read' 'write' 'nbread' 'nbwrite'> <Ports = 0> <Width = 1> <Depth = 32> <FIFO>
-ST_1 : Operation 16 [1/1] (0.00ns)   --->   "%w_pair_strm = alloca i64 1" [/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp:805]   --->   Operation 16 'alloca' 'w_pair_strm' <Predicate = true> <Delay = 0.00> <CoreInst = "FIFO_LUTRAM">   --->   Core 79 'FIFO_LUTRAM' <Latency = 0> <II = 1> <Delay = 3.70> <Storage> <Opcode : 'read' 'write' 'nbread' 'nbwrite'> <Ports = 0> <Width = 64> <Depth = 64> <FIFO>
-ST_1 : Operation 17 [2/2] (0.00ns)   --->   "%call_ln810 = call void @preProcessing, i32 %mergeKopadStrm, i64 %mergeKopadLenStrm, i1 %eMergeKopadLenStrm, i512 %blk_strm, i64 %nblk_strm, i1 %end_nblk_strm" [/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp:810]   --->   Operation 17 'call' 'call_ln810' <Predicate = true> <Delay = 0.00> <CoreType = "Generic">   --->   Generic Core
+ST_1 : Operation 10 [1/1] (0.00ns)   --->   "%nblk_strm = alloca i64 1" [/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp:840]   --->   Operation 10 'alloca' 'nblk_strm' <Predicate = true> <Delay = 0.00> <CoreInst = "FIFO_LUTRAM">   --->   Core 79 'FIFO_LUTRAM' <Latency = 0> <II = 1> <Delay = 3.72> <Storage> <Opcode : 'read' 'write' 'nbread' 'nbwrite'> <Ports = 0> <Width = 64> <Depth = 32> <FIFO>
+ST_1 : Operation 11 [1/1] (0.00ns)   --->   "%nblk_strm_schedule = alloca i64 1" [/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp:843]   --->   Operation 11 'alloca' 'nblk_strm_schedule' <Predicate = true> <Delay = 0.00> <CoreInst = "FIFO_LUTRAM">   --->   Core 79 'FIFO_LUTRAM' <Latency = 0> <II = 1> <Delay = 3.72> <Storage> <Opcode : 'read' 'write' 'nbread' 'nbwrite'> <Ports = 0> <Width = 64> <Depth = 32> <FIFO>
+ST_1 : Operation 12 [1/1] (0.00ns)   --->   "%nblk_strm_digest = alloca i64 1" [/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp:846]   --->   Operation 12 'alloca' 'nblk_strm_digest' <Predicate = true> <Delay = 0.00> <CoreInst = "FIFO_LUTRAM">   --->   Core 79 'FIFO_LUTRAM' <Latency = 0> <II = 1> <Delay = 3.72> <Storage> <Opcode : 'read' 'write' 'nbread' 'nbwrite'> <Ports = 0> <Width = 64> <Depth = 32> <FIFO>
+ST_1 : Operation 13 [1/1] (0.00ns)   --->   "%end_nblk_strm = alloca i64 1" [/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp:851]   --->   Operation 13 'alloca' 'end_nblk_strm' <Predicate = true> <Delay = 0.00> <CoreInst = "FIFO_LUTRAM">   --->   Core 79 'FIFO_LUTRAM' <Latency = 0> <II = 1> <Delay = 3.72> <Storage> <Opcode : 'read' 'write' 'nbread' 'nbwrite'> <Ports = 0> <Width = 1> <Depth = 32> <FIFO>
+ST_1 : Operation 14 [1/1] (0.00ns)   --->   "%end_nblk_strm_schedule = alloca i64 1" [/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp:854]   --->   Operation 14 'alloca' 'end_nblk_strm_schedule' <Predicate = true> <Delay = 0.00> <CoreInst = "FIFO_LUTRAM">   --->   Core 79 'FIFO_LUTRAM' <Latency = 0> <II = 1> <Delay = 3.72> <Storage> <Opcode : 'read' 'write' 'nbread' 'nbwrite'> <Ports = 0> <Width = 1> <Depth = 32> <FIFO>
+ST_1 : Operation 15 [1/1] (0.00ns)   --->   "%end_nblk_strm_digest = alloca i64 1" [/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp:857]   --->   Operation 15 'alloca' 'end_nblk_strm_digest' <Predicate = true> <Delay = 0.00> <CoreInst = "FIFO_LUTRAM">   --->   Core 79 'FIFO_LUTRAM' <Latency = 0> <II = 1> <Delay = 3.72> <Storage> <Opcode : 'read' 'write' 'nbread' 'nbwrite'> <Ports = 0> <Width = 1> <Depth = 32> <FIFO>
+ST_1 : Operation 16 [1/1] (0.00ns)   --->   "%w_quad_strm = alloca i64 1" [/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp:862]   --->   Operation 16 'alloca' 'w_quad_strm' <Predicate = true> <Delay = 0.00> <CoreInst = "FIFO_LUTRAM">   --->   Core 79 'FIFO_LUTRAM' <Latency = 0> <II = 1> <Delay = 3.70> <Storage> <Opcode : 'read' 'write' 'nbread' 'nbwrite'> <Ports = 0> <Width = 128> <Depth = 64> <FIFO>
+ST_1 : Operation 17 [2/2] (0.00ns)   --->   "%call_ln867 = call void @preProcessing, i32 %mergeKopadStrm, i64 %mergeKopadLenStrm, i1 %eMergeKopadLenStrm, i512 %blk_strm, i64 %nblk_strm, i1 %end_nblk_strm" [/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp:867]   --->   Operation 17 'call' 'call_ln867' <Predicate = true> <Delay = 0.00> <CoreType = "Generic">   --->   Generic Core
 
 State 2 <SV = 1> <Delay = 0.00>
-ST_2 : Operation 18 [1/2] (0.00ns)   --->   "%call_ln810 = call void @preProcessing, i32 %mergeKopadStrm, i64 %mergeKopadLenStrm, i1 %eMergeKopadLenStrm, i512 %blk_strm, i64 %nblk_strm, i1 %end_nblk_strm" [/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp:810]   --->   Operation 18 'call' 'call_ln810' <Predicate = true> <Delay = 0.00> <CoreType = "Generic">   --->   Generic Core
+ST_2 : Operation 18 [1/2] (0.00ns)   --->   "%call_ln867 = call void @preProcessing, i32 %mergeKopadStrm, i64 %mergeKopadLenStrm, i1 %eMergeKopadLenStrm, i512 %blk_strm, i64 %nblk_strm, i1 %end_nblk_strm" [/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp:867]   --->   Operation 18 'call' 'call_ln867' <Predicate = true> <Delay = 0.00> <CoreType = "Generic">   --->   Generic Core
 
 State 3 <SV = 2> <Delay = 0.00>
-ST_3 : Operation 19 [2/2] (0.00ns)   --->   "%call_ln814 = call void @dup_strm, i64 %nblk_strm, i1 %end_nblk_strm, i64 %nblk_strm_schedule, i1 %end_nblk_strm_schedule, i64 %nblk_strm_digest, i1 %end_nblk_strm_digest" [/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp:814]   --->   Operation 19 'call' 'call_ln814' <Predicate = true> <Delay = 0.00> <CoreType = "Generic">   --->   Generic Core
+ST_3 : Operation 19 [2/2] (0.00ns)   --->   "%call_ln871 = call void @dup_strm, i64 %nblk_strm, i1 %end_nblk_strm, i64 %nblk_strm_schedule, i1 %end_nblk_strm_schedule, i64 %nblk_strm_digest, i1 %end_nblk_strm_digest" [/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp:871]   --->   Operation 19 'call' 'call_ln871' <Predicate = true> <Delay = 0.00> <CoreType = "Generic">   --->   Generic Core
 
 State 4 <SV = 3> <Delay = 0.00>
-ST_4 : Operation 20 [1/2] (0.00ns)   --->   "%call_ln814 = call void @dup_strm, i64 %nblk_strm, i1 %end_nblk_strm, i64 %nblk_strm_schedule, i1 %end_nblk_strm_schedule, i64 %nblk_strm_digest, i1 %end_nblk_strm_digest" [/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp:814]   --->   Operation 20 'call' 'call_ln814' <Predicate = true> <Delay = 0.00> <CoreType = "Generic">   --->   Generic Core
+ST_4 : Operation 20 [1/2] (0.00ns)   --->   "%call_ln871 = call void @dup_strm, i64 %nblk_strm, i1 %end_nblk_strm, i64 %nblk_strm_schedule, i1 %end_nblk_strm_schedule, i64 %nblk_strm_digest, i1 %end_nblk_strm_digest" [/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp:871]   --->   Operation 20 'call' 'call_ln871' <Predicate = true> <Delay = 0.00> <CoreType = "Generic">   --->   Generic Core
 
 State 5 <SV = 4> <Delay = 0.00>
-ST_5 : Operation 21 [2/2] (0.00ns)   --->   "%call_ln818 = call void @generateMsgSchedule, i512 %blk_strm, i64 %nblk_strm_schedule, i1 %end_nblk_strm_schedule, i64 %w_pair_strm" [/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp:818]   --->   Operation 21 'call' 'call_ln818' <Predicate = true> <Delay = 0.00> <CoreType = "Generic">   --->   Generic Core
+ST_5 : Operation 21 [2/2] (0.00ns)   --->   "%call_ln875 = call void @generateMsgSchedule, i512 %blk_strm, i64 %nblk_strm_schedule, i1 %end_nblk_strm_schedule, i128 %w_quad_strm" [/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp:875]   --->   Operation 21 'call' 'call_ln875' <Predicate = true> <Delay = 0.00> <CoreType = "Generic">   --->   Generic Core
 
 State 6 <SV = 5> <Delay = 0.00>
-ST_6 : Operation 22 [1/2] (0.00ns)   --->   "%call_ln818 = call void @generateMsgSchedule, i512 %blk_strm, i64 %nblk_strm_schedule, i1 %end_nblk_strm_schedule, i64 %w_pair_strm" [/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp:818]   --->   Operation 22 'call' 'call_ln818' <Predicate = true> <Delay = 0.00> <CoreType = "Generic">   --->   Generic Core
+ST_6 : Operation 22 [1/2] (0.00ns)   --->   "%call_ln875 = call void @generateMsgSchedule, i512 %blk_strm, i64 %nblk_strm_schedule, i1 %end_nblk_strm_schedule, i128 %w_quad_strm" [/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp:875]   --->   Operation 22 'call' 'call_ln875' <Predicate = true> <Delay = 0.00> <CoreType = "Generic">   --->   Generic Core
 
 State 7 <SV = 6> <Delay = 0.00>
-ST_7 : Operation 23 [2/2] (0.00ns)   --->   "%call_ln822 = call void @sha256Digest<256>, i64 %nblk_strm_digest, i1 %end_nblk_strm_digest, i64 %w_pair_strm, i256 %hshStrm, i1 %eHshStrm" [/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp:822]   --->   Operation 23 'call' 'call_ln822' <Predicate = true> <Delay = 0.00> <CoreType = "Generic">   --->   Generic Core
+ST_7 : Operation 23 [2/2] (0.00ns)   --->   "%call_ln879 = call void @sha256Digest<256>, i64 %nblk_strm_digest, i1 %end_nblk_strm_digest, i128 %w_quad_strm, i256 %hshStrm, i1 %eHshStrm" [/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp:879]   --->   Operation 23 'call' 'call_ln879' <Predicate = true> <Delay = 0.00> <CoreType = "Generic">   --->   Generic Core
 
 State 8 <SV = 7> <Delay = 0.00>
-ST_8 : Operation 24 [1/1] (0.00ns)   --->   "%specdataflowpipeline_ln776 = specdataflowpipeline void @_ssdm_op_SpecDataflowPipeline, i32 4294967295, i32 0, void @empty_17" [/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp:776]   --->   Operation 24 'specdataflowpipeline' 'specdataflowpipeline_ln776' <Predicate = true> <Delay = 0.00>
+ST_8 : Operation 24 [1/1] (0.00ns)   --->   "%specdataflowpipeline_ln833 = specdataflowpipeline void @_ssdm_op_SpecDataflowPipeline, i32 4294967295, i32 0, void @empty_17" [/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp:833]   --->   Operation 24 'specdataflowpipeline' 'specdataflowpipeline_ln833' <Predicate = true> <Delay = 0.00>
 ST_8 : Operation 25 [1/1] (0.00ns)   --->   "%specmemcore_ln0 = specmemcore void @_ssdm_op_SpecMemCore, i1 %eHshStrm, i64 666, i64 9, i64 18446744073709551615"   --->   Operation 25 'specmemcore' 'specmemcore_ln0' <Predicate = true> <Delay = 0.00>
 ST_8 : Operation 26 [1/1] (0.00ns)   --->   "%specmemcore_ln0 = specmemcore void @_ssdm_op_SpecMemCore, i256 %hshStrm, i64 666, i64 9, i64 18446744073709551615"   --->   Operation 26 'specmemcore' 'specmemcore_ln0' <Predicate = true> <Delay = 0.00>
 ST_8 : Operation 27 [1/1] (0.00ns)   --->   "%specmemcore_ln0 = specmemcore void @_ssdm_op_SpecMemCore, i32 %mergeKopadStrm, i64 666, i64 9, i64 18446744073709551615"   --->   Operation 27 'specmemcore' 'specmemcore_ln0' <Predicate = true> <Delay = 0.00>
@@ -241,30 +241,30 @@ ST_8 : Operation 33 [1/1] (0.00ns)   --->   "%specinterface_ln0 = specinterface 
 ST_8 : Operation 34 [1/1] (0.00ns)   --->   "%specinterface_ln0 = specinterface void @_ssdm_op_SpecInterface, i1 %eMergeKopadLenStrm, void @empty_15, i32 0, i32 0, void @empty_17, i32 0, i32 0, void @empty_17, void @empty_17, void @empty_17, i32 0, i32 0, i32 0, i32 0, void @empty_17, void @empty_17, i32 4294967295, i32 0, i32 0"   --->   Operation 34 'specinterface' 'specinterface_ln0' <Predicate = true> <Delay = 0.00>
 ST_8 : Operation 35 [1/1] (0.00ns)   --->   "%empty = specchannel i32 @_ssdm_op_SpecChannel, void @blk_strm_str, i32 1, void @p_str, void @p_str, i32 32, i32 32, i512 %blk_strm, i512 %blk_strm"   --->   Operation 35 'specchannel' 'empty' <Predicate = true> <Delay = 0.00>
 ST_8 : Operation 36 [1/1] (0.00ns)   --->   "%specinterface_ln0 = specinterface void @_ssdm_op_SpecInterface, i512 %blk_strm, void @empty_15, i32 0, i32 0, void @empty_17, i32 0, i32 0, void @empty_17, void @empty_17, void @empty_17, i32 0, i32 0, i32 0, i32 0, void @empty_17, void @empty_17, i32 4294967295, i32 0, i32 0"   --->   Operation 36 'specinterface' 'specinterface_ln0' <Predicate = true> <Delay = 0.00>
-ST_8 : Operation 37 [1/1] (0.00ns)   --->   "%empty_44 = specchannel i32 @_ssdm_op_SpecChannel, void @nblk_strm_str, i32 1, void @p_str, void @p_str, i32 32, i32 32, i64 %nblk_strm, i64 %nblk_strm"   --->   Operation 37 'specchannel' 'empty_44' <Predicate = true> <Delay = 0.00>
+ST_8 : Operation 37 [1/1] (0.00ns)   --->   "%empty_48 = specchannel i32 @_ssdm_op_SpecChannel, void @nblk_strm_str, i32 1, void @p_str, void @p_str, i32 32, i32 32, i64 %nblk_strm, i64 %nblk_strm"   --->   Operation 37 'specchannel' 'empty_48' <Predicate = true> <Delay = 0.00>
 ST_8 : Operation 38 [1/1] (0.00ns)   --->   "%specinterface_ln0 = specinterface void @_ssdm_op_SpecInterface, i64 %nblk_strm, void @empty_15, i32 0, i32 0, void @empty_17, i32 0, i32 0, void @empty_17, void @empty_17, void @empty_17, i32 0, i32 0, i32 0, i32 0, void @empty_17, void @empty_17, i32 4294967295, i32 0, i32 0"   --->   Operation 38 'specinterface' 'specinterface_ln0' <Predicate = true> <Delay = 0.00>
-ST_8 : Operation 39 [1/1] (0.00ns)   --->   "%empty_45 = specchannel i32 @_ssdm_op_SpecChannel, void @nblk_strm_schedule_str, i32 1, void @p_str, void @p_str, i32 32, i32 32, i64 %nblk_strm_schedule, i64 %nblk_strm_schedule"   --->   Operation 39 'specchannel' 'empty_45' <Predicate = true> <Delay = 0.00>
+ST_8 : Operation 39 [1/1] (0.00ns)   --->   "%empty_49 = specchannel i32 @_ssdm_op_SpecChannel, void @nblk_strm_schedule_str, i32 1, void @p_str, void @p_str, i32 32, i32 32, i64 %nblk_strm_schedule, i64 %nblk_strm_schedule"   --->   Operation 39 'specchannel' 'empty_49' <Predicate = true> <Delay = 0.00>
 ST_8 : Operation 40 [1/1] (0.00ns)   --->   "%specinterface_ln0 = specinterface void @_ssdm_op_SpecInterface, i64 %nblk_strm_schedule, void @empty_15, i32 0, i32 0, void @empty_17, i32 0, i32 0, void @empty_17, void @empty_17, void @empty_17, i32 0, i32 0, i32 0, i32 0, void @empty_17, void @empty_17, i32 4294967295, i32 0, i32 0"   --->   Operation 40 'specinterface' 'specinterface_ln0' <Predicate = true> <Delay = 0.00>
-ST_8 : Operation 41 [1/1] (0.00ns)   --->   "%empty_46 = specchannel i32 @_ssdm_op_SpecChannel, void @nblk_strm_digest_str, i32 1, void @p_str, void @p_str, i32 32, i32 32, i64 %nblk_strm_digest, i64 %nblk_strm_digest"   --->   Operation 41 'specchannel' 'empty_46' <Predicate = true> <Delay = 0.00>
+ST_8 : Operation 41 [1/1] (0.00ns)   --->   "%empty_50 = specchannel i32 @_ssdm_op_SpecChannel, void @nblk_strm_digest_str, i32 1, void @p_str, void @p_str, i32 32, i32 32, i64 %nblk_strm_digest, i64 %nblk_strm_digest"   --->   Operation 41 'specchannel' 'empty_50' <Predicate = true> <Delay = 0.00>
 ST_8 : Operation 42 [1/1] (0.00ns)   --->   "%specinterface_ln0 = specinterface void @_ssdm_op_SpecInterface, i64 %nblk_strm_digest, void @empty_15, i32 0, i32 0, void @empty_17, i32 0, i32 0, void @empty_17, void @empty_17, void @empty_17, i32 0, i32 0, i32 0, i32 0, void @empty_17, void @empty_17, i32 4294967295, i32 0, i32 0"   --->   Operation 42 'specinterface' 'specinterface_ln0' <Predicate = true> <Delay = 0.00>
-ST_8 : Operation 43 [1/1] (0.00ns)   --->   "%empty_47 = specchannel i32 @_ssdm_op_SpecChannel, void @end_nblk_strm_str, i32 1, void @p_str, void @p_str, i32 32, i32 32, i1 %end_nblk_strm, i1 %end_nblk_strm"   --->   Operation 43 'specchannel' 'empty_47' <Predicate = true> <Delay = 0.00>
+ST_8 : Operation 43 [1/1] (0.00ns)   --->   "%empty_51 = specchannel i32 @_ssdm_op_SpecChannel, void @end_nblk_strm_str, i32 1, void @p_str, void @p_str, i32 32, i32 32, i1 %end_nblk_strm, i1 %end_nblk_strm"   --->   Operation 43 'specchannel' 'empty_51' <Predicate = true> <Delay = 0.00>
 ST_8 : Operation 44 [1/1] (0.00ns)   --->   "%specinterface_ln0 = specinterface void @_ssdm_op_SpecInterface, i1 %end_nblk_strm, void @empty_15, i32 0, i32 0, void @empty_17, i32 0, i32 0, void @empty_17, void @empty_17, void @empty_17, i32 0, i32 0, i32 0, i32 0, void @empty_17, void @empty_17, i32 4294967295, i32 0, i32 0"   --->   Operation 44 'specinterface' 'specinterface_ln0' <Predicate = true> <Delay = 0.00>
-ST_8 : Operation 45 [1/1] (0.00ns)   --->   "%empty_48 = specchannel i32 @_ssdm_op_SpecChannel, void @end_nblk_strm_schedule_str, i32 1, void @p_str, void @p_str, i32 32, i32 32, i1 %end_nblk_strm_schedule, i1 %end_nblk_strm_schedule"   --->   Operation 45 'specchannel' 'empty_48' <Predicate = true> <Delay = 0.00>
+ST_8 : Operation 45 [1/1] (0.00ns)   --->   "%empty_52 = specchannel i32 @_ssdm_op_SpecChannel, void @end_nblk_strm_schedule_str, i32 1, void @p_str, void @p_str, i32 32, i32 32, i1 %end_nblk_strm_schedule, i1 %end_nblk_strm_schedule"   --->   Operation 45 'specchannel' 'empty_52' <Predicate = true> <Delay = 0.00>
 ST_8 : Operation 46 [1/1] (0.00ns)   --->   "%specinterface_ln0 = specinterface void @_ssdm_op_SpecInterface, i1 %end_nblk_strm_schedule, void @empty_15, i32 0, i32 0, void @empty_17, i32 0, i32 0, void @empty_17, void @empty_17, void @empty_17, i32 0, i32 0, i32 0, i32 0, void @empty_17, void @empty_17, i32 4294967295, i32 0, i32 0"   --->   Operation 46 'specinterface' 'specinterface_ln0' <Predicate = true> <Delay = 0.00>
-ST_8 : Operation 47 [1/1] (0.00ns)   --->   "%empty_49 = specchannel i32 @_ssdm_op_SpecChannel, void @end_nblk_strm_digest_str, i32 1, void @p_str, void @p_str, i32 32, i32 32, i1 %end_nblk_strm_digest, i1 %end_nblk_strm_digest"   --->   Operation 47 'specchannel' 'empty_49' <Predicate = true> <Delay = 0.00>
+ST_8 : Operation 47 [1/1] (0.00ns)   --->   "%empty_53 = specchannel i32 @_ssdm_op_SpecChannel, void @end_nblk_strm_digest_str, i32 1, void @p_str, void @p_str, i32 32, i32 32, i1 %end_nblk_strm_digest, i1 %end_nblk_strm_digest"   --->   Operation 47 'specchannel' 'empty_53' <Predicate = true> <Delay = 0.00>
 ST_8 : Operation 48 [1/1] (0.00ns)   --->   "%specinterface_ln0 = specinterface void @_ssdm_op_SpecInterface, i1 %end_nblk_strm_digest, void @empty_15, i32 0, i32 0, void @empty_17, i32 0, i32 0, void @empty_17, void @empty_17, void @empty_17, i32 0, i32 0, i32 0, i32 0, void @empty_17, void @empty_17, i32 4294967295, i32 0, i32 0"   --->   Operation 48 'specinterface' 'specinterface_ln0' <Predicate = true> <Delay = 0.00>
-ST_8 : Operation 49 [1/1] (0.00ns)   --->   "%empty_50 = specchannel i32 @_ssdm_op_SpecChannel, void @w_pair_strm_str, i32 1, void @p_str, void @p_str, i32 64, i32 64, i64 %w_pair_strm, i64 %w_pair_strm"   --->   Operation 49 'specchannel' 'empty_50' <Predicate = true> <Delay = 0.00>
-ST_8 : Operation 50 [1/1] (0.00ns)   --->   "%specinterface_ln0 = specinterface void @_ssdm_op_SpecInterface, i64 %w_pair_strm, void @empty_15, i32 0, i32 0, void @empty_17, i32 0, i32 0, void @empty_17, void @empty_17, void @empty_17, i32 0, i32 0, i32 0, i32 0, void @empty_17, void @empty_17, i32 4294967295, i32 0, i32 0"   --->   Operation 50 'specinterface' 'specinterface_ln0' <Predicate = true> <Delay = 0.00>
-ST_8 : Operation 51 [1/1] (0.00ns)   --->   "%specmemcore_ln780 = specmemcore void @_ssdm_op_SpecMemCore, i512 %blk_strm, i64 666, i64 9, i64 18446744073709551615" [/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp:780]   --->   Operation 51 'specmemcore' 'specmemcore_ln780' <Predicate = true> <Delay = 0.00>
-ST_8 : Operation 52 [1/1] (0.00ns)   --->   "%specmemcore_ln785 = specmemcore void @_ssdm_op_SpecMemCore, i64 %nblk_strm, i64 666, i64 9, i64 18446744073709551615" [/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp:785]   --->   Operation 52 'specmemcore' 'specmemcore_ln785' <Predicate = true> <Delay = 0.00>
-ST_8 : Operation 53 [1/1] (0.00ns)   --->   "%specmemcore_ln788 = specmemcore void @_ssdm_op_SpecMemCore, i64 %nblk_strm_schedule, i64 666, i64 9, i64 18446744073709551615" [/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp:788]   --->   Operation 53 'specmemcore' 'specmemcore_ln788' <Predicate = true> <Delay = 0.00>
-ST_8 : Operation 54 [1/1] (0.00ns)   --->   "%specmemcore_ln791 = specmemcore void @_ssdm_op_SpecMemCore, i64 %nblk_strm_digest, i64 666, i64 9, i64 18446744073709551615" [/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp:791]   --->   Operation 54 'specmemcore' 'specmemcore_ln791' <Predicate = true> <Delay = 0.00>
-ST_8 : Operation 55 [1/1] (0.00ns)   --->   "%specmemcore_ln796 = specmemcore void @_ssdm_op_SpecMemCore, i1 %end_nblk_strm, i64 666, i64 9, i64 18446744073709551615" [/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp:796]   --->   Operation 55 'specmemcore' 'specmemcore_ln796' <Predicate = true> <Delay = 0.00>
-ST_8 : Operation 56 [1/1] (0.00ns)   --->   "%specmemcore_ln799 = specmemcore void @_ssdm_op_SpecMemCore, i1 %end_nblk_strm_schedule, i64 666, i64 9, i64 18446744073709551615" [/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp:799]   --->   Operation 56 'specmemcore' 'specmemcore_ln799' <Predicate = true> <Delay = 0.00>
-ST_8 : Operation 57 [1/1] (0.00ns)   --->   "%specmemcore_ln802 = specmemcore void @_ssdm_op_SpecMemCore, i1 %end_nblk_strm_digest, i64 666, i64 9, i64 18446744073709551615" [/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp:802]   --->   Operation 57 'specmemcore' 'specmemcore_ln802' <Predicate = true> <Delay = 0.00>
-ST_8 : Operation 58 [1/1] (0.00ns)   --->   "%specmemcore_ln807 = specmemcore void @_ssdm_op_SpecMemCore, i64 %w_pair_strm, i64 666, i64 9, i64 18446744073709551615" [/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp:807]   --->   Operation 58 'specmemcore' 'specmemcore_ln807' <Predicate = true> <Delay = 0.00>
-ST_8 : Operation 59 [1/2] (0.00ns)   --->   "%call_ln822 = call void @sha256Digest<256>, i64 %nblk_strm_digest, i1 %end_nblk_strm_digest, i64 %w_pair_strm, i256 %hshStrm, i1 %eHshStrm" [/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp:822]   --->   Operation 59 'call' 'call_ln822' <Predicate = true> <Delay = 0.00> <CoreType = "Generic">   --->   Generic Core
-ST_8 : Operation 60 [1/1] (0.00ns)   --->   "%ret_ln824 = ret" [/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp:824]   --->   Operation 60 'ret' 'ret_ln824' <Predicate = true> <Delay = 0.00>
+ST_8 : Operation 49 [1/1] (0.00ns)   --->   "%empty_54 = specchannel i32 @_ssdm_op_SpecChannel, void @w_quad_strm_str, i32 1, void @p_str, void @p_str, i32 64, i32 64, i128 %w_quad_strm, i128 %w_quad_strm"   --->   Operation 49 'specchannel' 'empty_54' <Predicate = true> <Delay = 0.00>
+ST_8 : Operation 50 [1/1] (0.00ns)   --->   "%specinterface_ln0 = specinterface void @_ssdm_op_SpecInterface, i128 %w_quad_strm, void @empty_15, i32 0, i32 0, void @empty_17, i32 0, i32 0, void @empty_17, void @empty_17, void @empty_17, i32 0, i32 0, i32 0, i32 0, void @empty_17, void @empty_17, i32 4294967295, i32 0, i32 0"   --->   Operation 50 'specinterface' 'specinterface_ln0' <Predicate = true> <Delay = 0.00>
+ST_8 : Operation 51 [1/1] (0.00ns)   --->   "%specmemcore_ln837 = specmemcore void @_ssdm_op_SpecMemCore, i512 %blk_strm, i64 666, i64 9, i64 18446744073709551615" [/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp:837]   --->   Operation 51 'specmemcore' 'specmemcore_ln837' <Predicate = true> <Delay = 0.00>
+ST_8 : Operation 52 [1/1] (0.00ns)   --->   "%specmemcore_ln842 = specmemcore void @_ssdm_op_SpecMemCore, i64 %nblk_strm, i64 666, i64 9, i64 18446744073709551615" [/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp:842]   --->   Operation 52 'specmemcore' 'specmemcore_ln842' <Predicate = true> <Delay = 0.00>
+ST_8 : Operation 53 [1/1] (0.00ns)   --->   "%specmemcore_ln845 = specmemcore void @_ssdm_op_SpecMemCore, i64 %nblk_strm_schedule, i64 666, i64 9, i64 18446744073709551615" [/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp:845]   --->   Operation 53 'specmemcore' 'specmemcore_ln845' <Predicate = true> <Delay = 0.00>
+ST_8 : Operation 54 [1/1] (0.00ns)   --->   "%specmemcore_ln848 = specmemcore void @_ssdm_op_SpecMemCore, i64 %nblk_strm_digest, i64 666, i64 9, i64 18446744073709551615" [/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp:848]   --->   Operation 54 'specmemcore' 'specmemcore_ln848' <Predicate = true> <Delay = 0.00>
+ST_8 : Operation 55 [1/1] (0.00ns)   --->   "%specmemcore_ln853 = specmemcore void @_ssdm_op_SpecMemCore, i1 %end_nblk_strm, i64 666, i64 9, i64 18446744073709551615" [/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp:853]   --->   Operation 55 'specmemcore' 'specmemcore_ln853' <Predicate = true> <Delay = 0.00>
+ST_8 : Operation 56 [1/1] (0.00ns)   --->   "%specmemcore_ln856 = specmemcore void @_ssdm_op_SpecMemCore, i1 %end_nblk_strm_schedule, i64 666, i64 9, i64 18446744073709551615" [/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp:856]   --->   Operation 56 'specmemcore' 'specmemcore_ln856' <Predicate = true> <Delay = 0.00>
+ST_8 : Operation 57 [1/1] (0.00ns)   --->   "%specmemcore_ln859 = specmemcore void @_ssdm_op_SpecMemCore, i1 %end_nblk_strm_digest, i64 666, i64 9, i64 18446744073709551615" [/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp:859]   --->   Operation 57 'specmemcore' 'specmemcore_ln859' <Predicate = true> <Delay = 0.00>
+ST_8 : Operation 58 [1/1] (0.00ns)   --->   "%specmemcore_ln864 = specmemcore void @_ssdm_op_SpecMemCore, i128 %w_quad_strm, i64 666, i64 9, i64 18446744073709551615" [/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp:864]   --->   Operation 58 'specmemcore' 'specmemcore_ln864' <Predicate = true> <Delay = 0.00>
+ST_8 : Operation 59 [1/2] (0.00ns)   --->   "%call_ln879 = call void @sha256Digest<256>, i64 %nblk_strm_digest, i1 %end_nblk_strm_digest, i128 %w_quad_strm, i256 %hshStrm, i1 %eHshStrm" [/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp:879]   --->   Operation 59 'call' 'call_ln879' <Predicate = true> <Delay = 0.00> <CoreType = "Generic">   --->   Generic Core
+ST_8 : Operation 60 [1/1] (0.00ns)   --->   "%ret_ln881 = ret" [/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp:881]   --->   Operation 60 'ret' 'ret_ln881' <Predicate = true> <Delay = 0.00>
 
 
 ============================================================
@@ -296,11 +296,11 @@ nblk_strm_digest           (alloca              ) [ 001111111]
 end_nblk_strm              (alloca              ) [ 011111111]
 end_nblk_strm_schedule     (alloca              ) [ 001111111]
 end_nblk_strm_digest       (alloca              ) [ 001111111]
-w_pair_strm                (alloca              ) [ 001111111]
-call_ln810                 (call                ) [ 000000000]
-call_ln814                 (call                ) [ 000000000]
-call_ln818                 (call                ) [ 000000000]
-specdataflowpipeline_ln776 (specdataflowpipeline) [ 000000000]
+w_quad_strm                (alloca              ) [ 001111111]
+call_ln867                 (call                ) [ 000000000]
+call_ln871                 (call                ) [ 000000000]
+call_ln875                 (call                ) [ 000000000]
+specdataflowpipeline_ln833 (specdataflowpipeline) [ 000000000]
 specmemcore_ln0            (specmemcore         ) [ 000000000]
 specmemcore_ln0            (specmemcore         ) [ 000000000]
 specmemcore_ln0            (specmemcore         ) [ 000000000]
@@ -313,30 +313,30 @@ specinterface_ln0          (specinterface       ) [ 000000000]
 specinterface_ln0          (specinterface       ) [ 000000000]
 empty                      (specchannel         ) [ 000000000]
 specinterface_ln0          (specinterface       ) [ 000000000]
-empty_44                   (specchannel         ) [ 000000000]
-specinterface_ln0          (specinterface       ) [ 000000000]
-empty_45                   (specchannel         ) [ 000000000]
-specinterface_ln0          (specinterface       ) [ 000000000]
-empty_46                   (specchannel         ) [ 000000000]
-specinterface_ln0          (specinterface       ) [ 000000000]
-empty_47                   (specchannel         ) [ 000000000]
-specinterface_ln0          (specinterface       ) [ 000000000]
 empty_48                   (specchannel         ) [ 000000000]
 specinterface_ln0          (specinterface       ) [ 000000000]
 empty_49                   (specchannel         ) [ 000000000]
 specinterface_ln0          (specinterface       ) [ 000000000]
 empty_50                   (specchannel         ) [ 000000000]
 specinterface_ln0          (specinterface       ) [ 000000000]
-specmemcore_ln780          (specmemcore         ) [ 000000000]
-specmemcore_ln785          (specmemcore         ) [ 000000000]
-specmemcore_ln788          (specmemcore         ) [ 000000000]
-specmemcore_ln791          (specmemcore         ) [ 000000000]
-specmemcore_ln796          (specmemcore         ) [ 000000000]
-specmemcore_ln799          (specmemcore         ) [ 000000000]
-specmemcore_ln802          (specmemcore         ) [ 000000000]
-specmemcore_ln807          (specmemcore         ) [ 000000000]
-call_ln822                 (call                ) [ 000000000]
-ret_ln824                  (ret                 ) [ 000000000]
+empty_51                   (specchannel         ) [ 000000000]
+specinterface_ln0          (specinterface       ) [ 000000000]
+empty_52                   (specchannel         ) [ 000000000]
+specinterface_ln0          (specinterface       ) [ 000000000]
+empty_53                   (specchannel         ) [ 000000000]
+specinterface_ln0          (specinterface       ) [ 000000000]
+empty_54                   (specchannel         ) [ 000000000]
+specinterface_ln0          (specinterface       ) [ 000000000]
+specmemcore_ln837          (specmemcore         ) [ 000000000]
+specmemcore_ln842          (specmemcore         ) [ 000000000]
+specmemcore_ln845          (specmemcore         ) [ 000000000]
+specmemcore_ln848          (specmemcore         ) [ 000000000]
+specmemcore_ln853          (specmemcore         ) [ 000000000]
+specmemcore_ln856          (specmemcore         ) [ 000000000]
+specmemcore_ln859          (specmemcore         ) [ 000000000]
+specmemcore_ln864          (specmemcore         ) [ 000000000]
+call_ln879                 (call                ) [ 000000000]
+ret_ln881                  (ret                 ) [ 000000000]
 </LifeTime>
 
 <model>
@@ -626,7 +626,7 @@ ret_ln824                  (ret                 ) [ 000000000]
 <pin id="63" dir="1" index="0" bw="1" slack="2147483647"/>
 </pin_list>
 <bind>
-<StgValue><ssdm name="w_pair_strm_str"/></StgValue>
+<StgValue><ssdm name="w_quad_strm_str"/></StgValue>
 </bind>
 </comp>
 
@@ -716,14 +716,14 @@ ret_ln824                  (ret                 ) [ 000000000]
 </bind>
 </comp>
 
-<comp id="94" class="1004" name="w_pair_strm_fu_94">
+<comp id="94" class="1004" name="w_quad_strm_fu_94">
 <pin_list>
 <pin id="95" dir="0" index="0" bw="1" slack="0"/>
-<pin id="96" dir="1" index="1" bw="64" slack="4"/>
+<pin id="96" dir="1" index="1" bw="128" slack="4"/>
 </pin_list>
 <bind>
 <opcode="alloca(26) " fcode="alloca"/>
-<opset="w_pair_strm/1 "/>
+<opset="w_quad_strm/1 "/>
 </bind>
 </comp>
 
@@ -740,7 +740,7 @@ ret_ln824                  (ret                 ) [ 000000000]
 </pin_list>
 <bind>
 <opcode="call(48) " fcode="call"/>
-<opset="call_ln810/1 "/>
+<opset="call_ln867/1 "/>
 </bind>
 </comp>
 
@@ -757,7 +757,7 @@ ret_ln824                  (ret                 ) [ 000000000]
 </pin_list>
 <bind>
 <opcode="call(48) " fcode="call"/>
-<opset="call_ln814/3 "/>
+<opset="call_ln871/3 "/>
 </bind>
 </comp>
 
@@ -767,12 +767,12 @@ ret_ln824                  (ret                 ) [ 000000000]
 <pin id="123" dir="0" index="1" bw="512" slack="4"/>
 <pin id="124" dir="0" index="2" bw="64" slack="4"/>
 <pin id="125" dir="0" index="3" bw="1" slack="4"/>
-<pin id="126" dir="0" index="4" bw="64" slack="4"/>
+<pin id="126" dir="0" index="4" bw="128" slack="4"/>
 <pin id="127" dir="1" index="5" bw="0" slack="2147483647"/>
 </pin_list>
 <bind>
 <opcode="call(48) " fcode="call"/>
-<opset="call_ln818/5 "/>
+<opset="call_ln875/5 "/>
 </bind>
 </comp>
 
@@ -781,14 +781,14 @@ ret_ln824                  (ret                 ) [ 000000000]
 <pin id="130" dir="0" index="0" bw="0" slack="0"/>
 <pin id="131" dir="0" index="1" bw="64" slack="6"/>
 <pin id="132" dir="0" index="2" bw="1" slack="6"/>
-<pin id="133" dir="0" index="3" bw="64" slack="6"/>
+<pin id="133" dir="0" index="3" bw="128" slack="6"/>
 <pin id="134" dir="0" index="4" bw="256" slack="0"/>
 <pin id="135" dir="0" index="5" bw="1" slack="0"/>
 <pin id="136" dir="1" index="6" bw="0" slack="2147483647"/>
 </pin_list>
 <bind>
 <opcode="call(48) " fcode="call"/>
-<opset="call_ln822/7 "/>
+<opset="call_ln879/7 "/>
 </bind>
 </comp>
 
@@ -862,13 +862,13 @@ ret_ln824                  (ret                 ) [ 000000000]
 </bind>
 </comp>
 
-<comp id="182" class="1005" name="w_pair_strm_reg_182">
+<comp id="182" class="1005" name="w_quad_strm_reg_182">
 <pin_list>
-<pin id="183" dir="0" index="0" bw="64" slack="4"/>
-<pin id="184" dir="1" index="1" bw="64" slack="4"/>
+<pin id="183" dir="0" index="0" bw="128" slack="4"/>
+<pin id="184" dir="1" index="1" bw="128" slack="4"/>
 </pin_list>
 <bind>
-<opset="w_pair_strm "/>
+<opset="w_quad_strm "/>
 </bind>
 </comp>
 
@@ -977,7 +977,7 @@ ret_ln824                  (ret                 ) [ 000000000]
 	Port: sha256_top<32, 256> : eHshStrm | {}
   - Chain level:
 	State 1
-		call_ln810 : 1
+		call_ln867 : 1
 	State 2
 	State 3
 	State 4
@@ -995,12 +995,12 @@ ret_ln824                  (ret                 ) [ 000000000]
 |----------|--------------------------------|---------|---------|---------|---------|
 | Operation|         Functional Unit        |   DSP   |  Delay  |    FF   |   LUT   |
 |----------|--------------------------------|---------|---------|---------|---------|
-|          |     grp_preProcessing_fu_98    |    0    | 11.3546 |   3744  |   494   |
+|          |     grp_preProcessing_fu_98    |    0    | 33.5866 |   5593  |   788   |
 |   call   |       grp_dup_strm_fu_111      |    0    |    0    |    3    |    0    |
-|          | grp_generateMsgSchedule_fu_121 |    4    |   7.94  |   4083  |   1108  |
-|          |  grp_sha256Digest_256_s_fu_129 |    12   |  31.76  |   4132  |   1729  |
+|          | grp_generateMsgSchedule_fu_121 |    7    |  17.468 |   5017  |   1492  |
+|          |  grp_sha256Digest_256_s_fu_129 |    26   |  26.996 |   4164  |   2478  |
 |----------|--------------------------------|---------|---------|---------|---------|
-|   Total  |                                |    16   | 51.0546 |  11962  |   3331  |
+|   Total  |                                |    33   | 78.0506 |  14777  |   4758  |
 |----------|--------------------------------|---------|---------|---------|---------|
 
 Memories:
@@ -1017,9 +1017,9 @@ N/A
 |   nblk_strm_digest_reg_158   |   64   |
 |       nblk_strm_reg_146      |   64   |
 |  nblk_strm_schedule_reg_152  |   64   |
-|      w_pair_strm_reg_182     |   64   |
+|      w_quad_strm_reg_182     |   128  |
 +------------------------------+--------+
-|             Total            |   771  |
+|             Total            |   835  |
 +------------------------------+--------+
 
 * Multiplexer (MUX) list: 
@@ -1035,10 +1035,10 @@ N/A
 +-----------+--------+--------+--------+--------+
 |           |   DSP  |  Delay |   FF   |   LUT  |
 +-----------+--------+--------+--------+--------+
-|  Function |   16   |   51   |  11962 |  3331  |
+|  Function |   33   |   78   |  14777 |  4758  |
 |   Memory  |    -   |    -   |    -   |    -   |
 |Multiplexer|    -   |    -   |    -   |    -   |
-|  Register |    -   |    -   |   771  |    -   |
+|  Register |    -   |    -   |   835  |    -   |
 +-----------+--------+--------+--------+--------+
-|   Total   |   16   |   51   |  12733 |  3331  |
+|   Total   |   33   |   78   |  15612 |  4758  |
 +-----------+--------+--------+--------+--------+

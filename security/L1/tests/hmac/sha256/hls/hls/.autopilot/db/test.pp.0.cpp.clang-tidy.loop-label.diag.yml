@@ -130,7 +130,7 @@ Diagnostics:
         Length:          0
         ReplacementText: 'VITIS_LOOP_158_1: '
   - DiagnosticName:  clang-diagnostic-error
-    Message:         'Resource with core_name: FIFO_BRAM pragma is ignored, because this core doesn''t exist at all '
+    Message:         'Resource with core_name: FIFO_LUTRAM pragma is ignored, because this core doesn''t exist at all '
     FileOffset:      210
     FilePath:        /home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/hmac.hpp
     Replacements:    
@@ -150,7 +150,7 @@ Diagnostics:
     FilePath:        /home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/hmac.hpp
     Replacements:    
       - FilePath:        /home/fermata/Development/FPGA/hlstrack2025/security/L1/tests/hmac/sha256/hls/hls/.autopilot/db/test.pp.0.cpp
-        Offset:          2160288
+        Offset:          2160290
         Length:          0
         ReplacementText: 'VITIS_LOOP_237_1: '
   - DiagnosticName:  clang-diagnostic-error
@@ -204,7 +204,7 @@ Diagnostics:
     FilePath:        /home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp
     Replacements:    
       - FilePath:        /home/fermata/Development/FPGA/hlstrack2025/security/L1/tests/hmac/sha256/hls/hls/.autopilot/db/test.pp.0.cpp
-        Offset:          2167668
+        Offset:          2167670
         Length:          0
         ReplacementText: 'VITIS_LOOP_116_1: '
   - DiagnosticName:  xilinx-label-all-loops
@@ -213,7 +213,7 @@ Diagnostics:
     FilePath:        /home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp
     Replacements:    
       - FilePath:        /home/fermata/Development/FPGA/hlstrack2025/security/L1/tests/hmac/sha256/hls/hls/.autopilot/db/test.pp.0.cpp
-        Offset:          2167809
+        Offset:          2167811
         Length:          0
         ReplacementText: 'VITIS_LOOP_120_2: '
   - DiagnosticName:  xilinx-label-all-loops
@@ -222,7 +222,7 @@ Diagnostics:
     FilePath:        /home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp
     Replacements:    
       - FilePath:        /home/fermata/Development/FPGA/hlstrack2025/security/L1/tests/hmac/sha256/hls/hls/.autopilot/db/test.pp.0.cpp
-        Offset:          2167932
+        Offset:          2167934
         Length:          0
         ReplacementText: 'VITIS_LOOP_127_3: '
   - DiagnosticName:  xilinx-label-all-loops
@@ -231,7 +231,7 @@ Diagnostics:
     FilePath:        /home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp
     Replacements:    
       - FilePath:        /home/fermata/Development/FPGA/hlstrack2025/security/L1/tests/hmac/sha256/hls/hls/.autopilot/db/test.pp.0.cpp
-        Offset:          2168186
+        Offset:          2168188
         Length:          0
         ReplacementText: 'VITIS_LOOP_137_4: '
   - DiagnosticName:  xilinx-label-all-loops
@@ -240,7 +240,7 @@ Diagnostics:
     FilePath:        /home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp
     Replacements:    
       - FilePath:        /home/fermata/Development/FPGA/hlstrack2025/security/L1/tests/hmac/sha256/hls/hls/.autopilot/db/test.pp.0.cpp
-        Offset:          2168392
+        Offset:          2168394
         Length:          0
         ReplacementText: 'VITIS_LOOP_143_5: '
   - DiagnosticName:  xilinx-label-all-loops
@@ -249,7 +249,7 @@ Diagnostics:
     FilePath:        /home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp
     Replacements:    
       - FilePath:        /home/fermata/Development/FPGA/hlstrack2025/security/L1/tests/hmac/sha256/hls/hls/.autopilot/db/test.pp.0.cpp
-        Offset:          2168612
+        Offset:          2168614
         Length:          0
         ReplacementText: 'VITIS_LOOP_148_6: '
   - DiagnosticName:  xilinx-label-all-loops
@@ -258,416 +258,398 @@ Diagnostics:
     FilePath:        /home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp
     Replacements:    
       - FilePath:        /home/fermata/Development/FPGA/hlstrack2025/security/L1/tests/hmac/sha256/hls/hls/.autopilot/db/test.pp.0.cpp
-        Offset:          2168709
+        Offset:          2168711
         Length:          0
         ReplacementText: 'VITIS_LOOP_149_7: '
   - DiagnosticName:  xilinx-label-all-loops
-    Message:         'Added loop label VITIS_LOOP_169_8:  '
-    FileOffset:      169
+    Message:         'Added loop label VITIS_LOOP_207_8:  '
+    FileOffset:      207
     FilePath:        /home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp
     Replacements:    
       - FilePath:        /home/fermata/Development/FPGA/hlstrack2025/security/L1/tests/hmac/sha256/hls/hls/.autopilot/db/test.pp.0.cpp
-        Offset:          2169330
+        Offset:          2170797
         Length:          0
-        ReplacementText: 'VITIS_LOOP_169_8: '
+        ReplacementText: 'VITIS_LOOP_207_8: '
   - DiagnosticName:  xilinx-label-all-loops
-    Message:         'Added loop label VITIS_LOOP_194_9:  '
-    FileOffset:      194
+    Message:         'Added loop label VITIS_LOOP_208_9:  '
+    FileOffset:      208
     FilePath:        /home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp
     Replacements:    
       - FilePath:        /home/fermata/Development/FPGA/hlstrack2025/security/L1/tests/hmac/sha256/hls/hls/.autopilot/db/test.pp.0.cpp
-        Offset:          2170363
+        Offset:          2170894
         Length:          0
-        ReplacementText: 'VITIS_LOOP_194_9: '
+        ReplacementText: 'VITIS_LOOP_208_9: '
   - DiagnosticName:  xilinx-label-all-loops
-    Message:         'Added loop label VITIS_LOOP_200_10:  '
-    FileOffset:      200
+    Message:         'Added loop label VITIS_LOOP_211_10:  '
+    FileOffset:      211
     FilePath:        /home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp
     Replacements:    
       - FilePath:        /home/fermata/Development/FPGA/hlstrack2025/security/L1/tests/hmac/sha256/hls/hls/.autopilot/db/test.pp.0.cpp
-        Offset:          2170602
+        Offset:          2171023
         Length:          0
-        ReplacementText: 'VITIS_LOOP_200_10: '
+        ReplacementText: 'VITIS_LOOP_211_10: '
   - DiagnosticName:  xilinx-label-all-loops
-    Message:         'Added loop label VITIS_LOOP_201_11:  '
-    FileOffset:      201
+    Message:         'Added loop label VITIS_LOOP_229_11:  '
+    FileOffset:      229
     FilePath:        /home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp
     Replacements:    
       - FilePath:        /home/fermata/Development/FPGA/hlstrack2025/security/L1/tests/hmac/sha256/hls/hls/.autopilot/db/test.pp.0.cpp
-        Offset:          2170699
+        Offset:          2171565
         Length:          0
-        ReplacementText: 'VITIS_LOOP_201_11: '
+        ReplacementText: 'VITIS_LOOP_229_11: '
   - DiagnosticName:  xilinx-label-all-loops
-    Message:         'Added loop label VITIS_LOOP_204_12:  '
-    FileOffset:      204
+    Message:         'Added loop label VITIS_LOOP_254_12:  '
+    FileOffset:      254
     FilePath:        /home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp
     Replacements:    
       - FilePath:        /home/fermata/Development/FPGA/hlstrack2025/security/L1/tests/hmac/sha256/hls/hls/.autopilot/db/test.pp.0.cpp
-        Offset:          2170828
+        Offset:          2172598
         Length:          0
-        ReplacementText: 'VITIS_LOOP_204_12: '
+        ReplacementText: 'VITIS_LOOP_254_12: '
   - DiagnosticName:  xilinx-label-all-loops
-    Message:         'Added loop label VITIS_LOOP_222_13:  '
-    FileOffset:      222
+    Message:         'Added loop label VITIS_LOOP_258_13:  '
+    FileOffset:      258
     FilePath:        /home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp
     Replacements:    
       - FilePath:        /home/fermata/Development/FPGA/hlstrack2025/security/L1/tests/hmac/sha256/hls/hls/.autopilot/db/test.pp.0.cpp
-        Offset:          2171370
+        Offset:          2172753
         Length:          0
-        ReplacementText: 'VITIS_LOOP_222_13: '
+        ReplacementText: 'VITIS_LOOP_258_13: '
   - DiagnosticName:  xilinx-label-all-loops
-    Message:         'Added loop label VITIS_LOOP_247_14:  '
-    FileOffset:      247
+    Message:         'Added loop label VITIS_LOOP_267_14:  '
+    FileOffset:      267
     FilePath:        /home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp
     Replacements:    
       - FilePath:        /home/fermata/Development/FPGA/hlstrack2025/security/L1/tests/hmac/sha256/hls/hls/.autopilot/db/test.pp.0.cpp
-        Offset:          2172403
+        Offset:          2173015
         Length:          0
-        ReplacementText: 'VITIS_LOOP_247_14: '
+        ReplacementText: 'VITIS_LOOP_267_14: '
   - DiagnosticName:  xilinx-label-all-loops
-    Message:         'Added loop label VITIS_LOOP_251_15:  '
-    FileOffset:      251
+    Message:         'Added loop label VITIS_LOOP_272_15:  '
+    FileOffset:      272
     FilePath:        /home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp
     Replacements:    
       - FilePath:        /home/fermata/Development/FPGA/hlstrack2025/security/L1/tests/hmac/sha256/hls/hls/.autopilot/db/test.pp.0.cpp
-        Offset:          2172558
+        Offset:          2173238
         Length:          0
-        ReplacementText: 'VITIS_LOOP_251_15: '
+        ReplacementText: 'VITIS_LOOP_272_15: '
   - DiagnosticName:  xilinx-label-all-loops
-    Message:         'Added loop label VITIS_LOOP_260_16:  '
-    FileOffset:      260
+    Message:         'Added loop label VITIS_LOOP_273_16:  '
+    FileOffset:      273
     FilePath:        /home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp
     Replacements:    
       - FilePath:        /home/fermata/Development/FPGA/hlstrack2025/security/L1/tests/hmac/sha256/hls/hls/.autopilot/db/test.pp.0.cpp
-        Offset:          2172820
+        Offset:          2173336
         Length:          0
-        ReplacementText: 'VITIS_LOOP_260_16: '
+        ReplacementText: 'VITIS_LOOP_273_16: '
   - DiagnosticName:  xilinx-label-all-loops
-    Message:         'Added loop label VITIS_LOOP_265_17:  '
-    FileOffset:      265
+    Message:         'Added loop label VITIS_LOOP_276_17:  '
+    FileOffset:      276
     FilePath:        /home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp
     Replacements:    
       - FilePath:        /home/fermata/Development/FPGA/hlstrack2025/security/L1/tests/hmac/sha256/hls/hls/.autopilot/db/test.pp.0.cpp
-        Offset:          2173043
+        Offset:          2173467
         Length:          0
-        ReplacementText: 'VITIS_LOOP_265_17: '
+        ReplacementText: 'VITIS_LOOP_276_17: '
   - DiagnosticName:  xilinx-label-all-loops
-    Message:         'Added loop label VITIS_LOOP_266_18:  '
-    FileOffset:      266
+    Message:         'Added loop label VITIS_LOOP_302_1:  '
+    FileOffset:      302
     FilePath:        /home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp
     Replacements:    
       - FilePath:        /home/fermata/Development/FPGA/hlstrack2025/security/L1/tests/hmac/sha256/hls/hls/.autopilot/db/test.pp.0.cpp
-        Offset:          2173141
+        Offset:          2174212
         Length:          0
-        ReplacementText: 'VITIS_LOOP_266_18: '
+        ReplacementText: 'VITIS_LOOP_302_1: '
   - DiagnosticName:  xilinx-label-all-loops
-    Message:         'Added loop label VITIS_LOOP_269_19:  '
-    FileOffset:      269
-    FilePath:        /home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp
-    Replacements:    
-      - FilePath:        /home/fermata/Development/FPGA/hlstrack2025/security/L1/tests/hmac/sha256/hls/hls/.autopilot/db/test.pp.0.cpp
-        Offset:          2173272
-        Length:          0
-        ReplacementText: 'VITIS_LOOP_269_19: '
-  - DiagnosticName:  xilinx-label-all-loops
-    Message:         'Added loop label VITIS_LOOP_295_1:  '
-    FileOffset:      295
-    FilePath:        /home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp
-    Replacements:    
-      - FilePath:        /home/fermata/Development/FPGA/hlstrack2025/security/L1/tests/hmac/sha256/hls/hls/.autopilot/db/test.pp.0.cpp
-        Offset:          2174017
-        Length:          0
-        ReplacementText: 'VITIS_LOOP_295_1: '
-  - DiagnosticName:  xilinx-label-all-loops
-    Message:         'Added loop label VITIS_LOOP_323_2:  '
-    FileOffset:      323
-    FilePath:        /home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp
-    Replacements:    
-      - FilePath:        /home/fermata/Development/FPGA/hlstrack2025/security/L1/tests/hmac/sha256/hls/hls/.autopilot/db/test.pp.0.cpp
-        Offset:          2174900
-        Length:          0
-        ReplacementText: 'VITIS_LOOP_323_2: '
-  - DiagnosticName:  xilinx-label-all-loops
-    Message:         'Added loop label VITIS_LOOP_330_3:  '
+    Message:         'Added loop label VITIS_LOOP_330_2:  '
     FileOffset:      330
     FilePath:        /home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp
     Replacements:    
       - FilePath:        /home/fermata/Development/FPGA/hlstrack2025/security/L1/tests/hmac/sha256/hls/hls/.autopilot/db/test.pp.0.cpp
-        Offset:          2175236
+        Offset:          2175095
         Length:          0
-        ReplacementText: 'VITIS_LOOP_330_3: '
+        ReplacementText: 'VITIS_LOOP_330_2: '
   - DiagnosticName:  xilinx-label-all-loops
-    Message:         'Added loop label VITIS_LOOP_334_4:  '
-    FileOffset:      334
+    Message:         'Added loop label VITIS_LOOP_337_3:  '
+    FileOffset:      337
     FilePath:        /home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp
     Replacements:    
       - FilePath:        /home/fermata/Development/FPGA/hlstrack2025/security/L1/tests/hmac/sha256/hls/hls/.autopilot/db/test.pp.0.cpp
-        Offset:          2175381
+        Offset:          2175431
         Length:          0
-        ReplacementText: 'VITIS_LOOP_334_4: '
+        ReplacementText: 'VITIS_LOOP_337_3: '
   - DiagnosticName:  xilinx-label-all-loops
-    Message:         'Added loop label VITIS_LOOP_341_5:  '
+    Message:         'Added loop label VITIS_LOOP_341_4:  '
     FileOffset:      341
     FilePath:        /home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp
     Replacements:    
       - FilePath:        /home/fermata/Development/FPGA/hlstrack2025/security/L1/tests/hmac/sha256/hls/hls/.autopilot/db/test.pp.0.cpp
-        Offset:          2175504
+        Offset:          2175576
         Length:          0
-        ReplacementText: 'VITIS_LOOP_341_5: '
+        ReplacementText: 'VITIS_LOOP_341_4: '
   - DiagnosticName:  xilinx-label-all-loops
-    Message:         'Added loop label VITIS_LOOP_351_6:  '
-    FileOffset:      351
+    Message:         'Added loop label VITIS_LOOP_348_5:  '
+    FileOffset:      348
     FilePath:        /home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp
     Replacements:    
       - FilePath:        /home/fermata/Development/FPGA/hlstrack2025/security/L1/tests/hmac/sha256/hls/hls/.autopilot/db/test.pp.0.cpp
-        Offset:          2175758
+        Offset:          2175699
         Length:          0
-        ReplacementText: 'VITIS_LOOP_351_6: '
+        ReplacementText: 'VITIS_LOOP_348_5: '
   - DiagnosticName:  xilinx-label-all-loops
-    Message:         'Added loop label VITIS_LOOP_357_7:  '
-    FileOffset:      357
+    Message:         'Added loop label VITIS_LOOP_358_6:  '
+    FileOffset:      358
     FilePath:        /home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp
     Replacements:    
       - FilePath:        /home/fermata/Development/FPGA/hlstrack2025/security/L1/tests/hmac/sha256/hls/hls/.autopilot/db/test.pp.0.cpp
-        Offset:          2175964
+        Offset:          2175953
         Length:          0
-        ReplacementText: 'VITIS_LOOP_357_7: '
+        ReplacementText: 'VITIS_LOOP_358_6: '
   - DiagnosticName:  xilinx-label-all-loops
-    Message:         'Added loop label VITIS_LOOP_362_8:  '
-    FileOffset:      362
+    Message:         'Added loop label VITIS_LOOP_364_7:  '
+    FileOffset:      364
     FilePath:        /home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp
     Replacements:    
       - FilePath:        /home/fermata/Development/FPGA/hlstrack2025/security/L1/tests/hmac/sha256/hls/hls/.autopilot/db/test.pp.0.cpp
-        Offset:          2176184
+        Offset:          2176159
         Length:          0
-        ReplacementText: 'VITIS_LOOP_362_8: '
+        ReplacementText: 'VITIS_LOOP_364_7: '
   - DiagnosticName:  xilinx-label-all-loops
-    Message:         'Added loop label VITIS_LOOP_363_9:  '
-    FileOffset:      363
+    Message:         'Added loop label VITIS_LOOP_369_8:  '
+    FileOffset:      369
     FilePath:        /home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp
     Replacements:    
       - FilePath:        /home/fermata/Development/FPGA/hlstrack2025/security/L1/tests/hmac/sha256/hls/hls/.autopilot/db/test.pp.0.cpp
-        Offset:          2176281
+        Offset:          2176379
         Length:          0
-        ReplacementText: 'VITIS_LOOP_363_9: '
+        ReplacementText: 'VITIS_LOOP_369_8: '
   - DiagnosticName:  xilinx-label-all-loops
-    Message:         'Added loop label VITIS_LOOP_366_10:  '
-    FileOffset:      366
+    Message:         'Added loop label VITIS_LOOP_370_9:  '
+    FileOffset:      370
     FilePath:        /home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp
     Replacements:    
       - FilePath:        /home/fermata/Development/FPGA/hlstrack2025/security/L1/tests/hmac/sha256/hls/hls/.autopilot/db/test.pp.0.cpp
-        Offset:          2176410
+        Offset:          2176476
         Length:          0
-        ReplacementText: 'VITIS_LOOP_366_10: '
+        ReplacementText: 'VITIS_LOOP_370_9: '
   - DiagnosticName:  xilinx-label-all-loops
-    Message:         'Added loop label VITIS_LOOP_386_11:  '
-    FileOffset:      386
+    Message:         'Added loop label VITIS_LOOP_373_10:  '
+    FileOffset:      373
     FilePath:        /home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp
     Replacements:    
       - FilePath:        /home/fermata/Development/FPGA/hlstrack2025/security/L1/tests/hmac/sha256/hls/hls/.autopilot/db/test.pp.0.cpp
-        Offset:          2177046
+        Offset:          2176605
         Length:          0
-        ReplacementText: 'VITIS_LOOP_386_11: '
+        ReplacementText: 'VITIS_LOOP_373_10: '
   - DiagnosticName:  xilinx-label-all-loops
-    Message:         'Added loop label VITIS_LOOP_393_12:  '
+    Message:         'Added loop label VITIS_LOOP_393_11:  '
     FileOffset:      393
     FilePath:        /home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp
     Replacements:    
       - FilePath:        /home/fermata/Development/FPGA/hlstrack2025/security/L1/tests/hmac/sha256/hls/hls/.autopilot/db/test.pp.0.cpp
-        Offset:          2177410
+        Offset:          2177241
         Length:          0
-        ReplacementText: 'VITIS_LOOP_393_12: '
+        ReplacementText: 'VITIS_LOOP_393_11: '
   - DiagnosticName:  xilinx-label-all-loops
-    Message:         'Added loop label VITIS_LOOP_397_13:  '
-    FileOffset:      397
+    Message:         'Added loop label VITIS_LOOP_400_12:  '
+    FileOffset:      400
     FilePath:        /home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp
     Replacements:    
       - FilePath:        /home/fermata/Development/FPGA/hlstrack2025/security/L1/tests/hmac/sha256/hls/hls/.autopilot/db/test.pp.0.cpp
-        Offset:          2177614
+        Offset:          2177605
         Length:          0
-        ReplacementText: 'VITIS_LOOP_397_13: '
+        ReplacementText: 'VITIS_LOOP_400_12: '
   - DiagnosticName:  xilinx-label-all-loops
-    Message:         'Added loop label VITIS_LOOP_399_14:  '
-    FileOffset:      399
+    Message:         'Added loop label VITIS_LOOP_404_13:  '
+    FileOffset:      404
     FilePath:        /home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp
     Replacements:    
       - FilePath:        /home/fermata/Development/FPGA/hlstrack2025/security/L1/tests/hmac/sha256/hls/hls/.autopilot/db/test.pp.0.cpp
-        Offset:          2177763
+        Offset:          2177809
         Length:          0
-        ReplacementText: 'VITIS_LOOP_399_14: '
+        ReplacementText: 'VITIS_LOOP_404_13: '
   - DiagnosticName:  xilinx-label-all-loops
-    Message:         'Added loop label VITIS_LOOP_423_15:  '
-    FileOffset:      423
+    Message:         'Added loop label VITIS_LOOP_406_14:  '
+    FileOffset:      406
     FilePath:        /home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp
     Replacements:    
       - FilePath:        /home/fermata/Development/FPGA/hlstrack2025/security/L1/tests/hmac/sha256/hls/hls/.autopilot/db/test.pp.0.cpp
-        Offset:          2178941
+        Offset:          2177958
         Length:          0
-        ReplacementText: 'VITIS_LOOP_423_15: '
+        ReplacementText: 'VITIS_LOOP_406_14: '
   - DiagnosticName:  xilinx-label-all-loops
-    Message:         'Added loop label VITIS_LOOP_426_16:  '
-    FileOffset:      426
+    Message:         'Added loop label VITIS_LOOP_430_15:  '
+    FileOffset:      430
     FilePath:        /home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp
     Replacements:    
       - FilePath:        /home/fermata/Development/FPGA/hlstrack2025/security/L1/tests/hmac/sha256/hls/hls/.autopilot/db/test.pp.0.cpp
-        Offset:          2179100
+        Offset:          2179136
         Length:          0
-        ReplacementText: 'VITIS_LOOP_426_16: '
+        ReplacementText: 'VITIS_LOOP_430_15: '
   - DiagnosticName:  xilinx-label-all-loops
-    Message:         'Added loop label VITIS_LOOP_436_17:  '
-    FileOffset:      436
+    Message:         'Added loop label VITIS_LOOP_433_16:  '
+    FileOffset:      433
     FilePath:        /home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp
     Replacements:    
       - FilePath:        /home/fermata/Development/FPGA/hlstrack2025/security/L1/tests/hmac/sha256/hls/hls/.autopilot/db/test.pp.0.cpp
-        Offset:          2179583
+        Offset:          2179295
         Length:          0
-        ReplacementText: 'VITIS_LOOP_436_17: '
+        ReplacementText: 'VITIS_LOOP_433_16: '
   - DiagnosticName:  xilinx-label-all-loops
-    Message:         'Added loop label VITIS_LOOP_455_18:  '
-    FileOffset:      455
+    Message:         'Added loop label VITIS_LOOP_443_17:  '
+    FileOffset:      443
     FilePath:        /home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp
     Replacements:    
       - FilePath:        /home/fermata/Development/FPGA/hlstrack2025/security/L1/tests/hmac/sha256/hls/hls/.autopilot/db/test.pp.0.cpp
-        Offset:          2180499
+        Offset:          2179778
         Length:          0
-        ReplacementText: 'VITIS_LOOP_455_18: '
+        ReplacementText: 'VITIS_LOOP_443_17: '
   - DiagnosticName:  xilinx-label-all-loops
-    Message:         'Added loop label VITIS_LOOP_464_19:  '
-    FileOffset:      464
+    Message:         'Added loop label VITIS_LOOP_462_18:  '
+    FileOffset:      462
     FilePath:        /home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp
     Replacements:    
       - FilePath:        /home/fermata/Development/FPGA/hlstrack2025/security/L1/tests/hmac/sha256/hls/hls/.autopilot/db/test.pp.0.cpp
-        Offset:          2180818
+        Offset:          2180694
         Length:          0
-        ReplacementText: 'VITIS_LOOP_464_19: '
+        ReplacementText: 'VITIS_LOOP_462_18: '
   - DiagnosticName:  xilinx-label-all-loops
-    Message:         'Added loop label VITIS_LOOP_465_20:  '
-    FileOffset:      465
+    Message:         'Added loop label VITIS_LOOP_471_19:  '
+    FileOffset:      471
     FilePath:        /home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp
     Replacements:    
       - FilePath:        /home/fermata/Development/FPGA/hlstrack2025/security/L1/tests/hmac/sha256/hls/hls/.autopilot/db/test.pp.0.cpp
-        Offset:          2180919
+        Offset:          2181013
         Length:          0
-        ReplacementText: 'VITIS_LOOP_465_20: '
+        ReplacementText: 'VITIS_LOOP_471_19: '
   - DiagnosticName:  xilinx-label-all-loops
-    Message:         'Added loop label VITIS_LOOP_468_21:  '
-    FileOffset:      468
-    FilePath:        /home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp
-    Replacements:    
-      - FilePath:        /home/fermata/Development/FPGA/hlstrack2025/security/L1/tests/hmac/sha256/hls/hls/.autopilot/db/test.pp.0.cpp
-        Offset:          2181056
-        Length:          0
-        ReplacementText: 'VITIS_LOOP_468_21: '
-  - DiagnosticName:  xilinx-label-all-loops
-    Message:         'Added loop label VITIS_LOOP_472_22:  '
+    Message:         'Added loop label VITIS_LOOP_472_20:  '
     FileOffset:      472
     FilePath:        /home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp
     Replacements:    
       - FilePath:        /home/fermata/Development/FPGA/hlstrack2025/security/L1/tests/hmac/sha256/hls/hls/.autopilot/db/test.pp.0.cpp
-        Offset:          2181187
+        Offset:          2181114
         Length:          0
-        ReplacementText: 'VITIS_LOOP_472_22: '
+        ReplacementText: 'VITIS_LOOP_472_20: '
   - DiagnosticName:  xilinx-label-all-loops
-    Message:         'Added loop label VITIS_LOOP_481_23:  '
-    FileOffset:      481
+    Message:         'Added loop label VITIS_LOOP_475_21:  '
+    FileOffset:      475
     FilePath:        /home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp
     Replacements:    
       - FilePath:        /home/fermata/Development/FPGA/hlstrack2025/security/L1/tests/hmac/sha256/hls/hls/.autopilot/db/test.pp.0.cpp
-        Offset:          2181461
+        Offset:          2181251
         Length:          0
-        ReplacementText: 'VITIS_LOOP_481_23: '
+        ReplacementText: 'VITIS_LOOP_475_21: '
   - DiagnosticName:  xilinx-label-all-loops
-    Message:         'Added loop label VITIS_LOOP_486_24:  '
-    FileOffset:      486
+    Message:         'Added loop label VITIS_LOOP_479_22:  '
+    FileOffset:      479
     FilePath:        /home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp
     Replacements:    
       - FilePath:        /home/fermata/Development/FPGA/hlstrack2025/security/L1/tests/hmac/sha256/hls/hls/.autopilot/db/test.pp.0.cpp
-        Offset:          2181700
+        Offset:          2181382
         Length:          0
-        ReplacementText: 'VITIS_LOOP_486_24: '
+        ReplacementText: 'VITIS_LOOP_479_22: '
   - DiagnosticName:  xilinx-label-all-loops
-    Message:         'Added loop label VITIS_LOOP_487_25:  '
-    FileOffset:      487
+    Message:         'Added loop label VITIS_LOOP_488_23:  '
+    FileOffset:      488
     FilePath:        /home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp
     Replacements:    
       - FilePath:        /home/fermata/Development/FPGA/hlstrack2025/security/L1/tests/hmac/sha256/hls/hls/.autopilot/db/test.pp.0.cpp
-        Offset:          2181802
+        Offset:          2181656
         Length:          0
-        ReplacementText: 'VITIS_LOOP_487_25: '
+        ReplacementText: 'VITIS_LOOP_488_23: '
   - DiagnosticName:  xilinx-label-all-loops
-    Message:         'Added loop label VITIS_LOOP_490_26:  '
-    FileOffset:      490
+    Message:         'Added loop label VITIS_LOOP_493_24:  '
+    FileOffset:      493
     FilePath:        /home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp
     Replacements:    
       - FilePath:        /home/fermata/Development/FPGA/hlstrack2025/security/L1/tests/hmac/sha256/hls/hls/.autopilot/db/test.pp.0.cpp
-        Offset:          2181941
+        Offset:          2181895
         Length:          0
-        ReplacementText: 'VITIS_LOOP_490_26: '
+        ReplacementText: 'VITIS_LOOP_493_24: '
   - DiagnosticName:  xilinx-label-all-loops
-    Message:         'Added loop label VITIS_LOOP_506_1:  '
-    FileOffset:      506
+    Message:         'Added loop label VITIS_LOOP_494_25:  '
+    FileOffset:      494
     FilePath:        /home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp
     Replacements:    
       - FilePath:        /home/fermata/Development/FPGA/hlstrack2025/security/L1/tests/hmac/sha256/hls/hls/.autopilot/db/test.pp.0.cpp
-        Offset:          2182422
+        Offset:          2181997
         Length:          0
-        ReplacementText: 'VITIS_LOOP_506_1: '
+        ReplacementText: 'VITIS_LOOP_494_25: '
   - DiagnosticName:  xilinx-label-all-loops
-    Message:         'Added loop label VITIS_LOOP_528_1:  '
-    FileOffset:      528
+    Message:         'Added loop label VITIS_LOOP_497_26:  '
+    FileOffset:      497
     FilePath:        /home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp
     Replacements:    
       - FilePath:        /home/fermata/Development/FPGA/hlstrack2025/security/L1/tests/hmac/sha256/hls/hls/.autopilot/db/test.pp.0.cpp
-        Offset:          2183090
+        Offset:          2182136
         Length:          0
-        ReplacementText: 'VITIS_LOOP_528_1: '
+        ReplacementText: 'VITIS_LOOP_497_26: '
   - DiagnosticName:  xilinx-label-all-loops
-    Message:         'Added loop label VITIS_LOOP_530_2:  '
-    FileOffset:      530
+    Message:         'Added loop label VITIS_LOOP_513_1:  '
+    FileOffset:      513
     FilePath:        /home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp
     Replacements:    
       - FilePath:        /home/fermata/Development/FPGA/hlstrack2025/security/L1/tests/hmac/sha256/hls/hls/.autopilot/db/test.pp.0.cpp
-        Offset:          2183150
+        Offset:          2182617
         Length:          0
-        ReplacementText: 'VITIS_LOOP_530_2: '
+        ReplacementText: 'VITIS_LOOP_513_1: '
+  - DiagnosticName:  xilinx-label-all-loops
+    Message:         'Added loop label VITIS_LOOP_535_1:  '
+    FileOffset:      535
+    FilePath:        /home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp
+    Replacements:    
+      - FilePath:        /home/fermata/Development/FPGA/hlstrack2025/security/L1/tests/hmac/sha256/hls/hls/.autopilot/db/test.pp.0.cpp
+        Offset:          2183286
+        Length:          0
+        ReplacementText: 'VITIS_LOOP_535_1: '
+  - DiagnosticName:  xilinx-label-all-loops
+    Message:         'Added loop label VITIS_LOOP_537_2:  '
+    FileOffset:      537
+    FilePath:        /home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp
+    Replacements:    
+      - FilePath:        /home/fermata/Development/FPGA/hlstrack2025/security/L1/tests/hmac/sha256/hls/hls/.autopilot/db/test.pp.0.cpp
+        Offset:          2183346
+        Length:          0
+        ReplacementText: 'VITIS_LOOP_537_2: '
   - DiagnosticName:  clang-diagnostic-error
     Message:         'Resource with core_name: FIFO_LUTRAM pragma is ignored, because this core doesn''t exist at all '
-    FileOffset:      780
+    FileOffset:      837
     FilePath:        /home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp
     Replacements:    
   - DiagnosticName:  clang-diagnostic-error
     Message:         'Resource with core_name: FIFO_LUTRAM pragma is ignored, because this core doesn''t exist at all '
-    FileOffset:      785
+    FileOffset:      842
     FilePath:        /home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp
     Replacements:    
   - DiagnosticName:  clang-diagnostic-error
     Message:         'Resource with core_name: FIFO_LUTRAM pragma is ignored, because this core doesn''t exist at all '
-    FileOffset:      788
+    FileOffset:      845
     FilePath:        /home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp
     Replacements:    
   - DiagnosticName:  clang-diagnostic-error
     Message:         'Resource with core_name: FIFO_LUTRAM pragma is ignored, because this core doesn''t exist at all '
-    FileOffset:      791
+    FileOffset:      848
     FilePath:        /home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp
     Replacements:    
   - DiagnosticName:  clang-diagnostic-error
     Message:         'Resource with core_name: FIFO_LUTRAM pragma is ignored, because this core doesn''t exist at all '
-    FileOffset:      796
+    FileOffset:      853
     FilePath:        /home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp
     Replacements:    
   - DiagnosticName:  clang-diagnostic-error
     Message:         'Resource with core_name: FIFO_LUTRAM pragma is ignored, because this core doesn''t exist at all '
-    FileOffset:      799
+    FileOffset:      856
     FilePath:        /home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp
     Replacements:    
   - DiagnosticName:  clang-diagnostic-error
     Message:         'Resource with core_name: FIFO_LUTRAM pragma is ignored, because this core doesn''t exist at all '
-    FileOffset:      802
+    FileOffset:      859
     FilePath:        /home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp
     Replacements:    
   - DiagnosticName:  clang-diagnostic-error
     Message:         'Resource with core_name: FIFO_LUTRAM pragma is ignored, because this core doesn''t exist at all '
-    FileOffset:      807
+    FileOffset:      864
     FilePath:        /home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp
     Replacements:    
   - DiagnosticName:  xilinx-label-all-loops
@@ -676,7 +658,7 @@ Diagnostics:
     FilePath:        test.cpp
     Replacements:    
       - FilePath:        /home/fermata/Development/FPGA/hlstrack2025/security/L1/tests/hmac/sha256/hls/hls/.autopilot/db/test.pp.0.cpp
-        Offset:          2196231
+        Offset:          2199646
         Length:          0
         ReplacementText: 'VITIS_LOOP_90_1: '
   - DiagnosticName:  xilinx-label-all-loops
@@ -685,7 +667,7 @@ Diagnostics:
     FilePath:        test.cpp
     Replacements:    
       - FilePath:        /home/fermata/Development/FPGA/hlstrack2025/security/L1/tests/hmac/sha256/hls/hls/.autopilot/db/test.pp.0.cpp
-        Offset:          2196659
+        Offset:          2200074
         Length:          0
         ReplacementText: 'VITIS_LOOP_104_1: '
   - DiagnosticName:  xilinx-label-all-loops
@@ -694,7 +676,7 @@ Diagnostics:
     FilePath:        test.cpp
     Replacements:    
       - FilePath:        /home/fermata/Development/FPGA/hlstrack2025/security/L1/tests/hmac/sha256/hls/hls/.autopilot/db/test.pp.0.cpp
-        Offset:          2197733
+        Offset:          2201148
         Length:          0
         ReplacementText: 'VITIS_LOOP_190_1: '
   - DiagnosticName:  xilinx-label-all-loops
@@ -703,7 +685,7 @@ Diagnostics:
     FilePath:        test.cpp
     Replacements:    
       - FilePath:        /home/fermata/Development/FPGA/hlstrack2025/security/L1/tests/hmac/sha256/hls/hls/.autopilot/db/test.pp.0.cpp
-        Offset:          2198988
+        Offset:          2202403
         Length:          0
         ReplacementText: 'VITIS_LOOP_229_2: '
   - DiagnosticName:  xilinx-label-all-loops
@@ -712,7 +694,7 @@ Diagnostics:
     FilePath:        test.cpp
     Replacements:    
       - FilePath:        /home/fermata/Development/FPGA/hlstrack2025/security/L1/tests/hmac/sha256/hls/hls/.autopilot/db/test.pp.0.cpp
-        Offset:          2199428
+        Offset:          2202843
         Length:          0
         ReplacementText: 'VITIS_LOOP_241_3: '
   - DiagnosticName:  xilinx-label-all-loops
@@ -721,7 +703,7 @@ Diagnostics:
     FilePath:        test.cpp
     Replacements:    
       - FilePath:        /home/fermata/Development/FPGA/hlstrack2025/security/L1/tests/hmac/sha256/hls/hls/.autopilot/db/test.pp.0.cpp
-        Offset:          2199701
+        Offset:          2203116
         Length:          0
         ReplacementText: 'VITIS_LOOP_246_4: '
 ...

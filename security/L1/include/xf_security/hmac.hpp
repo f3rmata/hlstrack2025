@@ -207,7 +207,7 @@ void msgHash(hls::stream<ap_uint<blockSize * 8> >& kipadStrm,
 
     hls::stream<ap_uint<dataW> > mergeKipadStrm;
 #pragma HLS stream variable = mergeKipadStrm depth = 128
-#pragma HLS resource variable = mergeKipadStrm core = FIFO_BRAM
+#pragma HLS resource variable = mergeKipadStrm core = FIFO_LUTRAM
     hls::stream<ap_uint<lW> > mergeKipadLenStrm;
 #pragma HLS stream variable = mergeKipadLenStrm depth = 4
 #pragma HLS resource variable = mergeKipadLenStrm core = FIFO_LUTRAM

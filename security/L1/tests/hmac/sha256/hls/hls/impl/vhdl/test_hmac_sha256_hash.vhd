@@ -62,26 +62,26 @@ attribute shreg_extract : string;
     attribute fsm_encoding of ap_CS_fsm : signal is "none";
     signal ap_CS_fsm_state1 : STD_LOGIC;
     attribute fsm_encoding of ap_CS_fsm_state1 : signal is "none";
-    signal grp_sha256_top_32_256_s_fu_32_mergeKopadStrm_read : STD_LOGIC;
-    signal grp_sha256_top_32_256_s_fu_32_mergeKopadLenStrm_read : STD_LOGIC;
-    signal grp_sha256_top_32_256_s_fu_32_eMergeKopadLenStrm_read : STD_LOGIC;
-    signal grp_sha256_top_32_256_s_fu_32_hshStrm_din : STD_LOGIC_VECTOR (255 downto 0);
-    signal grp_sha256_top_32_256_s_fu_32_hshStrm_write : STD_LOGIC;
-    signal grp_sha256_top_32_256_s_fu_32_eHshStrm_din : STD_LOGIC_VECTOR (0 downto 0);
-    signal grp_sha256_top_32_256_s_fu_32_eHshStrm_write : STD_LOGIC;
-    signal grp_sha256_top_32_256_s_fu_32_ap_start : STD_LOGIC;
-    signal grp_sha256_top_32_256_s_fu_32_ap_done : STD_LOGIC;
-    signal grp_sha256_top_32_256_s_fu_32_ap_ready : STD_LOGIC;
-    signal grp_sha256_top_32_256_s_fu_32_ap_idle : STD_LOGIC;
-    signal grp_sha256_top_32_256_s_fu_32_ap_continue : STD_LOGIC;
-    signal grp_sha256_top_32_256_s_fu_32_ap_start_reg : STD_LOGIC := '0';
+    signal grp_sha256_top_32_256_s_fu_30_mergeKopadStrm_read : STD_LOGIC;
+    signal grp_sha256_top_32_256_s_fu_30_mergeKopadLenStrm_read : STD_LOGIC;
+    signal grp_sha256_top_32_256_s_fu_30_eMergeKopadLenStrm_read : STD_LOGIC;
+    signal grp_sha256_top_32_256_s_fu_30_hshStrm_din : STD_LOGIC_VECTOR (255 downto 0);
+    signal grp_sha256_top_32_256_s_fu_30_hshStrm_write : STD_LOGIC;
+    signal grp_sha256_top_32_256_s_fu_30_eHshStrm_din : STD_LOGIC_VECTOR (0 downto 0);
+    signal grp_sha256_top_32_256_s_fu_30_eHshStrm_write : STD_LOGIC;
+    signal grp_sha256_top_32_256_s_fu_30_ap_start : STD_LOGIC;
+    signal grp_sha256_top_32_256_s_fu_30_ap_done : STD_LOGIC;
+    signal grp_sha256_top_32_256_s_fu_30_ap_ready : STD_LOGIC;
+    signal grp_sha256_top_32_256_s_fu_30_ap_idle : STD_LOGIC;
+    signal grp_sha256_top_32_256_s_fu_30_ap_continue : STD_LOGIC;
+    signal grp_sha256_top_32_256_s_fu_30_ap_start_reg : STD_LOGIC := '0';
     signal ap_block_state1_ignore_call10 : BOOLEAN;
     signal ap_CS_fsm_state2 : STD_LOGIC;
     attribute fsm_encoding of ap_CS_fsm_state2 : signal is "none";
-    signal ap_sync_reg_grp_sha256_top_32_256_s_fu_32_ap_ready : STD_LOGIC := '0';
-    signal ap_sync_reg_grp_sha256_top_32_256_s_fu_32_ap_done : STD_LOGIC := '0';
+    signal ap_sync_reg_grp_sha256_top_32_256_s_fu_30_ap_ready : STD_LOGIC := '0';
+    signal ap_sync_reg_grp_sha256_top_32_256_s_fu_30_ap_done : STD_LOGIC := '0';
     signal ap_block_state2_on_subcall_done : BOOLEAN;
-    signal ap_sync_grp_sha256_top_32_256_s_fu_32_ap_ready : STD_LOGIC;
+    signal ap_sync_grp_sha256_top_32_256_s_fu_30_ap_ready : STD_LOGIC;
     signal ap_NS_fsm : STD_LOGIC_VECTOR (1 downto 0);
     signal ap_block_state1 : BOOLEAN;
     signal ap_ST_fsm_state1_blk : STD_LOGIC;
@@ -117,30 +117,30 @@ attribute shreg_extract : string;
 
 
 begin
-    grp_sha256_top_32_256_s_fu_32 : component test_hmac_sha256_sha256_top_32_256_s
+    grp_sha256_top_32_256_s_fu_30 : component test_hmac_sha256_sha256_top_32_256_s
     port map (
         mergeKopadStrm_dout => mergeKipadStrm_dout,
         mergeKopadStrm_empty_n => mergeKipadStrm_empty_n,
-        mergeKopadStrm_read => grp_sha256_top_32_256_s_fu_32_mergeKopadStrm_read,
+        mergeKopadStrm_read => grp_sha256_top_32_256_s_fu_30_mergeKopadStrm_read,
         mergeKopadLenStrm_dout => mergeKipadLenStrm_dout,
         mergeKopadLenStrm_empty_n => mergeKipadLenStrm_empty_n,
-        mergeKopadLenStrm_read => grp_sha256_top_32_256_s_fu_32_mergeKopadLenStrm_read,
+        mergeKopadLenStrm_read => grp_sha256_top_32_256_s_fu_30_mergeKopadLenStrm_read,
         eMergeKopadLenStrm_dout => eMergeKipadLenStrm_dout,
         eMergeKopadLenStrm_empty_n => eMergeKipadLenStrm_empty_n,
-        eMergeKopadLenStrm_read => grp_sha256_top_32_256_s_fu_32_eMergeKopadLenStrm_read,
-        hshStrm_din => grp_sha256_top_32_256_s_fu_32_hshStrm_din,
+        eMergeKopadLenStrm_read => grp_sha256_top_32_256_s_fu_30_eMergeKopadLenStrm_read,
+        hshStrm_din => grp_sha256_top_32_256_s_fu_30_hshStrm_din,
         hshStrm_full_n => msgHashStrm_full_n,
-        hshStrm_write => grp_sha256_top_32_256_s_fu_32_hshStrm_write,
-        eHshStrm_din => grp_sha256_top_32_256_s_fu_32_eHshStrm_din,
+        hshStrm_write => grp_sha256_top_32_256_s_fu_30_hshStrm_write,
+        eHshStrm_din => grp_sha256_top_32_256_s_fu_30_eHshStrm_din,
         eHshStrm_full_n => eMsgHashStrm_full_n,
-        eHshStrm_write => grp_sha256_top_32_256_s_fu_32_eHshStrm_write,
+        eHshStrm_write => grp_sha256_top_32_256_s_fu_30_eHshStrm_write,
         ap_clk => ap_clk,
         ap_rst => ap_rst,
-        ap_start => grp_sha256_top_32_256_s_fu_32_ap_start,
-        ap_done => grp_sha256_top_32_256_s_fu_32_ap_done,
-        ap_ready => grp_sha256_top_32_256_s_fu_32_ap_ready,
-        ap_idle => grp_sha256_top_32_256_s_fu_32_ap_idle,
-        ap_continue => grp_sha256_top_32_256_s_fu_32_ap_continue);
+        ap_start => grp_sha256_top_32_256_s_fu_30_ap_start,
+        ap_done => grp_sha256_top_32_256_s_fu_30_ap_done,
+        ap_ready => grp_sha256_top_32_256_s_fu_30_ap_ready,
+        ap_idle => grp_sha256_top_32_256_s_fu_30_ap_idle,
+        ap_continue => grp_sha256_top_32_256_s_fu_30_ap_continue);
 
 
 
@@ -174,48 +174,48 @@ begin
     end process;
 
 
-    ap_sync_reg_grp_sha256_top_32_256_s_fu_32_ap_done_assign_proc : process(ap_clk)
+    ap_sync_reg_grp_sha256_top_32_256_s_fu_30_ap_done_assign_proc : process(ap_clk)
     begin
         if (ap_clk'event and ap_clk =  '1') then
             if (ap_rst = '1') then
-                ap_sync_reg_grp_sha256_top_32_256_s_fu_32_ap_done <= ap_const_logic_0;
+                ap_sync_reg_grp_sha256_top_32_256_s_fu_30_ap_done <= ap_const_logic_0;
             else
                 if (((ap_const_boolean_0 = ap_block_state2_on_subcall_done) and (ap_const_logic_1 = ap_CS_fsm_state2))) then 
-                    ap_sync_reg_grp_sha256_top_32_256_s_fu_32_ap_done <= ap_const_logic_0;
-                elsif ((grp_sha256_top_32_256_s_fu_32_ap_done = ap_const_logic_1)) then 
-                    ap_sync_reg_grp_sha256_top_32_256_s_fu_32_ap_done <= ap_const_logic_1;
+                    ap_sync_reg_grp_sha256_top_32_256_s_fu_30_ap_done <= ap_const_logic_0;
+                elsif ((grp_sha256_top_32_256_s_fu_30_ap_done = ap_const_logic_1)) then 
+                    ap_sync_reg_grp_sha256_top_32_256_s_fu_30_ap_done <= ap_const_logic_1;
                 end if; 
             end if;
         end if;
     end process;
 
 
-    ap_sync_reg_grp_sha256_top_32_256_s_fu_32_ap_ready_assign_proc : process(ap_clk)
+    ap_sync_reg_grp_sha256_top_32_256_s_fu_30_ap_ready_assign_proc : process(ap_clk)
     begin
         if (ap_clk'event and ap_clk =  '1') then
             if (ap_rst = '1') then
-                ap_sync_reg_grp_sha256_top_32_256_s_fu_32_ap_ready <= ap_const_logic_0;
+                ap_sync_reg_grp_sha256_top_32_256_s_fu_30_ap_ready <= ap_const_logic_0;
             else
                 if (((ap_const_boolean_0 = ap_block_state2_on_subcall_done) and (ap_const_logic_1 = ap_CS_fsm_state2))) then 
-                    ap_sync_reg_grp_sha256_top_32_256_s_fu_32_ap_ready <= ap_const_logic_0;
-                elsif ((grp_sha256_top_32_256_s_fu_32_ap_ready = ap_const_logic_1)) then 
-                    ap_sync_reg_grp_sha256_top_32_256_s_fu_32_ap_ready <= ap_const_logic_1;
+                    ap_sync_reg_grp_sha256_top_32_256_s_fu_30_ap_ready <= ap_const_logic_0;
+                elsif ((grp_sha256_top_32_256_s_fu_30_ap_ready = ap_const_logic_1)) then 
+                    ap_sync_reg_grp_sha256_top_32_256_s_fu_30_ap_ready <= ap_const_logic_1;
                 end if; 
             end if;
         end if;
     end process;
 
 
-    grp_sha256_top_32_256_s_fu_32_ap_start_reg_assign_proc : process(ap_clk)
+    grp_sha256_top_32_256_s_fu_30_ap_start_reg_assign_proc : process(ap_clk)
     begin
         if (ap_clk'event and ap_clk =  '1') then
             if (ap_rst = '1') then
-                grp_sha256_top_32_256_s_fu_32_ap_start_reg <= ap_const_logic_0;
+                grp_sha256_top_32_256_s_fu_30_ap_start_reg <= ap_const_logic_0;
             else
-                if ((((ap_const_boolean_0 = ap_block_state1_ignore_call10) and (ap_const_logic_1 = ap_CS_fsm_state1)) or ((ap_sync_grp_sha256_top_32_256_s_fu_32_ap_ready = ap_const_logic_0) and (ap_const_logic_1 = ap_CS_fsm_state2)))) then 
-                    grp_sha256_top_32_256_s_fu_32_ap_start_reg <= ap_const_logic_1;
-                elsif ((grp_sha256_top_32_256_s_fu_32_ap_ready = ap_const_logic_1)) then 
-                    grp_sha256_top_32_256_s_fu_32_ap_start_reg <= ap_const_logic_0;
+                if ((((ap_const_boolean_0 = ap_block_state1_ignore_call10) and (ap_const_logic_1 = ap_CS_fsm_state1)) or ((ap_sync_grp_sha256_top_32_256_s_fu_30_ap_ready = ap_const_logic_0) and (ap_const_logic_1 = ap_CS_fsm_state2)))) then 
+                    grp_sha256_top_32_256_s_fu_30_ap_start_reg <= ap_const_logic_1;
+                elsif ((grp_sha256_top_32_256_s_fu_30_ap_ready = ap_const_logic_1)) then 
+                    grp_sha256_top_32_256_s_fu_30_ap_start_reg <= ap_const_logic_0;
                 end if; 
             end if;
         end if;
@@ -276,9 +276,9 @@ begin
     end process;
 
 
-    ap_block_state2_on_subcall_done_assign_proc : process(ap_sync_reg_grp_sha256_top_32_256_s_fu_32_ap_ready, ap_sync_reg_grp_sha256_top_32_256_s_fu_32_ap_done)
+    ap_block_state2_on_subcall_done_assign_proc : process(ap_sync_reg_grp_sha256_top_32_256_s_fu_30_ap_ready, ap_sync_reg_grp_sha256_top_32_256_s_fu_30_ap_done)
     begin
-                ap_block_state2_on_subcall_done <= ((ap_sync_reg_grp_sha256_top_32_256_s_fu_32_ap_ready and ap_sync_reg_grp_sha256_top_32_256_s_fu_32_ap_done) = ap_const_logic_0);
+                ap_block_state2_on_subcall_done <= ((ap_sync_reg_grp_sha256_top_32_256_s_fu_30_ap_ready and ap_sync_reg_grp_sha256_top_32_256_s_fu_30_ap_done) = ap_const_logic_0);
     end process;
 
 
@@ -311,23 +311,23 @@ begin
         end if; 
     end process;
 
-    ap_sync_grp_sha256_top_32_256_s_fu_32_ap_ready <= (grp_sha256_top_32_256_s_fu_32_ap_ready or ap_sync_reg_grp_sha256_top_32_256_s_fu_32_ap_ready);
-    eMergeKipadLenStrm_read <= grp_sha256_top_32_256_s_fu_32_eMergeKopadLenStrm_read;
-    eMsgHashStrm_din <= grp_sha256_top_32_256_s_fu_32_eHshStrm_din;
-    eMsgHashStrm_write <= grp_sha256_top_32_256_s_fu_32_eHshStrm_write;
+    ap_sync_grp_sha256_top_32_256_s_fu_30_ap_ready <= (grp_sha256_top_32_256_s_fu_30_ap_ready or ap_sync_reg_grp_sha256_top_32_256_s_fu_30_ap_ready);
+    eMergeKipadLenStrm_read <= grp_sha256_top_32_256_s_fu_30_eMergeKopadLenStrm_read;
+    eMsgHashStrm_din <= grp_sha256_top_32_256_s_fu_30_eHshStrm_din;
+    eMsgHashStrm_write <= grp_sha256_top_32_256_s_fu_30_eHshStrm_write;
 
-    grp_sha256_top_32_256_s_fu_32_ap_continue_assign_proc : process(ap_CS_fsm_state2, ap_block_state2_on_subcall_done)
+    grp_sha256_top_32_256_s_fu_30_ap_continue_assign_proc : process(ap_CS_fsm_state2, ap_block_state2_on_subcall_done)
     begin
         if (((ap_const_boolean_0 = ap_block_state2_on_subcall_done) and (ap_const_logic_1 = ap_CS_fsm_state2))) then 
-            grp_sha256_top_32_256_s_fu_32_ap_continue <= ap_const_logic_1;
+            grp_sha256_top_32_256_s_fu_30_ap_continue <= ap_const_logic_1;
         else 
-            grp_sha256_top_32_256_s_fu_32_ap_continue <= ap_const_logic_0;
+            grp_sha256_top_32_256_s_fu_30_ap_continue <= ap_const_logic_0;
         end if; 
     end process;
 
-    grp_sha256_top_32_256_s_fu_32_ap_start <= grp_sha256_top_32_256_s_fu_32_ap_start_reg;
-    mergeKipadLenStrm_read <= grp_sha256_top_32_256_s_fu_32_mergeKopadLenStrm_read;
-    mergeKipadStrm_read <= grp_sha256_top_32_256_s_fu_32_mergeKopadStrm_read;
-    msgHashStrm_din <= grp_sha256_top_32_256_s_fu_32_hshStrm_din;
-    msgHashStrm_write <= grp_sha256_top_32_256_s_fu_32_hshStrm_write;
+    grp_sha256_top_32_256_s_fu_30_ap_start <= grp_sha256_top_32_256_s_fu_30_ap_start_reg;
+    mergeKipadLenStrm_read <= grp_sha256_top_32_256_s_fu_30_mergeKopadLenStrm_read;
+    mergeKipadStrm_read <= grp_sha256_top_32_256_s_fu_30_mergeKopadStrm_read;
+    msgHashStrm_din <= grp_sha256_top_32_256_s_fu_30_hshStrm_din;
+    msgHashStrm_write <= grp_sha256_top_32_256_s_fu_30_hshStrm_write;
 end behav;

@@ -29,7 +29,7 @@
 <state id="1" st_id="1">
 
 <operation id="5" st_id="1" stage="1" lat="1">
-<core>FIFO_BRAM</core>
+<core>FIFO_LUTRAM</core>
 <MemPortIdVec></MemPortIdVec>
 <condition id="-1">
 <or_exp><and_exp></and_exp></or_exp>
@@ -391,10 +391,10 @@ entry:17 %specinterface_ln0 = specinterface void @_ssdm_op_SpecInterface, i32 %m
 
 <Node id="28" bw="32" op_0_bw="32" op_1_bw="0" op_2_bw="32" op_3_bw="0" op_4_bw="0" op_5_bw="32" op_6_bw="32" op_7_bw="64" op_8_bw="64">
 <![CDATA[
-entry:19 %empty_82 = specchannel i32 @_ssdm_op_SpecChannel, void @mergeKipadLenStrm_str, i32 1, void @p_str, void @p_str, i32 4, i32 4, i64 %mergeKipadLenStrm, i64 %mergeKipadLenStrm
+entry:19 %empty_86 = specchannel i32 @_ssdm_op_SpecChannel, void @mergeKipadLenStrm_str, i32 1, void @p_str, void @p_str, i32 4, i32 4, i64 %mergeKipadLenStrm, i64 %mergeKipadLenStrm
 
 ]]></Node>
-<StgValue><ssdm name="empty_82"/></StgValue>
+<StgValue><ssdm name="empty_86"/></StgValue>
 </operation>
 
 <operation id="29" st_id="4" stage="1" lat="1">
@@ -421,10 +421,10 @@ entry:20 %specinterface_ln0 = specinterface void @_ssdm_op_SpecInterface, i64 %m
 
 <Node id="31" bw="32" op_0_bw="32" op_1_bw="0" op_2_bw="32" op_3_bw="0" op_4_bw="0" op_5_bw="32" op_6_bw="32" op_7_bw="1" op_8_bw="1">
 <![CDATA[
-entry:22 %empty_83 = specchannel i32 @_ssdm_op_SpecChannel, void @eMergeKipadLenStrm_str, i32 1, void @p_str, void @p_str, i32 4, i32 4, i1 %eMergeKipadLenStrm, i1 %eMergeKipadLenStrm
+entry:22 %empty_87 = specchannel i32 @_ssdm_op_SpecChannel, void @eMergeKipadLenStrm_str, i32 1, void @p_str, void @p_str, i32 4, i32 4, i1 %eMergeKipadLenStrm, i1 %eMergeKipadLenStrm
 
 ]]></Node>
-<StgValue><ssdm name="empty_83"/></StgValue>
+<StgValue><ssdm name="empty_87"/></StgValue>
 </operation>
 
 <operation id="31" st_id="4" stage="1" lat="1">
@@ -451,7 +451,7 @@ entry:23 %specinterface_ln0 = specinterface void @_ssdm_op_SpecInterface, i1 %eM
 
 <Node id="33" bw="0" op_0_bw="0" op_1_bw="32" op_2_bw="64" op_3_bw="64" op_4_bw="64">
 <![CDATA[
-entry:24 %specmemcore_ln210 = specmemcore void @_ssdm_op_SpecMemCore, i32 %mergeKipadStrm, i64 666, i64 8, i64 18446744073709551615
+entry:24 %specmemcore_ln210 = specmemcore void @_ssdm_op_SpecMemCore, i32 %mergeKipadStrm, i64 666, i64 9, i64 18446744073709551615
 
 ]]></Node>
 <StgValue><ssdm name="specmemcore_ln210"/></StgValue>
@@ -1053,23 +1053,23 @@ entry:29 %ret_ln222 = ret
 </dataflow>
 <dataflow id="318" from="StgValue_85" to="specinterface_ln0" fromId="85" toId="27">
 </dataflow>
-<dataflow id="319" from="_ssdm_op_SpecChannel" to="empty_82" fromId="285" toId="28">
+<dataflow id="319" from="_ssdm_op_SpecChannel" to="empty_86" fromId="285" toId="28">
 </dataflow>
-<dataflow id="321" from="mergeKipadLenStrm_str" to="empty_82" fromId="320" toId="28">
+<dataflow id="321" from="mergeKipadLenStrm_str" to="empty_86" fromId="320" toId="28">
 </dataflow>
-<dataflow id="322" from="StgValue_289" to="empty_82" fromId="289" toId="28">
+<dataflow id="322" from="StgValue_289" to="empty_86" fromId="289" toId="28">
 </dataflow>
-<dataflow id="323" from="p_str" to="empty_82" fromId="291" toId="28">
+<dataflow id="323" from="p_str" to="empty_86" fromId="291" toId="28">
 </dataflow>
-<dataflow id="324" from="p_str" to="empty_82" fromId="291" toId="28">
+<dataflow id="324" from="p_str" to="empty_86" fromId="291" toId="28">
 </dataflow>
-<dataflow id="326" from="StgValue_325" to="empty_82" fromId="325" toId="28">
+<dataflow id="326" from="StgValue_325" to="empty_86" fromId="325" toId="28">
 </dataflow>
-<dataflow id="327" from="StgValue_325" to="empty_82" fromId="325" toId="28">
+<dataflow id="327" from="StgValue_325" to="empty_86" fromId="325" toId="28">
 </dataflow>
-<dataflow id="328" from="mergeKipadLenStrm" to="empty_82" fromId="6" toId="28">
+<dataflow id="328" from="mergeKipadLenStrm" to="empty_86" fromId="6" toId="28">
 </dataflow>
-<dataflow id="329" from="mergeKipadLenStrm" to="empty_82" fromId="6" toId="28">
+<dataflow id="329" from="mergeKipadLenStrm" to="empty_86" fromId="6" toId="28">
 </dataflow>
 <dataflow id="330" from="_ssdm_op_SpecInterface" to="specinterface_ln0" fromId="123" toId="29">
 </dataflow>
@@ -1111,23 +1111,23 @@ entry:29 %ret_ln222 = ret
 </dataflow>
 <dataflow id="349" from="StgValue_85" to="specinterface_ln0" fromId="85" toId="29">
 </dataflow>
-<dataflow id="350" from="_ssdm_op_SpecChannel" to="empty_83" fromId="285" toId="30">
+<dataflow id="350" from="_ssdm_op_SpecChannel" to="empty_87" fromId="285" toId="30">
 </dataflow>
-<dataflow id="352" from="eMergeKipadLenStrm_str" to="empty_83" fromId="351" toId="30">
+<dataflow id="352" from="eMergeKipadLenStrm_str" to="empty_87" fromId="351" toId="30">
 </dataflow>
-<dataflow id="353" from="StgValue_289" to="empty_83" fromId="289" toId="30">
+<dataflow id="353" from="StgValue_289" to="empty_87" fromId="289" toId="30">
 </dataflow>
-<dataflow id="354" from="p_str" to="empty_83" fromId="291" toId="30">
+<dataflow id="354" from="p_str" to="empty_87" fromId="291" toId="30">
 </dataflow>
-<dataflow id="355" from="p_str" to="empty_83" fromId="291" toId="30">
+<dataflow id="355" from="p_str" to="empty_87" fromId="291" toId="30">
 </dataflow>
-<dataflow id="356" from="StgValue_325" to="empty_83" fromId="325" toId="30">
+<dataflow id="356" from="StgValue_325" to="empty_87" fromId="325" toId="30">
 </dataflow>
-<dataflow id="357" from="StgValue_325" to="empty_83" fromId="325" toId="30">
+<dataflow id="357" from="StgValue_325" to="empty_87" fromId="325" toId="30">
 </dataflow>
-<dataflow id="358" from="eMergeKipadLenStrm" to="empty_83" fromId="7" toId="30">
+<dataflow id="358" from="eMergeKipadLenStrm" to="empty_87" fromId="7" toId="30">
 </dataflow>
-<dataflow id="359" from="eMergeKipadLenStrm" to="empty_83" fromId="7" toId="30">
+<dataflow id="359" from="eMergeKipadLenStrm" to="empty_87" fromId="7" toId="30">
 </dataflow>
 <dataflow id="360" from="_ssdm_op_SpecInterface" to="specinterface_ln0" fromId="123" toId="31">
 </dataflow>
@@ -1175,41 +1175,41 @@ entry:29 %ret_ln222 = ret
 </dataflow>
 <dataflow id="382" from="StgValue_92" to="specmemcore_ln210" fromId="92" toId="32">
 </dataflow>
-<dataflow id="384" from="StgValue_383" to="specmemcore_ln210" fromId="383" toId="32">
+<dataflow id="383" from="StgValue_94" to="specmemcore_ln210" fromId="94" toId="32">
 </dataflow>
-<dataflow id="385" from="StgValue_96" to="specmemcore_ln210" fromId="96" toId="32">
+<dataflow id="384" from="StgValue_96" to="specmemcore_ln210" fromId="96" toId="32">
 </dataflow>
-<dataflow id="386" from="_ssdm_op_SpecMemCore" to="specmemcore_ln213" fromId="89" toId="33">
+<dataflow id="385" from="_ssdm_op_SpecMemCore" to="specmemcore_ln213" fromId="89" toId="33">
 </dataflow>
-<dataflow id="387" from="mergeKipadLenStrm" to="specmemcore_ln213" fromId="6" toId="33">
+<dataflow id="386" from="mergeKipadLenStrm" to="specmemcore_ln213" fromId="6" toId="33">
 </dataflow>
-<dataflow id="388" from="StgValue_92" to="specmemcore_ln213" fromId="92" toId="33">
+<dataflow id="387" from="StgValue_92" to="specmemcore_ln213" fromId="92" toId="33">
 </dataflow>
-<dataflow id="389" from="StgValue_94" to="specmemcore_ln213" fromId="94" toId="33">
+<dataflow id="388" from="StgValue_94" to="specmemcore_ln213" fromId="94" toId="33">
 </dataflow>
-<dataflow id="390" from="StgValue_96" to="specmemcore_ln213" fromId="96" toId="33">
+<dataflow id="389" from="StgValue_96" to="specmemcore_ln213" fromId="96" toId="33">
 </dataflow>
-<dataflow id="391" from="_ssdm_op_SpecMemCore" to="specmemcore_ln216" fromId="89" toId="34">
+<dataflow id="390" from="_ssdm_op_SpecMemCore" to="specmemcore_ln216" fromId="89" toId="34">
 </dataflow>
-<dataflow id="392" from="eMergeKipadLenStrm" to="specmemcore_ln216" fromId="7" toId="34">
+<dataflow id="391" from="eMergeKipadLenStrm" to="specmemcore_ln216" fromId="7" toId="34">
 </dataflow>
-<dataflow id="393" from="StgValue_92" to="specmemcore_ln216" fromId="92" toId="34">
+<dataflow id="392" from="StgValue_92" to="specmemcore_ln216" fromId="92" toId="34">
 </dataflow>
-<dataflow id="394" from="StgValue_94" to="specmemcore_ln216" fromId="94" toId="34">
+<dataflow id="393" from="StgValue_94" to="specmemcore_ln216" fromId="94" toId="34">
 </dataflow>
-<dataflow id="395" from="StgValue_96" to="specmemcore_ln216" fromId="96" toId="34">
+<dataflow id="394" from="StgValue_96" to="specmemcore_ln216" fromId="96" toId="34">
 </dataflow>
-<dataflow id="396" from="hash" to="call_ln221" fromId="74" toId="35">
+<dataflow id="395" from="hash" to="call_ln221" fromId="74" toId="35">
 </dataflow>
-<dataflow id="397" from="mergeKipadStrm" to="call_ln221" fromId="5" toId="35">
+<dataflow id="396" from="mergeKipadStrm" to="call_ln221" fromId="5" toId="35">
 </dataflow>
-<dataflow id="398" from="mergeKipadLenStrm" to="call_ln221" fromId="6" toId="35">
+<dataflow id="397" from="mergeKipadLenStrm" to="call_ln221" fromId="6" toId="35">
 </dataflow>
-<dataflow id="399" from="eMergeKipadLenStrm" to="call_ln221" fromId="7" toId="35">
+<dataflow id="398" from="eMergeKipadLenStrm" to="call_ln221" fromId="7" toId="35">
 </dataflow>
-<dataflow id="400" from="msgHashStrm" to="call_ln221" fromId="47" toId="35">
+<dataflow id="399" from="msgHashStrm" to="call_ln221" fromId="47" toId="35">
 </dataflow>
-<dataflow id="401" from="eMsgHashStrm" to="call_ln221" fromId="48" toId="35">
+<dataflow id="400" from="eMsgHashStrm" to="call_ln221" fromId="48" toId="35">
 </dataflow>
 </dataflows>
 

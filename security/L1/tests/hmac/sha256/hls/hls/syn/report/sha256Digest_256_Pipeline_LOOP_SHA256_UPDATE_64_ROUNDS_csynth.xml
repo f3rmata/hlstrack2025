@@ -18,25 +18,25 @@
 <PipelineType>loop auto-rewind stp (delay=0 cycles)</PipelineType>
 <SummaryOfTimingAnalysis>
 <unit>ns</unit>
-<EstimatedClockPeriod>38.618</EstimatedClockPeriod>
+<EstimatedClockPeriod>63.601</EstimatedClockPeriod>
 </SummaryOfTimingAnalysis>
 <SummaryOfOverallLatency>
 <unit>clock cycles</unit>
-<Best-caseLatency>36</Best-caseLatency>
-<Average-caseLatency>36</Average-caseLatency>
-<Worst-caseLatency>36</Worst-caseLatency>
-<Best-caseRealTimeLatency>1.390 us</Best-caseRealTimeLatency>
-<Average-caseRealTimeLatency>1.390 us</Average-caseRealTimeLatency>
-<Worst-caseRealTimeLatency>1.390 us</Worst-caseRealTimeLatency>
-<Interval-min>33</Interval-min>
-<Interval-max>33</Interval-max>
+<Best-caseLatency>20</Best-caseLatency>
+<Average-caseLatency>20</Average-caseLatency>
+<Worst-caseLatency>20</Worst-caseLatency>
+<Best-caseRealTimeLatency>1.272 us</Best-caseRealTimeLatency>
+<Average-caseRealTimeLatency>1.272 us</Average-caseRealTimeLatency>
+<Worst-caseRealTimeLatency>1.272 us</Worst-caseRealTimeLatency>
+<Interval-min>17</Interval-min>
+<Interval-max>17</Interval-max>
 </SummaryOfOverallLatency>
 <SummaryOfLoopLatency>
 <LOOP_SHA256_UPDATE_64_ROUNDS>
 <Slack>2.28</Slack>
-<TripCount>32</TripCount>
-<Latency>34</Latency>
-<AbsoluteTimeLatency>1313</AbsoluteTimeLatency>
+<TripCount>16</TripCount>
+<Latency>18</Latency>
+<AbsoluteTimeLatency>1144</AbsoluteTimeLatency>
 <PipelineII>1</PipelineII>
 <PipelineDepth>4</PipelineDepth>
 <InstanceList>
@@ -46,13 +46,13 @@
 <SummaryOfViolations>
 <IssueType>Timing Violation</IssueType>
 <ViolationType>-</ViolationType>
-<SourceLocation>/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp:687</SourceLocation>
+<SourceLocation>/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp:740</SourceLocation>
 <SummaryOfLoopViolations>
 <LOOP_SHA256_UPDATE_64_ROUNDS>
 <Name>LOOP_SHA256_UPDATE_64_ROUNDS</Name>
 <IssueType>-</IssueType>
 <ViolationType>-</ViolationType>
-<SourceLocation>/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp:700</SourceLocation>
+<SourceLocation>/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp:753</SourceLocation>
 </LOOP_SHA256_UPDATE_64_ROUNDS>
 </SummaryOfLoopViolations>
 </SummaryOfViolations>
@@ -60,9 +60,9 @@
 
 <AreaEstimates>
 <Resources>
-<DSP>12</DSP>
-<FF>2079</FF>
-<LUT>1567</LUT>
+<DSP>26</DSP>
+<FF>2239</FF>
+<LUT>2350</LUT>
 <BRAM_18K>0</BRAM_18K>
 <URAM>0</URAM>
 </Resources>
@@ -143,19 +143,19 @@
 <Attribute>control</Attribute>
 </RtlPorts>
 <RtlPorts>
-<name>w_pair_strm_dout</name>
-<Object>w_pair_strm</Object>
+<name>w_quad_strm_dout</name>
+<Object>w_quad_strm</Object>
 <Type>pointer</Type>
 <Scope></Scope>
 <IOProtocol>ap_fifo</IOProtocol>
 <IOConfig></IOConfig>
 <Dir>in</Dir>
-<Bits>64</Bits>
+<Bits>128</Bits>
 <Attribute>control</Attribute>
 </RtlPorts>
 <RtlPorts>
-<name>w_pair_strm_empty_n</name>
-<Object>w_pair_strm</Object>
+<name>w_quad_strm_empty_n</name>
+<Object>w_quad_strm</Object>
 <Type>pointer</Type>
 <Scope></Scope>
 <IOProtocol>ap_fifo</IOProtocol>
@@ -165,8 +165,8 @@
 <Attribute>control</Attribute>
 </RtlPorts>
 <RtlPorts>
-<name>w_pair_strm_read</name>
-<Object>w_pair_strm</Object>
+<name>w_quad_strm_read</name>
+<Object>w_quad_strm</Object>
 <Type>pointer</Type>
 <Scope></Scope>
 <IOProtocol>ap_fifo</IOProtocol>
@@ -176,8 +176,8 @@
 <Attribute>control</Attribute>
 </RtlPorts>
 <RtlPorts>
-<name>w_pair_strm_num_data_valid</name>
-<Object>w_pair_strm</Object>
+<name>w_quad_strm_num_data_valid</name>
+<Object>w_quad_strm</Object>
 <Type>pointer</Type>
 <Scope></Scope>
 <IOProtocol>ap_fifo</IOProtocol>
@@ -187,8 +187,8 @@
 <Attribute>control</Attribute>
 </RtlPorts>
 <RtlPorts>
-<name>w_pair_strm_fifo_cap</name>
-<Object>w_pair_strm</Object>
+<name>w_quad_strm_fifo_cap</name>
+<Object>w_quad_strm</Object>
 <Type>pointer</Type>
 <Scope></Scope>
 <IOProtocol>ap_fifo</IOProtocol>
@@ -286,8 +286,8 @@
 <Attribute>data</Attribute>
 </RtlPorts>
 <RtlPorts>
-<name>add_ln7128_out</name>
-<Object>add_ln7128_out</Object>
+<name>add_ln7698_out</name>
+<Object>add_ln7698_out</Object>
 <Type>pointer</Type>
 <Scope></Scope>
 <IOProtocol>ap_vld</IOProtocol>
@@ -297,8 +297,8 @@
 <Attribute>data</Attribute>
 </RtlPorts>
 <RtlPorts>
-<name>add_ln7128_out_ap_vld</name>
-<Object>add_ln7128_out</Object>
+<name>add_ln7698_out_ap_vld</name>
+<Object>add_ln7698_out</Object>
 <Type>pointer</Type>
 <Scope></Scope>
 <IOProtocol>ap_vld</IOProtocol>
@@ -308,8 +308,8 @@
 <Attribute>control</Attribute>
 </RtlPorts>
 <RtlPorts>
-<name>add_ln7137_out</name>
-<Object>add_ln7137_out</Object>
+<name>add_ln7707_out</name>
+<Object>add_ln7707_out</Object>
 <Type>pointer</Type>
 <Scope></Scope>
 <IOProtocol>ap_vld</IOProtocol>
@@ -319,8 +319,8 @@
 <Attribute>data</Attribute>
 </RtlPorts>
 <RtlPorts>
-<name>add_ln7137_out_ap_vld</name>
-<Object>add_ln7137_out</Object>
+<name>add_ln7707_out_ap_vld</name>
+<Object>add_ln7707_out</Object>
 <Type>pointer</Type>
 <Scope></Scope>
 <IOProtocol>ap_vld</IOProtocol>
@@ -330,8 +330,8 @@
 <Attribute>control</Attribute>
 </RtlPorts>
 <RtlPorts>
-<name>add_ln7146_out</name>
-<Object>add_ln7146_out</Object>
+<name>add_ln7716_out</name>
+<Object>add_ln7716_out</Object>
 <Type>pointer</Type>
 <Scope></Scope>
 <IOProtocol>ap_vld</IOProtocol>
@@ -341,8 +341,8 @@
 <Attribute>data</Attribute>
 </RtlPorts>
 <RtlPorts>
-<name>add_ln7146_out_ap_vld</name>
-<Object>add_ln7146_out</Object>
+<name>add_ln7716_out_ap_vld</name>
+<Object>add_ln7716_out</Object>
 <Type>pointer</Type>
 <Scope></Scope>
 <IOProtocol>ap_vld</IOProtocol>
@@ -352,8 +352,8 @@
 <Attribute>control</Attribute>
 </RtlPorts>
 <RtlPorts>
-<name>add_ln7155_out</name>
-<Object>add_ln7155_out</Object>
+<name>add_ln7725_out</name>
+<Object>add_ln7725_out</Object>
 <Type>pointer</Type>
 <Scope></Scope>
 <IOProtocol>ap_vld</IOProtocol>
@@ -363,8 +363,8 @@
 <Attribute>data</Attribute>
 </RtlPorts>
 <RtlPorts>
-<name>add_ln7155_out_ap_vld</name>
-<Object>add_ln7155_out</Object>
+<name>add_ln7725_out_ap_vld</name>
+<Object>add_ln7725_out</Object>
 <Type>pointer</Type>
 <Scope></Scope>
 <IOProtocol>ap_vld</IOProtocol>
@@ -374,8 +374,8 @@
 <Attribute>control</Attribute>
 </RtlPorts>
 <RtlPorts>
-<name>add_ln7164_out</name>
-<Object>add_ln7164_out</Object>
+<name>add_ln7734_out</name>
+<Object>add_ln7734_out</Object>
 <Type>pointer</Type>
 <Scope></Scope>
 <IOProtocol>ap_vld</IOProtocol>
@@ -385,8 +385,8 @@
 <Attribute>data</Attribute>
 </RtlPorts>
 <RtlPorts>
-<name>add_ln7164_out_ap_vld</name>
-<Object>add_ln7164_out</Object>
+<name>add_ln7734_out_ap_vld</name>
+<Object>add_ln7734_out</Object>
 <Type>pointer</Type>
 <Scope></Scope>
 <IOProtocol>ap_vld</IOProtocol>
@@ -396,8 +396,8 @@
 <Attribute>control</Attribute>
 </RtlPorts>
 <RtlPorts>
-<name>add_ln7173_out</name>
-<Object>add_ln7173_out</Object>
+<name>add_ln7743_out</name>
+<Object>add_ln7743_out</Object>
 <Type>pointer</Type>
 <Scope></Scope>
 <IOProtocol>ap_vld</IOProtocol>
@@ -407,8 +407,8 @@
 <Attribute>data</Attribute>
 </RtlPorts>
 <RtlPorts>
-<name>add_ln7173_out_ap_vld</name>
-<Object>add_ln7173_out</Object>
+<name>add_ln7743_out_ap_vld</name>
+<Object>add_ln7743_out</Object>
 <Type>pointer</Type>
 <Scope></Scope>
 <IOProtocol>ap_vld</IOProtocol>
@@ -418,8 +418,8 @@
 <Attribute>control</Attribute>
 </RtlPorts>
 <RtlPorts>
-<name>add_ln7182_out</name>
-<Object>add_ln7182_out</Object>
+<name>add_ln7752_out</name>
+<Object>add_ln7752_out</Object>
 <Type>pointer</Type>
 <Scope></Scope>
 <IOProtocol>ap_vld</IOProtocol>
@@ -429,8 +429,8 @@
 <Attribute>data</Attribute>
 </RtlPorts>
 <RtlPorts>
-<name>add_ln7182_out_ap_vld</name>
-<Object>add_ln7182_out</Object>
+<name>add_ln7752_out_ap_vld</name>
+<Object>add_ln7752_out</Object>
 <Type>pointer</Type>
 <Scope></Scope>
 <IOProtocol>ap_vld</IOProtocol>
@@ -440,8 +440,8 @@
 <Attribute>control</Attribute>
 </RtlPorts>
 <RtlPorts>
-<name>add_ln7191_out</name>
-<Object>add_ln7191_out</Object>
+<name>add_ln7761_out</name>
+<Object>add_ln7761_out</Object>
 <Type>pointer</Type>
 <Scope></Scope>
 <IOProtocol>ap_vld</IOProtocol>
@@ -451,8 +451,8 @@
 <Attribute>data</Attribute>
 </RtlPorts>
 <RtlPorts>
-<name>add_ln7191_out_ap_vld</name>
-<Object>add_ln7191_out</Object>
+<name>add_ln7761_out_ap_vld</name>
+<Object>add_ln7761_out</Object>
 <Type>pointer</Type>
 <Scope></Scope>
 <IOProtocol>ap_vld</IOProtocol>

@@ -3,7 +3,7 @@
 ================================================================
 == Vitis HLS Report for 'sha256Digest_256_s'
 ================================================================
-* Date:           Mon Oct 20 12:41:00 2025
+* Date:           Mon Oct 20 14:43:58 2025
 
 * Version:        2024.2 (Build 5238294 on Nov  8 2024)
 * Project:        hls
@@ -20,7 +20,7 @@
     +--------+---------+-----------+------------+
     |  Clock |  Target | Estimated | Uncertainty|
     +--------+---------+-----------+------------+
-    |ap_clk  |  3.33 ns|  38.618 ns|     1.05 ns|
+    |ap_clk  |  3.33 ns|  63.601 ns|     1.05 ns|
     +--------+---------+-----------+------------+
 
 + Latency: 
@@ -38,7 +38,7 @@
         |                                                                   |                                                        |  Latency (cycles) |  Latency (absolute) |  Interval |                    Pipeline                    |
         |                              Instance                             |                         Module                         |   min   |   max   |    min   |    max   | min | max |                      Type                      |
         +-------------------------------------------------------------------+--------------------------------------------------------+---------+---------+----------+----------+-----+-----+------------------------------------------------+
-        |grp_sha256Digest_256_Pipeline_LOOP_SHA256_UPDATE_64_ROUNDS_fu_273  |sha256Digest_256_Pipeline_LOOP_SHA256_UPDATE_64_ROUNDS  |       36|       36|  1.390 us|  1.390 us|   33|   33|  loop auto-rewind stp (delay=0 clock cycles(s))|
+        |grp_sha256Digest_256_Pipeline_LOOP_SHA256_UPDATE_64_ROUNDS_fu_273  |sha256Digest_256_Pipeline_LOOP_SHA256_UPDATE_64_ROUNDS  |       20|       20|  1.272 us|  1.272 us|   17|   17|  loop auto-rewind stp (delay=0 clock cycles(s))|
         +-------------------------------------------------------------------+--------------------------------------------------------+---------+---------+----------+----------+-----+-----+------------------------------------------------+
 
         * Loop: 
@@ -46,8 +46,8 @@
         |                            |  Latency (cycles) | Iteration|  Initiation Interval  | Trip |          |
         |          Loop Name         |   min   |   max   |  Latency |  achieved |   target  | Count| Pipelined|
         +----------------------------+---------+---------+----------+-----------+-----------+------+----------+
-        |- LOOP_SHA256_DIGEST_MAIN   |        ?|        ?|        47|          -|          -|     ?|        no|
-        | + LOOP_SHA256_DIGEST_NBLK  |       45|       45|        42|          -|          -|     1|        no|
+        |- LOOP_SHA256_DIGEST_MAIN   |        ?|        ?|        31|          -|          -|     ?|        no|
+        | + LOOP_SHA256_DIGEST_NBLK  |       29|       29|        26|          -|          -|     1|        no|
         +----------------------------+---------+---------+----------+-----------+-----------+------+----------+
 
 
@@ -62,16 +62,16 @@
 |DSP              |        -|    -|       -|      -|    -|
 |Expression       |        -|    -|       0|      6|    -|
 |FIFO             |        -|    -|       -|      -|    -|
-|Instance         |        -|   12|    2857|   1699|    -|
+|Instance         |        -|   26|    3017|   2482|    -|
 |Memory           |        -|    -|       -|      -|    -|
 |Multiplexer      |        -|    -|       0|    202|    -|
 |Register         |        -|    -|     462|      -|    -|
 +-----------------+---------+-----+--------+-------+-----+
-|Total            |        0|   12|    3319|   1907|    0|
+|Total            |        0|   26|    3479|   2690|    0|
 +-----------------+---------+-----+--------+-------+-----+
 |Available        |      280|  220|  106400|  53200|    0|
 +-----------------+---------+-----+--------+-------+-----+
-|Utilization (%)  |        0|    5|       3|      3|    0|
+|Utilization (%)  |        0|   11|       3|      5|    0|
 +-----------------+---------+-----+--------+-------+-----+
 
 + Detail: 
@@ -79,11 +79,11 @@
     +-------------------------------------------------------------------+--------------------------------------------------------+---------+----+------+------+-----+
     |                              Instance                             |                         Module                         | BRAM_18K| DSP|  FF  |  LUT | URAM|
     +-------------------------------------------------------------------+--------------------------------------------------------+---------+----+------+------+-----+
-    |add_64ns_64ns_64_3_1_U228                                          |add_64ns_64ns_64_3_1                                    |        0|   0|   389|    66|    0|
-    |icmp_64ns_64ns_1_3_1_U227                                          |icmp_64ns_64ns_1_3_1                                    |        0|   0|   389|    66|    0|
-    |grp_sha256Digest_256_Pipeline_LOOP_SHA256_UPDATE_64_ROUNDS_fu_273  |sha256Digest_256_Pipeline_LOOP_SHA256_UPDATE_64_ROUNDS  |        0|  12|  2079|  1567|    0|
+    |add_64ns_64ns_64_3_1_U289                                          |add_64ns_64ns_64_3_1                                    |        0|   0|   389|    66|    0|
+    |icmp_64ns_64ns_1_3_1_U288                                          |icmp_64ns_64ns_1_3_1                                    |        0|   0|   389|    66|    0|
+    |grp_sha256Digest_256_Pipeline_LOOP_SHA256_UPDATE_64_ROUNDS_fu_273  |sha256Digest_256_Pipeline_LOOP_SHA256_UPDATE_64_ROUNDS  |        0|  26|  2239|  2350|    0|
     +-------------------------------------------------------------------+--------------------------------------------------------+---------+----+------+------+-----+
-    |Total                                                              |                                                        |        0|  12|  2857|  1699|    0|
+    |Total                                                              |                                                        |        0|  26|  3017|  2482|    0|
     +-------------------------------------------------------------------+--------------------------------------------------------+---------+----+------+------+-----+
 
     * DSP: 
@@ -149,7 +149,7 @@
     |g_reg_189                                                                       |  32|   0|   32|          0|
     |grp_sha256Digest_256_Pipeline_LOOP_SHA256_UPDATE_64_ROUNDS_fu_273_ap_start_reg  |   1|   0|    1|          0|
     |h_reg_177                                                                       |  32|   0|   32|          0|
-    |icmp_ln682_reg_737                                                              |   1|   0|    1|          0|
+    |icmp_ln735_reg_737                                                              |   1|   0|    1|          0|
     |n_1_reg_741                                                                     |  64|   0|   64|          0|
     |n_reg_165                                                                       |  64|   0|   64|          0|
     +--------------------------------------------------------------------------------+----+----+-----+-----------+
@@ -182,11 +182,11 @@
 |end_nblk_strm_digest_read            |  out|    1|     ap_fifo|  end_nblk_strm_digest|       pointer|
 |end_nblk_strm_digest_num_data_valid  |   in|    6|     ap_fifo|  end_nblk_strm_digest|       pointer|
 |end_nblk_strm_digest_fifo_cap        |   in|    6|     ap_fifo|  end_nblk_strm_digest|       pointer|
-|w_pair_strm_dout                     |   in|   64|     ap_fifo|           w_pair_strm|       pointer|
-|w_pair_strm_empty_n                  |   in|    1|     ap_fifo|           w_pair_strm|       pointer|
-|w_pair_strm_read                     |  out|    1|     ap_fifo|           w_pair_strm|       pointer|
-|w_pair_strm_num_data_valid           |   in|    7|     ap_fifo|           w_pair_strm|       pointer|
-|w_pair_strm_fifo_cap                 |   in|    7|     ap_fifo|           w_pair_strm|       pointer|
+|w_quad_strm_dout                     |   in|  128|     ap_fifo|           w_quad_strm|       pointer|
+|w_quad_strm_empty_n                  |   in|    1|     ap_fifo|           w_quad_strm|       pointer|
+|w_quad_strm_read                     |  out|    1|     ap_fifo|           w_quad_strm|       pointer|
+|w_quad_strm_num_data_valid           |   in|    7|     ap_fifo|           w_quad_strm|       pointer|
+|w_quad_strm_fifo_cap                 |   in|    7|     ap_fifo|           w_quad_strm|       pointer|
 |msgHashStrm_din                      |  out|  256|     ap_fifo|           msgHashStrm|       pointer|
 |msgHashStrm_full_n                   |   in|    1|     ap_fifo|           msgHashStrm|       pointer|
 |msgHashStrm_write                    |  out|    1|     ap_fifo|           msgHashStrm|       pointer|

@@ -18,7 +18,7 @@
 <PipelineType>no</PipelineType>
 <SummaryOfTimingAnalysis>
 <unit>ns</unit>
-<EstimatedClockPeriod>4.053</EstimatedClockPeriod>
+<EstimatedClockPeriod>4.911</EstimatedClockPeriod>
 </SummaryOfTimingAnalysis>
 <SummaryOfOverallLatency>
 <unit>clock cycles</unit>
@@ -40,7 +40,7 @@
 <IterationLatency>
 <range>
 <min>15</min>
-<max>64</max>
+<max>68</max>
 </range>
 </IterationLatency>
 <InstanceList>
@@ -64,8 +64,8 @@
 
 <AreaEstimates>
 <Resources>
-<FF>2912</FF>
-<LUT>1702</LUT>
+<FF>3696</FF>
+<LUT>1376</LUT>
 <BRAM_18K>0</BRAM_18K>
 <DSP>0</DSP>
 <URAM>0</URAM>

@@ -55,10 +55,10 @@ entry:12 %e = read i1 @_ssdm_op_Read.ap_fifo.volatile.i1P0A, i1 %end_nblk_strm
 
 <Node id="20" bw="0" op_0_bw="0" op_1_bw="1" op_2_bw="32" op_3_bw="64" op_4_bw="64" op_5_bw="1" op_6_bw="64" op_7_bw="1" op_8_bw="1" op_9_bw="0">
 <![CDATA[
-entry:13 %fence_ln506 = fence void @_ssdm_op_Fence, i1 %end_nblk_strm, i32 4294967295, i64 %nblk_strm, i64 %nblk_strm_schedule, i1 %end_nblk_strm_schedule, i64 %nblk_strm_digest, i1 %end_nblk_strm_digest, i1 %end_nblk_strm
+entry:13 %fence_ln513 = fence void @_ssdm_op_Fence, i1 %end_nblk_strm, i32 4294967295, i64 %nblk_strm, i64 %nblk_strm_schedule, i1 %end_nblk_strm_schedule, i64 %nblk_strm_digest, i1 %end_nblk_strm_digest, i1 %end_nblk_strm
 
 ]]></Node>
-<StgValue><ssdm name="fence_ln506"/></StgValue>
+<StgValue><ssdm name="fence_ln513"/></StgValue>
 </operation>
 
 <operation id="7" st_id="2" stage="2" lat="2">
@@ -70,10 +70,10 @@ entry:13 %fence_ln506 = fence void @_ssdm_op_Fence, i1 %end_nblk_strm, i32 42949
 
 <Node id="21" bw="0" op_0_bw="0" op_1_bw="1" op_2_bw="64" op_3_bw="64" op_4_bw="1" op_5_bw="64" op_6_bw="1" op_7_bw="1" op_8_bw="0" op_9_bw="0">
 <![CDATA[
-entry:14 %call_ln504 = call void @dup_strm_Pipeline_VITIS_LOOP_506_1, i1 %e, i64 %nblk_strm, i64 %nblk_strm_schedule, i1 %end_nblk_strm_schedule, i64 %nblk_strm_digest, i1 %end_nblk_strm_digest, i1 %end_nblk_strm
+entry:14 %call_ln511 = call void @dup_strm_Pipeline_VITIS_LOOP_513_1, i1 %e, i64 %nblk_strm, i64 %nblk_strm_schedule, i1 %end_nblk_strm_schedule, i64 %nblk_strm_digest, i1 %end_nblk_strm_digest, i1 %end_nblk_strm
 
 ]]></Node>
-<StgValue><ssdm name="call_ln504"/></StgValue>
+<StgValue><ssdm name="call_ln511"/></StgValue>
 </operation>
 </state>
 
@@ -88,10 +88,10 @@ entry:14 %call_ln504 = call void @dup_strm_Pipeline_VITIS_LOOP_506_1, i1 %e, i64
 
 <Node id="21" bw="0" op_0_bw="0" op_1_bw="1" op_2_bw="64" op_3_bw="64" op_4_bw="1" op_5_bw="64" op_6_bw="1" op_7_bw="1" op_8_bw="0" op_9_bw="0">
 <![CDATA[
-entry:14 %call_ln504 = call void @dup_strm_Pipeline_VITIS_LOOP_506_1, i1 %e, i64 %nblk_strm, i64 %nblk_strm_schedule, i1 %end_nblk_strm_schedule, i64 %nblk_strm_digest, i1 %end_nblk_strm_digest, i1 %end_nblk_strm
+entry:14 %call_ln511 = call void @dup_strm_Pipeline_VITIS_LOOP_513_1, i1 %e, i64 %nblk_strm, i64 %nblk_strm_schedule, i1 %end_nblk_strm_schedule, i64 %nblk_strm_digest, i1 %end_nblk_strm_digest, i1 %end_nblk_strm
 
 ]]></Node>
-<StgValue><ssdm name="call_ln504"/></StgValue>
+<StgValue><ssdm name="call_ln511"/></StgValue>
 </operation>
 </state>
 
@@ -286,10 +286,10 @@ entry:11 %specinterface_ln0 = specinterface void @_ssdm_op_SpecInterface, i64 %n
 
 <Node id="22" bw="0" op_0_bw="0" op_1_bw="64" op_2_bw="64" op_3_bw="1" op_4_bw="64" op_5_bw="1" op_6_bw="1" op_7_bw="32" op_8_bw="1" op_9_bw="1" op_10_bw="0" op_11_bw="0">
 <![CDATA[
-entry:15 %fence_ln519 = fence void @_ssdm_op_Fence, i64 %nblk_strm, i64 %nblk_strm_schedule, i1 %end_nblk_strm_schedule, i64 %nblk_strm_digest, i1 %end_nblk_strm_digest, i1 %end_nblk_strm, i32 4294967295, i1 %end_nblk_strm_schedule, i1 %end_nblk_strm_digest
+entry:15 %fence_ln526 = fence void @_ssdm_op_Fence, i64 %nblk_strm, i64 %nblk_strm_schedule, i1 %end_nblk_strm_schedule, i64 %nblk_strm_digest, i1 %end_nblk_strm_digest, i1 %end_nblk_strm, i32 4294967295, i1 %end_nblk_strm_schedule, i1 %end_nblk_strm_digest
 
 ]]></Node>
-<StgValue><ssdm name="fence_ln519"/></StgValue>
+<StgValue><ssdm name="fence_ln526"/></StgValue>
 </operation>
 
 <operation id="22" st_id="4" stage="1" lat="1">
@@ -301,10 +301,10 @@ entry:15 %fence_ln519 = fence void @_ssdm_op_Fence, i64 %nblk_strm, i64 %nblk_st
 
 <Node id="23" bw="0" op_0_bw="0" op_1_bw="1" op_2_bw="1" op_3_bw="0" op_4_bw="0" op_5_bw="0">
 <![CDATA[
-entry:16 %write_ln519 = write void @_ssdm_op_Write.ap_fifo.volatile.i1P0A, i1 %end_nblk_strm_schedule, i1 1
+entry:16 %write_ln526 = write void @_ssdm_op_Write.ap_fifo.volatile.i1P0A, i1 %end_nblk_strm_schedule, i1 1
 
 ]]></Node>
-<StgValue><ssdm name="write_ln519"/></StgValue>
+<StgValue><ssdm name="write_ln526"/></StgValue>
 </operation>
 
 <operation id="23" st_id="4" stage="1" lat="1">
@@ -316,10 +316,10 @@ entry:16 %write_ln519 = write void @_ssdm_op_Write.ap_fifo.volatile.i1P0A, i1 %e
 
 <Node id="24" bw="0" op_0_bw="0" op_1_bw="1" op_2_bw="1" op_3_bw="0" op_4_bw="0" op_5_bw="0">
 <![CDATA[
-entry:17 %write_ln520 = write void @_ssdm_op_Write.ap_fifo.volatile.i1P0A, i1 %end_nblk_strm_digest, i1 1
+entry:17 %write_ln527 = write void @_ssdm_op_Write.ap_fifo.volatile.i1P0A, i1 %end_nblk_strm_digest, i1 1
 
 ]]></Node>
-<StgValue><ssdm name="write_ln520"/></StgValue>
+<StgValue><ssdm name="write_ln527"/></StgValue>
 </operation>
 
 <operation id="24" st_id="4" stage="1" lat="1">
@@ -331,10 +331,10 @@ entry:17 %write_ln520 = write void @_ssdm_op_Write.ap_fifo.volatile.i1P0A, i1 %e
 
 <Node id="25" bw="0">
 <![CDATA[
-entry:18 %ret_ln521 = ret
+entry:18 %ret_ln528 = ret
 
 ]]></Node>
-<StgValue><ssdm name="ret_ln521"/></StgValue>
+<StgValue><ssdm name="ret_ln528"/></StgValue>
 </operation>
 </state>
 </state_list>
@@ -367,55 +367,55 @@ entry:18 %ret_ln521 = ret
 </dataflow>
 <dataflow id="36" from="end_nblk_strm" to="e" fromId="29" toId="5">
 </dataflow>
-<dataflow id="38" from="_ssdm_op_Fence" to="fence_ln506" fromId="37" toId="6">
+<dataflow id="38" from="_ssdm_op_Fence" to="fence_ln513" fromId="37" toId="6">
 </dataflow>
-<dataflow id="39" from="end_nblk_strm" to="fence_ln506" fromId="29" toId="6">
+<dataflow id="39" from="end_nblk_strm" to="fence_ln513" fromId="29" toId="6">
 </dataflow>
-<dataflow id="41" from="StgValue_40" to="fence_ln506" fromId="40" toId="6">
+<dataflow id="41" from="StgValue_40" to="fence_ln513" fromId="40" toId="6">
 </dataflow>
-<dataflow id="42" from="nblk_strm" to="fence_ln506" fromId="28" toId="6">
+<dataflow id="42" from="nblk_strm" to="fence_ln513" fromId="28" toId="6">
 </dataflow>
-<dataflow id="43" from="nblk_strm_schedule" to="fence_ln506" fromId="30" toId="6">
+<dataflow id="43" from="nblk_strm_schedule" to="fence_ln513" fromId="30" toId="6">
 </dataflow>
-<dataflow id="44" from="end_nblk_strm_schedule" to="fence_ln506" fromId="31" toId="6">
+<dataflow id="44" from="end_nblk_strm_schedule" to="fence_ln513" fromId="31" toId="6">
 </dataflow>
-<dataflow id="45" from="nblk_strm_digest" to="fence_ln506" fromId="32" toId="6">
+<dataflow id="45" from="nblk_strm_digest" to="fence_ln513" fromId="32" toId="6">
 </dataflow>
-<dataflow id="46" from="end_nblk_strm_digest" to="fence_ln506" fromId="33" toId="6">
+<dataflow id="46" from="end_nblk_strm_digest" to="fence_ln513" fromId="33" toId="6">
 </dataflow>
-<dataflow id="47" from="end_nblk_strm" to="fence_ln506" fromId="29" toId="6">
+<dataflow id="47" from="end_nblk_strm" to="fence_ln513" fromId="29" toId="6">
 </dataflow>
-<dataflow id="49" from="dup_strm_Pipeline_VITIS_LOOP_506_1" to="call_ln504" fromId="48" toId="7">
+<dataflow id="49" from="dup_strm_Pipeline_VITIS_LOOP_513_1" to="call_ln511" fromId="48" toId="7">
 </dataflow>
-<dataflow id="50" from="e" to="call_ln504" fromId="5" toId="7">
+<dataflow id="50" from="e" to="call_ln511" fromId="5" toId="7">
 </dataflow>
-<dataflow id="51" from="nblk_strm" to="call_ln504" fromId="28" toId="7">
+<dataflow id="51" from="nblk_strm" to="call_ln511" fromId="28" toId="7">
 </dataflow>
-<dataflow id="52" from="nblk_strm_schedule" to="call_ln504" fromId="30" toId="7">
+<dataflow id="52" from="nblk_strm_schedule" to="call_ln511" fromId="30" toId="7">
 </dataflow>
-<dataflow id="53" from="end_nblk_strm_schedule" to="call_ln504" fromId="31" toId="7">
+<dataflow id="53" from="end_nblk_strm_schedule" to="call_ln511" fromId="31" toId="7">
 </dataflow>
-<dataflow id="54" from="nblk_strm_digest" to="call_ln504" fromId="32" toId="7">
+<dataflow id="54" from="nblk_strm_digest" to="call_ln511" fromId="32" toId="7">
 </dataflow>
-<dataflow id="55" from="end_nblk_strm_digest" to="call_ln504" fromId="33" toId="7">
+<dataflow id="55" from="end_nblk_strm_digest" to="call_ln511" fromId="33" toId="7">
 </dataflow>
-<dataflow id="56" from="end_nblk_strm" to="call_ln504" fromId="29" toId="7">
+<dataflow id="56" from="end_nblk_strm" to="call_ln511" fromId="29" toId="7">
 </dataflow>
-<dataflow id="57" from="dup_strm_Pipeline_VITIS_LOOP_506_1" to="call_ln504" fromId="48" toId="8">
+<dataflow id="57" from="dup_strm_Pipeline_VITIS_LOOP_513_1" to="call_ln511" fromId="48" toId="8">
 </dataflow>
-<dataflow id="58" from="e" to="call_ln504" fromId="5" toId="8">
+<dataflow id="58" from="e" to="call_ln511" fromId="5" toId="8">
 </dataflow>
-<dataflow id="59" from="nblk_strm" to="call_ln504" fromId="28" toId="8">
+<dataflow id="59" from="nblk_strm" to="call_ln511" fromId="28" toId="8">
 </dataflow>
-<dataflow id="60" from="nblk_strm_schedule" to="call_ln504" fromId="30" toId="8">
+<dataflow id="60" from="nblk_strm_schedule" to="call_ln511" fromId="30" toId="8">
 </dataflow>
-<dataflow id="61" from="end_nblk_strm_schedule" to="call_ln504" fromId="31" toId="8">
+<dataflow id="61" from="end_nblk_strm_schedule" to="call_ln511" fromId="31" toId="8">
 </dataflow>
-<dataflow id="62" from="nblk_strm_digest" to="call_ln504" fromId="32" toId="8">
+<dataflow id="62" from="nblk_strm_digest" to="call_ln511" fromId="32" toId="8">
 </dataflow>
-<dataflow id="63" from="end_nblk_strm_digest" to="call_ln504" fromId="33" toId="8">
+<dataflow id="63" from="end_nblk_strm_digest" to="call_ln511" fromId="33" toId="8">
 </dataflow>
-<dataflow id="64" from="end_nblk_strm" to="call_ln504" fromId="29" toId="8">
+<dataflow id="64" from="end_nblk_strm" to="call_ln511" fromId="29" toId="8">
 </dataflow>
 <dataflow id="66" from="_ssdm_op_SpecMemCore" to="specmemcore_ln0" fromId="65" toId="9">
 </dataflow>
@@ -717,37 +717,37 @@ entry:18 %ret_ln521 = ret
 </dataflow>
 <dataflow id="222" from="StgValue_104" to="specinterface_ln0" fromId="104" toId="20">
 </dataflow>
-<dataflow id="223" from="_ssdm_op_Fence" to="fence_ln519" fromId="37" toId="21">
+<dataflow id="223" from="_ssdm_op_Fence" to="fence_ln526" fromId="37" toId="21">
 </dataflow>
-<dataflow id="224" from="nblk_strm" to="fence_ln519" fromId="28" toId="21">
+<dataflow id="224" from="nblk_strm" to="fence_ln526" fromId="28" toId="21">
 </dataflow>
-<dataflow id="225" from="nblk_strm_schedule" to="fence_ln519" fromId="30" toId="21">
+<dataflow id="225" from="nblk_strm_schedule" to="fence_ln526" fromId="30" toId="21">
 </dataflow>
-<dataflow id="226" from="end_nblk_strm_schedule" to="fence_ln519" fromId="31" toId="21">
+<dataflow id="226" from="end_nblk_strm_schedule" to="fence_ln526" fromId="31" toId="21">
 </dataflow>
-<dataflow id="227" from="nblk_strm_digest" to="fence_ln519" fromId="32" toId="21">
+<dataflow id="227" from="nblk_strm_digest" to="fence_ln526" fromId="32" toId="21">
 </dataflow>
-<dataflow id="228" from="end_nblk_strm_digest" to="fence_ln519" fromId="33" toId="21">
+<dataflow id="228" from="end_nblk_strm_digest" to="fence_ln526" fromId="33" toId="21">
 </dataflow>
-<dataflow id="229" from="end_nblk_strm" to="fence_ln519" fromId="29" toId="21">
+<dataflow id="229" from="end_nblk_strm" to="fence_ln526" fromId="29" toId="21">
 </dataflow>
-<dataflow id="230" from="StgValue_40" to="fence_ln519" fromId="40" toId="21">
+<dataflow id="230" from="StgValue_40" to="fence_ln526" fromId="40" toId="21">
 </dataflow>
-<dataflow id="231" from="end_nblk_strm_schedule" to="fence_ln519" fromId="31" toId="21">
+<dataflow id="231" from="end_nblk_strm_schedule" to="fence_ln526" fromId="31" toId="21">
 </dataflow>
-<dataflow id="232" from="end_nblk_strm_digest" to="fence_ln519" fromId="33" toId="21">
+<dataflow id="232" from="end_nblk_strm_digest" to="fence_ln526" fromId="33" toId="21">
 </dataflow>
-<dataflow id="234" from="_ssdm_op_Write.ap_fifo.volatile.i1P0A" to="write_ln519" fromId="233" toId="22">
+<dataflow id="234" from="_ssdm_op_Write.ap_fifo.volatile.i1P0A" to="write_ln526" fromId="233" toId="22">
 </dataflow>
-<dataflow id="235" from="end_nblk_strm_schedule" to="write_ln519" fromId="31" toId="22">
+<dataflow id="235" from="end_nblk_strm_schedule" to="write_ln526" fromId="31" toId="22">
 </dataflow>
-<dataflow id="237" from="StgValue_236" to="write_ln519" fromId="236" toId="22">
+<dataflow id="237" from="StgValue_236" to="write_ln526" fromId="236" toId="22">
 </dataflow>
-<dataflow id="238" from="_ssdm_op_Write.ap_fifo.volatile.i1P0A" to="write_ln520" fromId="233" toId="23">
+<dataflow id="238" from="_ssdm_op_Write.ap_fifo.volatile.i1P0A" to="write_ln527" fromId="233" toId="23">
 </dataflow>
-<dataflow id="239" from="end_nblk_strm_digest" to="write_ln520" fromId="33" toId="23">
+<dataflow id="239" from="end_nblk_strm_digest" to="write_ln527" fromId="33" toId="23">
 </dataflow>
-<dataflow id="240" from="StgValue_236" to="write_ln520" fromId="236" toId="23">
+<dataflow id="240" from="StgValue_236" to="write_ln527" fromId="236" toId="23">
 </dataflow>
 </dataflows>
 

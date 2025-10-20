@@ -607,7 +607,7 @@
               <control/>
               <opType/>
               <implIndex/>
-              <coreName>FIFO_BRAM</coreName>
+              <coreName>FIFO_LUTRAM</coreName>
               <isStorage>0</isStorage>
               <storageDepth>0</storageDepth>
               <coreId>4294967295</coreId>
@@ -2102,11 +2102,11 @@
               <rtlName/>
               <control>auto</control>
               <opType>fifo</opType>
-              <implIndex>bram</implIndex>
-              <coreName>FIFO_BRAM</coreName>
+              <implIndex>lutram</implIndex>
+              <coreName>FIFO_LUTRAM</coreName>
               <isStorage>0</isStorage>
               <storageDepth>0</storageDepth>
-              <coreId>78</coreId>
+              <coreId>79</coreId>
               <rtlModuleName/>
             </Obj>
             <bitwidth>0</bitwidth>
@@ -5616,7 +5616,7 @@
         <first>17</first>
         <second>
           <first>666</first>
-          <second>8</second>
+          <second>9</second>
         </second>
       </item>
     </port2core>
@@ -5648,7 +5648,7 @@
         <first>50</first>
         <second>
           <first>666</first>
-          <second>8</second>
+          <second>9</second>
         </second>
       </item>
     </node2core>

@@ -154,57 +154,57 @@ reg    mergeKipadLenStrm_blk_n;
 wire    ap_CS_fsm_state6;
 reg    eMergeKipadLenStrm_blk_n;
 reg    kopad2Strm_blk_n;
-reg   [63:0] ml_reg_396;
+reg   [63:0] ml_reg_394;
 reg    ap_block_state2;
-wire   [33:0] trunc_ln161_fu_185_p1;
-reg   [33:0] trunc_ln161_reg_401;
-reg   [31:0] kipad_words_reg_406;
-reg   [31:0] kipad_words_1_reg_411;
-reg   [31:0] kipad_words_2_reg_416;
-reg   [31:0] kipad_words_3_reg_421;
-reg   [31:0] kipad_words_4_reg_426;
-reg   [31:0] kipad_words_5_reg_431;
-reg   [31:0] kipad_words_6_reg_436;
-reg   [31:0] kipad_words_7_reg_441;
-reg   [31:0] kipad_words_8_reg_446;
-reg   [31:0] kipad_words_9_reg_451;
-reg   [31:0] kipad_words_14_reg_456;
-reg   [31:0] kipad_words_10_reg_461;
-reg   [31:0] kipad_words_11_reg_466;
-reg   [31:0] kipad_words_12_reg_471;
-reg   [31:0] kipad_words_13_reg_476;
-wire   [31:0] kipad_words_15_fu_309_p1;
-reg   [31:0] kipad_words_15_reg_481;
-reg   [31:0] msgWordCnt_reg_486;
+wire   [33:0] trunc_ln161_fu_183_p1;
+reg   [33:0] trunc_ln161_reg_399;
+reg   [31:0] kipad_words_reg_404;
+reg   [31:0] kipad_words_1_reg_409;
+reg   [31:0] kipad_words_2_reg_414;
+reg   [31:0] kipad_words_3_reg_419;
+reg   [31:0] kipad_words_4_reg_424;
+reg   [31:0] kipad_words_5_reg_429;
+reg   [31:0] kipad_words_6_reg_434;
+reg   [31:0] kipad_words_7_reg_439;
+reg   [31:0] kipad_words_8_reg_444;
+reg   [31:0] kipad_words_9_reg_449;
+reg   [31:0] kipad_words_14_reg_454;
+reg   [31:0] kipad_words_10_reg_459;
+reg   [31:0] kipad_words_11_reg_464;
+reg   [31:0] kipad_words_12_reg_469;
+reg   [31:0] kipad_words_13_reg_474;
+wire   [31:0] kipad_words_15_fu_307_p1;
+reg   [31:0] kipad_words_15_reg_479;
+reg   [31:0] msgWordCnt_reg_484;
 wire    ap_CS_fsm_state4;
-wire   [63:0] grp_fu_313_p2;
-reg   [63:0] mergeKipadLen_reg_491;
+wire   [63:0] grp_fu_311_p2;
+reg   [63:0] mergeKipadLen_reg_489;
 wire    ap_CS_fsm_state5;
-wire    grp_mergeKipad_32_64_256_64_Pipeline_LOOP_MERGE_KIPAD_PAD_WRITE_fu_154_ap_start;
-wire    grp_mergeKipad_32_64_256_64_Pipeline_LOOP_MERGE_KIPAD_PAD_WRITE_fu_154_ap_done;
-wire    grp_mergeKipad_32_64_256_64_Pipeline_LOOP_MERGE_KIPAD_PAD_WRITE_fu_154_ap_idle;
-wire    grp_mergeKipad_32_64_256_64_Pipeline_LOOP_MERGE_KIPAD_PAD_WRITE_fu_154_ap_ready;
-wire   [31:0] grp_mergeKipad_32_64_256_64_Pipeline_LOOP_MERGE_KIPAD_PAD_WRITE_fu_154_mergeKipadStrm_din;
-wire    grp_mergeKipad_32_64_256_64_Pipeline_LOOP_MERGE_KIPAD_PAD_WRITE_fu_154_mergeKipadStrm_write;
-wire    grp_mergeKipad_32_64_256_64_Pipeline_LOOP_MERGE_KIPAD_MSG_WRITE_fu_176_ap_start;
-wire    grp_mergeKipad_32_64_256_64_Pipeline_LOOP_MERGE_KIPAD_MSG_WRITE_fu_176_ap_done;
-wire    grp_mergeKipad_32_64_256_64_Pipeline_LOOP_MERGE_KIPAD_MSG_WRITE_fu_176_ap_idle;
-wire    grp_mergeKipad_32_64_256_64_Pipeline_LOOP_MERGE_KIPAD_MSG_WRITE_fu_176_ap_ready;
-wire    grp_mergeKipad_32_64_256_64_Pipeline_LOOP_MERGE_KIPAD_MSG_WRITE_fu_176_msgStrm_read;
-wire   [31:0] grp_mergeKipad_32_64_256_64_Pipeline_LOOP_MERGE_KIPAD_MSG_WRITE_fu_176_mergeKipadStrm_din;
-wire    grp_mergeKipad_32_64_256_64_Pipeline_LOOP_MERGE_KIPAD_MSG_WRITE_fu_176_mergeKipadStrm_write;
-wire   [7:0] grp_mergeKipad_32_64_256_64_Pipeline_LOOP_MERGE_KIPAD_MSG_WRITE_fu_176_mergeKipadStrm_num_data_valid;
-wire   [7:0] grp_mergeKipad_32_64_256_64_Pipeline_LOOP_MERGE_KIPAD_MSG_WRITE_fu_176_mergeKipadStrm_fifo_cap;
-reg    grp_mergeKipad_32_64_256_64_Pipeline_LOOP_MERGE_KIPAD_PAD_WRITE_fu_154_ap_start_reg;
+wire    grp_mergeKipad_32_64_256_64_Pipeline_LOOP_MERGE_KIPAD_PAD_WRITE_fu_152_ap_start;
+wire    grp_mergeKipad_32_64_256_64_Pipeline_LOOP_MERGE_KIPAD_PAD_WRITE_fu_152_ap_done;
+wire    grp_mergeKipad_32_64_256_64_Pipeline_LOOP_MERGE_KIPAD_PAD_WRITE_fu_152_ap_idle;
+wire    grp_mergeKipad_32_64_256_64_Pipeline_LOOP_MERGE_KIPAD_PAD_WRITE_fu_152_ap_ready;
+wire   [31:0] grp_mergeKipad_32_64_256_64_Pipeline_LOOP_MERGE_KIPAD_PAD_WRITE_fu_152_mergeKipadStrm_din;
+wire    grp_mergeKipad_32_64_256_64_Pipeline_LOOP_MERGE_KIPAD_PAD_WRITE_fu_152_mergeKipadStrm_write;
+wire    grp_mergeKipad_32_64_256_64_Pipeline_LOOP_MERGE_KIPAD_MSG_WRITE_fu_174_ap_start;
+wire    grp_mergeKipad_32_64_256_64_Pipeline_LOOP_MERGE_KIPAD_MSG_WRITE_fu_174_ap_done;
+wire    grp_mergeKipad_32_64_256_64_Pipeline_LOOP_MERGE_KIPAD_MSG_WRITE_fu_174_ap_idle;
+wire    grp_mergeKipad_32_64_256_64_Pipeline_LOOP_MERGE_KIPAD_MSG_WRITE_fu_174_ap_ready;
+wire    grp_mergeKipad_32_64_256_64_Pipeline_LOOP_MERGE_KIPAD_MSG_WRITE_fu_174_msgStrm_read;
+wire   [31:0] grp_mergeKipad_32_64_256_64_Pipeline_LOOP_MERGE_KIPAD_MSG_WRITE_fu_174_mergeKipadStrm_din;
+wire    grp_mergeKipad_32_64_256_64_Pipeline_LOOP_MERGE_KIPAD_MSG_WRITE_fu_174_mergeKipadStrm_write;
+wire   [7:0] grp_mergeKipad_32_64_256_64_Pipeline_LOOP_MERGE_KIPAD_MSG_WRITE_fu_174_mergeKipadStrm_num_data_valid;
+wire   [7:0] grp_mergeKipad_32_64_256_64_Pipeline_LOOP_MERGE_KIPAD_MSG_WRITE_fu_174_mergeKipadStrm_fifo_cap;
+reg    grp_mergeKipad_32_64_256_64_Pipeline_LOOP_MERGE_KIPAD_PAD_WRITE_fu_152_ap_start_reg;
 wire    ap_CS_fsm_state7;
 wire    ap_CS_fsm_state8;
-reg    grp_mergeKipad_32_64_256_64_Pipeline_LOOP_MERGE_KIPAD_MSG_WRITE_fu_176_ap_start_reg;
+reg    grp_mergeKipad_32_64_256_64_Pipeline_LOOP_MERGE_KIPAD_MSG_WRITE_fu_174_ap_start_reg;
 wire    ap_CS_fsm_state10;
 wire    ap_CS_fsm_state11;
 reg    ap_block_state6;
 reg    ap_block_state9;
 wire    ap_CS_fsm_state3;
-wire   [33:0] grp_fu_318_p2;
+wire   [33:0] grp_fu_316_p2;
 reg   [10:0] ap_NS_fsm;
 reg    ap_block_state1;
 reg    ap_ST_fsm_state1_blk;
@@ -218,8 +218,8 @@ reg    ap_ST_fsm_state8_blk;
 reg    ap_ST_fsm_state9_blk;
 wire    ap_ST_fsm_state10_blk;
 reg    ap_ST_fsm_state11_blk;
-wire   [31:0] grp_mergeKipad_32_64_256_64_Pipeline_LOOP_MERGE_KIPAD_MSG_WRITE_fu_176_mergeKipadStrm_fifo_cap0;
-wire   [31:0] grp_mergeKipad_32_64_256_64_Pipeline_LOOP_MERGE_KIPAD_MSG_WRITE_fu_176_mergeKipadStrm_num_data_valid0;
+wire   [31:0] grp_mergeKipad_32_64_256_64_Pipeline_LOOP_MERGE_KIPAD_MSG_WRITE_fu_174_mergeKipadStrm_fifo_cap0;
+wire   [31:0] grp_mergeKipad_32_64_256_64_Pipeline_LOOP_MERGE_KIPAD_MSG_WRITE_fu_174_mergeKipadStrm_num_data_valid0;
 wire    ap_ce_reg;
 
 // power-on initialization
@@ -227,56 +227,56 @@ initial begin
 #0 start_once_reg = 1'b0;
 #0 ap_done_reg = 1'b0;
 #0 ap_CS_fsm = 11'd1;
-#0 grp_mergeKipad_32_64_256_64_Pipeline_LOOP_MERGE_KIPAD_PAD_WRITE_fu_154_ap_start_reg = 1'b0;
-#0 grp_mergeKipad_32_64_256_64_Pipeline_LOOP_MERGE_KIPAD_MSG_WRITE_fu_176_ap_start_reg = 1'b0;
+#0 grp_mergeKipad_32_64_256_64_Pipeline_LOOP_MERGE_KIPAD_PAD_WRITE_fu_152_ap_start_reg = 1'b0;
+#0 grp_mergeKipad_32_64_256_64_Pipeline_LOOP_MERGE_KIPAD_MSG_WRITE_fu_174_ap_start_reg = 1'b0;
 end
 
-test_hmac_sha256_mergeKipad_32_64_256_64_Pipeline_LOOP_MERGE_KIPAD_PAD_WRITE grp_mergeKipad_32_64_256_64_Pipeline_LOOP_MERGE_KIPAD_PAD_WRITE_fu_154(
+test_hmac_sha256_mergeKipad_32_64_256_64_Pipeline_LOOP_MERGE_KIPAD_PAD_WRITE grp_mergeKipad_32_64_256_64_Pipeline_LOOP_MERGE_KIPAD_PAD_WRITE_fu_152(
     .ap_clk(ap_clk),
     .ap_rst(ap_rst),
-    .ap_start(grp_mergeKipad_32_64_256_64_Pipeline_LOOP_MERGE_KIPAD_PAD_WRITE_fu_154_ap_start),
-    .ap_done(grp_mergeKipad_32_64_256_64_Pipeline_LOOP_MERGE_KIPAD_PAD_WRITE_fu_154_ap_done),
-    .ap_idle(grp_mergeKipad_32_64_256_64_Pipeline_LOOP_MERGE_KIPAD_PAD_WRITE_fu_154_ap_idle),
-    .ap_ready(grp_mergeKipad_32_64_256_64_Pipeline_LOOP_MERGE_KIPAD_PAD_WRITE_fu_154_ap_ready),
-    .mergeKipadStrm_din(grp_mergeKipad_32_64_256_64_Pipeline_LOOP_MERGE_KIPAD_PAD_WRITE_fu_154_mergeKipadStrm_din),
+    .ap_start(grp_mergeKipad_32_64_256_64_Pipeline_LOOP_MERGE_KIPAD_PAD_WRITE_fu_152_ap_start),
+    .ap_done(grp_mergeKipad_32_64_256_64_Pipeline_LOOP_MERGE_KIPAD_PAD_WRITE_fu_152_ap_done),
+    .ap_idle(grp_mergeKipad_32_64_256_64_Pipeline_LOOP_MERGE_KIPAD_PAD_WRITE_fu_152_ap_idle),
+    .ap_ready(grp_mergeKipad_32_64_256_64_Pipeline_LOOP_MERGE_KIPAD_PAD_WRITE_fu_152_ap_ready),
+    .mergeKipadStrm_din(grp_mergeKipad_32_64_256_64_Pipeline_LOOP_MERGE_KIPAD_PAD_WRITE_fu_152_mergeKipadStrm_din),
     .mergeKipadStrm_full_n(mergeKipadStrm_full_n),
-    .mergeKipadStrm_write(grp_mergeKipad_32_64_256_64_Pipeline_LOOP_MERGE_KIPAD_PAD_WRITE_fu_154_mergeKipadStrm_write),
+    .mergeKipadStrm_write(grp_mergeKipad_32_64_256_64_Pipeline_LOOP_MERGE_KIPAD_PAD_WRITE_fu_152_mergeKipadStrm_write),
     .mergeKipadStrm_num_data_valid(mergeKipadStrm_num_data_valid),
     .mergeKipadStrm_fifo_cap(mergeKipadStrm_fifo_cap),
-    .kipad_words(kipad_words_reg_406),
-    .kipad_words_1(kipad_words_1_reg_411),
-    .kipad_words_2(kipad_words_2_reg_416),
-    .kipad_words_3(kipad_words_3_reg_421),
-    .kipad_words_4(kipad_words_4_reg_426),
-    .kipad_words_5(kipad_words_5_reg_431),
-    .kipad_words_6(kipad_words_6_reg_436),
-    .kipad_words_7(kipad_words_7_reg_441),
-    .kipad_words_8(kipad_words_8_reg_446),
-    .kipad_words_9(kipad_words_9_reg_451),
-    .kipad_words_15(kipad_words_14_reg_456),
-    .kipad_words_10(kipad_words_10_reg_461),
-    .kipad_words_11(kipad_words_11_reg_466),
-    .kipad_words_12(kipad_words_12_reg_471),
-    .kipad_words_13(kipad_words_13_reg_476),
-    .empty(kipad_words_15_reg_481)
+    .kipad_words(kipad_words_reg_404),
+    .kipad_words_1(kipad_words_1_reg_409),
+    .kipad_words_2(kipad_words_2_reg_414),
+    .kipad_words_3(kipad_words_3_reg_419),
+    .kipad_words_4(kipad_words_4_reg_424),
+    .kipad_words_5(kipad_words_5_reg_429),
+    .kipad_words_6(kipad_words_6_reg_434),
+    .kipad_words_7(kipad_words_7_reg_439),
+    .kipad_words_8(kipad_words_8_reg_444),
+    .kipad_words_9(kipad_words_9_reg_449),
+    .kipad_words_15(kipad_words_14_reg_454),
+    .kipad_words_10(kipad_words_10_reg_459),
+    .kipad_words_11(kipad_words_11_reg_464),
+    .kipad_words_12(kipad_words_12_reg_469),
+    .kipad_words_13(kipad_words_13_reg_474),
+    .empty(kipad_words_15_reg_479)
 );
 
-test_hmac_sha256_mergeKipad_32_64_256_64_Pipeline_LOOP_MERGE_KIPAD_MSG_WRITE grp_mergeKipad_32_64_256_64_Pipeline_LOOP_MERGE_KIPAD_MSG_WRITE_fu_176(
+test_hmac_sha256_mergeKipad_32_64_256_64_Pipeline_LOOP_MERGE_KIPAD_MSG_WRITE grp_mergeKipad_32_64_256_64_Pipeline_LOOP_MERGE_KIPAD_MSG_WRITE_fu_174(
     .ap_clk(ap_clk),
     .ap_rst(ap_rst),
-    .ap_start(grp_mergeKipad_32_64_256_64_Pipeline_LOOP_MERGE_KIPAD_MSG_WRITE_fu_176_ap_start),
-    .ap_done(grp_mergeKipad_32_64_256_64_Pipeline_LOOP_MERGE_KIPAD_MSG_WRITE_fu_176_ap_done),
-    .ap_idle(grp_mergeKipad_32_64_256_64_Pipeline_LOOP_MERGE_KIPAD_MSG_WRITE_fu_176_ap_idle),
-    .ap_ready(grp_mergeKipad_32_64_256_64_Pipeline_LOOP_MERGE_KIPAD_MSG_WRITE_fu_176_ap_ready),
-    .msgWordCnt(msgWordCnt_reg_486),
+    .ap_start(grp_mergeKipad_32_64_256_64_Pipeline_LOOP_MERGE_KIPAD_MSG_WRITE_fu_174_ap_start),
+    .ap_done(grp_mergeKipad_32_64_256_64_Pipeline_LOOP_MERGE_KIPAD_MSG_WRITE_fu_174_ap_done),
+    .ap_idle(grp_mergeKipad_32_64_256_64_Pipeline_LOOP_MERGE_KIPAD_MSG_WRITE_fu_174_ap_idle),
+    .ap_ready(grp_mergeKipad_32_64_256_64_Pipeline_LOOP_MERGE_KIPAD_MSG_WRITE_fu_174_ap_ready),
+    .msgWordCnt(msgWordCnt_reg_484),
     .msgStrm_dout(msgStrm_dout),
     .msgStrm_empty_n(msgStrm_empty_n),
-    .msgStrm_read(grp_mergeKipad_32_64_256_64_Pipeline_LOOP_MERGE_KIPAD_MSG_WRITE_fu_176_msgStrm_read),
-    .mergeKipadStrm_din(grp_mergeKipad_32_64_256_64_Pipeline_LOOP_MERGE_KIPAD_MSG_WRITE_fu_176_mergeKipadStrm_din),
+    .msgStrm_read(grp_mergeKipad_32_64_256_64_Pipeline_LOOP_MERGE_KIPAD_MSG_WRITE_fu_174_msgStrm_read),
+    .mergeKipadStrm_din(grp_mergeKipad_32_64_256_64_Pipeline_LOOP_MERGE_KIPAD_MSG_WRITE_fu_174_mergeKipadStrm_din),
     .mergeKipadStrm_full_n(mergeKipadStrm_full_n),
-    .mergeKipadStrm_write(grp_mergeKipad_32_64_256_64_Pipeline_LOOP_MERGE_KIPAD_MSG_WRITE_fu_176_mergeKipadStrm_write),
-    .mergeKipadStrm_num_data_valid(grp_mergeKipad_32_64_256_64_Pipeline_LOOP_MERGE_KIPAD_MSG_WRITE_fu_176_mergeKipadStrm_num_data_valid),
-    .mergeKipadStrm_fifo_cap(grp_mergeKipad_32_64_256_64_Pipeline_LOOP_MERGE_KIPAD_MSG_WRITE_fu_176_mergeKipadStrm_fifo_cap)
+    .mergeKipadStrm_write(grp_mergeKipad_32_64_256_64_Pipeline_LOOP_MERGE_KIPAD_MSG_WRITE_fu_174_mergeKipadStrm_write),
+    .mergeKipadStrm_num_data_valid(grp_mergeKipad_32_64_256_64_Pipeline_LOOP_MERGE_KIPAD_MSG_WRITE_fu_174_mergeKipadStrm_num_data_valid),
+    .mergeKipadStrm_fifo_cap(grp_mergeKipad_32_64_256_64_Pipeline_LOOP_MERGE_KIPAD_MSG_WRITE_fu_174_mergeKipadStrm_fifo_cap)
 );
 
 test_hmac_sha256_add_64ns_64ns_64_3_1 #(
@@ -288,10 +288,10 @@ test_hmac_sha256_add_64ns_64ns_64_3_1 #(
 add_64ns_64ns_64_3_1_U34(
     .clk(ap_clk),
     .reset(ap_rst),
-    .din0(ml_reg_396),
+    .din0(ml_reg_394),
     .din1(64'd64),
     .ce(1'b1),
-    .dout(grp_fu_313_p2)
+    .dout(grp_fu_311_p2)
 );
 
 test_hmac_sha256_add_34ns_34ns_34_2_1 #(
@@ -303,10 +303,10 @@ test_hmac_sha256_add_34ns_34ns_34_2_1 #(
 add_34ns_34ns_34_2_1_U35(
     .clk(ap_clk),
     .reset(ap_rst),
-    .din0(trunc_ln161_reg_401),
+    .din0(trunc_ln161_reg_399),
     .din1(34'd3),
     .ce(1'b1),
-    .dout(grp_fu_318_p2)
+    .dout(grp_fu_316_p2)
 );
 
 always @ (posedge ap_clk) begin
@@ -331,24 +331,24 @@ end
 
 always @ (posedge ap_clk) begin
     if (ap_rst == 1'b1) begin
-        grp_mergeKipad_32_64_256_64_Pipeline_LOOP_MERGE_KIPAD_MSG_WRITE_fu_176_ap_start_reg <= 1'b0;
+        grp_mergeKipad_32_64_256_64_Pipeline_LOOP_MERGE_KIPAD_MSG_WRITE_fu_174_ap_start_reg <= 1'b0;
     end else begin
         if ((1'b1 == ap_CS_fsm_state10)) begin
-            grp_mergeKipad_32_64_256_64_Pipeline_LOOP_MERGE_KIPAD_MSG_WRITE_fu_176_ap_start_reg <= 1'b1;
-        end else if ((grp_mergeKipad_32_64_256_64_Pipeline_LOOP_MERGE_KIPAD_MSG_WRITE_fu_176_ap_ready == 1'b1)) begin
-            grp_mergeKipad_32_64_256_64_Pipeline_LOOP_MERGE_KIPAD_MSG_WRITE_fu_176_ap_start_reg <= 1'b0;
+            grp_mergeKipad_32_64_256_64_Pipeline_LOOP_MERGE_KIPAD_MSG_WRITE_fu_174_ap_start_reg <= 1'b1;
+        end else if ((grp_mergeKipad_32_64_256_64_Pipeline_LOOP_MERGE_KIPAD_MSG_WRITE_fu_174_ap_ready == 1'b1)) begin
+            grp_mergeKipad_32_64_256_64_Pipeline_LOOP_MERGE_KIPAD_MSG_WRITE_fu_174_ap_start_reg <= 1'b0;
         end
     end
 end
 
 always @ (posedge ap_clk) begin
     if (ap_rst == 1'b1) begin
-        grp_mergeKipad_32_64_256_64_Pipeline_LOOP_MERGE_KIPAD_PAD_WRITE_fu_154_ap_start_reg <= 1'b0;
+        grp_mergeKipad_32_64_256_64_Pipeline_LOOP_MERGE_KIPAD_PAD_WRITE_fu_152_ap_start_reg <= 1'b0;
     end else begin
         if ((1'b1 == ap_CS_fsm_state7)) begin
-            grp_mergeKipad_32_64_256_64_Pipeline_LOOP_MERGE_KIPAD_PAD_WRITE_fu_154_ap_start_reg <= 1'b1;
-        end else if ((grp_mergeKipad_32_64_256_64_Pipeline_LOOP_MERGE_KIPAD_PAD_WRITE_fu_154_ap_ready == 1'b1)) begin
-            grp_mergeKipad_32_64_256_64_Pipeline_LOOP_MERGE_KIPAD_PAD_WRITE_fu_154_ap_start_reg <= 1'b0;
+            grp_mergeKipad_32_64_256_64_Pipeline_LOOP_MERGE_KIPAD_PAD_WRITE_fu_152_ap_start_reg <= 1'b1;
+        end else if ((grp_mergeKipad_32_64_256_64_Pipeline_LOOP_MERGE_KIPAD_PAD_WRITE_fu_152_ap_ready == 1'b1)) begin
+            grp_mergeKipad_32_64_256_64_Pipeline_LOOP_MERGE_KIPAD_PAD_WRITE_fu_152_ap_start_reg <= 1'b0;
         end
     end
 end
@@ -367,43 +367,43 @@ end
 
 always @ (posedge ap_clk) begin
     if (((1'b1 == ap_CS_fsm_state2) & (1'b0 == ap_block_state2))) begin
-        kipad_words_10_reg_461 <= {{kipadStrm_dout[159:128]}};
-        kipad_words_11_reg_466 <= {{kipadStrm_dout[127:96]}};
-        kipad_words_12_reg_471 <= {{kipadStrm_dout[95:64]}};
-        kipad_words_13_reg_476 <= {{kipadStrm_dout[63:32]}};
-        kipad_words_14_reg_456 <= {{kipadStrm_dout[191:160]}};
-        kipad_words_15_reg_481 <= kipad_words_15_fu_309_p1;
-        kipad_words_1_reg_411 <= {{kipadStrm_dout[479:448]}};
-        kipad_words_2_reg_416 <= {{kipadStrm_dout[447:416]}};
-        kipad_words_3_reg_421 <= {{kipadStrm_dout[415:384]}};
-        kipad_words_4_reg_426 <= {{kipadStrm_dout[383:352]}};
-        kipad_words_5_reg_431 <= {{kipadStrm_dout[351:320]}};
-        kipad_words_6_reg_436 <= {{kipadStrm_dout[319:288]}};
-        kipad_words_7_reg_441 <= {{kipadStrm_dout[287:256]}};
-        kipad_words_8_reg_446 <= {{kipadStrm_dout[255:224]}};
-        kipad_words_9_reg_451 <= {{kipadStrm_dout[223:192]}};
-        kipad_words_reg_406 <= {{kipadStrm_dout[511:480]}};
-        ml_reg_396 <= lenStrm_dout;
-        trunc_ln161_reg_401 <= trunc_ln161_fu_185_p1;
+        kipad_words_10_reg_459 <= {{kipadStrm_dout[159:128]}};
+        kipad_words_11_reg_464 <= {{kipadStrm_dout[127:96]}};
+        kipad_words_12_reg_469 <= {{kipadStrm_dout[95:64]}};
+        kipad_words_13_reg_474 <= {{kipadStrm_dout[63:32]}};
+        kipad_words_14_reg_454 <= {{kipadStrm_dout[191:160]}};
+        kipad_words_15_reg_479 <= kipad_words_15_fu_307_p1;
+        kipad_words_1_reg_409 <= {{kipadStrm_dout[479:448]}};
+        kipad_words_2_reg_414 <= {{kipadStrm_dout[447:416]}};
+        kipad_words_3_reg_419 <= {{kipadStrm_dout[415:384]}};
+        kipad_words_4_reg_424 <= {{kipadStrm_dout[383:352]}};
+        kipad_words_5_reg_429 <= {{kipadStrm_dout[351:320]}};
+        kipad_words_6_reg_434 <= {{kipadStrm_dout[319:288]}};
+        kipad_words_7_reg_439 <= {{kipadStrm_dout[287:256]}};
+        kipad_words_8_reg_444 <= {{kipadStrm_dout[255:224]}};
+        kipad_words_9_reg_449 <= {{kipadStrm_dout[223:192]}};
+        kipad_words_reg_404 <= {{kipadStrm_dout[511:480]}};
+        ml_reg_394 <= lenStrm_dout;
+        trunc_ln161_reg_399 <= trunc_ln161_fu_183_p1;
     end
 end
 
 always @ (posedge ap_clk) begin
     if ((1'b1 == ap_CS_fsm_state5)) begin
-        mergeKipadLen_reg_491 <= grp_fu_313_p2;
+        mergeKipadLen_reg_489 <= grp_fu_311_p2;
     end
 end
 
 always @ (posedge ap_clk) begin
     if ((1'b1 == ap_CS_fsm_state4)) begin
-        msgWordCnt_reg_486 <= {{grp_fu_318_p2[33:2]}};
+        msgWordCnt_reg_484 <= {{grp_fu_316_p2[33:2]}};
     end
 end
 
 assign ap_ST_fsm_state10_blk = 1'b0;
 
 always @ (*) begin
-    if ((grp_mergeKipad_32_64_256_64_Pipeline_LOOP_MERGE_KIPAD_MSG_WRITE_fu_176_ap_done == 1'b0)) begin
+    if ((grp_mergeKipad_32_64_256_64_Pipeline_LOOP_MERGE_KIPAD_MSG_WRITE_fu_174_ap_done == 1'b0)) begin
         ap_ST_fsm_state11_blk = 1'b1;
     end else begin
         ap_ST_fsm_state11_blk = 1'b0;
@@ -443,7 +443,7 @@ end
 assign ap_ST_fsm_state7_blk = 1'b0;
 
 always @ (*) begin
-    if ((grp_mergeKipad_32_64_256_64_Pipeline_LOOP_MERGE_KIPAD_PAD_WRITE_fu_154_ap_done == 1'b0)) begin
+    if ((grp_mergeKipad_32_64_256_64_Pipeline_LOOP_MERGE_KIPAD_PAD_WRITE_fu_152_ap_done == 1'b0)) begin
         ap_ST_fsm_state8_blk = 1'b1;
     end else begin
         ap_ST_fsm_state8_blk = 1'b0;
@@ -606,19 +606,19 @@ end
 
 always @ (*) begin
     if ((1'b1 == ap_CS_fsm_state11)) begin
-        mergeKipadStrm_din = grp_mergeKipad_32_64_256_64_Pipeline_LOOP_MERGE_KIPAD_MSG_WRITE_fu_176_mergeKipadStrm_din;
+        mergeKipadStrm_din = grp_mergeKipad_32_64_256_64_Pipeline_LOOP_MERGE_KIPAD_MSG_WRITE_fu_174_mergeKipadStrm_din;
     end else if ((1'b1 == ap_CS_fsm_state8)) begin
-        mergeKipadStrm_din = grp_mergeKipad_32_64_256_64_Pipeline_LOOP_MERGE_KIPAD_PAD_WRITE_fu_154_mergeKipadStrm_din;
+        mergeKipadStrm_din = grp_mergeKipad_32_64_256_64_Pipeline_LOOP_MERGE_KIPAD_PAD_WRITE_fu_152_mergeKipadStrm_din;
     end else begin
-        mergeKipadStrm_din = grp_mergeKipad_32_64_256_64_Pipeline_LOOP_MERGE_KIPAD_MSG_WRITE_fu_176_mergeKipadStrm_din;
+        mergeKipadStrm_din = grp_mergeKipad_32_64_256_64_Pipeline_LOOP_MERGE_KIPAD_MSG_WRITE_fu_174_mergeKipadStrm_din;
     end
 end
 
 always @ (*) begin
     if ((1'b1 == ap_CS_fsm_state11)) begin
-        mergeKipadStrm_write = grp_mergeKipad_32_64_256_64_Pipeline_LOOP_MERGE_KIPAD_MSG_WRITE_fu_176_mergeKipadStrm_write;
+        mergeKipadStrm_write = grp_mergeKipad_32_64_256_64_Pipeline_LOOP_MERGE_KIPAD_MSG_WRITE_fu_174_mergeKipadStrm_write;
     end else if ((1'b1 == ap_CS_fsm_state8)) begin
-        mergeKipadStrm_write = grp_mergeKipad_32_64_256_64_Pipeline_LOOP_MERGE_KIPAD_PAD_WRITE_fu_154_mergeKipadStrm_write;
+        mergeKipadStrm_write = grp_mergeKipad_32_64_256_64_Pipeline_LOOP_MERGE_KIPAD_PAD_WRITE_fu_152_mergeKipadStrm_write;
     end else begin
         mergeKipadStrm_write = 1'b0;
     end
@@ -678,7 +678,7 @@ always @ (*) begin
             ap_NS_fsm = ap_ST_fsm_state8;
         end
         ap_ST_fsm_state8 : begin
-            if (((1'b1 == ap_CS_fsm_state8) & (grp_mergeKipad_32_64_256_64_Pipeline_LOOP_MERGE_KIPAD_PAD_WRITE_fu_154_ap_done == 1'b1))) begin
+            if (((1'b1 == ap_CS_fsm_state8) & (grp_mergeKipad_32_64_256_64_Pipeline_LOOP_MERGE_KIPAD_PAD_WRITE_fu_152_ap_done == 1'b1))) begin
                 ap_NS_fsm = ap_ST_fsm_state9;
             end else begin
                 ap_NS_fsm = ap_ST_fsm_state8;
@@ -695,7 +695,7 @@ always @ (*) begin
             ap_NS_fsm = ap_ST_fsm_state11;
         end
         ap_ST_fsm_state11 : begin
-            if (((grp_mergeKipad_32_64_256_64_Pipeline_LOOP_MERGE_KIPAD_MSG_WRITE_fu_176_ap_done == 1'b1) & (1'b1 == ap_CS_fsm_state11))) begin
+            if (((grp_mergeKipad_32_64_256_64_Pipeline_LOOP_MERGE_KIPAD_MSG_WRITE_fu_174_ap_done == 1'b1) & (1'b1 == ap_CS_fsm_state11))) begin
                 ap_NS_fsm = ap_ST_fsm_state2;
             end else begin
                 ap_NS_fsm = ap_ST_fsm_state11;
@@ -747,28 +747,28 @@ end
 
 assign ap_ready = internal_ap_ready;
 
-assign grp_mergeKipad_32_64_256_64_Pipeline_LOOP_MERGE_KIPAD_MSG_WRITE_fu_176_ap_start = grp_mergeKipad_32_64_256_64_Pipeline_LOOP_MERGE_KIPAD_MSG_WRITE_fu_176_ap_start_reg;
+assign grp_mergeKipad_32_64_256_64_Pipeline_LOOP_MERGE_KIPAD_MSG_WRITE_fu_174_ap_start = grp_mergeKipad_32_64_256_64_Pipeline_LOOP_MERGE_KIPAD_MSG_WRITE_fu_174_ap_start_reg;
 
-assign grp_mergeKipad_32_64_256_64_Pipeline_LOOP_MERGE_KIPAD_MSG_WRITE_fu_176_mergeKipadStrm_fifo_cap = grp_mergeKipad_32_64_256_64_Pipeline_LOOP_MERGE_KIPAD_MSG_WRITE_fu_176_mergeKipadStrm_fifo_cap0;
+assign grp_mergeKipad_32_64_256_64_Pipeline_LOOP_MERGE_KIPAD_MSG_WRITE_fu_174_mergeKipadStrm_fifo_cap = grp_mergeKipad_32_64_256_64_Pipeline_LOOP_MERGE_KIPAD_MSG_WRITE_fu_174_mergeKipadStrm_fifo_cap0;
 
-assign grp_mergeKipad_32_64_256_64_Pipeline_LOOP_MERGE_KIPAD_MSG_WRITE_fu_176_mergeKipadStrm_fifo_cap0 = {{24{1'b0}}, {mergeKipadStrm_fifo_cap[7:0]}};
+assign grp_mergeKipad_32_64_256_64_Pipeline_LOOP_MERGE_KIPAD_MSG_WRITE_fu_174_mergeKipadStrm_fifo_cap0 = {{24{1'b0}}, {mergeKipadStrm_fifo_cap[7:0]}};
 
-assign grp_mergeKipad_32_64_256_64_Pipeline_LOOP_MERGE_KIPAD_MSG_WRITE_fu_176_mergeKipadStrm_num_data_valid = grp_mergeKipad_32_64_256_64_Pipeline_LOOP_MERGE_KIPAD_MSG_WRITE_fu_176_mergeKipadStrm_num_data_valid0;
+assign grp_mergeKipad_32_64_256_64_Pipeline_LOOP_MERGE_KIPAD_MSG_WRITE_fu_174_mergeKipadStrm_num_data_valid = grp_mergeKipad_32_64_256_64_Pipeline_LOOP_MERGE_KIPAD_MSG_WRITE_fu_174_mergeKipadStrm_num_data_valid0;
 
-assign grp_mergeKipad_32_64_256_64_Pipeline_LOOP_MERGE_KIPAD_MSG_WRITE_fu_176_mergeKipadStrm_num_data_valid0 = {{24{1'b0}}, {mergeKipadStrm_num_data_valid[7:0]}};
+assign grp_mergeKipad_32_64_256_64_Pipeline_LOOP_MERGE_KIPAD_MSG_WRITE_fu_174_mergeKipadStrm_num_data_valid0 = {{24{1'b0}}, {mergeKipadStrm_num_data_valid[7:0]}};
 
-assign grp_mergeKipad_32_64_256_64_Pipeline_LOOP_MERGE_KIPAD_PAD_WRITE_fu_154_ap_start = grp_mergeKipad_32_64_256_64_Pipeline_LOOP_MERGE_KIPAD_PAD_WRITE_fu_154_ap_start_reg;
+assign grp_mergeKipad_32_64_256_64_Pipeline_LOOP_MERGE_KIPAD_PAD_WRITE_fu_152_ap_start = grp_mergeKipad_32_64_256_64_Pipeline_LOOP_MERGE_KIPAD_PAD_WRITE_fu_152_ap_start_reg;
 
-assign kipad_words_15_fu_309_p1 = kipadStrm_dout[31:0];
+assign kipad_words_15_fu_307_p1 = kipadStrm_dout[31:0];
 
 assign kopad2Strm_din = kopadStrm_dout;
 
-assign mergeKipadLenStrm_din = mergeKipadLen_reg_491;
+assign mergeKipadLenStrm_din = mergeKipadLen_reg_489;
 
-assign msgStrm_read = grp_mergeKipad_32_64_256_64_Pipeline_LOOP_MERGE_KIPAD_MSG_WRITE_fu_176_msgStrm_read;
+assign msgStrm_read = grp_mergeKipad_32_64_256_64_Pipeline_LOOP_MERGE_KIPAD_MSG_WRITE_fu_174_msgStrm_read;
 
 assign start_out = real_start;
 
-assign trunc_ln161_fu_185_p1 = lenStrm_dout[33:0];
+assign trunc_ln161_fu_183_p1 = lenStrm_dout[33:0];
 
 endmodule //test_hmac_sha256_mergeKipad_32_64_256_64_s

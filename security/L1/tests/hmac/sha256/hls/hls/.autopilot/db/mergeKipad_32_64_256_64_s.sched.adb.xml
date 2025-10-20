@@ -116,7 +116,7 @@ entry:1 %specmemcore_ln0 = specmemcore void @_ssdm_op_SpecMemCore, i64 %mergeKip
 
 <Node id="12" bw="0" op_0_bw="0" op_1_bw="32" op_2_bw="64" op_3_bw="64" op_4_bw="64">
 <![CDATA[
-entry:2 %specmemcore_ln0 = specmemcore void @_ssdm_op_SpecMemCore, i32 %mergeKipadStrm, i64 666, i64 8, i64 18446744073709551615
+entry:2 %specmemcore_ln0 = specmemcore void @_ssdm_op_SpecMemCore, i32 %mergeKipadStrm, i64 666, i64 9, i64 18446744073709551615
 
 ]]></Node>
 <StgValue><ssdm name="specmemcore_ln0"/></StgValue>
@@ -977,7 +977,7 @@ LOOP_MERGE_KIPAD_PAD_SPLIT:31 %call_ln186 = call void @mergeKipad<32, 64, 256, 6
 
 <Node id="31" bw="0" op_0_bw="0" op_1_bw="0">
 <![CDATA[
-LOOP_MERGE_KIPAD_PAD_SPLIT:0 %specloopname_ln158 = specloopname void @_ssdm_op_SpecLoopName, void @empty
+LOOP_MERGE_KIPAD_PAD_SPLIT:0 %specloopname_ln158 = specloopname void @_ssdm_op_SpecLoopName, void @empty_13
 
 ]]></Node>
 <StgValue><ssdm name="specloopname_ln158"/></StgValue>

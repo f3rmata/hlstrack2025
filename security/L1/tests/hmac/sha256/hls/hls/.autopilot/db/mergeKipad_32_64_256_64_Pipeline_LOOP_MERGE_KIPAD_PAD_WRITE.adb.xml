@@ -40,7 +40,7 @@ newFuncRoot:0 %i = alloca i32 1
 
 <Node id="19" bw="0" op_0_bw="0" op_1_bw="32" op_2_bw="64" op_3_bw="64" op_4_bw="64">
 <![CDATA[
-newFuncRoot:1 %specmemcore_ln0 = specmemcore void @_ssdm_op_SpecMemCore, i32 %mergeKipadStrm, i64 666, i64 8, i64 18446744073709551615
+newFuncRoot:1 %specmemcore_ln0 = specmemcore void @_ssdm_op_SpecMemCore, i32 %mergeKipadStrm, i64 666, i64 9, i64 18446744073709551615
 
 ]]></Node>
 <StgValue><ssdm name="specmemcore_ln0"/></StgValue>
@@ -481,7 +481,7 @@ for.inc12.split:2 %speclooptripcount_ln178 = speclooptripcount void @_ssdm_op_Sp
 
 <Node id="48" bw="0" op_0_bw="0" op_1_bw="0">
 <![CDATA[
-for.inc12.split:3 %specloopname_ln178 = specloopname void @_ssdm_op_SpecLoopName, void @empty_2
+for.inc12.split:3 %specloopname_ln178 = specloopname void @_ssdm_op_SpecLoopName, void @empty_3
 
 ]]></Node>
 <StgValue><ssdm name="specloopname_ln178"/></StgValue>
@@ -503,7 +503,7 @@ for.inc12.split:4 %p_0 = sparsemux i32 @_ssdm_op_SparseMux.ap_auto.16i32.i32.i4,
 </operation>
 
 <operation id="36" st_id="2" stage="1" lat="1">
-<core>FIFO_BRAM</core>
+<core>FIFO_LUTRAM</core>
 <MemPortIdVec></MemPortIdVec>
 <condition id="-1">
 <or_exp><and_exp></and_exp></or_exp>
@@ -585,7 +585,7 @@ for.inc12.split:7 %br_ln178 = br void %for.inc12
 <core>NULL</core><StgValue><ssdm name="empty"/></StgValue>
 </port>
 <port id="64" name="mergeKipadStrm" dir="1" iftype="3">
-<core>FIFO_BRAM</core><StgValue><ssdm name="mergeKipadStrm"/></StgValue>
+<core>FIFO_LUTRAM</core><StgValue><ssdm name="mergeKipadStrm"/></StgValue>
 </port>
 </ports>
 
@@ -751,7 +751,7 @@ for.inc12.split:7 %br_ln178 = br void %for.inc12
 </dataflow>
 <dataflow id="162" from="_ssdm_op_SpecLoopName" to="specloopname_ln178" fromId="161" toId="34">
 </dataflow>
-<dataflow id="164" from="empty_2" to="specloopname_ln178" fromId="163" toId="34">
+<dataflow id="164" from="empty_3" to="specloopname_ln178" fromId="163" toId="34">
 </dataflow>
 <dataflow id="166" from="_ssdm_op_SparseMux.ap_auto.16i32.i32.i4" to="p_0" fromId="165" toId="35">
 </dataflow>

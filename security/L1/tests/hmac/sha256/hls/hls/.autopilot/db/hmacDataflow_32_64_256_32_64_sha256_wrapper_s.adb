@@ -2020,23 +2020,19 @@
         <item>
           <first>msgHash_32_64_256_32_64_sha256_wrapper_U0 (msgHash_32_64_256_32_64_sha256_wrapper_s)</first>
           <second>
-            <count>4</count>
+            <count>3</count>
             <item_version>0</item_version>
             <item>
-              <first>BRAM</first>
-              <second>2</second>
-            </item>
-            <item>
               <first>DSP</first>
-              <second>16</second>
+              <second>33</second>
             </item>
             <item>
               <first>FF</first>
-              <second>11938</second>
+              <second>13511</second>
             </item>
             <item>
               <first>LUT</first>
-              <second>7186</second>
+              <second>8231</second>
             </item>
           </second>
         </item>
@@ -2047,15 +2043,15 @@
             <item_version>0</item_version>
             <item>
               <first>DSP</first>
-              <second>16</second>
+              <second>33</second>
             </item>
             <item>
               <first>FF</first>
-              <second>11066</second>
+              <second>12697</second>
             </item>
             <item>
               <first>LUT</first>
-              <second>6975</second>
+              <second>7909</second>
             </item>
           </second>
         </item>

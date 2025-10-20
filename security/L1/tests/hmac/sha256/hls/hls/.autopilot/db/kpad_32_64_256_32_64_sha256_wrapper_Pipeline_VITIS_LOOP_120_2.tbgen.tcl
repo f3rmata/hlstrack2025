@@ -13,7 +13,7 @@ set hasInterrupt 0
 set DLRegFirstOffset 0
 set DLRegItemOffset 0
 set svuvm_can_support 1
-set cdfgNum 28
+set cdfgNum 29
 set C_modelName {kpad<32, 64, 256, 32, 64, sha256_wrapper>_Pipeline_VITIS_LOOP_120_2}
 set C_modelType { void 0 }
 set ap_memory_interface_dict [dict create]

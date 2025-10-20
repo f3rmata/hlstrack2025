@@ -319,7 +319,7 @@ VITIS_LOOP_120_2:2 %call_ln0 = call void @kpad<32, 64, 256, 32, 64, sha256_wrapp
 
 <Node id="20" bw="0" op_0_bw="0" op_1_bw="0">
 <![CDATA[
-VITIS_LOOP_120_2:0 %specloopname_ln118 = specloopname void @_ssdm_op_SpecLoopName, void @empty_23
+VITIS_LOOP_120_2:0 %specloopname_ln118 = specloopname void @_ssdm_op_SpecLoopName, void @empty_11
 
 ]]></Node>
 <StgValue><ssdm name="specloopname_ln118"/></StgValue>

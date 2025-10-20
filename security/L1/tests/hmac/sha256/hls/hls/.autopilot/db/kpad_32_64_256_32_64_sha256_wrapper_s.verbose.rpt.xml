@@ -1,7 +1,7 @@
 <profile>
 
 <section name = "Vitis HLS Report for 'kpad_32_64_256_32_64_sha256_wrapper_s'" level="0">
-<item name = "Date">Mon Oct 20 12:40:58 2025
+<item name = "Date">Mon Oct 20 14:43:56 2025
 </item>
 <item name = "Version">2024.2 (Build 5238294 on Nov  8 2024)</item>
 <item name = "Project">hls</item>

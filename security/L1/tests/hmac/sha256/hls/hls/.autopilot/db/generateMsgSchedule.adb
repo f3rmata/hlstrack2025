@@ -124,7 +124,7 @@
             <Obj>
               <type>1</type>
               <id>4</id>
-              <name>w_pair_strm</name>
+              <name>w_quad_strm</name>
               <fileName/>
               <fileDirectory/>
               <lineNumber>0</lineNumber>
@@ -134,7 +134,7 @@
                 <count>0</count>
                 <item_version>0</item_version>
               </inlineStackInfo>
-              <originalName>w_pair_strm</originalName>
+              <originalName>w_quad_strm</originalName>
               <rtlName/>
               <control/>
               <opType/>
@@ -145,7 +145,7 @@
               <coreId>4294967295</coreId>
               <rtlModuleName/>
             </Obj>
-            <bitwidth>64</bitwidth>
+            <bitwidth>128</bitwidth>
           </Value>
           <direction>1</direction>
           <if_type>3</if_type>
@@ -839,7 +839,7 @@
               <name>e</name>
               <fileName>/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp</fileName>
               <fileDirectory>../.</fileDirectory>
-              <lineNumber>527</lineNumber>
+              <lineNumber>534</lineNumber>
               <contextFuncName>generateMsgSchedule</contextFuncName>
               <contextNormFuncName>generateMsgSchedule</contextNormFuncName>
               <inlineStackInfo>
@@ -855,7 +855,7 @@
                         <first>/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp</first>
                         <second>generateMsgSchedule</second>
                       </first>
-                      <second>527</second>
+                      <second>534</second>
                     </item>
                   </second>
                 </item>
@@ -893,10 +893,10 @@
             <Obj>
               <type>0</type>
               <id>30</id>
-              <name>br_ln528</name>
+              <name>br_ln535</name>
               <fileName>/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp</fileName>
               <fileDirectory>../.</fileDirectory>
-              <lineNumber>528</lineNumber>
+              <lineNumber>535</lineNumber>
               <contextFuncName>generateMsgSchedule</contextFuncName>
               <contextNormFuncName>generateMsgSchedule</contextNormFuncName>
               <inlineStackInfo>
@@ -912,7 +912,7 @@
                         <first>/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp</first>
                         <second>generateMsgSchedule</second>
                       </first>
-                      <second>528</second>
+                      <second>535</second>
                     </item>
                   </second>
                 </item>
@@ -994,10 +994,10 @@
             <Obj>
               <type>0</type>
               <id>33</id>
-              <name>br_ln528</name>
+              <name>br_ln535</name>
               <fileName>/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp</fileName>
               <fileDirectory>../.</fileDirectory>
-              <lineNumber>528</lineNumber>
+              <lineNumber>535</lineNumber>
               <contextFuncName>generateMsgSchedule</contextFuncName>
               <contextNormFuncName>generateMsgSchedule</contextNormFuncName>
               <inlineStackInfo>
@@ -1013,7 +1013,7 @@
                         <first>/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp</first>
                         <second>generateMsgSchedule</second>
                       </first>
-                      <second>528</second>
+                      <second>535</second>
                     </item>
                   </second>
                 </item>
@@ -1055,7 +1055,7 @@
               <name>n</name>
               <fileName>/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp</fileName>
               <fileDirectory>../.</fileDirectory>
-              <lineNumber>529</lineNumber>
+              <lineNumber>536</lineNumber>
               <contextFuncName>generateMsgSchedule</contextFuncName>
               <contextNormFuncName>generateMsgSchedule</contextNormFuncName>
               <inlineStackInfo>
@@ -1071,7 +1071,7 @@
                         <first>/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp</first>
                         <second>generateMsgSchedule</second>
                       </first>
-                      <second>529</second>
+                      <second>536</second>
                     </item>
                   </second>
                 </item>
@@ -1109,10 +1109,10 @@
             <Obj>
               <type>0</type>
               <id>37</id>
-              <name>br_ln530</name>
+              <name>br_ln537</name>
               <fileName>/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp</fileName>
               <fileDirectory>../.</fileDirectory>
-              <lineNumber>530</lineNumber>
+              <lineNumber>537</lineNumber>
               <contextFuncName>generateMsgSchedule</contextFuncName>
               <contextNormFuncName>generateMsgSchedule</contextNormFuncName>
               <inlineStackInfo>
@@ -1128,7 +1128,7 @@
                         <first>/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp</first>
                         <second>generateMsgSchedule</second>
                       </first>
-                      <second>530</second>
+                      <second>537</second>
                     </item>
                   </second>
                 </item>
@@ -1210,10 +1210,10 @@
             <Obj>
               <type>0</type>
               <id>40</id>
-              <name>icmp_ln530</name>
+              <name>icmp_ln537</name>
               <fileName>/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp</fileName>
               <fileDirectory>../.</fileDirectory>
-              <lineNumber>530</lineNumber>
+              <lineNumber>537</lineNumber>
               <contextFuncName>generateMsgSchedule</contextFuncName>
               <contextNormFuncName>generateMsgSchedule</contextNormFuncName>
               <inlineStackInfo>
@@ -1229,13 +1229,13 @@
                         <first>/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp</first>
                         <second>generateMsgSchedule</second>
                       </first>
-                      <second>530</second>
+                      <second>537</second>
                     </item>
                   </second>
                 </item>
               </inlineStackInfo>
               <originalName/>
-              <rtlName>icmp_64ns_64ns_1_3_1_U177</rtlName>
+              <rtlName>icmp_64ns_64ns_1_3_1_U220</rtlName>
               <control>auto</control>
               <opType>seteq</opType>
               <implIndex>auto</implIndex>
@@ -1270,7 +1270,7 @@
               <name>i_6</name>
               <fileName>/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp</fileName>
               <fileDirectory>../.</fileDirectory>
-              <lineNumber>530</lineNumber>
+              <lineNumber>537</lineNumber>
               <contextFuncName>generateMsgSchedule</contextFuncName>
               <contextNormFuncName>generateMsgSchedule</contextNormFuncName>
               <inlineStackInfo>
@@ -1286,13 +1286,13 @@
                         <first>/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp</first>
                         <second>generateMsgSchedule</second>
                       </first>
-                      <second>530</second>
+                      <second>537</second>
                     </item>
                   </second>
                 </item>
               </inlineStackInfo>
               <originalName>i</originalName>
-              <rtlName>add_64ns_64ns_64_3_1_U178</rtlName>
+              <rtlName>add_64ns_64ns_64_3_1_U221</rtlName>
               <control>auto</control>
               <opType>add</opType>
               <implIndex>fabric</implIndex>
@@ -1324,10 +1324,10 @@
             <Obj>
               <type>0</type>
               <id>42</id>
-              <name>br_ln530</name>
+              <name>br_ln537</name>
               <fileName>/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp</fileName>
               <fileDirectory>../.</fileDirectory>
-              <lineNumber>530</lineNumber>
+              <lineNumber>537</lineNumber>
               <contextFuncName>generateMsgSchedule</contextFuncName>
               <contextNormFuncName>generateMsgSchedule</contextNormFuncName>
               <inlineStackInfo>
@@ -1343,7 +1343,7 @@
                         <first>/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp</first>
                         <second>generateMsgSchedule</second>
                       </first>
-                      <second>530</second>
+                      <second>537</second>
                     </item>
                   </second>
                 </item>
@@ -1385,7 +1385,7 @@
               <name>blk_strm_read</name>
               <fileName>/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp</fileName>
               <fileDirectory>../.</fileDirectory>
-              <lineNumber>533</lineNumber>
+              <lineNumber>540</lineNumber>
               <contextFuncName>generateMsgSchedule</contextFuncName>
               <contextNormFuncName>generateMsgSchedule</contextNormFuncName>
               <inlineStackInfo>
@@ -1401,7 +1401,7 @@
                         <first>/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp</first>
                         <second>generateMsgSchedule</second>
                       </first>
-                      <second>533</second>
+                      <second>540</second>
                     </item>
                   </second>
                 </item>
@@ -1442,7 +1442,7 @@
               <name>blk</name>
               <fileName>/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp</fileName>
               <fileDirectory>../.</fileDirectory>
-              <lineNumber>533</lineNumber>
+              <lineNumber>540</lineNumber>
               <contextFuncName>generateMsgSchedule</contextFuncName>
               <contextNormFuncName>generateMsgSchedule</contextNormFuncName>
               <inlineStackInfo>
@@ -1458,7 +1458,7 @@
                         <first>/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp</first>
                         <second>generateMsgSchedule</second>
                       </first>
-                      <second>533</second>
+                      <second>540</second>
                     </item>
                   </second>
                 </item>
@@ -1498,7 +1498,7 @@
               <name>blk_1</name>
               <fileName>/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp</fileName>
               <fileDirectory>../.</fileDirectory>
-              <lineNumber>533</lineNumber>
+              <lineNumber>540</lineNumber>
               <contextFuncName>generateMsgSchedule</contextFuncName>
               <contextNormFuncName>generateMsgSchedule</contextNormFuncName>
               <inlineStackInfo>
@@ -1514,7 +1514,7 @@
                         <first>/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp</first>
                         <second>generateMsgSchedule</second>
                       </first>
-                      <second>533</second>
+                      <second>540</second>
                     </item>
                   </second>
                 </item>
@@ -1557,7 +1557,7 @@
               <name>blk_2</name>
               <fileName>/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp</fileName>
               <fileDirectory>../.</fileDirectory>
-              <lineNumber>533</lineNumber>
+              <lineNumber>540</lineNumber>
               <contextFuncName>generateMsgSchedule</contextFuncName>
               <contextNormFuncName>generateMsgSchedule</contextNormFuncName>
               <inlineStackInfo>
@@ -1573,7 +1573,7 @@
                         <first>/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp</first>
                         <second>generateMsgSchedule</second>
                       </first>
-                      <second>533</second>
+                      <second>540</second>
                     </item>
                   </second>
                 </item>
@@ -1616,7 +1616,7 @@
               <name>blk_3</name>
               <fileName>/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp</fileName>
               <fileDirectory>../.</fileDirectory>
-              <lineNumber>533</lineNumber>
+              <lineNumber>540</lineNumber>
               <contextFuncName>generateMsgSchedule</contextFuncName>
               <contextNormFuncName>generateMsgSchedule</contextNormFuncName>
               <inlineStackInfo>
@@ -1632,7 +1632,7 @@
                         <first>/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp</first>
                         <second>generateMsgSchedule</second>
                       </first>
-                      <second>533</second>
+                      <second>540</second>
                     </item>
                   </second>
                 </item>
@@ -1675,7 +1675,7 @@
               <name>blk_4</name>
               <fileName>/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp</fileName>
               <fileDirectory>../.</fileDirectory>
-              <lineNumber>533</lineNumber>
+              <lineNumber>540</lineNumber>
               <contextFuncName>generateMsgSchedule</contextFuncName>
               <contextNormFuncName>generateMsgSchedule</contextNormFuncName>
               <inlineStackInfo>
@@ -1691,7 +1691,7 @@
                         <first>/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp</first>
                         <second>generateMsgSchedule</second>
                       </first>
-                      <second>533</second>
+                      <second>540</second>
                     </item>
                   </second>
                 </item>
@@ -1734,7 +1734,7 @@
               <name>blk_5</name>
               <fileName>/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp</fileName>
               <fileDirectory>../.</fileDirectory>
-              <lineNumber>533</lineNumber>
+              <lineNumber>540</lineNumber>
               <contextFuncName>generateMsgSchedule</contextFuncName>
               <contextNormFuncName>generateMsgSchedule</contextNormFuncName>
               <inlineStackInfo>
@@ -1750,7 +1750,7 @@
                         <first>/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp</first>
                         <second>generateMsgSchedule</second>
                       </first>
-                      <second>533</second>
+                      <second>540</second>
                     </item>
                   </second>
                 </item>
@@ -1793,7 +1793,7 @@
               <name>blk_6</name>
               <fileName>/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp</fileName>
               <fileDirectory>../.</fileDirectory>
-              <lineNumber>533</lineNumber>
+              <lineNumber>540</lineNumber>
               <contextFuncName>generateMsgSchedule</contextFuncName>
               <contextNormFuncName>generateMsgSchedule</contextNormFuncName>
               <inlineStackInfo>
@@ -1809,7 +1809,7 @@
                         <first>/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp</first>
                         <second>generateMsgSchedule</second>
                       </first>
-                      <second>533</second>
+                      <second>540</second>
                     </item>
                   </second>
                 </item>
@@ -1852,7 +1852,7 @@
               <name>blk_7</name>
               <fileName>/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp</fileName>
               <fileDirectory>../.</fileDirectory>
-              <lineNumber>533</lineNumber>
+              <lineNumber>540</lineNumber>
               <contextFuncName>generateMsgSchedule</contextFuncName>
               <contextNormFuncName>generateMsgSchedule</contextNormFuncName>
               <inlineStackInfo>
@@ -1868,7 +1868,7 @@
                         <first>/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp</first>
                         <second>generateMsgSchedule</second>
                       </first>
-                      <second>533</second>
+                      <second>540</second>
                     </item>
                   </second>
                 </item>
@@ -1911,7 +1911,7 @@
               <name>blk_8</name>
               <fileName>/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp</fileName>
               <fileDirectory>../.</fileDirectory>
-              <lineNumber>533</lineNumber>
+              <lineNumber>540</lineNumber>
               <contextFuncName>generateMsgSchedule</contextFuncName>
               <contextNormFuncName>generateMsgSchedule</contextNormFuncName>
               <inlineStackInfo>
@@ -1927,7 +1927,7 @@
                         <first>/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp</first>
                         <second>generateMsgSchedule</second>
                       </first>
-                      <second>533</second>
+                      <second>540</second>
                     </item>
                   </second>
                 </item>
@@ -1970,7 +1970,7 @@
               <name>blk_9</name>
               <fileName>/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp</fileName>
               <fileDirectory>../.</fileDirectory>
-              <lineNumber>533</lineNumber>
+              <lineNumber>540</lineNumber>
               <contextFuncName>generateMsgSchedule</contextFuncName>
               <contextNormFuncName>generateMsgSchedule</contextNormFuncName>
               <inlineStackInfo>
@@ -1986,7 +1986,7 @@
                         <first>/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp</first>
                         <second>generateMsgSchedule</second>
                       </first>
-                      <second>533</second>
+                      <second>540</second>
                     </item>
                   </second>
                 </item>
@@ -2029,7 +2029,7 @@
               <name>blk_15</name>
               <fileName>/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp</fileName>
               <fileDirectory>../.</fileDirectory>
-              <lineNumber>533</lineNumber>
+              <lineNumber>540</lineNumber>
               <contextFuncName>generateMsgSchedule</contextFuncName>
               <contextNormFuncName>generateMsgSchedule</contextNormFuncName>
               <inlineStackInfo>
@@ -2045,7 +2045,7 @@
                         <first>/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp</first>
                         <second>generateMsgSchedule</second>
                       </first>
-                      <second>533</second>
+                      <second>540</second>
                     </item>
                   </second>
                 </item>
@@ -2088,7 +2088,7 @@
               <name>blk_10</name>
               <fileName>/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp</fileName>
               <fileDirectory>../.</fileDirectory>
-              <lineNumber>533</lineNumber>
+              <lineNumber>540</lineNumber>
               <contextFuncName>generateMsgSchedule</contextFuncName>
               <contextNormFuncName>generateMsgSchedule</contextNormFuncName>
               <inlineStackInfo>
@@ -2104,7 +2104,7 @@
                         <first>/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp</first>
                         <second>generateMsgSchedule</second>
                       </first>
-                      <second>533</second>
+                      <second>540</second>
                     </item>
                   </second>
                 </item>
@@ -2147,7 +2147,7 @@
               <name>blk_11</name>
               <fileName>/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp</fileName>
               <fileDirectory>../.</fileDirectory>
-              <lineNumber>533</lineNumber>
+              <lineNumber>540</lineNumber>
               <contextFuncName>generateMsgSchedule</contextFuncName>
               <contextNormFuncName>generateMsgSchedule</contextNormFuncName>
               <inlineStackInfo>
@@ -2163,7 +2163,7 @@
                         <first>/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp</first>
                         <second>generateMsgSchedule</second>
                       </first>
-                      <second>533</second>
+                      <second>540</second>
                     </item>
                   </second>
                 </item>
@@ -2206,7 +2206,7 @@
               <name>blk_12</name>
               <fileName>/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp</fileName>
               <fileDirectory>../.</fileDirectory>
-              <lineNumber>533</lineNumber>
+              <lineNumber>540</lineNumber>
               <contextFuncName>generateMsgSchedule</contextFuncName>
               <contextNormFuncName>generateMsgSchedule</contextNormFuncName>
               <inlineStackInfo>
@@ -2222,7 +2222,7 @@
                         <first>/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp</first>
                         <second>generateMsgSchedule</second>
                       </first>
-                      <second>533</second>
+                      <second>540</second>
                     </item>
                   </second>
                 </item>
@@ -2265,7 +2265,7 @@
               <name>blk_13</name>
               <fileName>/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp</fileName>
               <fileDirectory>../.</fileDirectory>
-              <lineNumber>533</lineNumber>
+              <lineNumber>540</lineNumber>
               <contextFuncName>generateMsgSchedule</contextFuncName>
               <contextNormFuncName>generateMsgSchedule</contextNormFuncName>
               <inlineStackInfo>
@@ -2281,7 +2281,7 @@
                         <first>/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp</first>
                         <second>generateMsgSchedule</second>
                       </first>
-                      <second>533</second>
+                      <second>540</second>
                     </item>
                   </second>
                 </item>
@@ -2324,7 +2324,7 @@
               <name>blk_14</name>
               <fileName>/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp</fileName>
               <fileDirectory>../.</fileDirectory>
-              <lineNumber>533</lineNumber>
+              <lineNumber>540</lineNumber>
               <contextFuncName>generateMsgSchedule</contextFuncName>
               <contextNormFuncName>generateMsgSchedule</contextNormFuncName>
               <inlineStackInfo>
@@ -2340,7 +2340,7 @@
                         <first>/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp</first>
                         <second>generateMsgSchedule</second>
                       </first>
-                      <second>533</second>
+                      <second>540</second>
                     </item>
                   </second>
                 </item>
@@ -2380,10 +2380,10 @@
             <Obj>
               <type>0</type>
               <id>63</id>
-              <name>_ln541</name>
+              <name>_ln548</name>
               <fileName>/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp</fileName>
               <fileDirectory>../.</fileDirectory>
-              <lineNumber>541</lineNumber>
+              <lineNumber>548</lineNumber>
               <contextFuncName>generateMsgSchedule</contextFuncName>
               <contextNormFuncName>generateMsgSchedule</contextNormFuncName>
               <inlineStackInfo>
@@ -2399,7 +2399,7 @@
                         <first>/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp</first>
                         <second>generateMsgSchedule</second>
                       </first>
-                      <second>541</second>
+                      <second>548</second>
                     </item>
                   </second>
                 </item>
@@ -2440,10 +2440,10 @@
             <Obj>
               <type>0</type>
               <id>64</id>
-              <name>_ln533</name>
+              <name>_ln540</name>
               <fileName>/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp</fileName>
               <fileDirectory>../.</fileDirectory>
-              <lineNumber>533</lineNumber>
+              <lineNumber>540</lineNumber>
               <contextFuncName>generateMsgSchedule</contextFuncName>
               <contextNormFuncName>generateMsgSchedule</contextNormFuncName>
               <inlineStackInfo>
@@ -2459,7 +2459,7 @@
                         <first>/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp</first>
                         <second>generateMsgSchedule</second>
                       </first>
-                      <second>533</second>
+                      <second>540</second>
                     </item>
                   </second>
                 </item>
@@ -3216,10 +3216,10 @@
             <Obj>
               <type>0</type>
               <id>81</id>
-              <name>_ln550</name>
+              <name>_ln557</name>
               <fileName>/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp</fileName>
               <fileDirectory>../.</fileDirectory>
-              <lineNumber>550</lineNumber>
+              <lineNumber>557</lineNumber>
               <contextFuncName>generateMsgSchedule</contextFuncName>
               <contextNormFuncName>generateMsgSchedule</contextNormFuncName>
               <inlineStackInfo>
@@ -3235,7 +3235,7 @@
                         <first>/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp</first>
                         <second>generateMsgSchedule</second>
                       </first>
-                      <second>550</second>
+                      <second>557</second>
                     </item>
                   </second>
                 </item>
@@ -3287,7 +3287,7 @@
                 <item_version>0</item_version>
               </inlineStackInfo>
               <originalName/>
-              <rtlName>grp_generateMsgSchedule_Pipeline_LOOP_SHA256_EMIT_INIT_PAIRS_fu_261</rtlName>
+              <rtlName>grp_generateMsgSchedule_Pipeline_LOOP_SHA256_EMIT_INIT_QUADS_fu_261</rtlName>
               <control/>
               <opType/>
               <implIndex/>
@@ -3337,10 +3337,10 @@
             <Obj>
               <type>0</type>
               <id>83</id>
-              <name>_ln559</name>
+              <name>_ln568</name>
               <fileName>/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp</fileName>
               <fileDirectory>../.</fileDirectory>
-              <lineNumber>559</lineNumber>
+              <lineNumber>568</lineNumber>
               <contextFuncName>generateMsgSchedule</contextFuncName>
               <contextNormFuncName>generateMsgSchedule</contextNormFuncName>
               <inlineStackInfo>
@@ -3356,7 +3356,7 @@
                         <first>/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp</first>
                         <second>generateMsgSchedule</second>
                       </first>
-                      <second>559</second>
+                      <second>568</second>
                     </item>
                   </second>
                 </item>
@@ -3462,10 +3462,10 @@
             <Obj>
               <type>0</type>
               <id>87</id>
-              <name>br_ln530</name>
+              <name>br_ln537</name>
               <fileName>/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp</fileName>
               <fileDirectory>../.</fileDirectory>
-              <lineNumber>530</lineNumber>
+              <lineNumber>537</lineNumber>
               <contextFuncName>generateMsgSchedule</contextFuncName>
               <contextNormFuncName>generateMsgSchedule</contextNormFuncName>
               <inlineStackInfo>
@@ -3481,7 +3481,7 @@
                         <first>/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp</first>
                         <second>generateMsgSchedule</second>
                       </first>
-                      <second>530</second>
+                      <second>537</second>
                     </item>
                   </second>
                 </item>
@@ -3521,7 +3521,7 @@
               <name>e_6</name>
               <fileName>/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp</fileName>
               <fileDirectory>../.</fileDirectory>
-              <lineNumber>585</lineNumber>
+              <lineNumber>630</lineNumber>
               <contextFuncName>generateMsgSchedule</contextFuncName>
               <contextNormFuncName>generateMsgSchedule</contextNormFuncName>
               <inlineStackInfo>
@@ -3537,7 +3537,7 @@
                         <first>/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp</first>
                         <second>generateMsgSchedule</second>
                       </first>
-                      <second>585</second>
+                      <second>630</second>
                     </item>
                   </second>
                 </item>
@@ -3576,10 +3576,10 @@
             <Obj>
               <type>0</type>
               <id>90</id>
-              <name>br_ln528</name>
+              <name>br_ln535</name>
               <fileName>/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp</fileName>
               <fileDirectory>../.</fileDirectory>
-              <lineNumber>528</lineNumber>
+              <lineNumber>535</lineNumber>
               <contextFuncName>generateMsgSchedule</contextFuncName>
               <contextNormFuncName>generateMsgSchedule</contextNormFuncName>
               <inlineStackInfo>
@@ -3595,7 +3595,7 @@
                         <first>/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp</first>
                         <second>generateMsgSchedule</second>
                       </first>
-                      <second>528</second>
+                      <second>535</second>
                     </item>
                   </second>
                 </item>
@@ -3632,10 +3632,10 @@
             <Obj>
               <type>0</type>
               <id>92</id>
-              <name>_ln587</name>
+              <name>_ln632</name>
               <fileName>/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp</fileName>
               <fileDirectory>../.</fileDirectory>
-              <lineNumber>587</lineNumber>
+              <lineNumber>632</lineNumber>
               <contextFuncName>generateMsgSchedule</contextFuncName>
               <contextNormFuncName>generateMsgSchedule</contextNormFuncName>
               <inlineStackInfo>
@@ -3651,7 +3651,7 @@
                         <first>/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp</first>
                         <second>generateMsgSchedule</second>
                       </first>
-                      <second>587</second>
+                      <second>632</second>
                     </item>
                   </second>
                 </item>
@@ -4745,7 +4745,7 @@
             <Obj>
               <type>2</type>
               <id>293</id>
-              <name>generateMsgSchedule_Pipeline_LOOP_SHA256_EMIT_INIT_PAIRS</name>
+              <name>generateMsgSchedule_Pipeline_LOOP_SHA256_EMIT_INIT_QUADS</name>
               <fileName/>
               <fileDirectory/>
               <lineNumber>0</lineNumber>
@@ -4769,7 +4769,7 @@
             <bitwidth>0</bitwidth>
           </Value>
           <const_type>6</const_type>
-          <content>&lt;constant:generateMsgSchedule_Pipeline_LOOP_SHA256_EMIT_INIT_PAIRS&gt;</content>
+          <content>&lt;constant:generateMsgSchedule_Pipeline_LOOP_SHA256_EMIT_INIT_QUADS&gt;</content>
         </item>
         <item class_id_reference="16" object_id="_109">
           <Value>
@@ -4890,7 +4890,7 @@
           <Obj>
             <type>3</type>
             <id>38</id>
-            <name>VITIS_LOOP_530_2</name>
+            <name>VITIS_LOOP_537_2</name>
             <fileName/>
             <fileDirectory/>
             <lineNumber>0</lineNumber>
@@ -5026,7 +5026,7 @@
           <Obj>
             <type>3</type>
             <id>91</id>
-            <name>for.end167.loopexit</name>
+            <name>for.end340.loopexit</name>
             <fileName/>
             <fileDirectory/>
             <lineNumber>0</lineNumber>
@@ -6086,98 +6086,98 @@
         <item class_id_reference="20" object_id="_259">
           <id>296</id>
           <edge_type>1</edge_type>
-          <source_obj>67</source_obj>
+          <source_obj>69</source_obj>
           <sink_obj>82</sink_obj>
           <is_back_edge>0</is_back_edge>
         </item>
         <item class_id_reference="20" object_id="_260">
           <id>297</id>
           <edge_type>1</edge_type>
-          <source_obj>69</source_obj>
+          <source_obj>73</source_obj>
           <sink_obj>82</sink_obj>
           <is_back_edge>0</is_back_edge>
         </item>
         <item class_id_reference="20" object_id="_261">
           <id>298</id>
           <edge_type>1</edge_type>
-          <source_obj>71</source_obj>
+          <source_obj>77</source_obj>
           <sink_obj>82</sink_obj>
           <is_back_edge>0</is_back_edge>
         </item>
         <item class_id_reference="20" object_id="_262">
           <id>299</id>
           <edge_type>1</edge_type>
-          <source_obj>73</source_obj>
+          <source_obj>66</source_obj>
           <sink_obj>82</sink_obj>
           <is_back_edge>0</is_back_edge>
         </item>
         <item class_id_reference="20" object_id="_263">
           <id>300</id>
           <edge_type>1</edge_type>
-          <source_obj>75</source_obj>
+          <source_obj>70</source_obj>
           <sink_obj>82</sink_obj>
           <is_back_edge>0</is_back_edge>
         </item>
         <item class_id_reference="20" object_id="_264">
           <id>301</id>
           <edge_type>1</edge_type>
-          <source_obj>77</source_obj>
+          <source_obj>74</source_obj>
           <sink_obj>82</sink_obj>
           <is_back_edge>0</is_back_edge>
         </item>
         <item class_id_reference="20" object_id="_265">
           <id>302</id>
           <edge_type>1</edge_type>
-          <source_obj>79</source_obj>
+          <source_obj>78</source_obj>
           <sink_obj>82</sink_obj>
           <is_back_edge>0</is_back_edge>
         </item>
         <item class_id_reference="20" object_id="_266">
           <id>303</id>
           <edge_type>1</edge_type>
-          <source_obj>66</source_obj>
+          <source_obj>67</source_obj>
           <sink_obj>82</sink_obj>
           <is_back_edge>0</is_back_edge>
         </item>
         <item class_id_reference="20" object_id="_267">
           <id>304</id>
           <edge_type>1</edge_type>
-          <source_obj>68</source_obj>
+          <source_obj>71</source_obj>
           <sink_obj>82</sink_obj>
           <is_back_edge>0</is_back_edge>
         </item>
         <item class_id_reference="20" object_id="_268">
           <id>305</id>
           <edge_type>1</edge_type>
-          <source_obj>70</source_obj>
+          <source_obj>75</source_obj>
           <sink_obj>82</sink_obj>
           <is_back_edge>0</is_back_edge>
         </item>
         <item class_id_reference="20" object_id="_269">
           <id>306</id>
           <edge_type>1</edge_type>
-          <source_obj>72</source_obj>
+          <source_obj>79</source_obj>
           <sink_obj>82</sink_obj>
           <is_back_edge>0</is_back_edge>
         </item>
         <item class_id_reference="20" object_id="_270">
           <id>307</id>
           <edge_type>1</edge_type>
-          <source_obj>74</source_obj>
+          <source_obj>68</source_obj>
           <sink_obj>82</sink_obj>
           <is_back_edge>0</is_back_edge>
         </item>
         <item class_id_reference="20" object_id="_271">
           <id>308</id>
           <edge_type>1</edge_type>
-          <source_obj>76</source_obj>
+          <source_obj>72</source_obj>
           <sink_obj>82</sink_obj>
           <is_back_edge>0</is_back_edge>
         </item>
         <item class_id_reference="20" object_id="_272">
           <id>309</id>
           <edge_type>1</edge_type>
-          <source_obj>78</source_obj>
+          <source_obj>76</source_obj>
           <sink_obj>82</sink_obj>
           <is_back_edge>0</is_back_edge>
         </item>
@@ -6670,8 +6670,8 @@
       </item>
       <item class_id_reference="22" object_id="_337">
         <mId>3</mId>
-        <mTag>VITIS_LOOP_528_1</mTag>
-        <mNormTag>VITIS_LOOP_528_1</mNormTag>
+        <mTag>VITIS_LOOP_535_1</mTag>
+        <mNormTag>VITIS_LOOP_535_1</mNormTag>
         <mType>1</mType>
         <sub_regions>
           <count>3</count>
@@ -6719,8 +6719,8 @@
       </item>
       <item class_id_reference="22" object_id="_339">
         <mId>5</mId>
-        <mTag>VITIS_LOOP_530_2</mTag>
-        <mNormTag>VITIS_LOOP_530_2</mNormTag>
+        <mTag>VITIS_LOOP_537_2</mTag>
+        <mNormTag>VITIS_LOOP_537_2</mNormTag>
         <mType>1</mType>
         <sub_regions>
           <count>0</count>
@@ -7592,7 +7592,7 @@
         <count>5</count>
         <item_version>0</item_version>
         <item class_id="38" tracking_level="0" version="0">
-          <first>add_64ns_64ns_64_3_1_U178 (add_64ns_64ns_64_3_1)</first>
+          <first>add_64ns_64ns_64_3_1_U221 (add_64ns_64ns_64_3_1)</first>
           <second class_id="39" tracking_level="0" version="0">
             <count>2</count>
             <item_version>0</item_version>
@@ -7607,7 +7607,7 @@
           </second>
         </item>
         <item>
-          <first>grp_generateMsgSchedule_Pipeline_LOOP_SHA256_EMIT_INIT_PAIRS_fu_261 (generateMsgSchedule_Pipeline_LOOP_SHA256_EMIT_INIT_PAIRS)</first>
+          <first>grp_generateMsgSchedule_Pipeline_LOOP_SHA256_EMIT_INIT_QUADS_fu_261 (generateMsgSchedule_Pipeline_LOOP_SHA256_EMIT_INIT_QUADS)</first>
           <second>
             <count>2</count>
             <item_version>0</item_version>
@@ -7617,7 +7617,7 @@
             </item>
             <item>
               <first>LUT</first>
-              <second>146</second>
+              <second>142</second>
             </item>
           </second>
         </item>
@@ -7643,20 +7643,20 @@
             <item_version>0</item_version>
             <item>
               <first>DSP</first>
-              <second>4</second>
+              <second>7</second>
             </item>
             <item>
               <first>FF</first>
-              <second>892</second>
+              <second>1579</second>
             </item>
             <item>
               <first>LUT</first>
-              <second>1224</second>
+              <second>1705</second>
             </item>
           </second>
         </item>
         <item>
-          <first>icmp_64ns_64ns_1_3_1_U177 (icmp_64ns_64ns_1_3_1)</first>
+          <first>icmp_64ns_64ns_1_3_1_U220 (icmp_64ns_64ns_1_3_1)</first>
           <second>
             <count>2</count>
             <item_version>0</item_version>
@@ -7922,7 +7922,7 @@
           </second>
         </item>
         <item>
-          <first>w_pair_strm_din</first>
+          <first>w_quad_strm_din</first>
           <second>
             <count>5</count>
             <item_version>0</item_version>
@@ -7932,11 +7932,11 @@
             </item>
             <item>
               <first>(1Bits)</first>
-              <second>64</second>
+              <second>128</second>
             </item>
             <item>
               <first>(2Count)</first>
-              <second>128</second>
+              <second>256</second>
             </item>
             <item>
               <first>FF</first>
@@ -7949,7 +7949,7 @@
           </second>
         </item>
         <item>
-          <first>w_pair_strm_write</first>
+          <first>w_quad_strm_write</first>
           <second>
             <count>5</count>
             <item_version>0</item_version>
@@ -8360,7 +8360,7 @@
           </second>
         </item>
         <item>
-          <first>grp_generateMsgSchedule_Pipeline_LOOP_SHA256_EMIT_INIT_PAIRS_fu_261_ap_start_reg</first>
+          <first>grp_generateMsgSchedule_Pipeline_LOOP_SHA256_EMIT_INIT_QUADS_fu_261_ap_start_reg</first>
           <second>
             <count>3</count>
             <item_version>0</item_version>
@@ -8478,14 +8478,14 @@
         <count>5</count>
         <item_version>0</item_version>
         <item>
-          <first>add_64ns_64ns_64_3_1_U178</first>
+          <first>add_64ns_64ns_64_3_1_U221</first>
           <second>
             <count>0</count>
             <item_version>0</item_version>
           </second>
         </item>
         <item>
-          <first>grp_generateMsgSchedule_Pipeline_LOOP_SHA256_EMIT_INIT_PAIRS_fu_261</first>
+          <first>grp_generateMsgSchedule_Pipeline_LOOP_SHA256_EMIT_INIT_QUADS_fu_261</first>
           <second>
             <count>0</count>
             <item_version>0</item_version>
@@ -8506,7 +8506,7 @@
           </second>
         </item>
         <item>
-          <first>icmp_64ns_64ns_1_3_1_U177</first>
+          <first>icmp_64ns_64ns_1_3_1_U220</first>
           <second>
             <count>0</count>
             <item_version>0</item_version>
@@ -8517,7 +8517,7 @@
         <count>5</count>
         <item_version>0</item_version>
         <item class_id="42" tracking_level="0" version="0">
-          <first>add_64ns_64ns_64_3_1_U178 (add_64ns_64ns_64_3_1)</first>
+          <first>add_64ns_64ns_64_3_1_U221 (add_64ns_64ns_64_3_1)</first>
           <second>
             <count>1</count>
             <item_version>0</item_version>
@@ -8525,7 +8525,7 @@
           </second>
         </item>
         <item>
-          <first>grp_generateMsgSchedule_Pipeline_LOOP_SHA256_EMIT_INIT_PAIRS_fu_261 (generateMsgSchedule_Pipeline_LOOP_SHA256_EMIT_INIT_PAIRS)</first>
+          <first>grp_generateMsgSchedule_Pipeline_LOOP_SHA256_EMIT_INIT_QUADS_fu_261 (generateMsgSchedule_Pipeline_LOOP_SHA256_EMIT_INIT_QUADS)</first>
           <second>
             <count>1</count>
             <item_version>0</item_version>
@@ -8549,7 +8549,7 @@
           </second>
         </item>
         <item>
-          <first>icmp_64ns_64ns_1_3_1_U177 (icmp_64ns_64ns_1_3_1)</first>
+          <first>icmp_64ns_64ns_1_3_1_U220 (icmp_64ns_64ns_1_3_1)</first>
           <second>
             <count>1</count>
             <item_version>0</item_version>
@@ -9944,7 +9944,7 @@
         </second>
       </item>
       <item>
-        <first>fence_ln541_fu_470</first>
+        <first>fence_ln548_fu_470</first>
         <second>
           <count>1</count>
           <item_version>0</item_version>
@@ -9952,7 +9952,7 @@
         </second>
       </item>
       <item>
-        <first>fence_ln550_fu_480</first>
+        <first>fence_ln557_fu_480</first>
         <second>
           <count>1</count>
           <item_version>0</item_version>
@@ -9960,7 +9960,7 @@
         </second>
       </item>
       <item>
-        <first>fence_ln559_fu_554</first>
+        <first>fence_ln568_fu_554</first>
         <second>
           <count>1</count>
           <item_version>0</item_version>
@@ -10000,7 +10000,7 @@
         </second>
       </item>
       <item>
-        <first>grp_generateMsgSchedule_Pipeline_LOOP_SHA256_EMIT_INIT_PAIRS_fu_261</first>
+        <first>grp_generateMsgSchedule_Pipeline_LOOP_SHA256_EMIT_INIT_QUADS_fu_261</first>
         <second>
           <count>2</count>
           <item_version>0</item_version>
@@ -10898,7 +10898,7 @@
         </second>
       </item>
       <item>
-        <first>w_pair_strm</first>
+        <first>w_quad_strm</first>
         <second>
           <count>1</count>
           <item_version>0</item_version>

@@ -427,12 +427,12 @@ always @(negedge dl_reset or posedge dl_clock) begin
     end
 end
 
-reg [15:0] trans_in_cnt_2;// for process AESL_inst_test_hmac_sha256.grp_hmacDataflow_32_64_256_32_64_sha256_wrapper_s_fu_38.msgHash_32_64_256_32_64_sha256_wrapper_U0.hash_U0.grp_sha256_top_32_256_s_fu_32.preProcessing_U0
+reg [15:0] trans_in_cnt_2;// for process AESL_inst_test_hmac_sha256.grp_hmacDataflow_32_64_256_32_64_sha256_wrapper_s_fu_38.msgHash_32_64_256_32_64_sha256_wrapper_U0.hash_U0.grp_sha256_top_32_256_s_fu_30.preProcessing_U0
 always @(negedge dl_reset or posedge dl_clock) begin
     if (~dl_reset) begin
          trans_in_cnt_2 <= 16'h0;
     end
-    else if (AESL_inst_test_hmac_sha256.grp_hmacDataflow_32_64_256_32_64_sha256_wrapper_s_fu_38.msgHash_32_64_256_32_64_sha256_wrapper_U0.hash_U0.grp_sha256_top_32_256_s_fu_32.preProcessing_U0.start_write == 1'b1) begin
+    else if (AESL_inst_test_hmac_sha256.grp_hmacDataflow_32_64_256_32_64_sha256_wrapper_s_fu_38.msgHash_32_64_256_32_64_sha256_wrapper_U0.hash_U0.grp_sha256_top_32_256_s_fu_30.preProcessing_U0.start_write == 1'b1) begin
         trans_in_cnt_2 <= trans_in_cnt_2 + 16'h1;
     end
     else begin
@@ -440,12 +440,12 @@ always @(negedge dl_reset or posedge dl_clock) begin
     end
 end
 
-reg [15:0] trans_out_cnt_2;// for process AESL_inst_test_hmac_sha256.grp_hmacDataflow_32_64_256_32_64_sha256_wrapper_s_fu_38.msgHash_32_64_256_32_64_sha256_wrapper_U0.hash_U0.grp_sha256_top_32_256_s_fu_32.preProcessing_U0
+reg [15:0] trans_out_cnt_2;// for process AESL_inst_test_hmac_sha256.grp_hmacDataflow_32_64_256_32_64_sha256_wrapper_s_fu_38.msgHash_32_64_256_32_64_sha256_wrapper_U0.hash_U0.grp_sha256_top_32_256_s_fu_30.preProcessing_U0
 always @(negedge dl_reset or posedge dl_clock) begin
     if (~dl_reset) begin
          trans_out_cnt_2 <= 16'h0;
     end
-    else if (AESL_inst_test_hmac_sha256.grp_hmacDataflow_32_64_256_32_64_sha256_wrapper_s_fu_38.msgHash_32_64_256_32_64_sha256_wrapper_U0.hash_U0.grp_sha256_top_32_256_s_fu_32.preProcessing_U0.ap_done == 1'b1 && AESL_inst_test_hmac_sha256.grp_hmacDataflow_32_64_256_32_64_sha256_wrapper_s_fu_38.msgHash_32_64_256_32_64_sha256_wrapper_U0.hash_U0.grp_sha256_top_32_256_s_fu_32.preProcessing_U0.ap_continue == 1'b1) begin
+    else if (AESL_inst_test_hmac_sha256.grp_hmacDataflow_32_64_256_32_64_sha256_wrapper_s_fu_38.msgHash_32_64_256_32_64_sha256_wrapper_U0.hash_U0.grp_sha256_top_32_256_s_fu_30.preProcessing_U0.ap_done == 1'b1 && AESL_inst_test_hmac_sha256.grp_hmacDataflow_32_64_256_32_64_sha256_wrapper_s_fu_38.msgHash_32_64_256_32_64_sha256_wrapper_U0.hash_U0.grp_sha256_top_32_256_s_fu_30.preProcessing_U0.ap_continue == 1'b1) begin
         trans_out_cnt_2 <= trans_out_cnt_2 + 16'h1;
     end
     else begin
@@ -453,12 +453,12 @@ always @(negedge dl_reset or posedge dl_clock) begin
     end
 end
 
-reg [15:0] trans_in_cnt_3;// for process AESL_inst_test_hmac_sha256.grp_hmacDataflow_32_64_256_32_64_sha256_wrapper_s_fu_38.msgHash_32_64_256_32_64_sha256_wrapper_U0.hash_U0.grp_sha256_top_32_256_s_fu_32.dup_strm_U0
+reg [15:0] trans_in_cnt_3;// for process AESL_inst_test_hmac_sha256.grp_hmacDataflow_32_64_256_32_64_sha256_wrapper_s_fu_38.msgHash_32_64_256_32_64_sha256_wrapper_U0.hash_U0.grp_sha256_top_32_256_s_fu_30.dup_strm_U0
 always @(negedge dl_reset or posedge dl_clock) begin
     if (~dl_reset) begin
          trans_in_cnt_3 <= 16'h0;
     end
-    else if (AESL_inst_test_hmac_sha256.grp_hmacDataflow_32_64_256_32_64_sha256_wrapper_s_fu_38.msgHash_32_64_256_32_64_sha256_wrapper_U0.hash_U0.grp_sha256_top_32_256_s_fu_32.dup_strm_U0.start_write == 1'b1) begin
+    else if (AESL_inst_test_hmac_sha256.grp_hmacDataflow_32_64_256_32_64_sha256_wrapper_s_fu_38.msgHash_32_64_256_32_64_sha256_wrapper_U0.hash_U0.grp_sha256_top_32_256_s_fu_30.dup_strm_U0.start_write == 1'b1) begin
         trans_in_cnt_3 <= trans_in_cnt_3 + 16'h1;
     end
     else begin
@@ -466,12 +466,12 @@ always @(negedge dl_reset or posedge dl_clock) begin
     end
 end
 
-reg [15:0] trans_out_cnt_3;// for process AESL_inst_test_hmac_sha256.grp_hmacDataflow_32_64_256_32_64_sha256_wrapper_s_fu_38.msgHash_32_64_256_32_64_sha256_wrapper_U0.hash_U0.grp_sha256_top_32_256_s_fu_32.dup_strm_U0
+reg [15:0] trans_out_cnt_3;// for process AESL_inst_test_hmac_sha256.grp_hmacDataflow_32_64_256_32_64_sha256_wrapper_s_fu_38.msgHash_32_64_256_32_64_sha256_wrapper_U0.hash_U0.grp_sha256_top_32_256_s_fu_30.dup_strm_U0
 always @(negedge dl_reset or posedge dl_clock) begin
     if (~dl_reset) begin
          trans_out_cnt_3 <= 16'h0;
     end
-    else if (AESL_inst_test_hmac_sha256.grp_hmacDataflow_32_64_256_32_64_sha256_wrapper_s_fu_38.msgHash_32_64_256_32_64_sha256_wrapper_U0.hash_U0.grp_sha256_top_32_256_s_fu_32.dup_strm_U0.ap_done == 1'b1 && AESL_inst_test_hmac_sha256.grp_hmacDataflow_32_64_256_32_64_sha256_wrapper_s_fu_38.msgHash_32_64_256_32_64_sha256_wrapper_U0.hash_U0.grp_sha256_top_32_256_s_fu_32.dup_strm_U0.ap_continue == 1'b1) begin
+    else if (AESL_inst_test_hmac_sha256.grp_hmacDataflow_32_64_256_32_64_sha256_wrapper_s_fu_38.msgHash_32_64_256_32_64_sha256_wrapper_U0.hash_U0.grp_sha256_top_32_256_s_fu_30.dup_strm_U0.ap_done == 1'b1 && AESL_inst_test_hmac_sha256.grp_hmacDataflow_32_64_256_32_64_sha256_wrapper_s_fu_38.msgHash_32_64_256_32_64_sha256_wrapper_U0.hash_U0.grp_sha256_top_32_256_s_fu_30.dup_strm_U0.ap_continue == 1'b1) begin
         trans_out_cnt_3 <= trans_out_cnt_3 + 16'h1;
     end
     else begin
@@ -657,14 +657,14 @@ end
     assign proc_1_input_sync_blk[0] = 1'b0;
     assign proc_1_output_sync_blk[0] = 1'b0;
     assign proc_dep_vld_vec_1[0] = dl_detect_out ? proc_dep_vld_vec_1_reg[0] : (proc_1_data_FIFO_blk[0] | proc_1_data_PIPO_blk[0] | proc_1_start_FIFO_blk[0] | proc_1_TLF_FIFO_blk[0] | proc_1_input_sync_blk[0] | proc_1_output_sync_blk[0]);
-    assign proc_1_data_FIFO_blk[1] = 1'b0 | (~AESL_inst_test_hmac_sha256.grp_hmacDataflow_32_64_256_32_64_sha256_wrapper_s_fu_38.msgHash_32_64_256_32_64_sha256_wrapper_U0.mergeKipad_32_64_256_64_U0.kopad2Strm_blk_n) | (~AESL_inst_test_hmac_sha256.grp_hmacDataflow_32_64_256_32_64_sha256_wrapper_s_fu_38.msgHash_32_64_256_32_64_sha256_wrapper_U0.hash_U0.grp_sha256_top_32_256_s_fu_32.sha256Digest_256_U0.msgHashStrm_blk_n) | (~AESL_inst_test_hmac_sha256.grp_hmacDataflow_32_64_256_32_64_sha256_wrapper_s_fu_38.msgHash_32_64_256_32_64_sha256_wrapper_U0.hash_U0.grp_sha256_top_32_256_s_fu_32.sha256Digest_256_U0.eMsgHashStrm_blk_n);
+    assign proc_1_data_FIFO_blk[1] = 1'b0 | (~AESL_inst_test_hmac_sha256.grp_hmacDataflow_32_64_256_32_64_sha256_wrapper_s_fu_38.msgHash_32_64_256_32_64_sha256_wrapper_U0.mergeKipad_32_64_256_64_U0.kopad2Strm_blk_n) | (~AESL_inst_test_hmac_sha256.grp_hmacDataflow_32_64_256_32_64_sha256_wrapper_s_fu_38.msgHash_32_64_256_32_64_sha256_wrapper_U0.hash_U0.grp_sha256_top_32_256_s_fu_30.sha256Digest_256_U0.msgHashStrm_blk_n) | (~AESL_inst_test_hmac_sha256.grp_hmacDataflow_32_64_256_32_64_sha256_wrapper_s_fu_38.msgHash_32_64_256_32_64_sha256_wrapper_U0.hash_U0.grp_sha256_top_32_256_s_fu_30.sha256Digest_256_U0.eMsgHashStrm_blk_n);
     assign proc_1_data_PIPO_blk[1] = 1'b0;
     assign proc_1_start_FIFO_blk[1] = 1'b0 | (~AESL_inst_test_hmac_sha256.grp_hmacDataflow_32_64_256_32_64_sha256_wrapper_s_fu_38.start_for_resHash_32_64_256_32_64_sha256_wrapper_U0_U.if_full_n & AESL_inst_test_hmac_sha256.grp_hmacDataflow_32_64_256_32_64_sha256_wrapper_s_fu_38.msgHash_32_64_256_32_64_sha256_wrapper_U0.ap_start & ~AESL_inst_test_hmac_sha256.grp_hmacDataflow_32_64_256_32_64_sha256_wrapper_s_fu_38.msgHash_32_64_256_32_64_sha256_wrapper_U0.real_start & (trans_in_cnt_4 == trans_out_cnt_4) & ~AESL_inst_test_hmac_sha256.grp_hmacDataflow_32_64_256_32_64_sha256_wrapper_s_fu_38.start_for_resHash_32_64_256_32_64_sha256_wrapper_U0_U.if_read);
     assign proc_1_TLF_FIFO_blk[1] = 1'b0;
     assign proc_1_input_sync_blk[1] = 1'b0;
     assign proc_1_output_sync_blk[1] = 1'b0;
     assign proc_dep_vld_vec_1[1] = dl_detect_out ? proc_dep_vld_vec_1_reg[1] : (proc_1_data_FIFO_blk[1] | proc_1_data_PIPO_blk[1] | proc_1_start_FIFO_blk[1] | proc_1_TLF_FIFO_blk[1] | proc_1_input_sync_blk[1] | proc_1_output_sync_blk[1]);
-    assign proc_1_data_FIFO_blk[2] = 1'b0 | (~AESL_inst_test_hmac_sha256.grp_hmacDataflow_32_64_256_32_64_sha256_wrapper_s_fu_38.msgHash_32_64_256_32_64_sha256_wrapper_U0.mergeKipad_32_64_256_64_U0.kopad2Strm_blk_n) | (~AESL_inst_test_hmac_sha256.grp_hmacDataflow_32_64_256_32_64_sha256_wrapper_s_fu_38.msgHash_32_64_256_32_64_sha256_wrapper_U0.hash_U0.grp_sha256_top_32_256_s_fu_32.sha256Digest_256_U0.msgHashStrm_blk_n) | (~AESL_inst_test_hmac_sha256.grp_hmacDataflow_32_64_256_32_64_sha256_wrapper_s_fu_38.msgHash_32_64_256_32_64_sha256_wrapper_U0.hash_U0.grp_sha256_top_32_256_s_fu_32.sha256Digest_256_U0.eMsgHashStrm_blk_n);
+    assign proc_1_data_FIFO_blk[2] = 1'b0 | (~AESL_inst_test_hmac_sha256.grp_hmacDataflow_32_64_256_32_64_sha256_wrapper_s_fu_38.msgHash_32_64_256_32_64_sha256_wrapper_U0.mergeKipad_32_64_256_64_U0.kopad2Strm_blk_n) | (~AESL_inst_test_hmac_sha256.grp_hmacDataflow_32_64_256_32_64_sha256_wrapper_s_fu_38.msgHash_32_64_256_32_64_sha256_wrapper_U0.hash_U0.grp_sha256_top_32_256_s_fu_30.sha256Digest_256_U0.msgHashStrm_blk_n) | (~AESL_inst_test_hmac_sha256.grp_hmacDataflow_32_64_256_32_64_sha256_wrapper_s_fu_38.msgHash_32_64_256_32_64_sha256_wrapper_U0.hash_U0.grp_sha256_top_32_256_s_fu_30.sha256Digest_256_U0.eMsgHashStrm_blk_n);
     assign proc_1_data_PIPO_blk[2] = 1'b0;
     assign proc_1_start_FIFO_blk[2] = 1'b0;
     assign proc_1_TLF_FIFO_blk[2] = 1'b0;
@@ -721,7 +721,7 @@ end
     assign proc_2_input_sync_blk[0] = 1'b0;
     assign proc_2_output_sync_blk[0] = 1'b0;
     assign proc_dep_vld_vec_2[0] = dl_detect_out ? proc_dep_vld_vec_2_reg[0] : (proc_2_data_FIFO_blk[0] | proc_2_data_PIPO_blk[0] | proc_2_start_FIFO_blk[0] | proc_2_TLF_FIFO_blk[0] | proc_2_input_sync_blk[0] | proc_2_output_sync_blk[0]);
-    assign proc_2_data_FIFO_blk[1] = 1'b0 | (~AESL_inst_test_hmac_sha256.grp_hmacDataflow_32_64_256_32_64_sha256_wrapper_s_fu_38.msgHash_32_64_256_32_64_sha256_wrapper_U0.mergeKipad_32_64_256_64_U0.grp_mergeKipad_32_64_256_64_Pipeline_LOOP_MERGE_KIPAD_PAD_WRITE_fu_154.mergeKipadStrm_blk_n) | (~AESL_inst_test_hmac_sha256.grp_hmacDataflow_32_64_256_32_64_sha256_wrapper_s_fu_38.msgHash_32_64_256_32_64_sha256_wrapper_U0.mergeKipad_32_64_256_64_U0.mergeKipadLenStrm_blk_n) | (~AESL_inst_test_hmac_sha256.grp_hmacDataflow_32_64_256_32_64_sha256_wrapper_s_fu_38.msgHash_32_64_256_32_64_sha256_wrapper_U0.mergeKipad_32_64_256_64_U0.eMergeKipadLenStrm_blk_n);
+    assign proc_2_data_FIFO_blk[1] = 1'b0 | (~AESL_inst_test_hmac_sha256.grp_hmacDataflow_32_64_256_32_64_sha256_wrapper_s_fu_38.msgHash_32_64_256_32_64_sha256_wrapper_U0.mergeKipad_32_64_256_64_U0.grp_mergeKipad_32_64_256_64_Pipeline_LOOP_MERGE_KIPAD_PAD_WRITE_fu_152.mergeKipadStrm_blk_n) | (~AESL_inst_test_hmac_sha256.grp_hmacDataflow_32_64_256_32_64_sha256_wrapper_s_fu_38.msgHash_32_64_256_32_64_sha256_wrapper_U0.mergeKipad_32_64_256_64_U0.mergeKipadLenStrm_blk_n) | (~AESL_inst_test_hmac_sha256.grp_hmacDataflow_32_64_256_32_64_sha256_wrapper_s_fu_38.msgHash_32_64_256_32_64_sha256_wrapper_U0.mergeKipad_32_64_256_64_U0.eMergeKipadLenStrm_blk_n);
     assign proc_2_data_PIPO_blk[1] = 1'b0;
     assign proc_2_start_FIFO_blk[1] = 1'b0 | (~AESL_inst_test_hmac_sha256.grp_hmacDataflow_32_64_256_32_64_sha256_wrapper_s_fu_38.msgHash_32_64_256_32_64_sha256_wrapper_U0.start_for_hash_U0_U.if_full_n & AESL_inst_test_hmac_sha256.grp_hmacDataflow_32_64_256_32_64_sha256_wrapper_s_fu_38.msgHash_32_64_256_32_64_sha256_wrapper_U0.mergeKipad_32_64_256_64_U0.ap_start & ~AESL_inst_test_hmac_sha256.grp_hmacDataflow_32_64_256_32_64_sha256_wrapper_s_fu_38.msgHash_32_64_256_32_64_sha256_wrapper_U0.mergeKipad_32_64_256_64_U0.real_start & (trans_in_cnt_1 == trans_out_cnt_1) & ~AESL_inst_test_hmac_sha256.grp_hmacDataflow_32_64_256_32_64_sha256_wrapper_s_fu_38.msgHash_32_64_256_32_64_sha256_wrapper_U0.start_for_hash_U0_U.if_read);
     assign proc_2_TLF_FIFO_blk[1] = 1'b0;
@@ -791,21 +791,21 @@ end
         .token_out_vec(token_out_vec_3),
         .dl_detect_out(dl_in_vec[3]));
 
-    assign proc_3_data_FIFO_blk[0] = 1'b0 | (~AESL_inst_test_hmac_sha256.grp_hmacDataflow_32_64_256_32_64_sha256_wrapper_s_fu_38.msgHash_32_64_256_32_64_sha256_wrapper_U0.hash_U0.grp_sha256_top_32_256_s_fu_32.preProcessing_U0.grp_preProcessing_Pipeline_LOOP_SHA256_GEN_FULL_BLKS_fu_271.mergeKipadStrm_blk_n) | (~AESL_inst_test_hmac_sha256.grp_hmacDataflow_32_64_256_32_64_sha256_wrapper_s_fu_38.msgHash_32_64_256_32_64_sha256_wrapper_U0.hash_U0.grp_sha256_top_32_256_s_fu_32.preProcessing_U0.grp_preProcessing_Pipeline_LOOP_SHA256_GEN_COPY_TAIL_AND_ONE_fu_280.mergeKipadStrm_blk_n) | (~AESL_inst_test_hmac_sha256.grp_hmacDataflow_32_64_256_32_64_sha256_wrapper_s_fu_38.msgHash_32_64_256_32_64_sha256_wrapper_U0.hash_U0.grp_sha256_top_32_256_s_fu_32.preProcessing_U0.mergeKipadStrm_blk_n) | (~AESL_inst_test_hmac_sha256.grp_hmacDataflow_32_64_256_32_64_sha256_wrapper_s_fu_38.msgHash_32_64_256_32_64_sha256_wrapper_U0.hash_U0.grp_sha256_top_32_256_s_fu_32.preProcessing_U0.mergeKipadLenStrm_blk_n) | (~AESL_inst_test_hmac_sha256.grp_hmacDataflow_32_64_256_32_64_sha256_wrapper_s_fu_38.msgHash_32_64_256_32_64_sha256_wrapper_U0.hash_U0.grp_sha256_top_32_256_s_fu_32.preProcessing_U0.eMergeKipadLenStrm_blk_n);
+    assign proc_3_data_FIFO_blk[0] = 1'b0 | (~AESL_inst_test_hmac_sha256.grp_hmacDataflow_32_64_256_32_64_sha256_wrapper_s_fu_38.msgHash_32_64_256_32_64_sha256_wrapper_U0.hash_U0.grp_sha256_top_32_256_s_fu_30.preProcessing_U0.grp_preProcessing_Pipeline_LOOP_SHA256_GEN_FULL_BLKS_fu_634.mergeKipadStrm_blk_n) | (~AESL_inst_test_hmac_sha256.grp_hmacDataflow_32_64_256_32_64_sha256_wrapper_s_fu_38.msgHash_32_64_256_32_64_sha256_wrapper_U0.hash_U0.grp_sha256_top_32_256_s_fu_30.preProcessing_U0.grp_preProcessing_Pipeline_LOOP_SHA256_READ_TAIL_FULL_fu_643.mergeKipadStrm_blk_n) | (~AESL_inst_test_hmac_sha256.grp_hmacDataflow_32_64_256_32_64_sha256_wrapper_s_fu_38.msgHash_32_64_256_32_64_sha256_wrapper_U0.hash_U0.grp_sha256_top_32_256_s_fu_30.preProcessing_U0.mergeKipadStrm_blk_n) | (~AESL_inst_test_hmac_sha256.grp_hmacDataflow_32_64_256_32_64_sha256_wrapper_s_fu_38.msgHash_32_64_256_32_64_sha256_wrapper_U0.hash_U0.grp_sha256_top_32_256_s_fu_30.preProcessing_U0.mergeKipadLenStrm_blk_n) | (~AESL_inst_test_hmac_sha256.grp_hmacDataflow_32_64_256_32_64_sha256_wrapper_s_fu_38.msgHash_32_64_256_32_64_sha256_wrapper_U0.hash_U0.grp_sha256_top_32_256_s_fu_30.preProcessing_U0.eMergeKipadLenStrm_blk_n);
     assign proc_3_data_PIPO_blk[0] = 1'b0;
     assign proc_3_start_FIFO_blk[0] = 1'b0 | (~AESL_inst_test_hmac_sha256.grp_hmacDataflow_32_64_256_32_64_sha256_wrapper_s_fu_38.msgHash_32_64_256_32_64_sha256_wrapper_U0.start_for_hash_U0_U.if_empty_n & AESL_inst_test_hmac_sha256.grp_hmacDataflow_32_64_256_32_64_sha256_wrapper_s_fu_38.msgHash_32_64_256_32_64_sha256_wrapper_U0.hash_U0.ap_idle & ~AESL_inst_test_hmac_sha256.grp_hmacDataflow_32_64_256_32_64_sha256_wrapper_s_fu_38.msgHash_32_64_256_32_64_sha256_wrapper_U0.start_for_hash_U0_U.if_write);
     assign proc_3_TLF_FIFO_blk[0] = 1'b0;
     assign proc_3_input_sync_blk[0] = 1'b0;
     assign proc_3_output_sync_blk[0] = 1'b0 | (ap_done_reg_1 & AESL_inst_test_hmac_sha256.grp_hmacDataflow_32_64_256_32_64_sha256_wrapper_s_fu_38.msgHash_32_64_256_32_64_sha256_wrapper_U0.hash_U0.ap_done & ~AESL_inst_test_hmac_sha256.grp_hmacDataflow_32_64_256_32_64_sha256_wrapper_s_fu_38.msgHash_32_64_256_32_64_sha256_wrapper_U0.mergeKipad_32_64_256_64_U0.ap_done);
     assign proc_dep_vld_vec_3[0] = dl_detect_out ? proc_dep_vld_vec_3_reg[0] : (proc_3_data_FIFO_blk[0] | proc_3_data_PIPO_blk[0] | proc_3_start_FIFO_blk[0] | proc_3_TLF_FIFO_blk[0] | proc_3_input_sync_blk[0] | proc_3_output_sync_blk[0]);
-    assign proc_3_data_FIFO_blk[1] = 1'b0 | (~AESL_inst_test_hmac_sha256.grp_hmacDataflow_32_64_256_32_64_sha256_wrapper_s_fu_38.msgHash_32_64_256_32_64_sha256_wrapper_U0.hash_U0.grp_sha256_top_32_256_s_fu_32.sha256Digest_256_U0.msgHashStrm_blk_n) | (~AESL_inst_test_hmac_sha256.grp_hmacDataflow_32_64_256_32_64_sha256_wrapper_s_fu_38.msgHash_32_64_256_32_64_sha256_wrapper_U0.hash_U0.grp_sha256_top_32_256_s_fu_32.sha256Digest_256_U0.eMsgHashStrm_blk_n);
+    assign proc_3_data_FIFO_blk[1] = 1'b0 | (~AESL_inst_test_hmac_sha256.grp_hmacDataflow_32_64_256_32_64_sha256_wrapper_s_fu_38.msgHash_32_64_256_32_64_sha256_wrapper_U0.hash_U0.grp_sha256_top_32_256_s_fu_30.sha256Digest_256_U0.msgHashStrm_blk_n) | (~AESL_inst_test_hmac_sha256.grp_hmacDataflow_32_64_256_32_64_sha256_wrapper_s_fu_38.msgHash_32_64_256_32_64_sha256_wrapper_U0.hash_U0.grp_sha256_top_32_256_s_fu_30.sha256Digest_256_U0.eMsgHashStrm_blk_n);
     assign proc_3_data_PIPO_blk[1] = 1'b0;
     assign proc_3_start_FIFO_blk[1] = 1'b0;
     assign proc_3_TLF_FIFO_blk[1] = 1'b0;
     assign proc_3_input_sync_blk[1] = 1'b0;
     assign proc_3_output_sync_blk[1] = 1'b0;
     assign proc_dep_vld_vec_3[1] = dl_detect_out ? proc_dep_vld_vec_3_reg[1] : (proc_3_data_FIFO_blk[1] | proc_3_data_PIPO_blk[1] | proc_3_start_FIFO_blk[1] | proc_3_TLF_FIFO_blk[1] | proc_3_input_sync_blk[1] | proc_3_output_sync_blk[1]);
-    assign proc_3_data_FIFO_blk[2] = 1'b0 | (~AESL_inst_test_hmac_sha256.grp_hmacDataflow_32_64_256_32_64_sha256_wrapper_s_fu_38.msgHash_32_64_256_32_64_sha256_wrapper_U0.hash_U0.grp_sha256_top_32_256_s_fu_32.sha256Digest_256_U0.msgHashStrm_blk_n) | (~AESL_inst_test_hmac_sha256.grp_hmacDataflow_32_64_256_32_64_sha256_wrapper_s_fu_38.msgHash_32_64_256_32_64_sha256_wrapper_U0.hash_U0.grp_sha256_top_32_256_s_fu_32.sha256Digest_256_U0.eMsgHashStrm_blk_n);
+    assign proc_3_data_FIFO_blk[2] = 1'b0 | (~AESL_inst_test_hmac_sha256.grp_hmacDataflow_32_64_256_32_64_sha256_wrapper_s_fu_38.msgHash_32_64_256_32_64_sha256_wrapper_U0.hash_U0.grp_sha256_top_32_256_s_fu_30.sha256Digest_256_U0.msgHashStrm_blk_n) | (~AESL_inst_test_hmac_sha256.grp_hmacDataflow_32_64_256_32_64_sha256_wrapper_s_fu_38.msgHash_32_64_256_32_64_sha256_wrapper_U0.hash_U0.grp_sha256_top_32_256_s_fu_30.sha256Digest_256_U0.eMsgHashStrm_blk_n);
     assign proc_3_data_PIPO_blk[2] = 1'b0;
     assign proc_3_start_FIFO_blk[2] = 1'b0;
     assign proc_3_TLF_FIFO_blk[2] = 1'b0;
@@ -839,7 +839,7 @@ end
     assign dep_chan_data_3_9 = out_chan_dep_data_3;
     assign token_3_9 = token_out_vec_3[2];
 
-    // Process: AESL_inst_test_hmac_sha256.grp_hmacDataflow_32_64_256_32_64_sha256_wrapper_s_fu_38.msgHash_32_64_256_32_64_sha256_wrapper_U0.hash_U0.grp_sha256_top_32_256_s_fu_32.preProcessing_U0
+    // Process: AESL_inst_test_hmac_sha256.grp_hmacDataflow_32_64_256_32_64_sha256_wrapper_s_fu_38.msgHash_32_64_256_32_64_sha256_wrapper_U0.hash_U0.grp_sha256_top_32_256_s_fu_30.preProcessing_U0
     AESL_deadlock_detect_unit #(15, 4, 2, 2) AESL_deadlock_detect_unit_4 (
         .reset(dl_reset),
         .clock(dl_clock),
@@ -855,16 +855,16 @@ end
         .token_out_vec(token_out_vec_4),
         .dl_detect_out(dl_in_vec[4]));
 
-    assign proc_4_data_FIFO_blk[0] = 1'b0 | (~AESL_inst_test_hmac_sha256.grp_hmacDataflow_32_64_256_32_64_sha256_wrapper_s_fu_38.msgHash_32_64_256_32_64_sha256_wrapper_U0.hash_U0.grp_sha256_top_32_256_s_fu_32.preProcessing_U0.blk_strm_blk_n) | (~AESL_inst_test_hmac_sha256.grp_hmacDataflow_32_64_256_32_64_sha256_wrapper_s_fu_38.msgHash_32_64_256_32_64_sha256_wrapper_U0.hash_U0.grp_sha256_top_32_256_s_fu_32.preProcessing_U0.grp_preProcessing_Pipeline_LOOP_SHA256_GEN_FULL_BLKS_fu_271.blk_strm_blk_n);
+    assign proc_4_data_FIFO_blk[0] = 1'b0 | (~AESL_inst_test_hmac_sha256.grp_hmacDataflow_32_64_256_32_64_sha256_wrapper_s_fu_38.msgHash_32_64_256_32_64_sha256_wrapper_U0.hash_U0.grp_sha256_top_32_256_s_fu_30.preProcessing_U0.blk_strm_blk_n) | (~AESL_inst_test_hmac_sha256.grp_hmacDataflow_32_64_256_32_64_sha256_wrapper_s_fu_38.msgHash_32_64_256_32_64_sha256_wrapper_U0.hash_U0.grp_sha256_top_32_256_s_fu_30.preProcessing_U0.grp_preProcessing_Pipeline_LOOP_SHA256_GEN_FULL_BLKS_fu_634.blk_strm_blk_n);
     assign proc_4_data_PIPO_blk[0] = 1'b0;
-    assign proc_4_start_FIFO_blk[0] = 1'b0 | (~AESL_inst_test_hmac_sha256.grp_hmacDataflow_32_64_256_32_64_sha256_wrapper_s_fu_38.msgHash_32_64_256_32_64_sha256_wrapper_U0.hash_U0.grp_sha256_top_32_256_s_fu_32.start_for_generateMsgSchedule_U0_U.if_full_n & AESL_inst_test_hmac_sha256.grp_hmacDataflow_32_64_256_32_64_sha256_wrapper_s_fu_38.msgHash_32_64_256_32_64_sha256_wrapper_U0.hash_U0.grp_sha256_top_32_256_s_fu_32.preProcessing_U0.ap_start & ~AESL_inst_test_hmac_sha256.grp_hmacDataflow_32_64_256_32_64_sha256_wrapper_s_fu_38.msgHash_32_64_256_32_64_sha256_wrapper_U0.hash_U0.grp_sha256_top_32_256_s_fu_32.preProcessing_U0.real_start & (trans_in_cnt_2 == trans_out_cnt_2) & ~AESL_inst_test_hmac_sha256.grp_hmacDataflow_32_64_256_32_64_sha256_wrapper_s_fu_38.msgHash_32_64_256_32_64_sha256_wrapper_U0.hash_U0.grp_sha256_top_32_256_s_fu_32.start_for_generateMsgSchedule_U0_U.if_read);
+    assign proc_4_start_FIFO_blk[0] = 1'b0 | (~AESL_inst_test_hmac_sha256.grp_hmacDataflow_32_64_256_32_64_sha256_wrapper_s_fu_38.msgHash_32_64_256_32_64_sha256_wrapper_U0.hash_U0.grp_sha256_top_32_256_s_fu_30.start_for_generateMsgSchedule_U0_U.if_full_n & AESL_inst_test_hmac_sha256.grp_hmacDataflow_32_64_256_32_64_sha256_wrapper_s_fu_38.msgHash_32_64_256_32_64_sha256_wrapper_U0.hash_U0.grp_sha256_top_32_256_s_fu_30.preProcessing_U0.ap_start & ~AESL_inst_test_hmac_sha256.grp_hmacDataflow_32_64_256_32_64_sha256_wrapper_s_fu_38.msgHash_32_64_256_32_64_sha256_wrapper_U0.hash_U0.grp_sha256_top_32_256_s_fu_30.preProcessing_U0.real_start & (trans_in_cnt_2 == trans_out_cnt_2) & ~AESL_inst_test_hmac_sha256.grp_hmacDataflow_32_64_256_32_64_sha256_wrapper_s_fu_38.msgHash_32_64_256_32_64_sha256_wrapper_U0.hash_U0.grp_sha256_top_32_256_s_fu_30.start_for_generateMsgSchedule_U0_U.if_read);
     assign proc_4_TLF_FIFO_blk[0] = 1'b0;
     assign proc_4_input_sync_blk[0] = 1'b0;
     assign proc_4_output_sync_blk[0] = 1'b0;
     assign proc_dep_vld_vec_4[0] = dl_detect_out ? proc_dep_vld_vec_4_reg[0] : (proc_4_data_FIFO_blk[0] | proc_4_data_PIPO_blk[0] | proc_4_start_FIFO_blk[0] | proc_4_TLF_FIFO_blk[0] | proc_4_input_sync_blk[0] | proc_4_output_sync_blk[0]);
-    assign proc_4_data_FIFO_blk[1] = 1'b0 | (~AESL_inst_test_hmac_sha256.grp_hmacDataflow_32_64_256_32_64_sha256_wrapper_s_fu_38.msgHash_32_64_256_32_64_sha256_wrapper_U0.hash_U0.grp_sha256_top_32_256_s_fu_32.preProcessing_U0.nblk_strm_blk_n) | (~AESL_inst_test_hmac_sha256.grp_hmacDataflow_32_64_256_32_64_sha256_wrapper_s_fu_38.msgHash_32_64_256_32_64_sha256_wrapper_U0.hash_U0.grp_sha256_top_32_256_s_fu_32.preProcessing_U0.end_nblk_strm_blk_n);
+    assign proc_4_data_FIFO_blk[1] = 1'b0 | (~AESL_inst_test_hmac_sha256.grp_hmacDataflow_32_64_256_32_64_sha256_wrapper_s_fu_38.msgHash_32_64_256_32_64_sha256_wrapper_U0.hash_U0.grp_sha256_top_32_256_s_fu_30.preProcessing_U0.nblk_strm_blk_n) | (~AESL_inst_test_hmac_sha256.grp_hmacDataflow_32_64_256_32_64_sha256_wrapper_s_fu_38.msgHash_32_64_256_32_64_sha256_wrapper_U0.hash_U0.grp_sha256_top_32_256_s_fu_30.preProcessing_U0.end_nblk_strm_blk_n);
     assign proc_4_data_PIPO_blk[1] = 1'b0;
-    assign proc_4_start_FIFO_blk[1] = 1'b0 | (~AESL_inst_test_hmac_sha256.grp_hmacDataflow_32_64_256_32_64_sha256_wrapper_s_fu_38.msgHash_32_64_256_32_64_sha256_wrapper_U0.hash_U0.grp_sha256_top_32_256_s_fu_32.start_for_dup_strm_U0_U.if_full_n & AESL_inst_test_hmac_sha256.grp_hmacDataflow_32_64_256_32_64_sha256_wrapper_s_fu_38.msgHash_32_64_256_32_64_sha256_wrapper_U0.hash_U0.grp_sha256_top_32_256_s_fu_32.preProcessing_U0.ap_start & ~AESL_inst_test_hmac_sha256.grp_hmacDataflow_32_64_256_32_64_sha256_wrapper_s_fu_38.msgHash_32_64_256_32_64_sha256_wrapper_U0.hash_U0.grp_sha256_top_32_256_s_fu_32.preProcessing_U0.real_start & (trans_in_cnt_2 == trans_out_cnt_2) & ~AESL_inst_test_hmac_sha256.grp_hmacDataflow_32_64_256_32_64_sha256_wrapper_s_fu_38.msgHash_32_64_256_32_64_sha256_wrapper_U0.hash_U0.grp_sha256_top_32_256_s_fu_32.start_for_dup_strm_U0_U.if_read);
+    assign proc_4_start_FIFO_blk[1] = 1'b0 | (~AESL_inst_test_hmac_sha256.grp_hmacDataflow_32_64_256_32_64_sha256_wrapper_s_fu_38.msgHash_32_64_256_32_64_sha256_wrapper_U0.hash_U0.grp_sha256_top_32_256_s_fu_30.start_for_dup_strm_U0_U.if_full_n & AESL_inst_test_hmac_sha256.grp_hmacDataflow_32_64_256_32_64_sha256_wrapper_s_fu_38.msgHash_32_64_256_32_64_sha256_wrapper_U0.hash_U0.grp_sha256_top_32_256_s_fu_30.preProcessing_U0.ap_start & ~AESL_inst_test_hmac_sha256.grp_hmacDataflow_32_64_256_32_64_sha256_wrapper_s_fu_38.msgHash_32_64_256_32_64_sha256_wrapper_U0.hash_U0.grp_sha256_top_32_256_s_fu_30.preProcessing_U0.real_start & (trans_in_cnt_2 == trans_out_cnt_2) & ~AESL_inst_test_hmac_sha256.grp_hmacDataflow_32_64_256_32_64_sha256_wrapper_s_fu_38.msgHash_32_64_256_32_64_sha256_wrapper_U0.hash_U0.grp_sha256_top_32_256_s_fu_30.start_for_dup_strm_U0_U.if_read);
     assign proc_4_TLF_FIFO_blk[1] = 1'b0;
     assign proc_4_input_sync_blk[1] = 1'b0;
     assign proc_4_output_sync_blk[1] = 1'b0;
@@ -890,7 +890,7 @@ end
     assign dep_chan_data_4_5 = out_chan_dep_data_4;
     assign token_4_5 = token_out_vec_4[1];
 
-    // Process: AESL_inst_test_hmac_sha256.grp_hmacDataflow_32_64_256_32_64_sha256_wrapper_s_fu_38.msgHash_32_64_256_32_64_sha256_wrapper_U0.hash_U0.grp_sha256_top_32_256_s_fu_32.dup_strm_U0
+    // Process: AESL_inst_test_hmac_sha256.grp_hmacDataflow_32_64_256_32_64_sha256_wrapper_s_fu_38.msgHash_32_64_256_32_64_sha256_wrapper_U0.hash_U0.grp_sha256_top_32_256_s_fu_30.dup_strm_U0
     AESL_deadlock_detect_unit #(15, 5, 3, 3) AESL_deadlock_detect_unit_5 (
         .reset(dl_reset),
         .clock(dl_clock),
@@ -906,23 +906,23 @@ end
         .token_out_vec(token_out_vec_5),
         .dl_detect_out(dl_in_vec[5]));
 
-    assign proc_5_data_FIFO_blk[0] = 1'b0 | (~AESL_inst_test_hmac_sha256.grp_hmacDataflow_32_64_256_32_64_sha256_wrapper_s_fu_38.msgHash_32_64_256_32_64_sha256_wrapper_U0.hash_U0.grp_sha256_top_32_256_s_fu_32.dup_strm_U0.grp_dup_strm_Pipeline_VITIS_LOOP_506_1_fu_62.nblk_strm_blk_n) | (~AESL_inst_test_hmac_sha256.grp_hmacDataflow_32_64_256_32_64_sha256_wrapper_s_fu_38.msgHash_32_64_256_32_64_sha256_wrapper_U0.hash_U0.grp_sha256_top_32_256_s_fu_32.dup_strm_U0.end_nblk_strm_blk_n) | (~AESL_inst_test_hmac_sha256.grp_hmacDataflow_32_64_256_32_64_sha256_wrapper_s_fu_38.msgHash_32_64_256_32_64_sha256_wrapper_U0.hash_U0.grp_sha256_top_32_256_s_fu_32.dup_strm_U0.grp_dup_strm_Pipeline_VITIS_LOOP_506_1_fu_62.end_nblk_strm_blk_n);
+    assign proc_5_data_FIFO_blk[0] = 1'b0 | (~AESL_inst_test_hmac_sha256.grp_hmacDataflow_32_64_256_32_64_sha256_wrapper_s_fu_38.msgHash_32_64_256_32_64_sha256_wrapper_U0.hash_U0.grp_sha256_top_32_256_s_fu_30.dup_strm_U0.grp_dup_strm_Pipeline_VITIS_LOOP_513_1_fu_62.nblk_strm_blk_n) | (~AESL_inst_test_hmac_sha256.grp_hmacDataflow_32_64_256_32_64_sha256_wrapper_s_fu_38.msgHash_32_64_256_32_64_sha256_wrapper_U0.hash_U0.grp_sha256_top_32_256_s_fu_30.dup_strm_U0.end_nblk_strm_blk_n) | (~AESL_inst_test_hmac_sha256.grp_hmacDataflow_32_64_256_32_64_sha256_wrapper_s_fu_38.msgHash_32_64_256_32_64_sha256_wrapper_U0.hash_U0.grp_sha256_top_32_256_s_fu_30.dup_strm_U0.grp_dup_strm_Pipeline_VITIS_LOOP_513_1_fu_62.end_nblk_strm_blk_n);
     assign proc_5_data_PIPO_blk[0] = 1'b0;
-    assign proc_5_start_FIFO_blk[0] = 1'b0 | (~AESL_inst_test_hmac_sha256.grp_hmacDataflow_32_64_256_32_64_sha256_wrapper_s_fu_38.msgHash_32_64_256_32_64_sha256_wrapper_U0.hash_U0.grp_sha256_top_32_256_s_fu_32.start_for_dup_strm_U0_U.if_empty_n & AESL_inst_test_hmac_sha256.grp_hmacDataflow_32_64_256_32_64_sha256_wrapper_s_fu_38.msgHash_32_64_256_32_64_sha256_wrapper_U0.hash_U0.grp_sha256_top_32_256_s_fu_32.dup_strm_U0.ap_idle & ~AESL_inst_test_hmac_sha256.grp_hmacDataflow_32_64_256_32_64_sha256_wrapper_s_fu_38.msgHash_32_64_256_32_64_sha256_wrapper_U0.hash_U0.grp_sha256_top_32_256_s_fu_32.start_for_dup_strm_U0_U.if_write);
+    assign proc_5_start_FIFO_blk[0] = 1'b0 | (~AESL_inst_test_hmac_sha256.grp_hmacDataflow_32_64_256_32_64_sha256_wrapper_s_fu_38.msgHash_32_64_256_32_64_sha256_wrapper_U0.hash_U0.grp_sha256_top_32_256_s_fu_30.start_for_dup_strm_U0_U.if_empty_n & AESL_inst_test_hmac_sha256.grp_hmacDataflow_32_64_256_32_64_sha256_wrapper_s_fu_38.msgHash_32_64_256_32_64_sha256_wrapper_U0.hash_U0.grp_sha256_top_32_256_s_fu_30.dup_strm_U0.ap_idle & ~AESL_inst_test_hmac_sha256.grp_hmacDataflow_32_64_256_32_64_sha256_wrapper_s_fu_38.msgHash_32_64_256_32_64_sha256_wrapper_U0.hash_U0.grp_sha256_top_32_256_s_fu_30.start_for_dup_strm_U0_U.if_write);
     assign proc_5_TLF_FIFO_blk[0] = 1'b0;
     assign proc_5_input_sync_blk[0] = 1'b0;
     assign proc_5_output_sync_blk[0] = 1'b0;
     assign proc_dep_vld_vec_5[0] = dl_detect_out ? proc_dep_vld_vec_5_reg[0] : (proc_5_data_FIFO_blk[0] | proc_5_data_PIPO_blk[0] | proc_5_start_FIFO_blk[0] | proc_5_TLF_FIFO_blk[0] | proc_5_input_sync_blk[0] | proc_5_output_sync_blk[0]);
-    assign proc_5_data_FIFO_blk[1] = 1'b0 | (~AESL_inst_test_hmac_sha256.grp_hmacDataflow_32_64_256_32_64_sha256_wrapper_s_fu_38.msgHash_32_64_256_32_64_sha256_wrapper_U0.hash_U0.grp_sha256_top_32_256_s_fu_32.dup_strm_U0.grp_dup_strm_Pipeline_VITIS_LOOP_506_1_fu_62.nblk_strm_schedule_blk_n) | (~AESL_inst_test_hmac_sha256.grp_hmacDataflow_32_64_256_32_64_sha256_wrapper_s_fu_38.msgHash_32_64_256_32_64_sha256_wrapper_U0.hash_U0.grp_sha256_top_32_256_s_fu_32.dup_strm_U0.end_nblk_strm_schedule_blk_n) | (~AESL_inst_test_hmac_sha256.grp_hmacDataflow_32_64_256_32_64_sha256_wrapper_s_fu_38.msgHash_32_64_256_32_64_sha256_wrapper_U0.hash_U0.grp_sha256_top_32_256_s_fu_32.dup_strm_U0.grp_dup_strm_Pipeline_VITIS_LOOP_506_1_fu_62.end_nblk_strm_schedule_blk_n);
+    assign proc_5_data_FIFO_blk[1] = 1'b0 | (~AESL_inst_test_hmac_sha256.grp_hmacDataflow_32_64_256_32_64_sha256_wrapper_s_fu_38.msgHash_32_64_256_32_64_sha256_wrapper_U0.hash_U0.grp_sha256_top_32_256_s_fu_30.dup_strm_U0.grp_dup_strm_Pipeline_VITIS_LOOP_513_1_fu_62.nblk_strm_schedule_blk_n) | (~AESL_inst_test_hmac_sha256.grp_hmacDataflow_32_64_256_32_64_sha256_wrapper_s_fu_38.msgHash_32_64_256_32_64_sha256_wrapper_U0.hash_U0.grp_sha256_top_32_256_s_fu_30.dup_strm_U0.end_nblk_strm_schedule_blk_n) | (~AESL_inst_test_hmac_sha256.grp_hmacDataflow_32_64_256_32_64_sha256_wrapper_s_fu_38.msgHash_32_64_256_32_64_sha256_wrapper_U0.hash_U0.grp_sha256_top_32_256_s_fu_30.dup_strm_U0.grp_dup_strm_Pipeline_VITIS_LOOP_513_1_fu_62.end_nblk_strm_schedule_blk_n);
     assign proc_5_data_PIPO_blk[1] = 1'b0;
     assign proc_5_start_FIFO_blk[1] = 1'b0;
     assign proc_5_TLF_FIFO_blk[1] = 1'b0;
     assign proc_5_input_sync_blk[1] = 1'b0;
     assign proc_5_output_sync_blk[1] = 1'b0;
     assign proc_dep_vld_vec_5[1] = dl_detect_out ? proc_dep_vld_vec_5_reg[1] : (proc_5_data_FIFO_blk[1] | proc_5_data_PIPO_blk[1] | proc_5_start_FIFO_blk[1] | proc_5_TLF_FIFO_blk[1] | proc_5_input_sync_blk[1] | proc_5_output_sync_blk[1]);
-    assign proc_5_data_FIFO_blk[2] = 1'b0 | (~AESL_inst_test_hmac_sha256.grp_hmacDataflow_32_64_256_32_64_sha256_wrapper_s_fu_38.msgHash_32_64_256_32_64_sha256_wrapper_U0.hash_U0.grp_sha256_top_32_256_s_fu_32.dup_strm_U0.grp_dup_strm_Pipeline_VITIS_LOOP_506_1_fu_62.nblk_strm_digest_blk_n) | (~AESL_inst_test_hmac_sha256.grp_hmacDataflow_32_64_256_32_64_sha256_wrapper_s_fu_38.msgHash_32_64_256_32_64_sha256_wrapper_U0.hash_U0.grp_sha256_top_32_256_s_fu_32.dup_strm_U0.end_nblk_strm_digest_blk_n) | (~AESL_inst_test_hmac_sha256.grp_hmacDataflow_32_64_256_32_64_sha256_wrapper_s_fu_38.msgHash_32_64_256_32_64_sha256_wrapper_U0.hash_U0.grp_sha256_top_32_256_s_fu_32.dup_strm_U0.grp_dup_strm_Pipeline_VITIS_LOOP_506_1_fu_62.end_nblk_strm_digest_blk_n);
+    assign proc_5_data_FIFO_blk[2] = 1'b0 | (~AESL_inst_test_hmac_sha256.grp_hmacDataflow_32_64_256_32_64_sha256_wrapper_s_fu_38.msgHash_32_64_256_32_64_sha256_wrapper_U0.hash_U0.grp_sha256_top_32_256_s_fu_30.dup_strm_U0.grp_dup_strm_Pipeline_VITIS_LOOP_513_1_fu_62.nblk_strm_digest_blk_n) | (~AESL_inst_test_hmac_sha256.grp_hmacDataflow_32_64_256_32_64_sha256_wrapper_s_fu_38.msgHash_32_64_256_32_64_sha256_wrapper_U0.hash_U0.grp_sha256_top_32_256_s_fu_30.dup_strm_U0.end_nblk_strm_digest_blk_n) | (~AESL_inst_test_hmac_sha256.grp_hmacDataflow_32_64_256_32_64_sha256_wrapper_s_fu_38.msgHash_32_64_256_32_64_sha256_wrapper_U0.hash_U0.grp_sha256_top_32_256_s_fu_30.dup_strm_U0.grp_dup_strm_Pipeline_VITIS_LOOP_513_1_fu_62.end_nblk_strm_digest_blk_n);
     assign proc_5_data_PIPO_blk[2] = 1'b0;
-    assign proc_5_start_FIFO_blk[2] = 1'b0 | (~AESL_inst_test_hmac_sha256.grp_hmacDataflow_32_64_256_32_64_sha256_wrapper_s_fu_38.msgHash_32_64_256_32_64_sha256_wrapper_U0.hash_U0.grp_sha256_top_32_256_s_fu_32.start_for_sha256Digest_256_U0_U.if_full_n & AESL_inst_test_hmac_sha256.grp_hmacDataflow_32_64_256_32_64_sha256_wrapper_s_fu_38.msgHash_32_64_256_32_64_sha256_wrapper_U0.hash_U0.grp_sha256_top_32_256_s_fu_32.dup_strm_U0.ap_start & ~AESL_inst_test_hmac_sha256.grp_hmacDataflow_32_64_256_32_64_sha256_wrapper_s_fu_38.msgHash_32_64_256_32_64_sha256_wrapper_U0.hash_U0.grp_sha256_top_32_256_s_fu_32.dup_strm_U0.real_start & (trans_in_cnt_3 == trans_out_cnt_3) & ~AESL_inst_test_hmac_sha256.grp_hmacDataflow_32_64_256_32_64_sha256_wrapper_s_fu_38.msgHash_32_64_256_32_64_sha256_wrapper_U0.hash_U0.grp_sha256_top_32_256_s_fu_32.start_for_sha256Digest_256_U0_U.if_read);
+    assign proc_5_start_FIFO_blk[2] = 1'b0 | (~AESL_inst_test_hmac_sha256.grp_hmacDataflow_32_64_256_32_64_sha256_wrapper_s_fu_38.msgHash_32_64_256_32_64_sha256_wrapper_U0.hash_U0.grp_sha256_top_32_256_s_fu_30.start_for_sha256Digest_256_U0_U.if_full_n & AESL_inst_test_hmac_sha256.grp_hmacDataflow_32_64_256_32_64_sha256_wrapper_s_fu_38.msgHash_32_64_256_32_64_sha256_wrapper_U0.hash_U0.grp_sha256_top_32_256_s_fu_30.dup_strm_U0.ap_start & ~AESL_inst_test_hmac_sha256.grp_hmacDataflow_32_64_256_32_64_sha256_wrapper_s_fu_38.msgHash_32_64_256_32_64_sha256_wrapper_U0.hash_U0.grp_sha256_top_32_256_s_fu_30.dup_strm_U0.real_start & (trans_in_cnt_3 == trans_out_cnt_3) & ~AESL_inst_test_hmac_sha256.grp_hmacDataflow_32_64_256_32_64_sha256_wrapper_s_fu_38.msgHash_32_64_256_32_64_sha256_wrapper_U0.hash_U0.grp_sha256_top_32_256_s_fu_30.start_for_sha256Digest_256_U0_U.if_read);
     assign proc_5_TLF_FIFO_blk[2] = 1'b0;
     assign proc_5_input_sync_blk[2] = 1'b0;
     assign proc_5_output_sync_blk[2] = 1'b0;
@@ -954,7 +954,7 @@ end
     assign dep_chan_data_5_7 = out_chan_dep_data_5;
     assign token_5_7 = token_out_vec_5[2];
 
-    // Process: AESL_inst_test_hmac_sha256.grp_hmacDataflow_32_64_256_32_64_sha256_wrapper_s_fu_38.msgHash_32_64_256_32_64_sha256_wrapper_U0.hash_U0.grp_sha256_top_32_256_s_fu_32.generateMsgSchedule_U0
+    // Process: AESL_inst_test_hmac_sha256.grp_hmacDataflow_32_64_256_32_64_sha256_wrapper_s_fu_38.msgHash_32_64_256_32_64_sha256_wrapper_U0.hash_U0.grp_sha256_top_32_256_s_fu_30.generateMsgSchedule_U0
     AESL_deadlock_detect_unit #(15, 6, 3, 3) AESL_deadlock_detect_unit_6 (
         .reset(dl_reset),
         .clock(dl_clock),
@@ -970,21 +970,21 @@ end
         .token_out_vec(token_out_vec_6),
         .dl_detect_out(dl_in_vec[6]));
 
-    assign proc_6_data_FIFO_blk[0] = 1'b0 | (~AESL_inst_test_hmac_sha256.grp_hmacDataflow_32_64_256_32_64_sha256_wrapper_s_fu_38.msgHash_32_64_256_32_64_sha256_wrapper_U0.hash_U0.grp_sha256_top_32_256_s_fu_32.generateMsgSchedule_U0.blk_strm_blk_n);
+    assign proc_6_data_FIFO_blk[0] = 1'b0 | (~AESL_inst_test_hmac_sha256.grp_hmacDataflow_32_64_256_32_64_sha256_wrapper_s_fu_38.msgHash_32_64_256_32_64_sha256_wrapper_U0.hash_U0.grp_sha256_top_32_256_s_fu_30.generateMsgSchedule_U0.blk_strm_blk_n);
     assign proc_6_data_PIPO_blk[0] = 1'b0;
-    assign proc_6_start_FIFO_blk[0] = 1'b0 | (~AESL_inst_test_hmac_sha256.grp_hmacDataflow_32_64_256_32_64_sha256_wrapper_s_fu_38.msgHash_32_64_256_32_64_sha256_wrapper_U0.hash_U0.grp_sha256_top_32_256_s_fu_32.start_for_generateMsgSchedule_U0_U.if_empty_n & AESL_inst_test_hmac_sha256.grp_hmacDataflow_32_64_256_32_64_sha256_wrapper_s_fu_38.msgHash_32_64_256_32_64_sha256_wrapper_U0.hash_U0.grp_sha256_top_32_256_s_fu_32.generateMsgSchedule_U0.ap_idle & ~AESL_inst_test_hmac_sha256.grp_hmacDataflow_32_64_256_32_64_sha256_wrapper_s_fu_38.msgHash_32_64_256_32_64_sha256_wrapper_U0.hash_U0.grp_sha256_top_32_256_s_fu_32.start_for_generateMsgSchedule_U0_U.if_write);
+    assign proc_6_start_FIFO_blk[0] = 1'b0 | (~AESL_inst_test_hmac_sha256.grp_hmacDataflow_32_64_256_32_64_sha256_wrapper_s_fu_38.msgHash_32_64_256_32_64_sha256_wrapper_U0.hash_U0.grp_sha256_top_32_256_s_fu_30.start_for_generateMsgSchedule_U0_U.if_empty_n & AESL_inst_test_hmac_sha256.grp_hmacDataflow_32_64_256_32_64_sha256_wrapper_s_fu_38.msgHash_32_64_256_32_64_sha256_wrapper_U0.hash_U0.grp_sha256_top_32_256_s_fu_30.generateMsgSchedule_U0.ap_idle & ~AESL_inst_test_hmac_sha256.grp_hmacDataflow_32_64_256_32_64_sha256_wrapper_s_fu_38.msgHash_32_64_256_32_64_sha256_wrapper_U0.hash_U0.grp_sha256_top_32_256_s_fu_30.start_for_generateMsgSchedule_U0_U.if_write);
     assign proc_6_TLF_FIFO_blk[0] = 1'b0;
     assign proc_6_input_sync_blk[0] = 1'b0;
     assign proc_6_output_sync_blk[0] = 1'b0;
     assign proc_dep_vld_vec_6[0] = dl_detect_out ? proc_dep_vld_vec_6_reg[0] : (proc_6_data_FIFO_blk[0] | proc_6_data_PIPO_blk[0] | proc_6_start_FIFO_blk[0] | proc_6_TLF_FIFO_blk[0] | proc_6_input_sync_blk[0] | proc_6_output_sync_blk[0]);
-    assign proc_6_data_FIFO_blk[1] = 1'b0 | (~AESL_inst_test_hmac_sha256.grp_hmacDataflow_32_64_256_32_64_sha256_wrapper_s_fu_38.msgHash_32_64_256_32_64_sha256_wrapper_U0.hash_U0.grp_sha256_top_32_256_s_fu_32.generateMsgSchedule_U0.nblk_strm_schedule_blk_n) | (~AESL_inst_test_hmac_sha256.grp_hmacDataflow_32_64_256_32_64_sha256_wrapper_s_fu_38.msgHash_32_64_256_32_64_sha256_wrapper_U0.hash_U0.grp_sha256_top_32_256_s_fu_32.generateMsgSchedule_U0.end_nblk_strm_schedule_blk_n);
+    assign proc_6_data_FIFO_blk[1] = 1'b0 | (~AESL_inst_test_hmac_sha256.grp_hmacDataflow_32_64_256_32_64_sha256_wrapper_s_fu_38.msgHash_32_64_256_32_64_sha256_wrapper_U0.hash_U0.grp_sha256_top_32_256_s_fu_30.generateMsgSchedule_U0.nblk_strm_schedule_blk_n) | (~AESL_inst_test_hmac_sha256.grp_hmacDataflow_32_64_256_32_64_sha256_wrapper_s_fu_38.msgHash_32_64_256_32_64_sha256_wrapper_U0.hash_U0.grp_sha256_top_32_256_s_fu_30.generateMsgSchedule_U0.end_nblk_strm_schedule_blk_n);
     assign proc_6_data_PIPO_blk[1] = 1'b0;
     assign proc_6_start_FIFO_blk[1] = 1'b0;
     assign proc_6_TLF_FIFO_blk[1] = 1'b0;
     assign proc_6_input_sync_blk[1] = 1'b0;
     assign proc_6_output_sync_blk[1] = 1'b0;
     assign proc_dep_vld_vec_6[1] = dl_detect_out ? proc_dep_vld_vec_6_reg[1] : (proc_6_data_FIFO_blk[1] | proc_6_data_PIPO_blk[1] | proc_6_start_FIFO_blk[1] | proc_6_TLF_FIFO_blk[1] | proc_6_input_sync_blk[1] | proc_6_output_sync_blk[1]);
-    assign proc_6_data_FIFO_blk[2] = 1'b0 | (~AESL_inst_test_hmac_sha256.grp_hmacDataflow_32_64_256_32_64_sha256_wrapper_s_fu_38.msgHash_32_64_256_32_64_sha256_wrapper_U0.hash_U0.grp_sha256_top_32_256_s_fu_32.generateMsgSchedule_U0.grp_generateMsgSchedule_Pipeline_LOOP_SHA256_EMIT_INIT_PAIRS_fu_261.w_pair_strm_blk_n);
+    assign proc_6_data_FIFO_blk[2] = 1'b0 | (~AESL_inst_test_hmac_sha256.grp_hmacDataflow_32_64_256_32_64_sha256_wrapper_s_fu_38.msgHash_32_64_256_32_64_sha256_wrapper_U0.hash_U0.grp_sha256_top_32_256_s_fu_30.generateMsgSchedule_U0.grp_generateMsgSchedule_Pipeline_LOOP_SHA256_EMIT_INIT_QUADS_fu_261.w_quad_strm_blk_n);
     assign proc_6_data_PIPO_blk[2] = 1'b0;
     assign proc_6_start_FIFO_blk[2] = 1'b0;
     assign proc_6_TLF_FIFO_blk[2] = 1'b0;
@@ -1018,7 +1018,7 @@ end
     assign dep_chan_data_6_7 = out_chan_dep_data_6;
     assign token_6_7 = token_out_vec_6[2];
 
-    // Process: AESL_inst_test_hmac_sha256.grp_hmacDataflow_32_64_256_32_64_sha256_wrapper_s_fu_38.msgHash_32_64_256_32_64_sha256_wrapper_U0.hash_U0.grp_sha256_top_32_256_s_fu_32.sha256Digest_256_U0
+    // Process: AESL_inst_test_hmac_sha256.grp_hmacDataflow_32_64_256_32_64_sha256_wrapper_s_fu_38.msgHash_32_64_256_32_64_sha256_wrapper_U0.hash_U0.grp_sha256_top_32_256_s_fu_30.sha256Digest_256_U0
     AESL_deadlock_detect_unit #(15, 7, 2, 2) AESL_deadlock_detect_unit_7 (
         .reset(dl_reset),
         .clock(dl_clock),
@@ -1034,14 +1034,14 @@ end
         .token_out_vec(token_out_vec_7),
         .dl_detect_out(dl_in_vec[7]));
 
-    assign proc_7_data_FIFO_blk[0] = 1'b0 | (~AESL_inst_test_hmac_sha256.grp_hmacDataflow_32_64_256_32_64_sha256_wrapper_s_fu_38.msgHash_32_64_256_32_64_sha256_wrapper_U0.hash_U0.grp_sha256_top_32_256_s_fu_32.sha256Digest_256_U0.nblk_strm_digest_blk_n) | (~AESL_inst_test_hmac_sha256.grp_hmacDataflow_32_64_256_32_64_sha256_wrapper_s_fu_38.msgHash_32_64_256_32_64_sha256_wrapper_U0.hash_U0.grp_sha256_top_32_256_s_fu_32.sha256Digest_256_U0.end_nblk_strm_digest_blk_n);
+    assign proc_7_data_FIFO_blk[0] = 1'b0 | (~AESL_inst_test_hmac_sha256.grp_hmacDataflow_32_64_256_32_64_sha256_wrapper_s_fu_38.msgHash_32_64_256_32_64_sha256_wrapper_U0.hash_U0.grp_sha256_top_32_256_s_fu_30.sha256Digest_256_U0.nblk_strm_digest_blk_n) | (~AESL_inst_test_hmac_sha256.grp_hmacDataflow_32_64_256_32_64_sha256_wrapper_s_fu_38.msgHash_32_64_256_32_64_sha256_wrapper_U0.hash_U0.grp_sha256_top_32_256_s_fu_30.sha256Digest_256_U0.end_nblk_strm_digest_blk_n);
     assign proc_7_data_PIPO_blk[0] = 1'b0;
-    assign proc_7_start_FIFO_blk[0] = 1'b0 | (~AESL_inst_test_hmac_sha256.grp_hmacDataflow_32_64_256_32_64_sha256_wrapper_s_fu_38.msgHash_32_64_256_32_64_sha256_wrapper_U0.hash_U0.grp_sha256_top_32_256_s_fu_32.start_for_sha256Digest_256_U0_U.if_empty_n & AESL_inst_test_hmac_sha256.grp_hmacDataflow_32_64_256_32_64_sha256_wrapper_s_fu_38.msgHash_32_64_256_32_64_sha256_wrapper_U0.hash_U0.grp_sha256_top_32_256_s_fu_32.sha256Digest_256_U0.ap_idle & ~AESL_inst_test_hmac_sha256.grp_hmacDataflow_32_64_256_32_64_sha256_wrapper_s_fu_38.msgHash_32_64_256_32_64_sha256_wrapper_U0.hash_U0.grp_sha256_top_32_256_s_fu_32.start_for_sha256Digest_256_U0_U.if_write);
+    assign proc_7_start_FIFO_blk[0] = 1'b0 | (~AESL_inst_test_hmac_sha256.grp_hmacDataflow_32_64_256_32_64_sha256_wrapper_s_fu_38.msgHash_32_64_256_32_64_sha256_wrapper_U0.hash_U0.grp_sha256_top_32_256_s_fu_30.start_for_sha256Digest_256_U0_U.if_empty_n & AESL_inst_test_hmac_sha256.grp_hmacDataflow_32_64_256_32_64_sha256_wrapper_s_fu_38.msgHash_32_64_256_32_64_sha256_wrapper_U0.hash_U0.grp_sha256_top_32_256_s_fu_30.sha256Digest_256_U0.ap_idle & ~AESL_inst_test_hmac_sha256.grp_hmacDataflow_32_64_256_32_64_sha256_wrapper_s_fu_38.msgHash_32_64_256_32_64_sha256_wrapper_U0.hash_U0.grp_sha256_top_32_256_s_fu_30.start_for_sha256Digest_256_U0_U.if_write);
     assign proc_7_TLF_FIFO_blk[0] = 1'b0;
     assign proc_7_input_sync_blk[0] = 1'b0;
     assign proc_7_output_sync_blk[0] = 1'b0;
     assign proc_dep_vld_vec_7[0] = dl_detect_out ? proc_dep_vld_vec_7_reg[0] : (proc_7_data_FIFO_blk[0] | proc_7_data_PIPO_blk[0] | proc_7_start_FIFO_blk[0] | proc_7_TLF_FIFO_blk[0] | proc_7_input_sync_blk[0] | proc_7_output_sync_blk[0]);
-    assign proc_7_data_FIFO_blk[1] = 1'b0 | (~AESL_inst_test_hmac_sha256.grp_hmacDataflow_32_64_256_32_64_sha256_wrapper_s_fu_38.msgHash_32_64_256_32_64_sha256_wrapper_U0.hash_U0.grp_sha256_top_32_256_s_fu_32.sha256Digest_256_U0.grp_sha256Digest_256_Pipeline_LOOP_SHA256_UPDATE_64_ROUNDS_fu_273.w_pair_strm_blk_n);
+    assign proc_7_data_FIFO_blk[1] = 1'b0 | (~AESL_inst_test_hmac_sha256.grp_hmacDataflow_32_64_256_32_64_sha256_wrapper_s_fu_38.msgHash_32_64_256_32_64_sha256_wrapper_U0.hash_U0.grp_sha256_top_32_256_s_fu_30.sha256Digest_256_U0.grp_sha256Digest_256_Pipeline_LOOP_SHA256_UPDATE_64_ROUNDS_fu_273.w_quad_strm_blk_n);
     assign proc_7_data_PIPO_blk[1] = 1'b0;
     assign proc_7_start_FIFO_blk[1] = 1'b0;
     assign proc_7_TLF_FIFO_blk[1] = 1'b0;
@@ -1226,7 +1226,7 @@ end
         .token_out_vec(token_out_vec_10),
         .dl_detect_out(dl_in_vec[10]));
 
-    assign proc_10_data_FIFO_blk[0] = 1'b0 | (~AESL_inst_test_hmac_sha256.grp_hmacDataflow_32_64_256_32_64_sha256_wrapper_s_fu_38.resHash_32_64_256_32_64_sha256_wrapper_U0.hash_1_U0.grp_sha256_top_32_256_s_fu_30.preProcessing_U0.grp_preProcessing_Pipeline_LOOP_SHA256_GEN_FULL_BLKS_fu_271.mergeKipadStrm_blk_n) | (~AESL_inst_test_hmac_sha256.grp_hmacDataflow_32_64_256_32_64_sha256_wrapper_s_fu_38.resHash_32_64_256_32_64_sha256_wrapper_U0.hash_1_U0.grp_sha256_top_32_256_s_fu_30.preProcessing_U0.grp_preProcessing_Pipeline_LOOP_SHA256_GEN_COPY_TAIL_AND_ONE_fu_280.mergeKipadStrm_blk_n) | (~AESL_inst_test_hmac_sha256.grp_hmacDataflow_32_64_256_32_64_sha256_wrapper_s_fu_38.resHash_32_64_256_32_64_sha256_wrapper_U0.hash_1_U0.grp_sha256_top_32_256_s_fu_30.preProcessing_U0.mergeKipadStrm_blk_n) | (~AESL_inst_test_hmac_sha256.grp_hmacDataflow_32_64_256_32_64_sha256_wrapper_s_fu_38.resHash_32_64_256_32_64_sha256_wrapper_U0.hash_1_U0.grp_sha256_top_32_256_s_fu_30.preProcessing_U0.mergeKipadLenStrm_blk_n) | (~AESL_inst_test_hmac_sha256.grp_hmacDataflow_32_64_256_32_64_sha256_wrapper_s_fu_38.resHash_32_64_256_32_64_sha256_wrapper_U0.hash_1_U0.grp_sha256_top_32_256_s_fu_30.preProcessing_U0.eMergeKipadLenStrm_blk_n);
+    assign proc_10_data_FIFO_blk[0] = 1'b0 | (~AESL_inst_test_hmac_sha256.grp_hmacDataflow_32_64_256_32_64_sha256_wrapper_s_fu_38.resHash_32_64_256_32_64_sha256_wrapper_U0.hash_1_U0.grp_sha256_top_32_256_s_fu_30.preProcessing_U0.grp_preProcessing_Pipeline_LOOP_SHA256_GEN_FULL_BLKS_fu_634.mergeKipadStrm_blk_n) | (~AESL_inst_test_hmac_sha256.grp_hmacDataflow_32_64_256_32_64_sha256_wrapper_s_fu_38.resHash_32_64_256_32_64_sha256_wrapper_U0.hash_1_U0.grp_sha256_top_32_256_s_fu_30.preProcessing_U0.grp_preProcessing_Pipeline_LOOP_SHA256_READ_TAIL_FULL_fu_643.mergeKipadStrm_blk_n) | (~AESL_inst_test_hmac_sha256.grp_hmacDataflow_32_64_256_32_64_sha256_wrapper_s_fu_38.resHash_32_64_256_32_64_sha256_wrapper_U0.hash_1_U0.grp_sha256_top_32_256_s_fu_30.preProcessing_U0.mergeKipadStrm_blk_n) | (~AESL_inst_test_hmac_sha256.grp_hmacDataflow_32_64_256_32_64_sha256_wrapper_s_fu_38.resHash_32_64_256_32_64_sha256_wrapper_U0.hash_1_U0.grp_sha256_top_32_256_s_fu_30.preProcessing_U0.mergeKipadLenStrm_blk_n) | (~AESL_inst_test_hmac_sha256.grp_hmacDataflow_32_64_256_32_64_sha256_wrapper_s_fu_38.resHash_32_64_256_32_64_sha256_wrapper_U0.hash_1_U0.grp_sha256_top_32_256_s_fu_30.preProcessing_U0.eMergeKipadLenStrm_blk_n);
     assign proc_10_data_PIPO_blk[0] = 1'b0;
     assign proc_10_start_FIFO_blk[0] = 1'b0 | (~AESL_inst_test_hmac_sha256.grp_hmacDataflow_32_64_256_32_64_sha256_wrapper_s_fu_38.resHash_32_64_256_32_64_sha256_wrapper_U0.start_for_hash_1_U0_U.if_empty_n & AESL_inst_test_hmac_sha256.grp_hmacDataflow_32_64_256_32_64_sha256_wrapper_s_fu_38.resHash_32_64_256_32_64_sha256_wrapper_U0.hash_1_U0.ap_idle & ~AESL_inst_test_hmac_sha256.grp_hmacDataflow_32_64_256_32_64_sha256_wrapper_s_fu_38.resHash_32_64_256_32_64_sha256_wrapper_U0.start_for_hash_1_U0_U.if_write);
     assign proc_10_TLF_FIFO_blk[0] = 1'b0;
@@ -1264,7 +1264,7 @@ end
         .token_out_vec(token_out_vec_11),
         .dl_detect_out(dl_in_vec[11]));
 
-    assign proc_11_data_FIFO_blk[0] = 1'b0 | (~AESL_inst_test_hmac_sha256.grp_hmacDataflow_32_64_256_32_64_sha256_wrapper_s_fu_38.resHash_32_64_256_32_64_sha256_wrapper_U0.hash_1_U0.grp_sha256_top_32_256_s_fu_30.preProcessing_U0.blk_strm_blk_n) | (~AESL_inst_test_hmac_sha256.grp_hmacDataflow_32_64_256_32_64_sha256_wrapper_s_fu_38.resHash_32_64_256_32_64_sha256_wrapper_U0.hash_1_U0.grp_sha256_top_32_256_s_fu_30.preProcessing_U0.grp_preProcessing_Pipeline_LOOP_SHA256_GEN_FULL_BLKS_fu_271.blk_strm_blk_n);
+    assign proc_11_data_FIFO_blk[0] = 1'b0 | (~AESL_inst_test_hmac_sha256.grp_hmacDataflow_32_64_256_32_64_sha256_wrapper_s_fu_38.resHash_32_64_256_32_64_sha256_wrapper_U0.hash_1_U0.grp_sha256_top_32_256_s_fu_30.preProcessing_U0.blk_strm_blk_n) | (~AESL_inst_test_hmac_sha256.grp_hmacDataflow_32_64_256_32_64_sha256_wrapper_s_fu_38.resHash_32_64_256_32_64_sha256_wrapper_U0.hash_1_U0.grp_sha256_top_32_256_s_fu_30.preProcessing_U0.grp_preProcessing_Pipeline_LOOP_SHA256_GEN_FULL_BLKS_fu_634.blk_strm_blk_n);
     assign proc_11_data_PIPO_blk[0] = 1'b0;
     assign proc_11_start_FIFO_blk[0] = 1'b0 | (~AESL_inst_test_hmac_sha256.grp_hmacDataflow_32_64_256_32_64_sha256_wrapper_s_fu_38.resHash_32_64_256_32_64_sha256_wrapper_U0.hash_1_U0.grp_sha256_top_32_256_s_fu_30.start_for_generateMsgSchedule_U0_U.if_full_n & AESL_inst_test_hmac_sha256.grp_hmacDataflow_32_64_256_32_64_sha256_wrapper_s_fu_38.resHash_32_64_256_32_64_sha256_wrapper_U0.hash_1_U0.grp_sha256_top_32_256_s_fu_30.preProcessing_U0.ap_start & ~AESL_inst_test_hmac_sha256.grp_hmacDataflow_32_64_256_32_64_sha256_wrapper_s_fu_38.resHash_32_64_256_32_64_sha256_wrapper_U0.hash_1_U0.grp_sha256_top_32_256_s_fu_30.preProcessing_U0.real_start & (trans_in_cnt_6 == trans_out_cnt_6) & ~AESL_inst_test_hmac_sha256.grp_hmacDataflow_32_64_256_32_64_sha256_wrapper_s_fu_38.resHash_32_64_256_32_64_sha256_wrapper_U0.hash_1_U0.grp_sha256_top_32_256_s_fu_30.start_for_generateMsgSchedule_U0_U.if_read);
     assign proc_11_TLF_FIFO_blk[0] = 1'b0;
@@ -1315,21 +1315,21 @@ end
         .token_out_vec(token_out_vec_12),
         .dl_detect_out(dl_in_vec[12]));
 
-    assign proc_12_data_FIFO_blk[0] = 1'b0 | (~AESL_inst_test_hmac_sha256.grp_hmacDataflow_32_64_256_32_64_sha256_wrapper_s_fu_38.resHash_32_64_256_32_64_sha256_wrapper_U0.hash_1_U0.grp_sha256_top_32_256_s_fu_30.dup_strm_U0.grp_dup_strm_Pipeline_VITIS_LOOP_506_1_fu_62.nblk_strm_blk_n) | (~AESL_inst_test_hmac_sha256.grp_hmacDataflow_32_64_256_32_64_sha256_wrapper_s_fu_38.resHash_32_64_256_32_64_sha256_wrapper_U0.hash_1_U0.grp_sha256_top_32_256_s_fu_30.dup_strm_U0.end_nblk_strm_blk_n) | (~AESL_inst_test_hmac_sha256.grp_hmacDataflow_32_64_256_32_64_sha256_wrapper_s_fu_38.resHash_32_64_256_32_64_sha256_wrapper_U0.hash_1_U0.grp_sha256_top_32_256_s_fu_30.dup_strm_U0.grp_dup_strm_Pipeline_VITIS_LOOP_506_1_fu_62.end_nblk_strm_blk_n);
+    assign proc_12_data_FIFO_blk[0] = 1'b0 | (~AESL_inst_test_hmac_sha256.grp_hmacDataflow_32_64_256_32_64_sha256_wrapper_s_fu_38.resHash_32_64_256_32_64_sha256_wrapper_U0.hash_1_U0.grp_sha256_top_32_256_s_fu_30.dup_strm_U0.grp_dup_strm_Pipeline_VITIS_LOOP_513_1_fu_62.nblk_strm_blk_n) | (~AESL_inst_test_hmac_sha256.grp_hmacDataflow_32_64_256_32_64_sha256_wrapper_s_fu_38.resHash_32_64_256_32_64_sha256_wrapper_U0.hash_1_U0.grp_sha256_top_32_256_s_fu_30.dup_strm_U0.end_nblk_strm_blk_n) | (~AESL_inst_test_hmac_sha256.grp_hmacDataflow_32_64_256_32_64_sha256_wrapper_s_fu_38.resHash_32_64_256_32_64_sha256_wrapper_U0.hash_1_U0.grp_sha256_top_32_256_s_fu_30.dup_strm_U0.grp_dup_strm_Pipeline_VITIS_LOOP_513_1_fu_62.end_nblk_strm_blk_n);
     assign proc_12_data_PIPO_blk[0] = 1'b0;
     assign proc_12_start_FIFO_blk[0] = 1'b0 | (~AESL_inst_test_hmac_sha256.grp_hmacDataflow_32_64_256_32_64_sha256_wrapper_s_fu_38.resHash_32_64_256_32_64_sha256_wrapper_U0.hash_1_U0.grp_sha256_top_32_256_s_fu_30.start_for_dup_strm_U0_U.if_empty_n & AESL_inst_test_hmac_sha256.grp_hmacDataflow_32_64_256_32_64_sha256_wrapper_s_fu_38.resHash_32_64_256_32_64_sha256_wrapper_U0.hash_1_U0.grp_sha256_top_32_256_s_fu_30.dup_strm_U0.ap_idle & ~AESL_inst_test_hmac_sha256.grp_hmacDataflow_32_64_256_32_64_sha256_wrapper_s_fu_38.resHash_32_64_256_32_64_sha256_wrapper_U0.hash_1_U0.grp_sha256_top_32_256_s_fu_30.start_for_dup_strm_U0_U.if_write);
     assign proc_12_TLF_FIFO_blk[0] = 1'b0;
     assign proc_12_input_sync_blk[0] = 1'b0;
     assign proc_12_output_sync_blk[0] = 1'b0;
     assign proc_dep_vld_vec_12[0] = dl_detect_out ? proc_dep_vld_vec_12_reg[0] : (proc_12_data_FIFO_blk[0] | proc_12_data_PIPO_blk[0] | proc_12_start_FIFO_blk[0] | proc_12_TLF_FIFO_blk[0] | proc_12_input_sync_blk[0] | proc_12_output_sync_blk[0]);
-    assign proc_12_data_FIFO_blk[1] = 1'b0 | (~AESL_inst_test_hmac_sha256.grp_hmacDataflow_32_64_256_32_64_sha256_wrapper_s_fu_38.resHash_32_64_256_32_64_sha256_wrapper_U0.hash_1_U0.grp_sha256_top_32_256_s_fu_30.dup_strm_U0.grp_dup_strm_Pipeline_VITIS_LOOP_506_1_fu_62.nblk_strm_schedule_blk_n) | (~AESL_inst_test_hmac_sha256.grp_hmacDataflow_32_64_256_32_64_sha256_wrapper_s_fu_38.resHash_32_64_256_32_64_sha256_wrapper_U0.hash_1_U0.grp_sha256_top_32_256_s_fu_30.dup_strm_U0.end_nblk_strm_schedule_blk_n) | (~AESL_inst_test_hmac_sha256.grp_hmacDataflow_32_64_256_32_64_sha256_wrapper_s_fu_38.resHash_32_64_256_32_64_sha256_wrapper_U0.hash_1_U0.grp_sha256_top_32_256_s_fu_30.dup_strm_U0.grp_dup_strm_Pipeline_VITIS_LOOP_506_1_fu_62.end_nblk_strm_schedule_blk_n);
+    assign proc_12_data_FIFO_blk[1] = 1'b0 | (~AESL_inst_test_hmac_sha256.grp_hmacDataflow_32_64_256_32_64_sha256_wrapper_s_fu_38.resHash_32_64_256_32_64_sha256_wrapper_U0.hash_1_U0.grp_sha256_top_32_256_s_fu_30.dup_strm_U0.grp_dup_strm_Pipeline_VITIS_LOOP_513_1_fu_62.nblk_strm_schedule_blk_n) | (~AESL_inst_test_hmac_sha256.grp_hmacDataflow_32_64_256_32_64_sha256_wrapper_s_fu_38.resHash_32_64_256_32_64_sha256_wrapper_U0.hash_1_U0.grp_sha256_top_32_256_s_fu_30.dup_strm_U0.end_nblk_strm_schedule_blk_n) | (~AESL_inst_test_hmac_sha256.grp_hmacDataflow_32_64_256_32_64_sha256_wrapper_s_fu_38.resHash_32_64_256_32_64_sha256_wrapper_U0.hash_1_U0.grp_sha256_top_32_256_s_fu_30.dup_strm_U0.grp_dup_strm_Pipeline_VITIS_LOOP_513_1_fu_62.end_nblk_strm_schedule_blk_n);
     assign proc_12_data_PIPO_blk[1] = 1'b0;
     assign proc_12_start_FIFO_blk[1] = 1'b0;
     assign proc_12_TLF_FIFO_blk[1] = 1'b0;
     assign proc_12_input_sync_blk[1] = 1'b0;
     assign proc_12_output_sync_blk[1] = 1'b0;
     assign proc_dep_vld_vec_12[1] = dl_detect_out ? proc_dep_vld_vec_12_reg[1] : (proc_12_data_FIFO_blk[1] | proc_12_data_PIPO_blk[1] | proc_12_start_FIFO_blk[1] | proc_12_TLF_FIFO_blk[1] | proc_12_input_sync_blk[1] | proc_12_output_sync_blk[1]);
-    assign proc_12_data_FIFO_blk[2] = 1'b0 | (~AESL_inst_test_hmac_sha256.grp_hmacDataflow_32_64_256_32_64_sha256_wrapper_s_fu_38.resHash_32_64_256_32_64_sha256_wrapper_U0.hash_1_U0.grp_sha256_top_32_256_s_fu_30.dup_strm_U0.grp_dup_strm_Pipeline_VITIS_LOOP_506_1_fu_62.nblk_strm_digest_blk_n) | (~AESL_inst_test_hmac_sha256.grp_hmacDataflow_32_64_256_32_64_sha256_wrapper_s_fu_38.resHash_32_64_256_32_64_sha256_wrapper_U0.hash_1_U0.grp_sha256_top_32_256_s_fu_30.dup_strm_U0.end_nblk_strm_digest_blk_n) | (~AESL_inst_test_hmac_sha256.grp_hmacDataflow_32_64_256_32_64_sha256_wrapper_s_fu_38.resHash_32_64_256_32_64_sha256_wrapper_U0.hash_1_U0.grp_sha256_top_32_256_s_fu_30.dup_strm_U0.grp_dup_strm_Pipeline_VITIS_LOOP_506_1_fu_62.end_nblk_strm_digest_blk_n);
+    assign proc_12_data_FIFO_blk[2] = 1'b0 | (~AESL_inst_test_hmac_sha256.grp_hmacDataflow_32_64_256_32_64_sha256_wrapper_s_fu_38.resHash_32_64_256_32_64_sha256_wrapper_U0.hash_1_U0.grp_sha256_top_32_256_s_fu_30.dup_strm_U0.grp_dup_strm_Pipeline_VITIS_LOOP_513_1_fu_62.nblk_strm_digest_blk_n) | (~AESL_inst_test_hmac_sha256.grp_hmacDataflow_32_64_256_32_64_sha256_wrapper_s_fu_38.resHash_32_64_256_32_64_sha256_wrapper_U0.hash_1_U0.grp_sha256_top_32_256_s_fu_30.dup_strm_U0.end_nblk_strm_digest_blk_n) | (~AESL_inst_test_hmac_sha256.grp_hmacDataflow_32_64_256_32_64_sha256_wrapper_s_fu_38.resHash_32_64_256_32_64_sha256_wrapper_U0.hash_1_U0.grp_sha256_top_32_256_s_fu_30.dup_strm_U0.grp_dup_strm_Pipeline_VITIS_LOOP_513_1_fu_62.end_nblk_strm_digest_blk_n);
     assign proc_12_data_PIPO_blk[2] = 1'b0;
     assign proc_12_start_FIFO_blk[2] = 1'b0 | (~AESL_inst_test_hmac_sha256.grp_hmacDataflow_32_64_256_32_64_sha256_wrapper_s_fu_38.resHash_32_64_256_32_64_sha256_wrapper_U0.hash_1_U0.grp_sha256_top_32_256_s_fu_30.start_for_sha256Digest_256_U0_U.if_full_n & AESL_inst_test_hmac_sha256.grp_hmacDataflow_32_64_256_32_64_sha256_wrapper_s_fu_38.resHash_32_64_256_32_64_sha256_wrapper_U0.hash_1_U0.grp_sha256_top_32_256_s_fu_30.dup_strm_U0.ap_start & ~AESL_inst_test_hmac_sha256.grp_hmacDataflow_32_64_256_32_64_sha256_wrapper_s_fu_38.resHash_32_64_256_32_64_sha256_wrapper_U0.hash_1_U0.grp_sha256_top_32_256_s_fu_30.dup_strm_U0.real_start & (trans_in_cnt_7 == trans_out_cnt_7) & ~AESL_inst_test_hmac_sha256.grp_hmacDataflow_32_64_256_32_64_sha256_wrapper_s_fu_38.resHash_32_64_256_32_64_sha256_wrapper_U0.hash_1_U0.grp_sha256_top_32_256_s_fu_30.start_for_sha256Digest_256_U0_U.if_read);
     assign proc_12_TLF_FIFO_blk[2] = 1'b0;
@@ -1393,7 +1393,7 @@ end
     assign proc_13_input_sync_blk[1] = 1'b0;
     assign proc_13_output_sync_blk[1] = 1'b0;
     assign proc_dep_vld_vec_13[1] = dl_detect_out ? proc_dep_vld_vec_13_reg[1] : (proc_13_data_FIFO_blk[1] | proc_13_data_PIPO_blk[1] | proc_13_start_FIFO_blk[1] | proc_13_TLF_FIFO_blk[1] | proc_13_input_sync_blk[1] | proc_13_output_sync_blk[1]);
-    assign proc_13_data_FIFO_blk[2] = 1'b0 | (~AESL_inst_test_hmac_sha256.grp_hmacDataflow_32_64_256_32_64_sha256_wrapper_s_fu_38.resHash_32_64_256_32_64_sha256_wrapper_U0.hash_1_U0.grp_sha256_top_32_256_s_fu_30.generateMsgSchedule_U0.grp_generateMsgSchedule_Pipeline_LOOP_SHA256_EMIT_INIT_PAIRS_fu_261.w_pair_strm_blk_n);
+    assign proc_13_data_FIFO_blk[2] = 1'b0 | (~AESL_inst_test_hmac_sha256.grp_hmacDataflow_32_64_256_32_64_sha256_wrapper_s_fu_38.resHash_32_64_256_32_64_sha256_wrapper_U0.hash_1_U0.grp_sha256_top_32_256_s_fu_30.generateMsgSchedule_U0.grp_generateMsgSchedule_Pipeline_LOOP_SHA256_EMIT_INIT_QUADS_fu_261.w_quad_strm_blk_n);
     assign proc_13_data_PIPO_blk[2] = 1'b0;
     assign proc_13_start_FIFO_blk[2] = 1'b0;
     assign proc_13_TLF_FIFO_blk[2] = 1'b0;
@@ -1450,7 +1450,7 @@ end
     assign proc_14_input_sync_blk[0] = 1'b0;
     assign proc_14_output_sync_blk[0] = 1'b0;
     assign proc_dep_vld_vec_14[0] = dl_detect_out ? proc_dep_vld_vec_14_reg[0] : (proc_14_data_FIFO_blk[0] | proc_14_data_PIPO_blk[0] | proc_14_start_FIFO_blk[0] | proc_14_TLF_FIFO_blk[0] | proc_14_input_sync_blk[0] | proc_14_output_sync_blk[0]);
-    assign proc_14_data_FIFO_blk[1] = 1'b0 | (~AESL_inst_test_hmac_sha256.grp_hmacDataflow_32_64_256_32_64_sha256_wrapper_s_fu_38.resHash_32_64_256_32_64_sha256_wrapper_U0.hash_1_U0.grp_sha256_top_32_256_s_fu_30.sha256Digest_256_U0.grp_sha256Digest_256_Pipeline_LOOP_SHA256_UPDATE_64_ROUNDS_fu_273.w_pair_strm_blk_n);
+    assign proc_14_data_FIFO_blk[1] = 1'b0 | (~AESL_inst_test_hmac_sha256.grp_hmacDataflow_32_64_256_32_64_sha256_wrapper_s_fu_38.resHash_32_64_256_32_64_sha256_wrapper_U0.hash_1_U0.grp_sha256_top_32_256_s_fu_30.sha256Digest_256_U0.grp_sha256Digest_256_Pipeline_LOOP_SHA256_UPDATE_64_ROUNDS_fu_273.w_quad_strm_blk_n);
     assign proc_14_data_PIPO_blk[1] = 1'b0;
     assign proc_14_start_FIFO_blk[1] = 1'b0;
     assign proc_14_TLF_FIFO_blk[1] = 1'b0;

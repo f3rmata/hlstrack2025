@@ -18,7 +18,7 @@
 <PipelineType>dataflow</PipelineType>
 <SummaryOfTimingAnalysis>
 <unit>ns</unit>
-<EstimatedClockPeriod>38.618</EstimatedClockPeriod>
+<EstimatedClockPeriod>63.601</EstimatedClockPeriod>
 </SummaryOfTimingAnalysis>
 <SummaryOfOverallLatency>
 <unit>clock cycles</unit>
@@ -41,9 +41,9 @@
 
 <AreaEstimates>
 <Resources>
-<DSP>16</DSP>
-<FF>11066</FF>
-<LUT>6975</LUT>
+<DSP>33</DSP>
+<FF>12697</FF>
+<LUT>7909</LUT>
 <BRAM_18K>0</BRAM_18K>
 <URAM>0</URAM>
 </Resources>

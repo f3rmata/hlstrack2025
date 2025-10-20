@@ -1,7 +1,7 @@
 <profile>
 
 <section name = "Vitis HLS Report for 'dup_strm'" level="0">
-<item name = "Date">Mon Oct 20 12:40:59 2025
+<item name = "Date">Mon Oct 20 14:43:58 2025
 </item>
 <item name = "Version">2024.2 (Build 5238294 on Nov  8 2024)</item>
 <item name = "Project">hls</item>
@@ -31,7 +31,7 @@
 <section name = "" level="1">
 <item name = "Instance"><table name="" hasTotal="0">
 <keys size="9">Instance, Module, min, max, min, max, min, max, Type</keys>
-<column name="grp_dup_strm_Pipeline_VITIS_LOOP_506_1_fu_62">dup_strm_Pipeline_VITIS_LOOP_506_1, 3, 3, 9.990 ns, 9.990 ns, 2, 2, loop auto-rewind stp (delay=0 clock cycles(s))</column>
+<column name="grp_dup_strm_Pipeline_VITIS_LOOP_513_1_fu_62">dup_strm_Pipeline_VITIS_LOOP_513_1, 3, 3, 9.990 ns, 9.990 ns, 2, 2, loop auto-rewind stp (delay=0 clock cycles(s))</column>
 </table>
 </item>
 <item name = "Loop"><table name="" hasTotal="0">
@@ -62,7 +62,7 @@
 <section name = "" level="1">
 <item name = "Instance"><table name="" hasTotal="1">
 <keys size="7">Instance, Module, BRAM_18K, DSP, FF, LUT, URAM</keys>
-<column name="grp_dup_strm_Pipeline_VITIS_LOOP_506_1_fu_62">dup_strm_Pipeline_VITIS_LOOP_506_1, 0, 0, 7, 115, 0</column>
+<column name="grp_dup_strm_Pipeline_VITIS_LOOP_513_1_fu_62">dup_strm_Pipeline_VITIS_LOOP_513_1, 0, 0, 7, 115, 0</column>
 </table>
 </item>
 <item name = "DSP"><table name="" hasTotal="0">
@@ -103,7 +103,7 @@
 <column name="ap_CS_fsm">4, 0, 4, 0</column>
 <column name="ap_done_reg">1, 0, 1, 0</column>
 <column name="e_reg_121">1, 0, 1, 0</column>
-<column name="grp_dup_strm_Pipeline_VITIS_LOOP_506_1_fu_62_ap_start_reg">1, 0, 1, 0</column>
+<column name="grp_dup_strm_Pipeline_VITIS_LOOP_513_1_fu_62_ap_start_reg">1, 0, 1, 0</column>
 <column name="start_once_reg">1, 0, 1, 0</column>
 </table>
 </item>

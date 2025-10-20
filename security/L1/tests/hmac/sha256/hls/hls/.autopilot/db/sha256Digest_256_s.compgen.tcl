@@ -10,7 +10,7 @@ if {${::AESL::PGuard_autoexp_gen}} {
 # Direct connection:
 if {${::AESL::PGuard_autoexp_gen}} {
 eval "cg_default_interface_gen_dc { \
-    id 229 \
+    id 290 \
     name nblk_strm_digest \
     type fifo \
     dir I \
@@ -25,7 +25,7 @@ eval "cg_default_interface_gen_dc { \
 # Direct connection:
 if {${::AESL::PGuard_autoexp_gen}} {
 eval "cg_default_interface_gen_dc { \
-    id 230 \
+    id 291 \
     name end_nblk_strm_digest \
     type fifo \
     dir I \
@@ -40,22 +40,22 @@ eval "cg_default_interface_gen_dc { \
 # Direct connection:
 if {${::AESL::PGuard_autoexp_gen}} {
 eval "cg_default_interface_gen_dc { \
-    id 231 \
-    name w_pair_strm \
+    id 292 \
+    name w_quad_strm \
     type fifo \
     dir I \
     reset_level 1 \
     sync_rst true \
-    corename dc_w_pair_strm \
+    corename dc_w_quad_strm \
     op interface \
-    ports { w_pair_strm_dout { I 64 vector } w_pair_strm_empty_n { I 1 bit } w_pair_strm_read { O 1 bit } w_pair_strm_num_data_valid { I 7 vector } w_pair_strm_fifo_cap { I 7 vector } } \
+    ports { w_quad_strm_dout { I 128 vector } w_quad_strm_empty_n { I 1 bit } w_quad_strm_read { O 1 bit } w_quad_strm_num_data_valid { I 7 vector } w_quad_strm_fifo_cap { I 7 vector } } \
 } "
 }
 
 # Direct connection:
 if {${::AESL::PGuard_autoexp_gen}} {
 eval "cg_default_interface_gen_dc { \
-    id 232 \
+    id 293 \
     name msgHashStrm \
     type fifo \
     dir O \
@@ -70,7 +70,7 @@ eval "cg_default_interface_gen_dc { \
 # Direct connection:
 if {${::AESL::PGuard_autoexp_gen}} {
 eval "cg_default_interface_gen_dc { \
-    id 233 \
+    id 294 \
     name eMsgHashStrm \
     type fifo \
     dir O \

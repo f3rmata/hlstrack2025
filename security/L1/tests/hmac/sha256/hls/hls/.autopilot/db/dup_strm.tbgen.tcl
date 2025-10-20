@@ -13,7 +13,7 @@ set hasInterrupt 0
 set DLRegFirstOffset 0
 set DLRegItemOffset 0
 set svuvm_can_support 1
-set cdfgNum 28
+set cdfgNum 29
 set C_modelName {dup_strm}
 set C_modelType { void 0 }
 set ap_memory_interface_dict [dict create]
@@ -139,30 +139,30 @@ set RtlHierarchyInfo {[
 		"Port" : [
 			{"Name" : "nblk_strm", "Type" : "Fifo", "Direction" : "I", "DependentProc" : ["0"], "DependentChan" : "0", "DependentChanDepth" : "32", "DependentChanType" : "0",
 				"SubConnect" : [
-					{"ID" : "1", "SubInstance" : "grp_dup_strm_Pipeline_VITIS_LOOP_506_1_fu_62", "Port" : "nblk_strm", "Inst_start_state" : "2", "Inst_end_state" : "3"}]},
+					{"ID" : "1", "SubInstance" : "grp_dup_strm_Pipeline_VITIS_LOOP_513_1_fu_62", "Port" : "nblk_strm", "Inst_start_state" : "2", "Inst_end_state" : "3"}]},
 			{"Name" : "end_nblk_strm", "Type" : "Fifo", "Direction" : "I", "DependentProc" : ["0"], "DependentChan" : "0", "DependentChanDepth" : "32", "DependentChanType" : "0",
 				"BlockSignal" : [
 					{"Name" : "end_nblk_strm_blk_n", "Type" : "RtlSignal"}],
 				"SubConnect" : [
-					{"ID" : "1", "SubInstance" : "grp_dup_strm_Pipeline_VITIS_LOOP_506_1_fu_62", "Port" : "end_nblk_strm", "Inst_start_state" : "2", "Inst_end_state" : "3"}]},
+					{"ID" : "1", "SubInstance" : "grp_dup_strm_Pipeline_VITIS_LOOP_513_1_fu_62", "Port" : "end_nblk_strm", "Inst_start_state" : "2", "Inst_end_state" : "3"}]},
 			{"Name" : "nblk_strm_schedule", "Type" : "Fifo", "Direction" : "O", "DependentProc" : ["0"], "DependentChan" : "0", "DependentChanDepth" : "32", "DependentChanType" : "0",
 				"SubConnect" : [
-					{"ID" : "1", "SubInstance" : "grp_dup_strm_Pipeline_VITIS_LOOP_506_1_fu_62", "Port" : "nblk_strm_schedule", "Inst_start_state" : "2", "Inst_end_state" : "3"}]},
+					{"ID" : "1", "SubInstance" : "grp_dup_strm_Pipeline_VITIS_LOOP_513_1_fu_62", "Port" : "nblk_strm_schedule", "Inst_start_state" : "2", "Inst_end_state" : "3"}]},
 			{"Name" : "end_nblk_strm_schedule", "Type" : "Fifo", "Direction" : "O", "DependentProc" : ["0"], "DependentChan" : "0", "DependentChanDepth" : "32", "DependentChanType" : "0",
 				"BlockSignal" : [
 					{"Name" : "end_nblk_strm_schedule_blk_n", "Type" : "RtlSignal"}],
 				"SubConnect" : [
-					{"ID" : "1", "SubInstance" : "grp_dup_strm_Pipeline_VITIS_LOOP_506_1_fu_62", "Port" : "end_nblk_strm_schedule", "Inst_start_state" : "2", "Inst_end_state" : "3"}]},
+					{"ID" : "1", "SubInstance" : "grp_dup_strm_Pipeline_VITIS_LOOP_513_1_fu_62", "Port" : "end_nblk_strm_schedule", "Inst_start_state" : "2", "Inst_end_state" : "3"}]},
 			{"Name" : "nblk_strm_digest", "Type" : "Fifo", "Direction" : "O", "DependentProc" : ["0"], "DependentChan" : "0", "DependentChanDepth" : "32", "DependentChanType" : "0",
 				"SubConnect" : [
-					{"ID" : "1", "SubInstance" : "grp_dup_strm_Pipeline_VITIS_LOOP_506_1_fu_62", "Port" : "nblk_strm_digest", "Inst_start_state" : "2", "Inst_end_state" : "3"}]},
+					{"ID" : "1", "SubInstance" : "grp_dup_strm_Pipeline_VITIS_LOOP_513_1_fu_62", "Port" : "nblk_strm_digest", "Inst_start_state" : "2", "Inst_end_state" : "3"}]},
 			{"Name" : "end_nblk_strm_digest", "Type" : "Fifo", "Direction" : "O", "DependentProc" : ["0"], "DependentChan" : "0", "DependentChanDepth" : "32", "DependentChanType" : "0",
 				"BlockSignal" : [
 					{"Name" : "end_nblk_strm_digest_blk_n", "Type" : "RtlSignal"}],
 				"SubConnect" : [
-					{"ID" : "1", "SubInstance" : "grp_dup_strm_Pipeline_VITIS_LOOP_506_1_fu_62", "Port" : "end_nblk_strm_digest", "Inst_start_state" : "2", "Inst_end_state" : "3"}]}]},
-	{"ID" : "1", "Level" : "1", "Path" : "`AUTOTB_DUT_INST.grp_dup_strm_Pipeline_VITIS_LOOP_506_1_fu_62", "Parent" : "0", "Child" : ["2"],
-		"CDFG" : "dup_strm_Pipeline_VITIS_LOOP_506_1",
+					{"ID" : "1", "SubInstance" : "grp_dup_strm_Pipeline_VITIS_LOOP_513_1_fu_62", "Port" : "end_nblk_strm_digest", "Inst_start_state" : "2", "Inst_end_state" : "3"}]}]},
+	{"ID" : "1", "Level" : "1", "Path" : "`AUTOTB_DUT_INST.grp_dup_strm_Pipeline_VITIS_LOOP_513_1_fu_62", "Parent" : "0", "Child" : ["2"],
+		"CDFG" : "dup_strm_Pipeline_VITIS_LOOP_513_1",
 		"Protocol" : "ap_ctrl_hs",
 		"ControlExist" : "1", "ap_start" : "1", "ap_ready" : "1", "ap_done" : "1", "ap_continue" : "0", "ap_idle" : "1", "real_start" : "0",
 		"Pipeline" : "None", "UnalignedPipeline" : "0", "RewindPipeline" : "0", "ProcessNetwork" : "0",
@@ -196,9 +196,9 @@ set RtlHierarchyInfo {[
 				"BlockSignal" : [
 					{"Name" : "end_nblk_strm_blk_n", "Type" : "RtlSignal"}]}],
 		"Loop" : [
-			{"Name" : "VITIS_LOOP_506_1", "PipelineType" : "UPC",
+			{"Name" : "VITIS_LOOP_513_1", "PipelineType" : "UPC",
 				"LoopDec" : {"FSMBitwidth" : "1", "FirstState" : "ap_ST_fsm_pp0_stage0", "FirstStateIter" : "ap_enable_reg_pp0_iter0", "FirstStateBlock" : "ap_block_pp0_stage0_subdone", "LastState" : "ap_ST_fsm_pp0_stage0", "LastStateIter" : "ap_enable_reg_pp0_iter1", "LastStateBlock" : "ap_block_pp0_stage0_subdone", "QuitState" : "ap_ST_fsm_pp0_stage0", "QuitStateIter" : "ap_enable_reg_pp0_iter1", "QuitStateBlock" : "ap_block_pp0_stage0_subdone", "OneDepthLoop" : "0", "has_ap_ctrl" : "1", "has_continue" : "0"}}]},
-	{"ID" : "2", "Level" : "2", "Path" : "`AUTOTB_DUT_INST.grp_dup_strm_Pipeline_VITIS_LOOP_506_1_fu_62.flow_control_loop_pipe_sequential_init_U", "Parent" : "1"}]}
+	{"ID" : "2", "Level" : "2", "Path" : "`AUTOTB_DUT_INST.grp_dup_strm_Pipeline_VITIS_LOOP_513_1_fu_62.flow_control_loop_pipe_sequential_init_U", "Parent" : "1"}]}
 
 
 set ArgLastReadFirstWriteLatency {
@@ -209,7 +209,7 @@ set ArgLastReadFirstWriteLatency {
 		end_nblk_strm_schedule {Type O LastRead -1 FirstWrite 1}
 		nblk_strm_digest {Type O LastRead -1 FirstWrite 1}
 		end_nblk_strm_digest {Type O LastRead -1 FirstWrite 1}}
-	dup_strm_Pipeline_VITIS_LOOP_506_1 {
+	dup_strm_Pipeline_VITIS_LOOP_513_1 {
 		e {Type I LastRead 0 FirstWrite -1}
 		nblk_strm {Type I LastRead 1 FirstWrite -1}
 		nblk_strm_schedule {Type O LastRead -1 FirstWrite 1}

@@ -86,21 +86,21 @@ attribute shreg_extract : string;
     signal end_nblk_strm_digest_blk_n : STD_LOGIC;
     signal e_reg_121 : STD_LOGIC_VECTOR (0 downto 0);
     signal ap_block_state1 : BOOLEAN;
-    signal grp_dup_strm_Pipeline_VITIS_LOOP_506_1_fu_62_ap_start : STD_LOGIC;
-    signal grp_dup_strm_Pipeline_VITIS_LOOP_506_1_fu_62_ap_done : STD_LOGIC;
-    signal grp_dup_strm_Pipeline_VITIS_LOOP_506_1_fu_62_ap_idle : STD_LOGIC;
-    signal grp_dup_strm_Pipeline_VITIS_LOOP_506_1_fu_62_ap_ready : STD_LOGIC;
-    signal grp_dup_strm_Pipeline_VITIS_LOOP_506_1_fu_62_nblk_strm_read : STD_LOGIC;
-    signal grp_dup_strm_Pipeline_VITIS_LOOP_506_1_fu_62_nblk_strm_schedule_din : STD_LOGIC_VECTOR (63 downto 0);
-    signal grp_dup_strm_Pipeline_VITIS_LOOP_506_1_fu_62_nblk_strm_schedule_write : STD_LOGIC;
-    signal grp_dup_strm_Pipeline_VITIS_LOOP_506_1_fu_62_end_nblk_strm_schedule_din : STD_LOGIC_VECTOR (0 downto 0);
-    signal grp_dup_strm_Pipeline_VITIS_LOOP_506_1_fu_62_end_nblk_strm_schedule_write : STD_LOGIC;
-    signal grp_dup_strm_Pipeline_VITIS_LOOP_506_1_fu_62_nblk_strm_digest_din : STD_LOGIC_VECTOR (63 downto 0);
-    signal grp_dup_strm_Pipeline_VITIS_LOOP_506_1_fu_62_nblk_strm_digest_write : STD_LOGIC;
-    signal grp_dup_strm_Pipeline_VITIS_LOOP_506_1_fu_62_end_nblk_strm_digest_din : STD_LOGIC_VECTOR (0 downto 0);
-    signal grp_dup_strm_Pipeline_VITIS_LOOP_506_1_fu_62_end_nblk_strm_digest_write : STD_LOGIC;
-    signal grp_dup_strm_Pipeline_VITIS_LOOP_506_1_fu_62_end_nblk_strm_read : STD_LOGIC;
-    signal grp_dup_strm_Pipeline_VITIS_LOOP_506_1_fu_62_ap_start_reg : STD_LOGIC := '0';
+    signal grp_dup_strm_Pipeline_VITIS_LOOP_513_1_fu_62_ap_start : STD_LOGIC;
+    signal grp_dup_strm_Pipeline_VITIS_LOOP_513_1_fu_62_ap_done : STD_LOGIC;
+    signal grp_dup_strm_Pipeline_VITIS_LOOP_513_1_fu_62_ap_idle : STD_LOGIC;
+    signal grp_dup_strm_Pipeline_VITIS_LOOP_513_1_fu_62_ap_ready : STD_LOGIC;
+    signal grp_dup_strm_Pipeline_VITIS_LOOP_513_1_fu_62_nblk_strm_read : STD_LOGIC;
+    signal grp_dup_strm_Pipeline_VITIS_LOOP_513_1_fu_62_nblk_strm_schedule_din : STD_LOGIC_VECTOR (63 downto 0);
+    signal grp_dup_strm_Pipeline_VITIS_LOOP_513_1_fu_62_nblk_strm_schedule_write : STD_LOGIC;
+    signal grp_dup_strm_Pipeline_VITIS_LOOP_513_1_fu_62_end_nblk_strm_schedule_din : STD_LOGIC_VECTOR (0 downto 0);
+    signal grp_dup_strm_Pipeline_VITIS_LOOP_513_1_fu_62_end_nblk_strm_schedule_write : STD_LOGIC;
+    signal grp_dup_strm_Pipeline_VITIS_LOOP_513_1_fu_62_nblk_strm_digest_din : STD_LOGIC_VECTOR (63 downto 0);
+    signal grp_dup_strm_Pipeline_VITIS_LOOP_513_1_fu_62_nblk_strm_digest_write : STD_LOGIC;
+    signal grp_dup_strm_Pipeline_VITIS_LOOP_513_1_fu_62_end_nblk_strm_digest_din : STD_LOGIC_VECTOR (0 downto 0);
+    signal grp_dup_strm_Pipeline_VITIS_LOOP_513_1_fu_62_end_nblk_strm_digest_write : STD_LOGIC;
+    signal grp_dup_strm_Pipeline_VITIS_LOOP_513_1_fu_62_end_nblk_strm_read : STD_LOGIC;
+    signal grp_dup_strm_Pipeline_VITIS_LOOP_513_1_fu_62_ap_start_reg : STD_LOGIC := '0';
     signal ap_CS_fsm_state2 : STD_LOGIC;
     attribute fsm_encoding of ap_CS_fsm_state2 : signal is "none";
     signal ap_CS_fsm_state3 : STD_LOGIC;
@@ -113,7 +113,7 @@ attribute shreg_extract : string;
     signal ap_ST_fsm_state4_blk : STD_LOGIC;
     signal ap_ce_reg : STD_LOGIC;
 
-    component test_hmac_sha256_dup_strm_Pipeline_VITIS_LOOP_506_1 IS
+    component test_hmac_sha256_dup_strm_Pipeline_VITIS_LOOP_513_1 IS
     port (
         ap_clk : IN STD_LOGIC;
         ap_rst : IN STD_LOGIC;
@@ -157,42 +157,42 @@ attribute shreg_extract : string;
 
 
 begin
-    grp_dup_strm_Pipeline_VITIS_LOOP_506_1_fu_62 : component test_hmac_sha256_dup_strm_Pipeline_VITIS_LOOP_506_1
+    grp_dup_strm_Pipeline_VITIS_LOOP_513_1_fu_62 : component test_hmac_sha256_dup_strm_Pipeline_VITIS_LOOP_513_1
     port map (
         ap_clk => ap_clk,
         ap_rst => ap_rst,
-        ap_start => grp_dup_strm_Pipeline_VITIS_LOOP_506_1_fu_62_ap_start,
-        ap_done => grp_dup_strm_Pipeline_VITIS_LOOP_506_1_fu_62_ap_done,
-        ap_idle => grp_dup_strm_Pipeline_VITIS_LOOP_506_1_fu_62_ap_idle,
-        ap_ready => grp_dup_strm_Pipeline_VITIS_LOOP_506_1_fu_62_ap_ready,
+        ap_start => grp_dup_strm_Pipeline_VITIS_LOOP_513_1_fu_62_ap_start,
+        ap_done => grp_dup_strm_Pipeline_VITIS_LOOP_513_1_fu_62_ap_done,
+        ap_idle => grp_dup_strm_Pipeline_VITIS_LOOP_513_1_fu_62_ap_idle,
+        ap_ready => grp_dup_strm_Pipeline_VITIS_LOOP_513_1_fu_62_ap_ready,
         nblk_strm_dout => nblk_strm_dout,
         nblk_strm_empty_n => nblk_strm_empty_n,
-        nblk_strm_read => grp_dup_strm_Pipeline_VITIS_LOOP_506_1_fu_62_nblk_strm_read,
+        nblk_strm_read => grp_dup_strm_Pipeline_VITIS_LOOP_513_1_fu_62_nblk_strm_read,
         nblk_strm_num_data_valid => ap_const_lv6_0,
         nblk_strm_fifo_cap => ap_const_lv6_0,
-        nblk_strm_schedule_din => grp_dup_strm_Pipeline_VITIS_LOOP_506_1_fu_62_nblk_strm_schedule_din,
+        nblk_strm_schedule_din => grp_dup_strm_Pipeline_VITIS_LOOP_513_1_fu_62_nblk_strm_schedule_din,
         nblk_strm_schedule_full_n => nblk_strm_schedule_full_n,
-        nblk_strm_schedule_write => grp_dup_strm_Pipeline_VITIS_LOOP_506_1_fu_62_nblk_strm_schedule_write,
+        nblk_strm_schedule_write => grp_dup_strm_Pipeline_VITIS_LOOP_513_1_fu_62_nblk_strm_schedule_write,
         nblk_strm_schedule_num_data_valid => nblk_strm_schedule_num_data_valid,
         nblk_strm_schedule_fifo_cap => nblk_strm_schedule_fifo_cap,
-        end_nblk_strm_schedule_din => grp_dup_strm_Pipeline_VITIS_LOOP_506_1_fu_62_end_nblk_strm_schedule_din,
+        end_nblk_strm_schedule_din => grp_dup_strm_Pipeline_VITIS_LOOP_513_1_fu_62_end_nblk_strm_schedule_din,
         end_nblk_strm_schedule_full_n => end_nblk_strm_schedule_full_n,
-        end_nblk_strm_schedule_write => grp_dup_strm_Pipeline_VITIS_LOOP_506_1_fu_62_end_nblk_strm_schedule_write,
+        end_nblk_strm_schedule_write => grp_dup_strm_Pipeline_VITIS_LOOP_513_1_fu_62_end_nblk_strm_schedule_write,
         end_nblk_strm_schedule_num_data_valid => end_nblk_strm_schedule_num_data_valid,
         end_nblk_strm_schedule_fifo_cap => end_nblk_strm_schedule_fifo_cap,
-        nblk_strm_digest_din => grp_dup_strm_Pipeline_VITIS_LOOP_506_1_fu_62_nblk_strm_digest_din,
+        nblk_strm_digest_din => grp_dup_strm_Pipeline_VITIS_LOOP_513_1_fu_62_nblk_strm_digest_din,
         nblk_strm_digest_full_n => nblk_strm_digest_full_n,
-        nblk_strm_digest_write => grp_dup_strm_Pipeline_VITIS_LOOP_506_1_fu_62_nblk_strm_digest_write,
+        nblk_strm_digest_write => grp_dup_strm_Pipeline_VITIS_LOOP_513_1_fu_62_nblk_strm_digest_write,
         nblk_strm_digest_num_data_valid => nblk_strm_digest_num_data_valid,
         nblk_strm_digest_fifo_cap => nblk_strm_digest_fifo_cap,
-        end_nblk_strm_digest_din => grp_dup_strm_Pipeline_VITIS_LOOP_506_1_fu_62_end_nblk_strm_digest_din,
+        end_nblk_strm_digest_din => grp_dup_strm_Pipeline_VITIS_LOOP_513_1_fu_62_end_nblk_strm_digest_din,
         end_nblk_strm_digest_full_n => end_nblk_strm_digest_full_n,
-        end_nblk_strm_digest_write => grp_dup_strm_Pipeline_VITIS_LOOP_506_1_fu_62_end_nblk_strm_digest_write,
+        end_nblk_strm_digest_write => grp_dup_strm_Pipeline_VITIS_LOOP_513_1_fu_62_end_nblk_strm_digest_write,
         end_nblk_strm_digest_num_data_valid => end_nblk_strm_digest_num_data_valid,
         end_nblk_strm_digest_fifo_cap => end_nblk_strm_digest_fifo_cap,
         end_nblk_strm_dout => end_nblk_strm_dout,
         end_nblk_strm_empty_n => end_nblk_strm_empty_n,
-        end_nblk_strm_read => grp_dup_strm_Pipeline_VITIS_LOOP_506_1_fu_62_end_nblk_strm_read,
+        end_nblk_strm_read => grp_dup_strm_Pipeline_VITIS_LOOP_513_1_fu_62_end_nblk_strm_read,
         end_nblk_strm_num_data_valid => ap_const_lv6_0,
         end_nblk_strm_fifo_cap => ap_const_lv6_0,
         e => e_reg_121);
@@ -229,16 +229,16 @@ begin
     end process;
 
 
-    grp_dup_strm_Pipeline_VITIS_LOOP_506_1_fu_62_ap_start_reg_assign_proc : process(ap_clk)
+    grp_dup_strm_Pipeline_VITIS_LOOP_513_1_fu_62_ap_start_reg_assign_proc : process(ap_clk)
     begin
         if (ap_clk'event and ap_clk =  '1') then
             if (ap_rst = '1') then
-                grp_dup_strm_Pipeline_VITIS_LOOP_506_1_fu_62_ap_start_reg <= ap_const_logic_0;
+                grp_dup_strm_Pipeline_VITIS_LOOP_513_1_fu_62_ap_start_reg <= ap_const_logic_0;
             else
                 if ((ap_const_logic_1 = ap_CS_fsm_state2)) then 
-                    grp_dup_strm_Pipeline_VITIS_LOOP_506_1_fu_62_ap_start_reg <= ap_const_logic_1;
-                elsif ((grp_dup_strm_Pipeline_VITIS_LOOP_506_1_fu_62_ap_ready = ap_const_logic_1)) then 
-                    grp_dup_strm_Pipeline_VITIS_LOOP_506_1_fu_62_ap_start_reg <= ap_const_logic_0;
+                    grp_dup_strm_Pipeline_VITIS_LOOP_513_1_fu_62_ap_start_reg <= ap_const_logic_1;
+                elsif ((grp_dup_strm_Pipeline_VITIS_LOOP_513_1_fu_62_ap_ready = ap_const_logic_1)) then 
+                    grp_dup_strm_Pipeline_VITIS_LOOP_513_1_fu_62_ap_start_reg <= ap_const_logic_0;
                 end if; 
             end if;
         end if;
@@ -269,7 +269,7 @@ begin
         end if;
     end process;
 
-    ap_NS_fsm_assign_proc : process (ap_CS_fsm, ap_CS_fsm_state1, ap_CS_fsm_state4, ap_block_state1, grp_dup_strm_Pipeline_VITIS_LOOP_506_1_fu_62_ap_done, ap_CS_fsm_state3, ap_block_state4)
+    ap_NS_fsm_assign_proc : process (ap_CS_fsm, ap_CS_fsm_state1, ap_CS_fsm_state4, ap_block_state1, grp_dup_strm_Pipeline_VITIS_LOOP_513_1_fu_62_ap_done, ap_CS_fsm_state3, ap_block_state4)
     begin
         case ap_CS_fsm is
             when ap_ST_fsm_state1 => 
@@ -281,7 +281,7 @@ begin
             when ap_ST_fsm_state2 => 
                 ap_NS_fsm <= ap_ST_fsm_state3;
             when ap_ST_fsm_state3 => 
-                if (((ap_const_logic_1 = ap_CS_fsm_state3) and (grp_dup_strm_Pipeline_VITIS_LOOP_506_1_fu_62_ap_done = ap_const_logic_1))) then
+                if (((ap_const_logic_1 = ap_CS_fsm_state3) and (grp_dup_strm_Pipeline_VITIS_LOOP_513_1_fu_62_ap_done = ap_const_logic_1))) then
                     ap_NS_fsm <= ap_ST_fsm_state4;
                 else
                     ap_NS_fsm <= ap_ST_fsm_state3;
@@ -312,9 +312,9 @@ begin
 
     ap_ST_fsm_state2_blk <= ap_const_logic_0;
 
-    ap_ST_fsm_state3_blk_assign_proc : process(grp_dup_strm_Pipeline_VITIS_LOOP_506_1_fu_62_ap_done)
+    ap_ST_fsm_state3_blk_assign_proc : process(grp_dup_strm_Pipeline_VITIS_LOOP_513_1_fu_62_ap_done)
     begin
-        if ((grp_dup_strm_Pipeline_VITIS_LOOP_506_1_fu_62_ap_done = ap_const_logic_0)) then 
+        if ((grp_dup_strm_Pipeline_VITIS_LOOP_513_1_fu_62_ap_done = ap_const_logic_0)) then 
             ap_ST_fsm_state3_blk <= ap_const_logic_1;
         else 
             ap_ST_fsm_state3_blk <= ap_const_logic_0;
@@ -385,36 +385,36 @@ begin
     end process;
 
 
-    end_nblk_strm_digest_din_assign_proc : process(ap_CS_fsm_state4, grp_dup_strm_Pipeline_VITIS_LOOP_506_1_fu_62_end_nblk_strm_digest_din, ap_CS_fsm_state3, ap_block_state4)
+    end_nblk_strm_digest_din_assign_proc : process(ap_CS_fsm_state4, grp_dup_strm_Pipeline_VITIS_LOOP_513_1_fu_62_end_nblk_strm_digest_din, ap_CS_fsm_state3, ap_block_state4)
     begin
         if (((ap_const_boolean_0 = ap_block_state4) and (ap_const_logic_1 = ap_CS_fsm_state4))) then 
             end_nblk_strm_digest_din <= ap_const_lv1_1;
         elsif ((ap_const_logic_1 = ap_CS_fsm_state3)) then 
-            end_nblk_strm_digest_din <= grp_dup_strm_Pipeline_VITIS_LOOP_506_1_fu_62_end_nblk_strm_digest_din;
+            end_nblk_strm_digest_din <= grp_dup_strm_Pipeline_VITIS_LOOP_513_1_fu_62_end_nblk_strm_digest_din;
         else 
-            end_nblk_strm_digest_din <= grp_dup_strm_Pipeline_VITIS_LOOP_506_1_fu_62_end_nblk_strm_digest_din;
+            end_nblk_strm_digest_din <= grp_dup_strm_Pipeline_VITIS_LOOP_513_1_fu_62_end_nblk_strm_digest_din;
         end if; 
     end process;
 
 
-    end_nblk_strm_digest_write_assign_proc : process(ap_CS_fsm_state4, grp_dup_strm_Pipeline_VITIS_LOOP_506_1_fu_62_end_nblk_strm_digest_write, ap_CS_fsm_state3, ap_block_state4)
+    end_nblk_strm_digest_write_assign_proc : process(ap_CS_fsm_state4, grp_dup_strm_Pipeline_VITIS_LOOP_513_1_fu_62_end_nblk_strm_digest_write, ap_CS_fsm_state3, ap_block_state4)
     begin
         if (((ap_const_boolean_0 = ap_block_state4) and (ap_const_logic_1 = ap_CS_fsm_state4))) then 
             end_nblk_strm_digest_write <= ap_const_logic_1;
         elsif ((ap_const_logic_1 = ap_CS_fsm_state3)) then 
-            end_nblk_strm_digest_write <= grp_dup_strm_Pipeline_VITIS_LOOP_506_1_fu_62_end_nblk_strm_digest_write;
+            end_nblk_strm_digest_write <= grp_dup_strm_Pipeline_VITIS_LOOP_513_1_fu_62_end_nblk_strm_digest_write;
         else 
             end_nblk_strm_digest_write <= ap_const_logic_0;
         end if; 
     end process;
 
 
-    end_nblk_strm_read_assign_proc : process(ap_CS_fsm_state1, ap_block_state1, grp_dup_strm_Pipeline_VITIS_LOOP_506_1_fu_62_end_nblk_strm_read, ap_CS_fsm_state3)
+    end_nblk_strm_read_assign_proc : process(ap_CS_fsm_state1, ap_block_state1, grp_dup_strm_Pipeline_VITIS_LOOP_513_1_fu_62_end_nblk_strm_read, ap_CS_fsm_state3)
     begin
         if (((ap_const_boolean_0 = ap_block_state1) and (ap_const_logic_1 = ap_CS_fsm_state1))) then 
             end_nblk_strm_read <= ap_const_logic_1;
         elsif ((ap_const_logic_1 = ap_CS_fsm_state3)) then 
-            end_nblk_strm_read <= grp_dup_strm_Pipeline_VITIS_LOOP_506_1_fu_62_end_nblk_strm_read;
+            end_nblk_strm_read <= grp_dup_strm_Pipeline_VITIS_LOOP_513_1_fu_62_end_nblk_strm_read;
         else 
             end_nblk_strm_read <= ap_const_logic_0;
         end if; 
@@ -431,30 +431,30 @@ begin
     end process;
 
 
-    end_nblk_strm_schedule_din_assign_proc : process(ap_CS_fsm_state4, grp_dup_strm_Pipeline_VITIS_LOOP_506_1_fu_62_end_nblk_strm_schedule_din, ap_CS_fsm_state3, ap_block_state4)
+    end_nblk_strm_schedule_din_assign_proc : process(ap_CS_fsm_state4, grp_dup_strm_Pipeline_VITIS_LOOP_513_1_fu_62_end_nblk_strm_schedule_din, ap_CS_fsm_state3, ap_block_state4)
     begin
         if (((ap_const_boolean_0 = ap_block_state4) and (ap_const_logic_1 = ap_CS_fsm_state4))) then 
             end_nblk_strm_schedule_din <= ap_const_lv1_1;
         elsif ((ap_const_logic_1 = ap_CS_fsm_state3)) then 
-            end_nblk_strm_schedule_din <= grp_dup_strm_Pipeline_VITIS_LOOP_506_1_fu_62_end_nblk_strm_schedule_din;
+            end_nblk_strm_schedule_din <= grp_dup_strm_Pipeline_VITIS_LOOP_513_1_fu_62_end_nblk_strm_schedule_din;
         else 
-            end_nblk_strm_schedule_din <= grp_dup_strm_Pipeline_VITIS_LOOP_506_1_fu_62_end_nblk_strm_schedule_din;
+            end_nblk_strm_schedule_din <= grp_dup_strm_Pipeline_VITIS_LOOP_513_1_fu_62_end_nblk_strm_schedule_din;
         end if; 
     end process;
 
 
-    end_nblk_strm_schedule_write_assign_proc : process(ap_CS_fsm_state4, grp_dup_strm_Pipeline_VITIS_LOOP_506_1_fu_62_end_nblk_strm_schedule_write, ap_CS_fsm_state3, ap_block_state4)
+    end_nblk_strm_schedule_write_assign_proc : process(ap_CS_fsm_state4, grp_dup_strm_Pipeline_VITIS_LOOP_513_1_fu_62_end_nblk_strm_schedule_write, ap_CS_fsm_state3, ap_block_state4)
     begin
         if (((ap_const_boolean_0 = ap_block_state4) and (ap_const_logic_1 = ap_CS_fsm_state4))) then 
             end_nblk_strm_schedule_write <= ap_const_logic_1;
         elsif ((ap_const_logic_1 = ap_CS_fsm_state3)) then 
-            end_nblk_strm_schedule_write <= grp_dup_strm_Pipeline_VITIS_LOOP_506_1_fu_62_end_nblk_strm_schedule_write;
+            end_nblk_strm_schedule_write <= grp_dup_strm_Pipeline_VITIS_LOOP_513_1_fu_62_end_nblk_strm_schedule_write;
         else 
             end_nblk_strm_schedule_write <= ap_const_logic_0;
         end if; 
     end process;
 
-    grp_dup_strm_Pipeline_VITIS_LOOP_506_1_fu_62_ap_start <= grp_dup_strm_Pipeline_VITIS_LOOP_506_1_fu_62_ap_start_reg;
+    grp_dup_strm_Pipeline_VITIS_LOOP_513_1_fu_62_ap_start <= grp_dup_strm_Pipeline_VITIS_LOOP_513_1_fu_62_ap_start_reg;
 
     internal_ap_ready_assign_proc : process(ap_CS_fsm_state4, ap_block_state4)
     begin
@@ -465,11 +465,11 @@ begin
         end if; 
     end process;
 
-    nblk_strm_digest_din <= grp_dup_strm_Pipeline_VITIS_LOOP_506_1_fu_62_nblk_strm_digest_din;
-    nblk_strm_digest_write <= grp_dup_strm_Pipeline_VITIS_LOOP_506_1_fu_62_nblk_strm_digest_write;
-    nblk_strm_read <= grp_dup_strm_Pipeline_VITIS_LOOP_506_1_fu_62_nblk_strm_read;
-    nblk_strm_schedule_din <= grp_dup_strm_Pipeline_VITIS_LOOP_506_1_fu_62_nblk_strm_schedule_din;
-    nblk_strm_schedule_write <= grp_dup_strm_Pipeline_VITIS_LOOP_506_1_fu_62_nblk_strm_schedule_write;
+    nblk_strm_digest_din <= grp_dup_strm_Pipeline_VITIS_LOOP_513_1_fu_62_nblk_strm_digest_din;
+    nblk_strm_digest_write <= grp_dup_strm_Pipeline_VITIS_LOOP_513_1_fu_62_nblk_strm_digest_write;
+    nblk_strm_read <= grp_dup_strm_Pipeline_VITIS_LOOP_513_1_fu_62_nblk_strm_read;
+    nblk_strm_schedule_din <= grp_dup_strm_Pipeline_VITIS_LOOP_513_1_fu_62_nblk_strm_schedule_din;
+    nblk_strm_schedule_write <= grp_dup_strm_Pipeline_VITIS_LOOP_513_1_fu_62_nblk_strm_schedule_write;
 
     real_start_assign_proc : process(ap_start, start_full_n, start_once_reg)
     begin

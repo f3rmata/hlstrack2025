@@ -1,27 +1,18 @@
 <pragmas>
-<pragma file="/home/fermata/Development/Software/Xilinx/Vitis/2024.2/common/technology/autopilot/etc/ap_common.h" line="523" pragmaType="inline" parentfunction="_ZN8ssdm_intILi512ELb0EEC2EDq512_j" off="0" region="0" recursive="0"/>
-<pragma file="" line="0" pragmaType="inline" parentfunction="ap_int_base<512, false>::ap_int_base<512, false>(ap_range_ref<512, false> const&)" off="0" region="0" recursive="0"/>
-<pragma file="" line="0" pragmaType="inline" parentfunction="ap_int_base<32, true>::RType<512, false>::logic operator^<32, true, 512, false>(ap_int_base<32, true> const&, ap_int_base<512, false> const&)" off="0" region="0" recursive="0"/>
-<pragma file="" line="0" pragmaType="inline" parentfunction="write" off="0" region="0" recursive="0"/>
-<pragma file="" line="0" pragmaType="inline" parentfunction="ap_int_base<64, false>::operator unsigned long long() const" off="0" region="0" recursive="0"/>
-<pragma file="" line="0" pragmaType="inline" parentfunction="read" off="0" region="0" recursive="0"/>
-<pragma file="" line="0" pragmaType="inline" parentfunction="checkOverflowCsim" off="0" region="0" recursive="0"/>
-<pragma file="" line="0" pragmaType="inline" parentfunction="read" off="0" region="0" recursive="0"/>
-<pragma file="/home/fermata/Development/Software/Xilinx/Vitis/2024.2/common/technology/autopilot/etc/ap_common.h" line="523" pragmaType="inline" parentfunction="ssdm_int<64, false>::ssdm_int(unsigned long)" off="0" region="0" recursive="0"/>
-<pragma file="" line="0" pragmaType="inline" parentfunction="ap_int_base<64, false>::ap_int_base(int)" off="0" region="0" recursive="0"/>
+<pragma file="" line="0" pragmaType="inline" parentfunction="ap_int_base<34, false>::ap_int_base(int)" off="0" region="0" recursive="0"/>
+<pragma file="" line="0" pragmaType="inline" parentfunction="ap_uint<34>::ap_uint<34, false>(ap_int_base<34, false> const&)" off="0" region="0" recursive="0"/>
+<pragma file="/home/fermata/Development/Software/Xilinx/Vitis/2024.2/common/technology/autopilot/etc/ap_common.h" line="523" pragmaType="inline" parentfunction="_ZN8ssdm_intILi34ELb0EEC2EDq34_j" off="0" region="0" recursive="0"/>
 <pragma file="" line="0" pragmaType="inline" parentfunction="checkOverflowBaseC" off="0" region="0" recursive="0"/>
-<pragma file="" line="0" pragmaType="inline" parentfunction="write" off="0" region="0" recursive="0"/>
-<pragma file="" line="0" pragmaType="inline" parentfunction="ap_int_base<64, false>::ap_int_base(unsigned int)" off="0" region="0" recursive="0"/>
-<pragma file="" line="0" pragmaType="inline" parentfunction="read" off="0" region="0" recursive="0"/>
-<pragma file="" line="0" pragmaType="inline" parentfunction="ap_uint<64>::ap_uint(int)" off="0" region="0" recursive="0"/>
-<pragma file="" line="0" pragmaType="inline" parentfunction="read" off="0" region="0" recursive="0"/>
-<pragma file="" line="0" pragmaType="inline" parentfunction="read" off="0" region="0" recursive="0"/>
-<pragma file="" line="0" pragmaType="inline" parentfunction="ap_range_ref<64, false>::ap_range_ref(ap_int_base<64, false>*, int, int)" off="0" region="0" recursive="0"/>
-<pragma file="" line="0" pragmaType="inline" parentfunction="read" off="0" region="0" recursive="0"/>
+<pragma file="/home/fermata/Development/Software/Xilinx/Vitis/2024.2/common/technology/autopilot/etc/ap_common.h" line="523" pragmaType="inline" parentfunction="_ZN8ssdm_intILi33ELb0EEC2EDq33_j" off="0" region="0" recursive="0"/>
+<pragma file="" line="0" pragmaType="inline" parentfunction="ap_int_base<34, false>::ap_int_base<33, false>(ap_int_base<33, false> const&)" off="0" region="0" recursive="0"/>
+<pragma file="" line="0" pragmaType="inline" parentfunction="ap_uint<33>::ap_uint<34>(ap_uint<34> const&)" off="0" region="0" recursive="0"/>
+<pragma file="" line="0" pragmaType="inline" parentfunction="ap_int_base<33, false>::operator unsigned long long() const" off="0" region="0" recursive="0"/>
+<pragma file="" line="0" pragmaType="inline" parentfunction="ap_int_base<33, false>::ap_int_base<34, false>(ap_int_base<34, false> const&)" off="0" region="0" recursive="0"/>
 <pragma file="/home/fermata/Development/Software/Xilinx/Vitis/2024.2/common/technology/autopilot/etc/ap_common.h" line="523" pragmaType="inline" parentfunction="_ZN8ssdm_intILi224ELb0EEC2EDq224_j" off="0" region="0" recursive="0"/>
 <pragma file="" line="0" pragmaType="inline" parentfunction="ap_range_ref<224, false>::ap_range_ref(ap_int_base<224, false>*, int, int)" off="0" region="0" recursive="0"/>
-<pragma file="" line="0" pragmaType="inline" parentfunction="to_uint64" off="0" region="0" recursive="0"/>
-<pragma file="" line="0" pragmaType="inline" parentfunction="ap_range_ref<64, false>::operator=(unsigned int)" off="0" region="0" recursive="0"/>
+<pragma file="" line="0" pragmaType="inline" parentfunction="ap_uint<33>::ap_uint(unsigned int)" off="0" region="0" recursive="0"/>
+<pragma file="" line="0" pragmaType="inline" parentfunction="ap_int_base<33, false>::RType<33, false>::plus operator+<33, false, 33, false>(ap_int_base<33, false> const&, ap_int_base<33, false> const&)" off="0" region="0" recursive="0"/>
+<pragma file="" line="0" pragmaType="inline" parentfunction="checkOverflowCsim" off="0" region="0" recursive="0"/>
 <pragma file="" line="0" pragmaType="inline" parentfunction="ap_int_base<224, false>::ap_int_base(unsigned int)" off="0" region="0" recursive="0"/>
 <pragma file="" line="0" pragmaType="inline" parentfunction="ap_range_ref<256, false>::ap_range_ref(ap_int_base<256, false>*, int, int)" off="0" region="0" recursive="0"/>
 <pragma file="" line="0" pragmaType="inline" parentfunction="ap_int_base<256, false>::ap_int_base<224, false>(ap_int_base<224, false> const&)" off="0" region="0" recursive="0"/>
@@ -29,80 +20,74 @@
 <pragma file="/home/fermata/Development/Software/Xilinx/Vitis/2024.2/common/technology/autopilot/etc/ap_common.h" line="523" pragmaType="inline" parentfunction="_ZN8ssdm_intILi256ELb0EEC2EDq256_j" off="0" region="0" recursive="0"/>
 <pragma file="" line="0" pragmaType="inline" parentfunction="checkOverflowCsim" off="0" region="0" recursive="0"/>
 <pragma file="" line="0" pragmaType="inline" parentfunction="write" off="0" region="0" recursive="0"/>
+<pragma file="" line="0" pragmaType="inline" parentfunction="ap_range_ref<256, false>::operator=(unsigned int)" off="0" region="0" recursive="0"/>
 <pragma file="" line="0" pragmaType="inline" parentfunction="ap_uint<256>::ap_uint<224>(ap_uint<224> const&)" off="0" region="0" recursive="0"/>
 <pragma file="" line="0" pragmaType="inline" parentfunction="write" off="0" region="0" recursive="0"/>
 <pragma file="" line="0" pragmaType="inline" parentfunction="range" off="0" region="0" recursive="0"/>
-<pragma file="/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp" line="599" pragmaType="inline" parentfunction="sha256_round" off="0" region="0" recursive="0"/>
+<pragma file="/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp" line="644" pragmaType="inline" parentfunction="sha256_round" off="0" region="0" recursive="0"/>
 <pragma file="" line="0" pragmaType="inline" parentfunction="range" off="0" region="0" recursive="0"/>
-<pragma file="" line="0" pragmaType="inline" parentfunction="ap_range_ref<256, false>::operator=(unsigned int)" off="0" region="0" recursive="0"/>
 <pragma file="" line="0" pragmaType="inline" parentfunction="read" off="0" region="0" recursive="0"/>
 <pragma file="" line="0" pragmaType="inline" parentfunction="range" off="0" region="0" recursive="0"/>
-<pragma file="" line="0" pragmaType="inline" parentfunction="ap_range_ref<64, false>::operator unsigned long long() const" off="0" region="0" recursive="0"/>
+<pragma file="" line="0" pragmaType="inline" parentfunction="ap_range_ref<128, false>::operator unsigned long long() const" off="0" region="0" recursive="0"/>
+<pragma file="/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp" line="736" pragmaType="loop_tripcount" parentfunction="sha256Digest" min="1" max="1" avg="1"/>
+<pragma file="/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp" line="800" pragmaType="unroll" parentfunction="sha256Digest" factor="-1" skip_exit_check="0"/>
+<pragma file="/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp" line="784" pragmaType="unroll" parentfunction="sha256Digest" factor="-1" skip_exit_check="0"/>
+<pragma file="/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp" line="754" pragmaType="pipeline" parentfunction="sha256Digest" off="0" ii="1" rewind="0" style=""/>
+<pragma file="/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp" line="755" pragmaType="loop_tripcount" parentfunction="sha256Digest" min="16" max="16" avg="16"/>
+<pragma file="/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp" line="701" pragmaType="array_partition" parentfunction="sha256Digest" dim="1" factor="0" mode="complete" dynamic="0" variable="_ZZN2xf8security8internal12sha256DigestILi256EEEvRN3hls6streamImLi0EEERNS4_IbLi0EEERNS4_I7ap_uintILi128EELi0EEERNS4_IS9_IXT_EELi0EEES8_E1K"/>
+<pragma file="/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp" line="711" pragmaType="array_partition" parentfunction="sha256Digest" dim="1" factor="0" mode="complete" dynamic="0" variable="H"/>
+<pragma file="/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp" line="737" pragmaType="latency" parentfunction="sha256Digest" min="0" max="65"/>
 <pragma file="" line="0" pragmaType="inline" parentfunction="read" off="0" region="0" recursive="0"/>
 <pragma file="" line="0" pragmaType="inline" parentfunction="read" off="0" region="0" recursive="0"/>
-<pragma file="/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp" line="508" pragmaType="pipeline" parentfunction="dup_strm" off="0" ii="1" rewind="0" style=""/>
-<pragma file="/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp" line="507" pragmaType="loop_tripcount" parentfunction="dup_strm" min="1" max="1" avg="1"/>
-<pragma file="/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp" line="542" pragmaType="pipeline" parentfunction="generateMsgSchedule" off="0" ii="1" rewind="0" style=""/>
-<pragma file="/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp" line="551" pragmaType="pipeline" parentfunction="generateMsgSchedule" off="0" ii="1" rewind="0" style=""/>
-<pragma file="/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp" line="560" pragmaType="pipeline" parentfunction="generateMsgSchedule" off="0" ii="1" rewind="0" style=""/>
-<pragma file="/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp" line="561" pragmaType="loop_tripcount" parentfunction="generateMsgSchedule" min="24" max="24" avg="24"/>
-<pragma file="/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp" line="531" pragmaType="latency" parentfunction="generateMsgSchedule" min="0" max="65"/>
-<pragma file="/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp" line="534" pragmaType="array_partition" parentfunction="generateMsgSchedule" dim="1" factor="0" mode="complete" dynamic="0" variable="M"/>
-<pragma file="/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp" line="538" pragmaType="array_partition" parentfunction="generateMsgSchedule" dim="1" factor="0" mode="complete" dynamic="0" variable="W"/>
-<pragma file="/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp" line="683" pragmaType="loop_tripcount" parentfunction="sha256Digest" min="1" max="1" avg="1"/>
-<pragma file="/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp" line="743" pragmaType="unroll" parentfunction="sha256Digest" factor="-1" skip_exit_check="0"/>
-<pragma file="/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp" line="727" pragmaType="unroll" parentfunction="sha256Digest" factor="-1" skip_exit_check="0"/>
-<pragma file="/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp" line="701" pragmaType="pipeline" parentfunction="sha256Digest" off="0" ii="1" rewind="0" style=""/>
-<pragma file="/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp" line="702" pragmaType="loop_tripcount" parentfunction="sha256Digest" min="32" max="32" avg="32"/>
-<pragma file="/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp" line="648" pragmaType="array_partition" parentfunction="sha256Digest" dim="1" factor="0" mode="complete" dynamic="0" variable="_ZZN2xf8security8internal12sha256DigestILi256EEEvRN3hls6streamImLi0EEERNS4_IbLi0EEERNS4_I7ap_uintILi64EELi0EEERNS4_IS9_IXT_EELi0EEES8_E1K"/>
-<pragma file="/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp" line="658" pragmaType="array_partition" parentfunction="sha256Digest" dim="1" factor="0" mode="complete" dynamic="0" variable="H"/>
-<pragma file="/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp" line="684" pragmaType="latency" parentfunction="sha256Digest" min="0" max="65"/>
-<pragma file="" line="0" pragmaType="inline" parentfunction="ap_range_ref<224, false>::operator=(unsigned int)" off="0" region="0" recursive="0"/>
 <pragma file="/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp" line="102" pragmaType="pipeline" parentfunction="preProcessing" off="0" ii="16" rewind="0" style=""/>
 <pragma file="/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp" line="103" pragmaType="loop_tripcount" parentfunction="preProcessing" min="0" max="1" avg="0"/>
-<pragma file="/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp" line="214" pragmaType="unroll" parentfunction="preProcessing" factor="-1" skip_exit_check="0"/>
-<pragma file="/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp" line="258" pragmaType="unroll" parentfunction="preProcessing" factor="-1" skip_exit_check="0"/>
-<pragma file="/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp" line="161" pragmaType="pipeline" parentfunction="preProcessing" off="0" ii="-1" rewind="0" style=""/>
+<pragma file="/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp" line="221" pragmaType="unroll" parentfunction="preProcessing" factor="-1" skip_exit_check="0"/>
+<pragma file="/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp" line="265" pragmaType="unroll" parentfunction="preProcessing" factor="-1" skip_exit_check="0"/>
+<pragma file="/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp" line="167" pragmaType="pipeline" parentfunction="preProcessing" off="0" ii="1" rewind="0" style=""/>
+<pragma file="/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp" line="193" pragmaType="pipeline" parentfunction="preProcessing" off="0" ii="1" rewind="0" style=""/>
 <pragma file="/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp" line="141" pragmaType="unroll" parentfunction="preProcessing" factor="-1" skip_exit_check="0"/>
 <pragma file="/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp" line="110" pragmaType="unroll" parentfunction="preProcessing" factor="-1" skip_exit_check="0"/>
 <pragma file="/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp" line="106" pragmaType="array_partition" parentfunction="preProcessing" dim="1" factor="0" mode="complete" dynamic="0" variable="M"/>
 <pragma file="/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp" line="134" pragmaType="array_partition" parentfunction="preProcessing" dim="1" factor="0" mode="complete" dynamic="0" variable="M43"/>
 <pragma file="/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp" line="157" pragmaType="array_partition" parentfunction="preProcessing" dim="1" factor="0" mode="complete" dynamic="0" variable="M82"/>
-<pragma file="/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp" line="210" pragmaType="array_partition" parentfunction="preProcessing" dim="1" factor="0" mode="complete" dynamic="0" variable="M226"/>
-<pragma file="/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp" line="255" pragmaType="array_partition" parentfunction="preProcessing" dim="1" factor="0" mode="complete" dynamic="0" variable="M355"/>
-<pragma file="/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp" line="776" pragmaType="dataflow" parentfunction="sha256_top" disable_start_propagation="0"/>
-<pragma file="/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp" line="779" pragmaType="stream" parentfunction="sha256_top" depth="32" type="fifo" variable="blk_strm"/>
-<pragma file="/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp" line="780" pragmaType="bind_storage" parentfunction="sha256_top" op="666" impl="9" latency="-1" variable="blk_strm"/>
-<pragma file="/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp" line="784" pragmaType="stream" parentfunction="sha256_top" depth="32" type="fifo" variable="nblk_strm"/>
-<pragma file="/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp" line="785" pragmaType="bind_storage" parentfunction="sha256_top" op="666" impl="9" latency="-1" variable="nblk_strm"/>
-<pragma file="/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp" line="787" pragmaType="stream" parentfunction="sha256_top" depth="32" type="fifo" variable="nblk_strm_schedule"/>
-<pragma file="/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp" line="788" pragmaType="bind_storage" parentfunction="sha256_top" op="666" impl="9" latency="-1" variable="nblk_strm_schedule"/>
-<pragma file="/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp" line="790" pragmaType="stream" parentfunction="sha256_top" depth="32" type="fifo" variable="nblk_strm_digest"/>
-<pragma file="/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp" line="791" pragmaType="bind_storage" parentfunction="sha256_top" op="666" impl="9" latency="-1" variable="nblk_strm_digest"/>
-<pragma file="/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp" line="795" pragmaType="stream" parentfunction="sha256_top" depth="32" type="fifo" variable="end_nblk_strm"/>
-<pragma file="/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp" line="796" pragmaType="bind_storage" parentfunction="sha256_top" op="666" impl="9" latency="-1" variable="end_nblk_strm"/>
-<pragma file="/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp" line="798" pragmaType="stream" parentfunction="sha256_top" depth="32" type="fifo" variable="end_nblk_strm_schedule"/>
-<pragma file="/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp" line="799" pragmaType="bind_storage" parentfunction="sha256_top" op="666" impl="9" latency="-1" variable="end_nblk_strm_schedule"/>
-<pragma file="/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp" line="801" pragmaType="stream" parentfunction="sha256_top" depth="32" type="fifo" variable="end_nblk_strm_digest"/>
-<pragma file="/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp" line="802" pragmaType="bind_storage" parentfunction="sha256_top" op="666" impl="9" latency="-1" variable="end_nblk_strm_digest"/>
-<pragma file="/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp" line="806" pragmaType="stream" parentfunction="sha256_top" depth="64" type="fifo" variable="w_pair_strm"/>
-<pragma file="/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp" line="807" pragmaType="bind_storage" parentfunction="sha256_top" op="666" impl="9" latency="-1" variable="w_pair_strm"/>
+<pragma file="/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp" line="163" pragmaType="array_partition" parentfunction="preProcessing" dim="1" factor="0" mode="complete" dynamic="0" variable="full_words"/>
+<pragma file="/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp" line="217" pragmaType="array_partition" parentfunction="preProcessing" dim="1" factor="0" mode="complete" dynamic="0" variable="M196"/>
+<pragma file="/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp" line="262" pragmaType="array_partition" parentfunction="preProcessing" dim="1" factor="0" mode="complete" dynamic="0" variable="M324"/>
+<pragma file="/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp" line="515" pragmaType="pipeline" parentfunction="dup_strm" off="0" ii="1" rewind="0" style=""/>
+<pragma file="/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp" line="514" pragmaType="loop_tripcount" parentfunction="dup_strm" min="1" max="1" avg="1"/>
+<pragma file="/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp" line="549" pragmaType="pipeline" parentfunction="generateMsgSchedule" off="0" ii="1" rewind="0" style=""/>
+<pragma file="/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp" line="558" pragmaType="pipeline" parentfunction="generateMsgSchedule" off="0" ii="1" rewind="0" style=""/>
+<pragma file="/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp" line="569" pragmaType="pipeline" parentfunction="generateMsgSchedule" off="0" ii="1" rewind="0" style=""/>
+<pragma file="/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp" line="570" pragmaType="loop_tripcount" parentfunction="generateMsgSchedule" min="12" max="12" avg="12"/>
+<pragma file="/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp" line="538" pragmaType="latency" parentfunction="generateMsgSchedule" min="0" max="65"/>
+<pragma file="/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp" line="541" pragmaType="array_partition" parentfunction="generateMsgSchedule" dim="1" factor="0" mode="complete" dynamic="0" variable="M"/>
+<pragma file="/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp" line="545" pragmaType="array_partition" parentfunction="generateMsgSchedule" dim="1" factor="0" mode="complete" dynamic="0" variable="W"/>
+<pragma file="/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp" line="572" pragmaType="array_partition" parentfunction="generateMsgSchedule" dim="1" factor="0" mode="complete" dynamic="0" variable="W_vals"/>
 <pragma file="" line="0" pragmaType="inline" parentfunction="hls::stream<unsigned long, 0>::stream(char const*)" off="0" region="0" recursive="0"/>
 <pragma file="" line="0" pragmaType="inline" parentfunction="hls::stream<bool, 0>::stream(char const*)" off="0" region="0" recursive="0"/>
+<pragma file="/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp" line="833" pragmaType="dataflow" parentfunction="sha256_top" disable_start_propagation="0"/>
+<pragma file="/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp" line="836" pragmaType="stream" parentfunction="sha256_top" depth="32" type="fifo" variable="blk_strm"/>
+<pragma file="/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp" line="837" pragmaType="bind_storage" parentfunction="sha256_top" op="666" impl="9" latency="-1" variable="blk_strm"/>
+<pragma file="/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp" line="841" pragmaType="stream" parentfunction="sha256_top" depth="32" type="fifo" variable="nblk_strm"/>
+<pragma file="/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp" line="842" pragmaType="bind_storage" parentfunction="sha256_top" op="666" impl="9" latency="-1" variable="nblk_strm"/>
+<pragma file="/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp" line="844" pragmaType="stream" parentfunction="sha256_top" depth="32" type="fifo" variable="nblk_strm_schedule"/>
+<pragma file="/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp" line="845" pragmaType="bind_storage" parentfunction="sha256_top" op="666" impl="9" latency="-1" variable="nblk_strm_schedule"/>
+<pragma file="/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp" line="847" pragmaType="stream" parentfunction="sha256_top" depth="32" type="fifo" variable="nblk_strm_digest"/>
+<pragma file="/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp" line="848" pragmaType="bind_storage" parentfunction="sha256_top" op="666" impl="9" latency="-1" variable="nblk_strm_digest"/>
+<pragma file="/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp" line="852" pragmaType="stream" parentfunction="sha256_top" depth="32" type="fifo" variable="end_nblk_strm"/>
+<pragma file="/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp" line="853" pragmaType="bind_storage" parentfunction="sha256_top" op="666" impl="9" latency="-1" variable="end_nblk_strm"/>
+<pragma file="/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp" line="855" pragmaType="stream" parentfunction="sha256_top" depth="32" type="fifo" variable="end_nblk_strm_schedule"/>
+<pragma file="/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp" line="856" pragmaType="bind_storage" parentfunction="sha256_top" op="666" impl="9" latency="-1" variable="end_nblk_strm_schedule"/>
+<pragma file="/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp" line="858" pragmaType="stream" parentfunction="sha256_top" depth="32" type="fifo" variable="end_nblk_strm_digest"/>
+<pragma file="/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp" line="859" pragmaType="bind_storage" parentfunction="sha256_top" op="666" impl="9" latency="-1" variable="end_nblk_strm_digest"/>
+<pragma file="/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp" line="863" pragmaType="stream" parentfunction="sha256_top" depth="64" type="fifo" variable="w_quad_strm"/>
+<pragma file="/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp" line="864" pragmaType="bind_storage" parentfunction="sha256_top" op="666" impl="9" latency="-1" variable="w_quad_strm"/>
 <pragma file="/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/hmac.hpp" line="247" pragmaType="unroll" parentfunction="mergeKopad" factor="-1" skip_exit_check="0"/>
 <pragma file="/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/hmac.hpp" line="255" pragmaType="pipeline" parentfunction="mergeKopad" off="0" ii="1" rewind="0" style=""/>
 <pragma file="/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/hmac.hpp" line="263" pragmaType="unroll" parentfunction="mergeKopad" factor="-1" skip_exit_check="0"/>
 <pragma file="/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/hmac.hpp" line="271" pragmaType="pipeline" parentfunction="mergeKopad" off="0" ii="1" rewind="0" style=""/>
 <pragma file="/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/hmac.hpp" line="244" pragmaType="array_partition" parentfunction="mergeKopad" dim="1" factor="0" mode="complete" dynamic="0" variable="kopad_words"/>
 <pragma file="/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/hmac.hpp" line="260" pragmaType="array_partition" parentfunction="mergeKopad" dim="1" factor="0" mode="complete" dynamic="0" variable="hash_words"/>
-<pragma file="" line="0" pragmaType="inline" parentfunction="hls::stream<ap_uint<64>, 0>::stream(char const*)" off="0" region="0" recursive="0"/>
-<pragma file="/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/hmac.hpp" line="206" pragmaType="dataflow" parentfunction="msgHash" disable_start_propagation="0"/>
-<pragma file="/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/hmac.hpp" line="209" pragmaType="stream" parentfunction="msgHash" depth="128" type="fifo" variable="mergeKipadStrm"/>
-<pragma file="/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/hmac.hpp" line="210" pragmaType="bind_storage" parentfunction="msgHash" op="666" impl="8" latency="-1" variable="mergeKipadStrm"/>
-<pragma file="/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/hmac.hpp" line="212" pragmaType="stream" parentfunction="msgHash" depth="4" type="fifo" variable="mergeKipadLenStrm"/>
-<pragma file="/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/hmac.hpp" line="213" pragmaType="bind_storage" parentfunction="msgHash" op="666" impl="9" latency="-1" variable="mergeKipadLenStrm"/>
-<pragma file="/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/hmac.hpp" line="215" pragmaType="stream" parentfunction="msgHash" depth="4" type="fifo" variable="eMergeKipadLenStrm"/>
-<pragma file="/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/hmac.hpp" line="216" pragmaType="bind_storage" parentfunction="msgHash" op="666" impl="9" latency="-1" variable="eMergeKipadLenStrm"/>
 <pragma file="/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/hmac.hpp" line="284" pragmaType="dataflow" parentfunction="resHash" disable_start_propagation="0"/>
 <pragma file="/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/hmac.hpp" line="287" pragmaType="stream" parentfunction="resHash" depth="4" type="fifo" variable="mergeKopadStrm"/>
 <pragma file="/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/hmac.hpp" line="288" pragmaType="bind_storage" parentfunction="resHash" op="666" impl="9" latency="-1" variable="mergeKopadStrm"/>
@@ -110,8 +95,16 @@
 <pragma file="/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/hmac.hpp" line="291" pragmaType="bind_storage" parentfunction="resHash" op="666" impl="9" latency="-1" variable="mergeKopadLenStrm"/>
 <pragma file="/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/hmac.hpp" line="293" pragmaType="stream" parentfunction="resHash" depth="4" type="fifo" variable="eMergeKopadLenStrm"/>
 <pragma file="/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/hmac.hpp" line="294" pragmaType="bind_storage" parentfunction="resHash" op="666" impl="9" latency="-1" variable="eMergeKopadLenStrm"/>
+<pragma file="" line="0" pragmaType="inline" parentfunction="hls::stream<ap_uint<128>, 0>::stream(char const*)" off="0" region="0" recursive="0"/>
 <pragma file="/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/hmac.hpp" line="121" pragmaType="pipeline" parentfunction="kpad" off="0" ii="1" rewind="0" style=""/>
 <pragma file="/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/hmac.hpp" line="130" pragmaType="unroll" parentfunction="kpad" factor="-1" skip_exit_check="0"/>
+<pragma file="/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/hmac.hpp" line="206" pragmaType="dataflow" parentfunction="msgHash" disable_start_propagation="0"/>
+<pragma file="/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/hmac.hpp" line="209" pragmaType="stream" parentfunction="msgHash" depth="128" type="fifo" variable="mergeKipadStrm"/>
+<pragma file="/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/hmac.hpp" line="210" pragmaType="bind_storage" parentfunction="msgHash" op="666" impl="9" latency="-1" variable="mergeKipadStrm"/>
+<pragma file="/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/hmac.hpp" line="212" pragmaType="stream" parentfunction="msgHash" depth="4" type="fifo" variable="mergeKipadLenStrm"/>
+<pragma file="/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/hmac.hpp" line="213" pragmaType="bind_storage" parentfunction="msgHash" op="666" impl="9" latency="-1" variable="mergeKipadLenStrm"/>
+<pragma file="/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/hmac.hpp" line="215" pragmaType="stream" parentfunction="msgHash" depth="4" type="fifo" variable="eMergeKipadLenStrm"/>
+<pragma file="/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/hmac.hpp" line="216" pragmaType="bind_storage" parentfunction="msgHash" op="666" impl="9" latency="-1" variable="eMergeKipadLenStrm"/>
 <pragma file="/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/hmac.hpp" line="309" pragmaType="dataflow" parentfunction="hmacDataflow" disable_start_propagation="0"/>
 <pragma file="/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/hmac.hpp" line="311" pragmaType="stream" parentfunction="hmacDataflow" depth="4" type="fifo" variable="eKipadStrm"/>
 <pragma file="/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/hmac.hpp" line="312" pragmaType="bind_storage" parentfunction="hmacDataflow" op="666" impl="9" latency="-1" variable="eKipadStrm"/>
@@ -125,29 +118,55 @@
 <pragma file="/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/hmac.hpp" line="326" pragmaType="bind_storage" parentfunction="hmacDataflow" op="666" impl="9" latency="-1" variable="msgHashStrm"/>
 <pragma file="/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/hmac.hpp" line="328" pragmaType="stream" parentfunction="hmacDataflow" depth="4" type="fifo" variable="eMsgHashStrm"/>
 <pragma file="/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/hmac.hpp" line="329" pragmaType="bind_storage" parentfunction="hmacDataflow" op="666" impl="9" latency="-1" variable="eMsgHashStrm"/>
-<pragma file="" line="0" pragmaType="inline" parentfunction="ap_uint<32>::ap_uint<256, false>(ap_range_ref<256, false> const&)" off="0" region="0" recursive="0"/>
-<pragma file="" line="0" pragmaType="inline" parentfunction="ap_int_base<32, false>::ap_int_base<256, false>(ap_range_ref<256, false> const&)" off="0" region="0" recursive="0"/>
-<pragma file="" line="0" pragmaType="inline" parentfunction="get" off="0" region="0" recursive="0"/>
-<pragma file="" line="0" pragmaType="inline" parentfunction="ap_int_base<64, false>::RType<($_0)32, true>::plus operator+<64, false>(ap_int_base<64, false> const&, int)" off="0" region="0" recursive="0"/>
-<pragma file="" line="0" pragmaType="inline" parentfunction="ap_uint<64>::ap_uint<66>(ap_int<66> const&)" off="0" region="0" recursive="0"/>
+<pragma file="" line="0" pragmaType="inline" parentfunction="read" off="0" region="0" recursive="0"/>
+<pragma file="" line="0" pragmaType="inline" parentfunction="ap_uint<128>::ap_uint(int)" off="0" region="0" recursive="0"/>
+<pragma file="" line="0" pragmaType="inline" parentfunction="checkOverflowBaseC" off="0" region="0" recursive="0"/>
+<pragma file="" line="0" pragmaType="inline" parentfunction="read" off="0" region="0" recursive="0"/>
+<pragma file="" line="0" pragmaType="inline" parentfunction="ap_int_base<64, false>::operator unsigned long long() const" off="0" region="0" recursive="0"/>
+<pragma file="" line="0" pragmaType="inline" parentfunction="read" off="0" region="0" recursive="0"/>
 <pragma file="" line="0" pragmaType="inline" parentfunction="write" off="0" region="0" recursive="0"/>
-<pragma file="" line="0" pragmaType="inline" parentfunction="ap_int_base<32, false>::ap_int_base<512, false>(ap_range_ref<512, false> const&)" off="0" region="0" recursive="0"/>
-<pragma file="" line="0" pragmaType="inline" parentfunction="get" off="0" region="0" recursive="0"/>
-<pragma file="" line="0" pragmaType="inline" parentfunction="range" off="0" region="0" recursive="0"/>
-<pragma file="" line="0" pragmaType="inline" parentfunction="ap_uint<32>::ap_uint<512, false>(ap_range_ref<512, false> const&)" off="0" region="0" recursive="0"/>
+<pragma file="" line="0" pragmaType="inline" parentfunction="ap_int_base<128, false>::ap_int_base(unsigned int)" off="0" region="0" recursive="0"/>
+<pragma file="" line="0" pragmaType="inline" parentfunction="read" off="0" region="0" recursive="0"/>
+<pragma file="" line="0" pragmaType="inline" parentfunction="read" off="0" region="0" recursive="0"/>
+<pragma file="" line="0" pragmaType="inline" parentfunction="ap_range_ref<128, false>::ap_range_ref(ap_int_base<128, false>*, int, int)" off="0" region="0" recursive="0"/>
+<pragma file="" line="0" pragmaType="inline" parentfunction="read" off="0" region="0" recursive="0"/>
+<pragma file="" line="0" pragmaType="inline" parentfunction="ap_int_base<33, false>::ap_int_base(unsigned int)" off="0" region="0" recursive="0"/>
+<pragma file="" line="0" pragmaType="inline" parentfunction="ap_range_ref<128, false>::operator=(unsigned int)" off="0" region="0" recursive="0"/>
+<pragma file="" line="0" pragmaType="inline" parentfunction="to_uint64" off="0" region="0" recursive="0"/>
+<pragma file="" line="0" pragmaType="inline" parentfunction="read" off="0" region="0" recursive="0"/>
 <pragma file="" line="0" pragmaType="inline" parentfunction="write" off="0" region="0" recursive="0"/>
-<pragma file="" line="0" pragmaType="inline" parentfunction="read" off="0" region="0" recursive="0"/>
-<pragma file="" line="0" pragmaType="inline" parentfunction="read" off="0" region="0" recursive="0"/>
-<pragma file="" line="0" pragmaType="inline" parentfunction="read" off="0" region="0" recursive="0"/>
+<pragma file="/home/fermata/Development/Software/Xilinx/Vitis/2024.2/common/technology/autopilot/etc/ap_common.h" line="523" pragmaType="inline" parentfunction="ssdm_int<128, false>::ssdm_int(unsigned __int128)" off="0" region="0" recursive="0"/>
+<pragma file="" line="0" pragmaType="inline" parentfunction="ap_int_base<128, false>::ap_int_base(int)" off="0" region="0" recursive="0"/>
+<pragma file="" line="0" pragmaType="inline" parentfunction="checkOverflowBaseC" off="0" region="0" recursive="0"/>
 <pragma file="" line="0" pragmaType="inline" parentfunction="ap_int_base<32, false>::operator unsigned long long() const" off="0" region="0" recursive="0"/>
 <pragma file="" line="0" pragmaType="inline" parentfunction="write" off="0" region="0" recursive="0"/>
 <pragma file="" line="0" pragmaType="inline" parentfunction="read" off="0" region="0" recursive="0"/>
+<pragma file="" line="0" pragmaType="inline" parentfunction="read" off="0" region="0" recursive="0"/>
+<pragma file="" line="0" pragmaType="inline" parentfunction="ap_uint<64>::ap_uint(int)" off="0" region="0" recursive="0"/>
+<pragma file="" line="0" pragmaType="inline" parentfunction="write" off="0" region="0" recursive="0"/>
+<pragma file="" line="0" pragmaType="inline" parentfunction="read" off="0" region="0" recursive="0"/>
+<pragma file="" line="0" pragmaType="inline" parentfunction="read" off="0" region="0" recursive="0"/>
+<pragma file="" line="0" pragmaType="inline" parentfunction="range" off="0" region="0" recursive="0"/>
+<pragma file="" line="0" pragmaType="inline" parentfunction="ap_uint<32>::ap_uint<512, false>(ap_range_ref<512, false> const&)" off="0" region="0" recursive="0"/>
+<pragma file="" line="0" pragmaType="inline" parentfunction="write" off="0" region="0" recursive="0"/>
+<pragma file="" line="0" pragmaType="inline" parentfunction="ap_uint<32>::ap_uint<256, false>(ap_range_ref<256, false> const&)" off="0" region="0" recursive="0"/>
+<pragma file="" line="0" pragmaType="inline" parentfunction="ap_int_base<32, false>::ap_int_base<256, false>(ap_range_ref<256, false> const&)" off="0" region="0" recursive="0"/>
+<pragma file="" line="0" pragmaType="inline" parentfunction="get" off="0" region="0" recursive="0"/>
+<pragma file="" line="0" pragmaType="inline" parentfunction="ap_int_base<32, false>::ap_int_base<512, false>(ap_range_ref<512, false> const&)" off="0" region="0" recursive="0"/>
+<pragma file="" line="0" pragmaType="inline" parentfunction="get" off="0" region="0" recursive="0"/>
+<pragma file="" line="0" pragmaType="inline" parentfunction="ap_range_ref<512, false>::ap_range_ref(ap_int_base<512, false>*, int, int)" off="0" region="0" recursive="0"/>
+<pragma file="" line="0" pragmaType="inline" parentfunction="read" off="0" region="0" recursive="0"/>
+<pragma file="" line="0" pragmaType="inline" parentfunction="read" off="0" region="0" recursive="0"/>
+<pragma file="" line="0" pragmaType="inline" parentfunction="ap_int_base<64, false>::ap_int_base(int)" off="0" region="0" recursive="0"/>
+<pragma file="" line="0" pragmaType="inline" parentfunction="checkOverflowCsim" off="0" region="0" recursive="0"/>
+<pragma file="/home/fermata/Development/Software/Xilinx/Vitis/2024.2/common/technology/autopilot/etc/ap_common.h" line="523" pragmaType="inline" parentfunction="ssdm_int<64, false>::ssdm_int(unsigned long)" off="0" region="0" recursive="0"/>
 <pragma file="/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/hmac.hpp" line="171" pragmaType="unroll" parentfunction="mergeKipad" factor="-1" skip_exit_check="0"/>
 <pragma file="/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/hmac.hpp" line="179" pragmaType="pipeline" parentfunction="mergeKipad" off="0" ii="1" rewind="0" style=""/>
 <pragma file="/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/hmac.hpp" line="190" pragmaType="pipeline" parentfunction="mergeKipad" off="0" ii="1" rewind="0" style=""/>
 <pragma file="/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/hmac.hpp" line="168" pragmaType="array_partition" parentfunction="mergeKipad" dim="1" factor="0" mode="complete" dynamic="0" variable="kipad_words"/>
-<pragma file="" line="0" pragmaType="inline" parentfunction="ap_range_ref<512, false>::ap_range_ref(ap_int_base<512, false>*, int, int)" off="0" region="0" recursive="0"/>
-<pragma file="" line="0" pragmaType="inline" parentfunction="read" off="0" region="0" recursive="0"/>
+<pragma file="" line="0" pragmaType="inline" parentfunction="ap_int_base<64, false>::RType<($_0)32, true>::plus operator+<64, false>(ap_int_base<64, false> const&, int)" off="0" region="0" recursive="0"/>
+<pragma file="" line="0" pragmaType="inline" parentfunction="ap_uint<64>::ap_uint<66>(ap_int<66> const&)" off="0" region="0" recursive="0"/>
+<pragma file="" line="0" pragmaType="inline" parentfunction="write" off="0" region="0" recursive="0"/>
 <pragma file="" line="0" pragmaType="inline" parentfunction="to_uint64" off="0" region="0" recursive="0"/>
 <pragma file="" line="0" pragmaType="inline" parentfunction="ap_int_base<64, false>::ap_int_base<66, true>(ap_int_base<66, true> const&)" off="0" region="0" recursive="0"/>
 <pragma file="" line="0" pragmaType="inline" parentfunction="ap_int_base<512, false>& operator<<=<512, false>(ap_int_base<512, false>&, int)" off="0" region="0" recursive="0"/>
@@ -166,6 +185,9 @@
 <pragma file="" line="0" pragmaType="inline" parentfunction="ap_int_base<512, false>::operator()(int, int)" off="0" region="0" recursive="0"/>
 <pragma file="" line="0" pragmaType="inline" parentfunction="ap_int_base<512, false>& ap_int_base<512, false>::operator<<=<32>(ap_int_base<32, true> const&)" off="0" region="0" recursive="0"/>
 <pragma file="" line="0" pragmaType="inline" parentfunction="ap_int_base<512, false>::ap_int_base<513, true>(ap_int_base<513, true> const&)" off="0" region="0" recursive="0"/>
+<pragma file="/home/fermata/Development/Software/Xilinx/Vitis/2024.2/common/technology/autopilot/etc/ap_common.h" line="523" pragmaType="inline" parentfunction="_ZN8ssdm_intILi512ELb0EEC2EDq512_j" off="0" region="0" recursive="0"/>
+<pragma file="" line="0" pragmaType="inline" parentfunction="ap_int_base<512, false>::ap_int_base<512, false>(ap_range_ref<512, false> const&)" off="0" region="0" recursive="0"/>
+<pragma file="" line="0" pragmaType="inline" parentfunction="ap_int_base<32, true>::RType<512, false>::logic operator^<32, true, 512, false>(ap_int_base<32, true> const&, ap_int_base<512, false> const&)" off="0" region="0" recursive="0"/>
 <pragma file="" line="0" pragmaType="inline" parentfunction="ap_int_base<513, true>::ap_int_base<32, true>(ap_int_base<32, true> const&)" off="0" region="0" recursive="0"/>
 <pragma file="" line="0" pragmaType="inline" parentfunction="ap_int_base<513, true>::ap_int_base<512, false>(ap_int_base<512, false> const&)" off="0" region="0" recursive="0"/>
 <pragma file="" line="0" pragmaType="inline" parentfunction="ap_int_base<513, true>::ap_int_base(int)" off="0" region="0" recursive="0"/>
@@ -194,5 +216,6 @@
 <pragma file="" line="0" pragmaType="inline" parentfunction="hls::stream<ap_uint<512>, 0>::stream()" off="0" region="0" recursive="0"/>
 <pragma file="" line="0" pragmaType="inline" parentfunction="hls::stream<ap_uint<64>, 0>::stream()" off="0" region="0" recursive="0"/>
 <pragma file="" line="0" pragmaType="inline" parentfunction="hls::stream<xf::security::internal::SHA256Block, 0>::stream(char const*)" off="0" region="0" recursive="0"/>
+<pragma file="" line="0" pragmaType="inline" parentfunction="ap_range_ref<224, false>::operator=(unsigned int)" off="0" region="0" recursive="0"/>
 <pragma file="" line="0" pragmaType="inline" parentfunction="hls::stream<bool, 0>::stream()" off="0" region="0" recursive="0"/>
 </pragmas>
