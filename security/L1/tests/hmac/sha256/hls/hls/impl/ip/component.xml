@@ -296,7 +296,7 @@
         <spirit:parameters>
           <spirit:parameter>
             <spirit:name>viewChecksum</spirit:name>
-            <spirit:value>2674fcc8</spirit:value>
+            <spirit:value>0ba36e99</spirit:value>
           </spirit:parameter>
         </spirit:parameters>
       </spirit:view>
@@ -312,7 +312,7 @@
         <spirit:parameters>
           <spirit:parameter>
             <spirit:name>viewChecksum</spirit:name>
-            <spirit:value>ecae02bf</spirit:value>
+            <spirit:value>2941e1e4</spirit:value>
           </spirit:parameter>
         </spirit:parameters>
       </spirit:view>
@@ -328,7 +328,7 @@
         <spirit:parameters>
           <spirit:parameter>
             <spirit:name>viewChecksum</spirit:name>
-            <spirit:value>8f1d5589</spirit:value>
+            <spirit:value>b5faea02</spirit:value>
           </spirit:parameter>
         </spirit:parameters>
       </spirit:view>
@@ -344,7 +344,7 @@
         <spirit:parameters>
           <spirit:parameter>
             <spirit:name>viewChecksum</spirit:name>
-            <spirit:value>e83c19b5</spirit:value>
+            <spirit:value>db5ae775</spirit:value>
           </spirit:parameter>
         </spirit:parameters>
       </spirit:view>
@@ -795,6 +795,10 @@
         <spirit:fileType>verilogSource</spirit:fileType>
       </spirit:file>
       <spirit:file>
+        <spirit:name>hdl/verilog/test_hmac_sha256_fifo_w32_d128_D_x.v</spirit:name>
+        <spirit:fileType>verilogSource</spirit:fileType>
+      </spirit:file>
+      <spirit:file>
         <spirit:name>hdl/verilog/test_hmac_sha256_fifo_w64_d4_D.v</spirit:name>
         <spirit:fileType>verilogSource</spirit:fileType>
       </spirit:file>
@@ -804,10 +808,6 @@
       </spirit:file>
       <spirit:file>
         <spirit:name>hdl/verilog/test_hmac_sha256_fifo_w64_d32_D.v</spirit:name>
-        <spirit:fileType>verilogSource</spirit:fileType>
-      </spirit:file>
-      <spirit:file>
-        <spirit:name>hdl/verilog/test_hmac_sha256_fifo_w128_d64_D.v</spirit:name>
         <spirit:fileType>verilogSource</spirit:fileType>
       </spirit:file>
       <spirit:file>
@@ -831,7 +831,7 @@
         <spirit:fileType>verilogSource</spirit:fileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>hdl/verilog/test_hmac_sha256_generateMsgSchedule_Pipeline_LOOP_SHA256_EMIT_INIT_QUADS.v</spirit:name>
+        <spirit:name>hdl/verilog/test_hmac_sha256_generateMsgSchedule_Pipeline_LOOP_SHA256_EMIT_INIT_WORDS.v</spirit:name>
         <spirit:fileType>verilogSource</spirit:fileType>
       </spirit:file>
       <spirit:file>
@@ -955,10 +955,6 @@
         <spirit:fileType>verilogSource</spirit:fileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>hdl/verilog/test_hmac_sha256_sparsemux_9_4_32_1_1.v</spirit:name>
-        <spirit:fileType>verilogSource</spirit:fileType>
-      </spirit:file>
-      <spirit:file>
         <spirit:name>hdl/verilog/test_hmac_sha256_sparsemux_17_3_32_1_1.v</spirit:name>
         <spirit:fileType>verilogSource</spirit:fileType>
       </spirit:file>
@@ -971,7 +967,7 @@
         <spirit:fileType>verilogSource</spirit:fileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>hdl/verilog/test_hmac_sha256_sparsemux_33_6_32_1_1.v</spirit:name>
+        <spirit:name>hdl/verilog/test_hmac_sha256_sparsemux_129_6_32_1_1.v</spirit:name>
         <spirit:fileType>verilogSource</spirit:fileType>
       </spirit:file>
       <spirit:file>
@@ -1080,6 +1076,11 @@
         <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
       </spirit:file>
       <spirit:file>
+        <spirit:name>hdl/verilog/test_hmac_sha256_fifo_w32_d128_D_x.v</spirit:name>
+        <spirit:fileType>verilogSource</spirit:fileType>
+        <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
+      </spirit:file>
+      <spirit:file>
         <spirit:name>hdl/verilog/test_hmac_sha256_fifo_w64_d4_D.v</spirit:name>
         <spirit:fileType>verilogSource</spirit:fileType>
         <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
@@ -1091,11 +1092,6 @@
       </spirit:file>
       <spirit:file>
         <spirit:name>hdl/verilog/test_hmac_sha256_fifo_w64_d32_D.v</spirit:name>
-        <spirit:fileType>verilogSource</spirit:fileType>
-        <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
-      </spirit:file>
-      <spirit:file>
-        <spirit:name>hdl/verilog/test_hmac_sha256_fifo_w128_d64_D.v</spirit:name>
         <spirit:fileType>verilogSource</spirit:fileType>
         <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
       </spirit:file>
@@ -1125,7 +1121,7 @@
         <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>hdl/verilog/test_hmac_sha256_generateMsgSchedule_Pipeline_LOOP_SHA256_EMIT_INIT_QUADS.v</spirit:name>
+        <spirit:name>hdl/verilog/test_hmac_sha256_generateMsgSchedule_Pipeline_LOOP_SHA256_EMIT_INIT_WORDS.v</spirit:name>
         <spirit:fileType>verilogSource</spirit:fileType>
         <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
       </spirit:file>
@@ -1280,11 +1276,6 @@
         <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>hdl/verilog/test_hmac_sha256_sparsemux_9_4_32_1_1.v</spirit:name>
-        <spirit:fileType>verilogSource</spirit:fileType>
-        <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
-      </spirit:file>
-      <spirit:file>
         <spirit:name>hdl/verilog/test_hmac_sha256_sparsemux_17_3_32_1_1.v</spirit:name>
         <spirit:fileType>verilogSource</spirit:fileType>
         <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
@@ -1300,7 +1291,7 @@
         <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>hdl/verilog/test_hmac_sha256_sparsemux_33_6_32_1_1.v</spirit:name>
+        <spirit:name>hdl/verilog/test_hmac_sha256_sparsemux_129_6_32_1_1.v</spirit:name>
         <spirit:fileType>verilogSource</spirit:fileType>
         <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
       </spirit:file>
@@ -1409,6 +1400,10 @@
         <spirit:fileType>vhdlSource</spirit:fileType>
       </spirit:file>
       <spirit:file>
+        <spirit:name>hdl/vhdl/test_hmac_sha256_fifo_w32_d128_D_x.vhd</spirit:name>
+        <spirit:fileType>vhdlSource</spirit:fileType>
+      </spirit:file>
+      <spirit:file>
         <spirit:name>hdl/vhdl/test_hmac_sha256_fifo_w64_d4_D.vhd</spirit:name>
         <spirit:fileType>vhdlSource</spirit:fileType>
       </spirit:file>
@@ -1418,10 +1413,6 @@
       </spirit:file>
       <spirit:file>
         <spirit:name>hdl/vhdl/test_hmac_sha256_fifo_w64_d32_D.vhd</spirit:name>
-        <spirit:fileType>vhdlSource</spirit:fileType>
-      </spirit:file>
-      <spirit:file>
-        <spirit:name>hdl/vhdl/test_hmac_sha256_fifo_w128_d64_D.vhd</spirit:name>
         <spirit:fileType>vhdlSource</spirit:fileType>
       </spirit:file>
       <spirit:file>
@@ -1445,7 +1436,7 @@
         <spirit:fileType>vhdlSource</spirit:fileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>hdl/vhdl/test_hmac_sha256_generateMsgSchedule_Pipeline_LOOP_SHA256_EMIT_INIT_QUADS.vhd</spirit:name>
+        <spirit:name>hdl/vhdl/test_hmac_sha256_generateMsgSchedule_Pipeline_LOOP_SHA256_EMIT_INIT_WORDS.vhd</spirit:name>
         <spirit:fileType>vhdlSource</spirit:fileType>
       </spirit:file>
       <spirit:file>
@@ -1557,10 +1548,6 @@
         <spirit:fileType>vhdlSource</spirit:fileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>hdl/vhdl/test_hmac_sha256_sparsemux_9_4_32_1_1.vhd</spirit:name>
-        <spirit:fileType>vhdlSource</spirit:fileType>
-      </spirit:file>
-      <spirit:file>
         <spirit:name>hdl/vhdl/test_hmac_sha256_sparsemux_17_3_32_1_1.vhd</spirit:name>
         <spirit:fileType>vhdlSource</spirit:fileType>
       </spirit:file>
@@ -1573,7 +1560,7 @@
         <spirit:fileType>vhdlSource</spirit:fileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>hdl/vhdl/test_hmac_sha256_sparsemux_33_6_32_1_1.vhd</spirit:name>
+        <spirit:name>hdl/vhdl/test_hmac_sha256_sparsemux_129_6_32_1_1.vhd</spirit:name>
         <spirit:fileType>vhdlSource</spirit:fileType>
       </spirit:file>
       <spirit:file>
@@ -1607,7 +1594,7 @@
       <spirit:file>
         <spirit:name>hdl/vhdl/test_hmac_sha256.vhd</spirit:name>
         <spirit:fileType>vhdlSource</spirit:fileType>
-        <spirit:userFileType>CHECKSUM_02f1fde4</spirit:userFileType>
+        <spirit:userFileType>CHECKSUM_ca5e4d9a</spirit:userFileType>
       </spirit:file>
     </spirit:fileSet>
     <spirit:fileSet>
@@ -1683,6 +1670,11 @@
         <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
       </spirit:file>
       <spirit:file>
+        <spirit:name>hdl/vhdl/test_hmac_sha256_fifo_w32_d128_D_x.vhd</spirit:name>
+        <spirit:fileType>vhdlSource</spirit:fileType>
+        <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
+      </spirit:file>
+      <spirit:file>
         <spirit:name>hdl/vhdl/test_hmac_sha256_fifo_w64_d4_D.vhd</spirit:name>
         <spirit:fileType>vhdlSource</spirit:fileType>
         <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
@@ -1694,11 +1686,6 @@
       </spirit:file>
       <spirit:file>
         <spirit:name>hdl/vhdl/test_hmac_sha256_fifo_w64_d32_D.vhd</spirit:name>
-        <spirit:fileType>vhdlSource</spirit:fileType>
-        <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
-      </spirit:file>
-      <spirit:file>
-        <spirit:name>hdl/vhdl/test_hmac_sha256_fifo_w128_d64_D.vhd</spirit:name>
         <spirit:fileType>vhdlSource</spirit:fileType>
         <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
       </spirit:file>
@@ -1728,7 +1715,7 @@
         <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>hdl/vhdl/test_hmac_sha256_generateMsgSchedule_Pipeline_LOOP_SHA256_EMIT_INIT_QUADS.vhd</spirit:name>
+        <spirit:name>hdl/vhdl/test_hmac_sha256_generateMsgSchedule_Pipeline_LOOP_SHA256_EMIT_INIT_WORDS.vhd</spirit:name>
         <spirit:fileType>vhdlSource</spirit:fileType>
         <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
       </spirit:file>
@@ -1868,11 +1855,6 @@
         <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>hdl/vhdl/test_hmac_sha256_sparsemux_9_4_32_1_1.vhd</spirit:name>
-        <spirit:fileType>vhdlSource</spirit:fileType>
-        <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
-      </spirit:file>
-      <spirit:file>
         <spirit:name>hdl/vhdl/test_hmac_sha256_sparsemux_17_3_32_1_1.vhd</spirit:name>
         <spirit:fileType>vhdlSource</spirit:fileType>
         <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
@@ -1888,7 +1870,7 @@
         <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>hdl/vhdl/test_hmac_sha256_sparsemux_33_6_32_1_1.vhd</spirit:name>
+        <spirit:name>hdl/vhdl/test_hmac_sha256_sparsemux_129_6_32_1_1.vhd</spirit:name>
         <spirit:fileType>vhdlSource</spirit:fileType>
         <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
       </spirit:file>
@@ -2002,8 +1984,8 @@
       </xilinx:taxonomies>
       <xilinx:displayName>Test_hmac_sha256</xilinx:displayName>
       <xilinx:definitionSource>HLS</xilinx:definitionSource>
-      <xilinx:coreRevision>2114312157</xilinx:coreRevision>
-      <xilinx:coreCreationDateTime>2025-10-20T09:57:33Z</xilinx:coreCreationDateTime>
+      <xilinx:coreRevision>2114312524</xilinx:coreRevision>
+      <xilinx:coreCreationDateTime>2025-10-20T16:04:56Z</xilinx:coreCreationDateTime>
       <xilinx:sdxKernelAttributes>
         <xilinx:sdx_kernel>true</xilinx:sdx_kernel>
         <xilinx:sdx_kernel_type>hls</xilinx:sdx_kernel_type>
@@ -2012,7 +1994,7 @@
     <xilinx:packagingInfo>
       <xilinx:xilinxVersion>2024.2</xilinx:xilinxVersion>
       <xilinx:checksum xilinx:scope="busInterfaces" xilinx:value="355bfcca"/>
-      <xilinx:checksum xilinx:scope="fileGroups" xilinx:value="341e255e"/>
+      <xilinx:checksum xilinx:scope="fileGroups" xilinx:value="603f6362"/>
       <xilinx:checksum xilinx:scope="ports" xilinx:value="776f524c"/>
       <xilinx:checksum xilinx:scope="parameters" xilinx:value="76d8ae15"/>
     </xilinx:packagingInfo>

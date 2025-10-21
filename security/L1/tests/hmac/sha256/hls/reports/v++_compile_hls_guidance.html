@@ -3407,7 +3407,7 @@ window.onload = function () { addSorting(); }
 <center><h1>Design Guidance Report</h1></center><center><table class="header" border="0">
 <tr><td><b>Copyright</b></td><td>Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2024 Advanced Micro Devices, Inc. All Rights Reserved.</td></tr>
 <tr><td><b>Tool Version</b></td><td>xcd v.2024.2 (lin64) Build 0 </td></tr>
-<tr><td><b>Date</b></td><td>Mon Oct 20 17:57:43 2025</td></tr>
+<tr><td><b>Date</b></td><td>Tue Oct 21 00:05:06 2025</td></tr>
 <tr><td><b>Host</b></td><td>Fmaj9 running 64-bit Gentoo Linux</td></tr>
 <tr><td><b>Command</b></td><td>/home/fermata/Development/Software/Xilinx/Vitis/2024.2/bin/unwrapped/lnx64.o/v++  -c --mode hls --config /home/fermata/Development/FPGA/hlstrack2025/security/L1/tests/hmac/sha256/hls_config.cfg --work_dir hls --part xc7z020-clg484-1 </td></tr>
 </table></center><br>
@@ -3416,7 +3416,7 @@ window.onload = function () { addSorting(); }
 <tr><td><a href="#VIOLATION DETAILS">2 VIOLATION DETAILS</a></tr></td>
 </table>
 <a name="REPORT SUMMARY"></a><h1>1 REPORT SUMMARY</h1>
-<pre>Violations found: 68
+<pre>Violations found: 60
 </pre>
 <pre>Rule Specs Violated: 3
 </pre>
@@ -3434,88 +3434,13 @@ window.onload = function () { addSorting(); }
 <th align="left" width="380">Resolution</th>
 </tr>
 <tr>
-<td align="left">46</td>
-<td align="left">Kernel</td>
-<td align="left">WARNING</td>
-<td align="left"><undefined></td>
-<td align="left">HLS Kernel Related</td>
-<td align="left">Accelerator.test_hmac_sha256.Kernel</td>
-<td align="left">Estimated clock period (3.176 ns) exceeds the target (target clock period: 3.330 ns, clock uncertainty: 1.050 ns, effective delay budget: 2.280 ns).
-</td>
-<td align="left"><a href="http:///docs.xilinx.com/access/sources/dita/map?Doc_Version=2024.2%20English&url=ug1399-vitis-hls">Vitis HLS User Guide (UG1399)</a></td>
-</tr>
-<tr>
-<td align="left">25</td>
-<td align="left">Kernel</td>
-<td align="left">WARNING</td>
-<td align="left"><undefined></td>
-<td align="left">HLS Kernel Related</td>
-<td align="left">Accelerator.test_hmac_sha256.Kernel</td>
-<td align="left">The critical path in module 'preProcessing_Pipeline_LOOP_SHA256_GEN_COPY_TAIL_AND_ONE' consists of the following:
-	'store' operation 0 bit ('i_write_ln192', <a href="file:///home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp#line=192">sha224_256.hpp</a>) of constant 0 on local variable 'i', <a href="file:///home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp#line=192">sha224_256.hpp</a> [60]  (1.588 ns)
-	'load' operation 4 bit ('i', <a href="file:///home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp#line=192">sha224_256.hpp</a>) on local variable 'i', <a href="file:///home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp#line=192">sha224_256.hpp</a> [63]  (0.000 ns)
-	'icmp' operation 1 bit ('icmp_ln192', <a href="file:///home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp#line=192">sha224_256.hpp</a>) [64]  (1.735 ns)
-	'store' operation 0 bit ('i_write_ln192', <a href="file:///home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp#line=192">sha224_256.hpp</a>) of variable 'add_ln192', <a href="file:///home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp#line=192">sha224_256.hpp</a> on local variable 'i', <a href="file:///home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp#line=192">sha224_256.hpp</a> [120]  (1.588 ns)
-
-</td>
-<td align="left"><a href="http:///docs.xilinx.com/access/sources/dita/map?Doc_Version=2024.2%20English&url=ug1399-vitis-hls">Vitis HLS User Guide (UG1399)</a></td>
-</tr>
-<tr>
-<td align="left">13</td>
-<td align="left">Kernel</td>
-<td align="left">WARNING</td>
-<td align="left"><undefined></td>
-<td align="left">HLS Kernel Related</td>
-<td align="left">Accelerator.test_hmac_sha256.Kernel</td>
-<td align="left">Estimated clock period (3.825 ns) exceeds the target (target clock period: 3.330 ns, clock uncertainty: 1.050 ns, effective delay budget: 2.280 ns).
-</td>
-<td align="left"><a href="http:///docs.xilinx.com/access/sources/dita/map?Doc_Version=2024.2%20English&url=ug1399-vitis-hls">Vitis HLS User Guide (UG1399)</a></td>
-</tr>
-<tr>
-<td align="left">33</td>
+<td align="left">12</td>
 <td align="left">Throughput</td>
 <td align="left">ADVISORY</td>
 <td align="left"><undefined></td>
 <td align="left">HLS Throughput Related</td>
 <td align="left">Accelerator.test_hmac_sha256.Throughput</td>
-<td align="left">Pipelining result : Target II = 1, Final II = 1, Depth = 2, loop 'LOOP_SHA256_EMIT_INIT_QUADS'
-</td>
-<td align="left"><a href="http:///docs.xilinx.com/access/sources/dita/map?Doc_Version=2024.2%20English&url=ug1399-vitis-hls">Vitis HLS User Guide (UG1399)</a></td>
-</tr>
-<tr>
-<td align="left">16</td>
-<td align="left">Kernel</td>
-<td align="left">WARNING</td>
-<td align="left"><undefined></td>
-<td align="left">HLS Kernel Related</td>
-<td align="left">Accelerator.test_hmac_sha256.Kernel</td>
-<td align="left">The critical path in module 'mergeKipad_32_64_256_64_s' consists of the following:
-	'call' operation 0 bit ('_ln174', <a href="file:///home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/hmac.hpp#line=174">hmac.hpp</a>) to 'mergeKipad<32, 64, 256, 64>_Pipeline_LOOP_MERGE_KIPAD_PAD_WRITE' [55]  (4.956 ns)
-
-</td>
-<td align="left"><a href="http:///docs.xilinx.com/access/sources/dita/map?Doc_Version=2024.2%20English&url=ug1399-vitis-hls">Vitis HLS User Guide (UG1399)</a></td>
-</tr>
-<tr>
-<td align="left">67</td>
-<td align="left">Kernel</td>
-<td align="left">WARNING</td>
-<td align="left"><undefined></td>
-<td align="left">HLS Kernel Related</td>
-<td align="left">Accelerator.test_hmac_sha256.Kernel</td>
-<td align="left">The critical path in module 'mergeKopad_32_64_256_32_64_s' consists of the following:
-	'call' operation 0 bit ('_ln250', <a href="file:///home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/hmac.hpp#line=250">hmac.hpp</a>) to 'mergeKopad<32, 64, 256, 32, 64>_Pipeline_LOOP_MERGE_KOPAD_PAD_WRITE' [46]  (4.956 ns)
-
-</td>
-<td align="left"><a href="http:///docs.xilinx.com/access/sources/dita/map?Doc_Version=2024.2%20English&url=ug1399-vitis-hls">Vitis HLS User Guide (UG1399)</a></td>
-</tr>
-<tr>
-<td align="left">4</td>
-<td align="left">Kernel</td>
-<td align="left">WARNING</td>
-<td align="left"><undefined></td>
-<td align="left">HLS Kernel Related</td>
-<td align="left">Accelerator.test_hmac_sha256.Kernel</td>
-<td align="left">Estimated clock period (4.911 ns) exceeds the target (target clock period: 3.330 ns, clock uncertainty: 1.050 ns, effective delay budget: 2.280 ns).
+<td align="left">Pipelining result : Target II = 1, Final II = 2, Depth = 3, loop 'LOOP_MERGE_KIPAD_MSG_WRITE'
 </td>
 <td align="left"><a href="http:///docs.xilinx.com/access/sources/dita/map?Doc_Version=2024.2%20English&url=ug1399-vitis-hls">Vitis HLS User Guide (UG1399)</a></td>
 </tr>
@@ -3526,65 +3451,168 @@ window.onload = function () { addSorting(); }
 <td align="left"><undefined></td>
 <td align="left">HLS Kernel Related</td>
 <td align="left">Accelerator.test_hmac_sha256.Kernel</td>
-<td align="left">The critical path in module 'sha256Digest_256_Pipeline_LOOP_SHA256_UPDATE_64_ROUNDS' consists of the following:
-	'sparsemux' operation 32 bit ('Kt', <a href="file:///home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp#line=775">sha224_256.hpp</a>) [77]  (2.064 ns)
-	'add' operation 32 bit ('add_ln661_1', <a href="file:///home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp#line=661">sha224_256.hpp</a>-><a href="file:///home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp#line=775">sha224_256.hpp</a>) [93]  (4.023 ns)
-	'add' operation 32 bit ('add_ln661_2', <a href="file:///home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp#line=661">sha224_256.hpp</a>-><a href="file:///home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp#line=775">sha224_256.hpp</a>) [94]  (4.023 ns)
-	'add' operation 32 bit ('T1', <a href="file:///home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp#line=661">sha224_256.hpp</a>-><a href="file:///home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp#line=775">sha224_256.hpp</a>) [96]  (4.023 ns)
-	'add' operation 32 bit ('new_e', <a href="file:///home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp#line=671">sha224_256.hpp</a>-><a href="file:///home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp#line=775">sha224_256.hpp</a>) [113]  (4.023 ns)
-	'and' operation 32 bit ('and_ln661_2', <a href="file:///home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp#line=661">sha224_256.hpp</a>-><a href="file:///home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp#line=776">sha224_256.hpp</a>) [124]  (0.000 ns)
-	'xor' operation 32 bit ('xor_ln661_5', <a href="file:///home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp#line=661">sha224_256.hpp</a>-><a href="file:///home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp#line=776">sha224_256.hpp</a>) [128]  (0.993 ns)
-	'add' operation 32 bit ('add_ln661_4', <a href="file:///home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp#line=661">sha224_256.hpp</a>-><a href="file:///home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp#line=776">sha224_256.hpp</a>) [132]  (4.023 ns)
-	'add' operation 32 bit ('add_ln661_6', <a href="file:///home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp#line=661">sha224_256.hpp</a>-><a href="file:///home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp#line=776">sha224_256.hpp</a>) [133]  (4.023 ns)
-	'add' operation 32 bit ('T1', <a href="file:///home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp#line=661">sha224_256.hpp</a>-><a href="file:///home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp#line=776">sha224_256.hpp</a>) [135]  (4.023 ns)
-	'add' operation 32 bit ('new_e', <a href="file:///home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp#line=671">sha224_256.hpp</a>-><a href="file:///home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp#line=776">sha224_256.hpp</a>) [151]  (4.023 ns)
-	'and' operation 32 bit ('and_ln661_4', <a href="file:///home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp#line=661">sha224_256.hpp</a>-><a href="file:///home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp#line=777">sha224_256.hpp</a>) [161]  (0.000 ns)
-	'xor' operation 32 bit ('xor_ln661_9', <a href="file:///home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp#line=661">sha224_256.hpp</a>-><a href="file:///home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp#line=777">sha224_256.hpp</a>) [166]  (0.993 ns)
-	'add' operation 32 bit ('add_ln661_8', <a href="file:///home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp#line=661">sha224_256.hpp</a>-><a href="file:///home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp#line=777">sha224_256.hpp</a>) [170]  (4.023 ns)
-	'add' operation 32 bit ('add_ln661_10', <a href="file:///home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp#line=661">sha224_256.hpp</a>-><a href="file:///home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp#line=777">sha224_256.hpp</a>) [171]  (4.023 ns)
-	'add' operation 32 bit ('T1', <a href="file:///home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp#line=661">sha224_256.hpp</a>-><a href="file:///home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp#line=777">sha224_256.hpp</a>) [173]  (4.023 ns)
-	'add' operation 32 bit ('new_e', <a href="file:///home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp#line=671">sha224_256.hpp</a>-><a href="file:///home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp#line=777">sha224_256.hpp</a>) [189]  (4.023 ns)
-	'and' operation 32 bit ('and_ln661_6', <a href="file:///home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp#line=661">sha224_256.hpp</a>-><a href="file:///home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp#line=778">sha224_256.hpp</a>) [199]  (0.000 ns)
-	'xor' operation 32 bit ('xor_ln661_13', <a href="file:///home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp#line=661">sha224_256.hpp</a>-><a href="file:///home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp#line=778">sha224_256.hpp</a>) [204]  (0.993 ns)
-	'add' operation 32 bit ('add_ln661_13', <a href="file:///home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp#line=661">sha224_256.hpp</a>-><a href="file:///home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp#line=778">sha224_256.hpp</a>) [210]  (4.023 ns)
-	'add' operation 32 bit ('T1', <a href="file:///home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp#line=661">sha224_256.hpp</a>-><a href="file:///home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp#line=778">sha224_256.hpp</a>) [211]  (4.023 ns)
-	'add' operation 32 bit ('new_e', <a href="file:///home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp#line=670">sha224_256.hpp</a>-><a href="file:///home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp#line=778">sha224_256.hpp</a>) [220]  (2.236 ns)
-
+<td align="left">Estimated clock period (4.911 ns) exceeds the target (target clock period: 3.330 ns, clock uncertainty: 1.050 ns, effective delay budget: 2.280 ns).
 </td>
 <td align="left"><a href="http:///docs.xilinx.com/access/sources/dita/map?Doc_Version=2024.2%20English&url=ug1399-vitis-hls">Vitis HLS User Guide (UG1399)</a></td>
 </tr>
 <tr>
-<td align="left">44</td>
+<td align="left">27</td>
 <td align="left">Kernel</td>
 <td align="left">WARNING</td>
 <td align="left"><undefined></td>
 <td align="left">HLS Kernel Related</td>
 <td align="left">Accelerator.test_hmac_sha256.Kernel</td>
-<td align="left">The critical path in module 'generateMsgSchedule_Pipeline_LOOP_SHA256_PREPARE_WT64' consists of the following:
-	multiplexor before 'phi' operation 32 bit ('sig1_cache') with incoming values : ('sig1_cache') ('sig1_cache', <a href="file:///home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp#line=589">sha224_256.hpp</a>) [292]  (1.588 ns)
-	'phi' operation 32 bit ('sig1_cache') with incoming values : ('sig1_cache') ('sig1_cache', <a href="file:///home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp#line=589">sha224_256.hpp</a>) [292]  (0.000 ns)
-	'sparsemux' operation 32 bit ('tmp_72', <a href="file:///home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp#line=597">sha224_256.hpp</a>) [313]  (1.827 ns)
-	'add' operation 32 bit ('W', <a href="file:///home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp#line=599">sha224_256.hpp</a>) [316]  (4.023 ns)
-	multiplexor before 'phi' operation 32 bit ('W') with incoming values : ('W') ('W', <a href="file:///home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp#line=585">sha224_256.hpp</a>) ('W', <a href="file:///home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp#line=599">sha224_256.hpp</a>) [363]  (1.588 ns)
-	'phi' operation 32 bit ('W') with incoming values : ('W') ('W', <a href="file:///home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp#line=585">sha224_256.hpp</a>) ('W', <a href="file:///home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp#line=599">sha224_256.hpp</a>) [363]  (0.000 ns)
-	'sparsemux' operation 32 bit ('tmp_73', <a href="file:///home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp#line=611">sha224_256.hpp</a>) [378]  (1.827 ns)
-	'add' operation 32 bit ('add_ln613', <a href="file:///home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp#line=613">sha224_256.hpp</a>) [383]  (4.023 ns)
-	'add' operation 32 bit ('W', <a href="file:///home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp#line=613">sha224_256.hpp</a>) [384]  (4.023 ns)
-	'xor' operation 32 bit ('sig1_cache', <a href="file:///home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp#line=617">sha224_256.hpp</a>) [404]  (0.993 ns)
-	'store' operation 0 bit ('sig1_cache_8_write_ln548', <a href="file:///home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp#line=548">sha224_256.hpp</a>) of variable 'sig1_cache', <a href="file:///home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp#line=617">sha224_256.hpp</a> on local variable 'sig1_cache', <a href="file:///home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp#line=548">sha224_256.hpp</a> [407]  (1.588 ns)
-	blocking operation 1.735 ns on control path)
+<td align="left">The critical path in module 'preProcessing' consists of the following:
+	'call' operation 0 bit ('_ln160', <a href="file:///home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp#line=160">sha224_256.hpp</a>) to 'preProcessing_Pipeline_LOOP_SHA256_READ_TAIL_FULL' [268]  (4.911 ns)
 
 </td>
 <td align="left"><a href="http:///docs.xilinx.com/access/sources/dita/map?Doc_Version=2024.2%20English&url=ug1399-vitis-hls">Vitis HLS User Guide (UG1399)</a></td>
 </tr>
 <tr>
-<td align="left">31</td>
+<td align="left">55</td>
+<td align="left">Throughput</td>
+<td align="left">ADVISORY</td>
+<td align="left"><undefined></td>
+<td align="left">HLS Throughput Related</td>
+<td align="left">Accelerator.test_hmac_sha256.Throughput</td>
+<td align="left">Pipelining result : Target II = 1, Final II = 1, Depth = 2, loop 'LOOP_MERGE_KOPAD_HASH_WRITE'
+</td>
+<td align="left"><a href="http:///docs.xilinx.com/access/sources/dita/map?Doc_Version=2024.2%20English&url=ug1399-vitis-hls">Vitis HLS User Guide (UG1399)</a></td>
+</tr>
+<tr>
+<td align="left">35</td>
 <td align="left">Kernel</td>
 <td align="left">WARNING</td>
 <td align="left"><undefined></td>
 <td align="left">HLS Kernel Related</td>
 <td align="left">Accelerator.test_hmac_sha256.Kernel</td>
-<td align="left">Estimated clock period (3.176 ns) exceeds the target (target clock period: 3.330 ns, clock uncertainty: 1.050 ns, effective delay budget: 2.280 ns).
+<td align="left">The critical path in module 'generateMsgSchedule_Pipeline_LOOP_SHA256_EMIT_INIT_WORDS' consists of the following:
+	'store' operation 0 bit ('t_write_ln562', <a href="file:///home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp#line=562">sha224_256.hpp</a>) of constant 0 on local variable 't', <a href="file:///home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp#line=562">sha224_256.hpp</a> [37]  (1.588 ns)
+	'load' operation 5 bit ('t', <a href="file:///home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp#line=562">sha224_256.hpp</a>) on local variable 't', <a href="file:///home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp#line=562">sha224_256.hpp</a> [40]  (0.000 ns)
+	'add' operation 5 bit ('add_ln562', <a href="file:///home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp#line=562">sha224_256.hpp</a>) [42]  (1.780 ns)
+	'store' operation 0 bit ('t_write_ln562', <a href="file:///home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp#line=562">sha224_256.hpp</a>) of variable 'add_ln562', <a href="file:///home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp#line=562">sha224_256.hpp</a> on local variable 't', <a href="file:///home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp#line=562">sha224_256.hpp</a> [51]  (1.588 ns)
+
+</td>
+<td align="left"><a href="http:///docs.xilinx.com/access/sources/dita/map?Doc_Version=2024.2%20English&url=ug1399-vitis-hls">Vitis HLS User Guide (UG1399)</a></td>
+</tr>
+<tr>
+<td align="left">18</td>
+<td align="left">Kernel</td>
+<td align="left">WARNING</td>
+<td align="left"><undefined></td>
+<td align="left">HLS Kernel Related</td>
+<td align="left">Accelerator.test_hmac_sha256.Kernel</td>
+<td align="left">Estimated clock period (2.465 ns) exceeds the target (target clock period: 3.330 ns, clock uncertainty: 1.050 ns, effective delay budget: 2.280 ns).
+</td>
+<td align="left"><a href="http:///docs.xilinx.com/access/sources/dita/map?Doc_Version=2024.2%20English&url=ug1399-vitis-hls">Vitis HLS User Guide (UG1399)</a></td>
+</tr>
+<tr>
+<td align="left">14</td>
+<td align="left">Kernel</td>
+<td align="left">WARNING</td>
+<td align="left"><undefined></td>
+<td align="left">HLS Kernel Related</td>
+<td align="left">Accelerator.test_hmac_sha256.Kernel</td>
+<td align="left">The critical path in module 'mergeKipad_32_64_256_64_Pipeline_LOOP_MERGE_KIPAD_MSG_WRITE' consists of the following:
+	'store' operation 0 bit ('i_2_write_ln189', <a href="file:///home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/hmac.hpp#line=189">hmac.hpp</a>) of constant 0 on local variable 'i', <a href="file:///home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/hmac.hpp#line=189">hmac.hpp</a> [9]  (1.588 ns)
+	'load' operation 32 bit ('i', <a href="file:///home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/hmac.hpp#line=189">hmac.hpp</a>) on local variable 'i', <a href="file:///home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/hmac.hpp#line=189">hmac.hpp</a> [12]  (0.000 ns)
+	'icmp' operation 1 bit ('icmp_ln189', <a href="file:///home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/hmac.hpp#line=189">hmac.hpp</a>) [13]  (2.236 ns)
+
+</td>
+<td align="left"><a href="http:///docs.xilinx.com/access/sources/dita/map?Doc_Version=2024.2%20English&url=ug1399-vitis-hls">Vitis HLS User Guide (UG1399)</a></td>
+</tr>
+<tr>
+<td align="left">58</td>
+<td align="left">Kernel</td>
+<td align="left">WARNING</td>
+<td align="left"><undefined></td>
+<td align="left">HLS Kernel Related</td>
+<td align="left">Accelerator.test_hmac_sha256.Kernel</td>
+<td align="left">Estimated clock period (4.956 ns) exceeds the target (target clock period: 3.330 ns, clock uncertainty: 1.050 ns, effective delay budget: 2.280 ns).
+</td>
+<td align="left"><a href="http:///docs.xilinx.com/access/sources/dita/map?Doc_Version=2024.2%20English&url=ug1399-vitis-hls">Vitis HLS User Guide (UG1399)</a></td>
+</tr>
+<tr>
+<td align="left">5</td>
+<td align="left">Kernel</td>
+<td align="left">WARNING</td>
+<td align="left"><undefined></td>
+<td align="left">HLS Kernel Related</td>
+<td align="left">Accelerator.test_hmac_sha256.Kernel</td>
+<td align="left">The critical path in module 'kpad_32_64_256_32_64_sha256_wrapper_Pipeline_VITIS_LOOP_120_2' consists of the following:
+	'store' operation 0 bit ('i_02_write_ln120', <a href="file:///home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/hmac.hpp#line=120">hmac.hpp</a>) of constant 0 on local variable 'i', <a href="file:///home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/hmac.hpp#line=120">hmac.hpp</a> [6]  (1.588 ns)
+	'load' operation 4 bit ('i', <a href="file:///home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/hmac.hpp#line=120">hmac.hpp</a>) on local variable 'i', <a href="file:///home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/hmac.hpp#line=120">hmac.hpp</a> [10]  (0.000 ns)
+	'icmp' operation 1 bit ('icmp_ln120', <a href="file:///home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/hmac.hpp#line=120">hmac.hpp</a>) [11]  (1.735 ns)
+	'store' operation 0 bit ('i_02_write_ln120', <a href="file:///home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/hmac.hpp#line=120">hmac.hpp</a>) of variable 'i', <a href="file:///home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/hmac.hpp#line=120">hmac.hpp</a> on local variable 'i', <a href="file:///home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/hmac.hpp#line=120">hmac.hpp</a> [23]  (1.588 ns)
+
+</td>
+<td align="left"><a href="http:///docs.xilinx.com/access/sources/dita/map?Doc_Version=2024.2%20English&url=ug1399-vitis-hls">Vitis HLS User Guide (UG1399)</a></td>
+</tr>
+<tr>
+<td align="left">49</td>
+<td align="left">Latency</td>
+<td align="left">WARNING</td>
+<td align="left"><undefined></td>
+<td align="left">HLS Latency Related</td>
+<td align="left">Accelerator.test_hmac_sha256.Latency</td>
+<td align="left">User specified latency constraint discarded for region xcl_latency.LOOP_SHA256_UPDATE_64_ROUNDS.1 since region contains function calls with variable latency.
+</td>
+<td align="left"><a href="http:///docs.xilinx.com/access/sources/dita/map?Doc_Version=2024.2%20English&url=ug1399-vitis-hls">Vitis HLS User Guide (UG1399)</a></td>
+</tr>
+<tr>
+<td align="left">45</td>
+<td align="left">Throughput</td>
+<td align="left">WARNING</td>
+<td align="left"><undefined></td>
+<td align="left">HLS Throughput Related</td>
+<td align="left">Accelerator.test_hmac_sha256.Throughput</td>
+<td align="left">The II Violation in module 'sha256Digest_256_Pipeline_LOOP_SHA256_UPDATE_64_ROUNDS' (loop 'LOOP_SHA256_UPDATE_64_ROUNDS'): Unable to enforce a carried dependence constraint (II = 3, distance = 1, offset = 0) between 'store' operation 0 bit ('f_1_write_ln707', <a href="file:///home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp#line=707">sha224_256.hpp</a>) of variable 'new_e', <a href="file:///home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp#line=624">sha224_256.hpp</a>-><a href="file:///home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp#line=725">sha224_256.hpp</a> on local variable 'f', <a href="file:///home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp#line=707">sha224_256.hpp</a> and 'load' operation 32 bit ('e', <a href="file:///home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp#line=605">sha224_256.hpp</a>-><a href="file:///home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp#line=725">sha224_256.hpp</a>) on local variable 'f', <a href="file:///home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp#line=707">sha224_256.hpp</a>.
+</td>
+<td align="left"><a href="http:///docs.xilinx.com/access/sources/dita/map?Doc_Version=2024.2%20English&url=ug1399-vitis-hls">Vitis HLS User Guide (UG1399)</a></td>
+</tr>
+<tr>
+<td align="left">28</td>
+<td align="left">Throughput</td>
+<td align="left">ADVISORY</td>
+<td align="left"><undefined></td>
+<td align="left">HLS Throughput Related</td>
+<td align="left">Accelerator.test_hmac_sha256.Throughput</td>
+<td align="left">Pipelining result : Target II = 1, Final II = 1, Depth = 2, loop 'VITIS_LOOP_513_1'
+</td>
+<td align="left"><a href="http:///docs.xilinx.com/access/sources/dita/map?Doc_Version=2024.2%20English&url=ug1399-vitis-hls">Vitis HLS User Guide (UG1399)</a></td>
+</tr>
+<tr>
+<td align="left">8</td>
+<td align="left">Throughput</td>
+<td align="left">ADVISORY</td>
+<td align="left"><undefined></td>
+<td align="left">HLS Throughput Related</td>
+<td align="left">Accelerator.test_hmac_sha256.Throughput</td>
+<td align="left">Pipelining result : Target II = 1, Final II = 1, Depth = 2, loop 'LOOP_MERGE_KIPAD_PAD_WRITE'
+</td>
+<td align="left"><a href="http:///docs.xilinx.com/access/sources/dita/map?Doc_Version=2024.2%20English&url=ug1399-vitis-hls">Vitis HLS User Guide (UG1399)</a></td>
+</tr>
+<tr>
+<td align="left">36</td>
+<td align="left">Kernel</td>
+<td align="left">WARNING</td>
+<td align="left"><undefined></td>
+<td align="left">HLS Kernel Related</td>
+<td align="left">Accelerator.test_hmac_sha256.Kernel</td>
+<td align="left">Cannot meet target clock period in 'add' operation 32 bit ('W_next', <a href="file:///home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp#line=578">sha224_256.hpp</a>) (combination delay: 4.023 ns) to honor II constraint (II=1) in region 'loop 'LOOP_SHA256_PREPARE_WT64''.
+</td>
+<td align="left"><a href="http:///docs.xilinx.com/access/sources/dita/map?Doc_Version=2024.2%20English&url=ug1399-vitis-hls">Vitis HLS User Guide (UG1399)</a></td>
+</tr>
+<tr>
+<td align="left">7</td>
+<td align="left">Kernel</td>
+<td align="left">WARNING</td>
+<td align="left"><undefined></td>
+<td align="left">HLS Kernel Related</td>
+<td align="left">Accelerator.test_hmac_sha256.Kernel</td>
+<td align="left">The critical path in module 'kpad_32_64_256_32_64_sha256_wrapper_s' consists of the following:
+	'call' operation 0 bit ('_ln0') to 'kpad<32, 64, 256, 32, 64, sha256_wrapper>_Pipeline_VITIS_LOOP_120_2' [22]  (4.911 ns)
+
 </td>
 <td align="left"><a href="http:///docs.xilinx.com/access/sources/dita/map?Doc_Version=2024.2%20English&url=ug1399-vitis-hls">Vitis HLS User Guide (UG1399)</a></td>
 </tr>
@@ -3595,49 +3623,35 @@ window.onload = function () { addSorting(); }
 <td align="left"><undefined></td>
 <td align="left">HLS Kernel Related</td>
 <td align="left">Accelerator.test_hmac_sha256.Kernel</td>
-<td align="left">Cannot meet target clock period in 'add' operation 32 bit ('new_e', <a href="file:///home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp#line=671">sha224_256.hpp</a>-><a href="file:///home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp#line=777">sha224_256.hpp</a>) (combination delay: 4.023 ns) to honor II constraint (II=1) in region 'loop 'LOOP_SHA256_UPDATE_64_ROUNDS''.
-</td>
-<td align="left"><a href="http:///docs.xilinx.com/access/sources/dita/map?Doc_Version=2024.2%20English&url=ug1399-vitis-hls">Vitis HLS User Guide (UG1399)</a></td>
-</tr>
-<tr>
-<td align="left">39</td>
-<td align="left">Kernel</td>
-<td align="left">WARNING</td>
-<td align="left"><undefined></td>
-<td align="left">HLS Kernel Related</td>
-<td align="left">Accelerator.test_hmac_sha256.Kernel</td>
-<td align="left">Cannot meet target clock period in 'add' operation 32 bit ('add_ln585', <a href="file:///home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp#line=585">sha224_256.hpp</a>) (combination delay: 4.023 ns) to honor II constraint (II=1) in region 'loop 'LOOP_SHA256_PREPARE_WT64''.
-</td>
-<td align="left"><a href="http:///docs.xilinx.com/access/sources/dita/map?Doc_Version=2024.2%20English&url=ug1399-vitis-hls">Vitis HLS User Guide (UG1399)</a></td>
-</tr>
-<tr>
-<td align="left">22</td>
-<td align="left">Kernel</td>
-<td align="left">WARNING</td>
-<td align="left"><undefined></td>
-<td align="left">HLS Kernel Related</td>
-<td align="left">Accelerator.test_hmac_sha256.Kernel</td>
-<td align="left">The critical path in module 'preProcessing_Pipeline_LOOP_SHA256_READ_TAIL_FULL' consists of the following:
-	'store' operation 0 bit ('idx_write_ln166', <a href="file:///home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp#line=166">sha224_256.hpp</a>) of constant 0 on local variable 'idx', <a href="file:///home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp#line=166">sha224_256.hpp</a> [33]  (1.588 ns)
-	'load' operation 4 bit ('idx', <a href="file:///home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp#line=166">sha224_256.hpp</a>) on local variable 'idx', <a href="file:///home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp#line=166">sha224_256.hpp</a> [36]  (0.000 ns)
-	'icmp' operation 1 bit ('icmp_ln166', <a href="file:///home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp#line=166">sha224_256.hpp</a>) [37]  (1.735 ns)
-	'store' operation 0 bit ('idx_write_ln166', <a href="file:///home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp#line=166">sha224_256.hpp</a>) of variable 'add_ln166', <a href="file:///home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp#line=166">sha224_256.hpp</a> on local variable 'idx', <a href="file:///home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp#line=166">sha224_256.hpp</a> [91]  (1.588 ns)
+<td align="left">The critical path in module 'sha256Digest_256_s' consists of the following:
+	'phi' operation 64 bit ('n') with incoming values : ('n', <a href="file:///home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp#line=702">sha224_256.hpp</a>) [42]  (0.000 ns)
+	'icmp' operation 1 bit ('icmp_ln702', <a href="file:///home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp#line=702">sha224_256.hpp</a>) [43]  (2.451 ns)
 
 </td>
 <td align="left"><a href="http:///docs.xilinx.com/access/sources/dita/map?Doc_Version=2024.2%20English&url=ug1399-vitis-hls">Vitis HLS User Guide (UG1399)</a></td>
 </tr>
 <tr>
-<td align="left">65</td>
+<td align="left">47</td>
 <td align="left">Kernel</td>
 <td align="left">WARNING</td>
 <td align="left"><undefined></td>
 <td align="left">HLS Kernel Related</td>
 <td align="left">Accelerator.test_hmac_sha256.Kernel</td>
-<td align="left">The critical path in module 'mergeKopad_32_64_256_32_64_Pipeline_LOOP_MERGE_KOPAD_HASH_WRITE' consists of the following:
-	'store' operation 0 bit ('i_1_write_ln270', <a href="file:///home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/hmac.hpp#line=270">hmac.hpp</a>) of constant 0 on local variable 'i', <a href="file:///home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/hmac.hpp#line=270">hmac.hpp</a> [21]  (1.588 ns)
-	'load' operation 4 bit ('i', <a href="file:///home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/hmac.hpp#line=270">hmac.hpp</a>) on local variable 'i', <a href="file:///home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/hmac.hpp#line=270">hmac.hpp</a> [24]  (0.000 ns)
-	'add' operation 4 bit ('add_ln270', <a href="file:///home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/hmac.hpp#line=270">hmac.hpp</a>) [26]  (1.735 ns)
-	'store' operation 0 bit ('i_1_write_ln270', <a href="file:///home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/hmac.hpp#line=270">hmac.hpp</a>) of variable 'add_ln270', <a href="file:///home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/hmac.hpp#line=270">hmac.hpp</a> on local variable 'i', <a href="file:///home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/hmac.hpp#line=270">hmac.hpp</a> [35]  (1.588 ns)
+<td align="left">Estimated clock period (5.373 ns) exceeds the target (target clock period: 3.330 ns, clock uncertainty: 1.050 ns, effective delay budget: 2.280 ns).
+</td>
+<td align="left"><a href="http:///docs.xilinx.com/access/sources/dita/map?Doc_Version=2024.2%20English&url=ug1399-vitis-hls">Vitis HLS User Guide (UG1399)</a></td>
+</tr>
+<tr>
+<td align="left">30</td>
+<td align="left">Kernel</td>
+<td align="left">WARNING</td>
+<td align="left"><undefined></td>
+<td align="left">HLS Kernel Related</td>
+<td align="left">Accelerator.test_hmac_sha256.Kernel</td>
+<td align="left">The critical path in module 'dup_strm_Pipeline_VITIS_LOOP_513_1' consists of the following:
+	fifo read operation ('e', <a href="file:///home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp#line=523">sha224_256.hpp</a>) on port 'end_nblk_strm' (<a href="file:///home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp#line=523">sha224_256.hpp</a>) [34]  (1.140 ns)
+	multiplexor before 'phi' operation 1 bit ('e') with incoming values : ('e_read', <a href="file:///home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp#line=505">sha224_256.hpp</a>) ('e', <a href="file:///home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp#line=523">sha224_256.hpp</a>) [23]  (1.588 ns)
+	'phi' operation 1 bit ('e') with incoming values : ('e_read', <a href="file:///home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp#line=505">sha224_256.hpp</a>) ('e', <a href="file:///home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp#line=523">sha224_256.hpp</a>) [23]  (0.000 ns)
 
 </td>
 <td align="left"><a href="http:///docs.xilinx.com/access/sources/dita/map?Doc_Version=2024.2%20English&url=ug1399-vitis-hls">Vitis HLS User Guide (UG1399)</a></td>
@@ -3659,84 +3673,92 @@ window.onload = function () { addSorting(); }
 <td align="left"><a href="http:///docs.xilinx.com/access/sources/dita/map?Doc_Version=2024.2%20English&url=ug1399-vitis-hls">Vitis HLS User Guide (UG1399)</a></td>
 </tr>
 <tr>
-<td align="left">62</td>
+<td align="left">38</td>
 <td align="left">Kernel</td>
 <td align="left">WARNING</td>
 <td align="left"><undefined></td>
 <td align="left">HLS Kernel Related</td>
 <td align="left">Accelerator.test_hmac_sha256.Kernel</td>
-<td align="left">The critical path in module 'mergeKopad_32_64_256_32_64_Pipeline_LOOP_MERGE_KOPAD_PAD_WRITE' consists of the following:
-	'store' operation 0 bit ('i_write_ln254', <a href="file:///home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/hmac.hpp#line=254">hmac.hpp</a>) of constant 0 on local variable 'i', <a href="file:///home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/hmac.hpp#line=254">hmac.hpp</a> [37]  (1.588 ns)
-	'load' operation 5 bit ('i', <a href="file:///home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/hmac.hpp#line=254">hmac.hpp</a>) on local variable 'i', <a href="file:///home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/hmac.hpp#line=254">hmac.hpp</a> [40]  (0.000 ns)
-	'icmp' operation 1 bit ('icmp_ln254', <a href="file:///home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/hmac.hpp#line=254">hmac.hpp</a>) [41]  (1.780 ns)
-	'store' operation 0 bit ('i_write_ln254', <a href="file:///home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/hmac.hpp#line=254">hmac.hpp</a>) of variable 'add_ln254', <a href="file:///home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/hmac.hpp#line=254">hmac.hpp</a> on local variable 'i', <a href="file:///home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/hmac.hpp#line=254">hmac.hpp</a> [51]  (1.588 ns)
-
+<td align="left">Estimated clock period (8.840 ns) exceeds the target (target clock period: 3.330 ns, clock uncertainty: 1.050 ns, effective delay budget: 2.280 ns).
 </td>
 <td align="left"><a href="http:///docs.xilinx.com/access/sources/dita/map?Doc_Version=2024.2%20English&url=ug1399-vitis-hls">Vitis HLS User Guide (UG1399)</a></td>
 </tr>
 <tr>
-<td align="left">29</td>
+<td align="left">21</td>
 <td align="left">Kernel</td>
 <td align="left">WARNING</td>
 <td align="left"><undefined></td>
 <td align="left">HLS Kernel Related</td>
 <td align="left">Accelerator.test_hmac_sha256.Kernel</td>
-<td align="left">Estimated clock period (2.728 ns) exceeds the target (target clock period: 3.330 ns, clock uncertainty: 1.050 ns, effective delay budget: 2.280 ns).
+<td align="left">Estimated clock period (4.911 ns) exceeds the target (target clock period: 3.330 ns, clock uncertainty: 1.050 ns, effective delay budget: 2.280 ns).
 </td>
 <td align="left"><a href="http:///docs.xilinx.com/access/sources/dita/map?Doc_Version=2024.2%20English&url=ug1399-vitis-hls">Vitis HLS User Guide (UG1399)</a></td>
 </tr>
 <tr>
-<td align="left">49</td>
+<td align="left">1</td>
+<td align="left">Latency</td>
+<td align="left">WARNING</td>
+<td align="left"><undefined></td>
+<td align="left">HLS Latency Related</td>
+<td align="left">Accelerator.test_hmac_sha256.Latency</td>
+<td align="left">Cannot flatten loop 'LOOP_SHA256_DIGEST_NBLK' (<a href="file:///home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp#line=702">sha224_256.hpp</a>) in function 'xf::security::internal::sha256Digest<256>' the outer loop is not a perfect loop because there is nontrivial logic in the loop latch.
+</td>
+<td align="left"><a href="http:///docs.xilinx.com/access/sources/dita/map?Doc_Version=2024.2%20English&url=ug1399-vitis-hls">Vitis HLS User Guide (UG1399)</a></td>
+</tr>
+<tr>
+<td align="left">41</td>
 <td align="left">Kernel</td>
 <td align="left">WARNING</td>
 <td align="left"><undefined></td>
 <td align="left">HLS Kernel Related</td>
 <td align="left">Accelerator.test_hmac_sha256.Kernel</td>
-<td align="left">Cannot meet target clock period in 'add' operation 32 bit ('new_a', <a href="file:///home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp#line=676">sha224_256.hpp</a>-><a href="file:///home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp#line=776">sha224_256.hpp</a>) (combination delay: 4.023 ns) to honor II constraint (II=1) in region 'loop 'LOOP_SHA256_UPDATE_64_ROUNDS''.
+<td align="left">Estimated clock period (4.956 ns) exceeds the target (target clock period: 3.330 ns, clock uncertainty: 1.050 ns, effective delay budget: 2.280 ns).
 </td>
 <td align="left"><a href="http:///docs.xilinx.com/access/sources/dita/map?Doc_Version=2024.2%20English&url=ug1399-vitis-hls">Vitis HLS User Guide (UG1399)</a></td>
 </tr>
 <tr>
-<td align="left">37</td>
+<td align="left">24</td>
 <td align="left">Kernel</td>
 <td align="left">WARNING</td>
 <td align="left"><undefined></td>
 <td align="left">HLS Kernel Related</td>
 <td align="left">Accelerator.test_hmac_sha256.Kernel</td>
-<td align="left">Cannot meet target clock period in 'add' operation 32 bit ('W', <a href="file:///home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp#line=585">sha224_256.hpp</a>) (combination delay: 4.023 ns) to honor II constraint (II=1) in region 'loop 'LOOP_SHA256_PREPARE_WT64''.
+<td align="left">Estimated clock period (4.911 ns) exceeds the target (target clock period: 3.330 ns, clock uncertainty: 1.050 ns, effective delay budget: 2.280 ns).
 </td>
 <td align="left"><a href="http:///docs.xilinx.com/access/sources/dita/map?Doc_Version=2024.2%20English&url=ug1399-vitis-hls">Vitis HLS User Guide (UG1399)</a></td>
 </tr>
 <tr>
-<td align="left">20</td>
-<td align="left">Throughput</td>
-<td align="left">ADVISORY</td>
-<td align="left"><undefined></td>
-<td align="left">HLS Throughput Related</td>
-<td align="left">Accelerator.test_hmac_sha256.Throughput</td>
-<td align="left">Pipelining result : Target II = 1, Final II = 1, Depth = 2, loop 'LOOP_SHA256_READ_TAIL_FULL'
-</td>
-<td align="left"><a href="http:///docs.xilinx.com/access/sources/dita/map?Doc_Version=2024.2%20English&url=ug1399-vitis-hls">Vitis HLS User Guide (UG1399)</a></td>
-</tr>
-<tr>
-<td align="left">8</td>
-<td align="left">Throughput</td>
-<td align="left">ADVISORY</td>
-<td align="left"><undefined></td>
-<td align="left">HLS Throughput Related</td>
-<td align="left">Accelerator.test_hmac_sha256.Throughput</td>
-<td align="left">Pipelining result : Target II = 1, Final II = 1, Depth = 2, loop 'LOOP_MERGE_KIPAD_PAD_WRITE'
-</td>
-<td align="left"><a href="http:///docs.xilinx.com/access/sources/dita/map?Doc_Version=2024.2%20English&url=ug1399-vitis-hls">Vitis HLS User Guide (UG1399)</a></td>
-</tr>
-<tr>
-<td align="left">60</td>
+<td align="left">52</td>
 <td align="left">Throughput</td>
 <td align="left">ADVISORY</td>
 <td align="left"><undefined></td>
 <td align="left">HLS Throughput Related</td>
 <td align="left">Accelerator.test_hmac_sha256.Throughput</td>
 <td align="left">Pipelining result : Target II = 1, Final II = 1, Depth = 2, loop 'LOOP_MERGE_KOPAD_PAD_WRITE'
+</td>
+<td align="left"><a href="http:///docs.xilinx.com/access/sources/dita/map?Doc_Version=2024.2%20English&url=ug1399-vitis-hls">Vitis HLS User Guide (UG1399)</a></td>
+</tr>
+<tr>
+<td align="left">32</td>
+<td align="left">Kernel</td>
+<td align="left">WARNING</td>
+<td align="left"><undefined></td>
+<td align="left">HLS Kernel Related</td>
+<td align="left">Accelerator.test_hmac_sha256.Kernel</td>
+<td align="left">The critical path in module 'dup_strm' consists of the following:
+	'call' operation 0 bit ('_ln511', <a href="file:///home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp#line=511">sha224_256.hpp</a>) to 'dup_strm_Pipeline_VITIS_LOOP_513_1' [21]  (3.176 ns)
+
+</td>
+<td align="left"><a href="http:///docs.xilinx.com/access/sources/dita/map?Doc_Version=2024.2%20English&url=ug1399-vitis-hls">Vitis HLS User Guide (UG1399)</a></td>
+</tr>
+<tr>
+<td align="left">23</td>
+<td align="left">Throughput</td>
+<td align="left">ADVISORY</td>
+<td align="left"><undefined></td>
+<td align="left">HLS Throughput Related</td>
+<td align="left">Accelerator.test_hmac_sha256.Throughput</td>
+<td align="left">Pipelining result : Target II = 1, Final II = 1, Depth = 1, loop 'LOOP_SHA256_GEN_COPY_TAIL_AND_ONE'
 </td>
 <td align="left"><a href="http:///docs.xilinx.com/access/sources/dita/map?Doc_Version=2024.2%20English&url=ug1399-vitis-hls">Vitis HLS User Guide (UG1399)</a></td>
 </tr>
@@ -3752,24 +3774,13 @@ window.onload = function () { addSorting(); }
 <td align="left"><a href="http:///docs.xilinx.com/access/sources/dita/map?Doc_Version=2024.2%20English&url=ug1399-vitis-hls">Vitis HLS User Guide (UG1399)</a></td>
 </tr>
 <tr>
-<td align="left">55</td>
-<td align="left">Kernel</td>
-<td align="left">WARNING</td>
-<td align="left"><undefined></td>
-<td align="left">HLS Kernel Related</td>
-<td align="left">Accelerator.test_hmac_sha256.Kernel</td>
-<td align="left">Estimated clock period (63.601 ns) exceeds the target (target clock period: 3.330 ns, clock uncertainty: 1.050 ns, effective delay budget: 2.280 ns).
-</td>
-<td align="left"><a href="http:///docs.xilinx.com/access/sources/dita/map?Doc_Version=2024.2%20English&url=ug1399-vitis-hls">Vitis HLS User Guide (UG1399)</a></td>
-</tr>
-<tr>
 <td align="left">43</td>
-<td align="left">Kernel</td>
+<td align="left">Throughput</td>
 <td align="left">WARNING</td>
 <td align="left"><undefined></td>
-<td align="left">HLS Kernel Related</td>
-<td align="left">Accelerator.test_hmac_sha256.Kernel</td>
-<td align="left">Estimated clock period (23.214 ns) exceeds the target (target clock period: 3.330 ns, clock uncertainty: 1.050 ns, effective delay budget: 2.280 ns).
+<td align="left">HLS Throughput Related</td>
+<td align="left">Accelerator.test_hmac_sha256.Throughput</td>
+<td align="left">The II Violation in module 'sha256Digest_256_Pipeline_LOOP_SHA256_UPDATE_64_ROUNDS' (loop 'LOOP_SHA256_UPDATE_64_ROUNDS'): Unable to enforce a carried dependence constraint (II = 1, distance = 1, offset = 0) between 'store' operation 0 bit ('b_1_write_ln707', <a href="file:///home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp#line=707">sha224_256.hpp</a>) of variable 'new_a', <a href="file:///home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp#line=629">sha224_256.hpp</a>-><a href="file:///home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp#line=725">sha224_256.hpp</a> on local variable 'b', <a href="file:///home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp#line=707">sha224_256.hpp</a> and 'load' operation 32 bit ('a', <a href="file:///home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp#line=606">sha224_256.hpp</a>-><a href="file:///home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp#line=725">sha224_256.hpp</a>) on local variable 'b', <a href="file:///home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp#line=707">sha224_256.hpp</a>.
 </td>
 <td align="left"><a href="http:///docs.xilinx.com/access/sources/dita/map?Doc_Version=2024.2%20English&url=ug1399-vitis-hls">Vitis HLS User Guide (UG1399)</a></td>
 </tr>
@@ -3785,16 +3796,17 @@ window.onload = function () { addSorting(); }
 <td align="left"><a href="http:///docs.xilinx.com/access/sources/dita/map?Doc_Version=2024.2%20English&url=ug1399-vitis-hls">Vitis HLS User Guide (UG1399)</a></td>
 </tr>
 <tr>
-<td align="left">14</td>
+<td align="left">54</td>
 <td align="left">Kernel</td>
 <td align="left">WARNING</td>
 <td align="left"><undefined></td>
 <td align="left">HLS Kernel Related</td>
 <td align="left">Accelerator.test_hmac_sha256.Kernel</td>
-<td align="left">The critical path in module 'mergeKipad_32_64_256_64_Pipeline_LOOP_MERGE_KIPAD_MSG_WRITE' consists of the following:
-	'store' operation 0 bit ('i_2_write_ln189', <a href="file:///home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/hmac.hpp#line=189">hmac.hpp</a>) of constant 0 on local variable 'i', <a href="file:///home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/hmac.hpp#line=189">hmac.hpp</a> [9]  (1.588 ns)
-	'load' operation 32 bit ('i', <a href="file:///home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/hmac.hpp#line=189">hmac.hpp</a>) on local variable 'i', <a href="file:///home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/hmac.hpp#line=189">hmac.hpp</a> [12]  (0.000 ns)
-	'icmp' operation 1 bit ('icmp_ln189', <a href="file:///home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/hmac.hpp#line=189">hmac.hpp</a>) [13]  (2.236 ns)
+<td align="left">The critical path in module 'mergeKopad_32_64_256_32_64_Pipeline_LOOP_MERGE_KOPAD_PAD_WRITE' consists of the following:
+	'store' operation 0 bit ('i_write_ln254', <a href="file:///home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/hmac.hpp#line=254">hmac.hpp</a>) of constant 0 on local variable 'i', <a href="file:///home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/hmac.hpp#line=254">hmac.hpp</a> [37]  (1.588 ns)
+	'load' operation 5 bit ('i', <a href="file:///home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/hmac.hpp#line=254">hmac.hpp</a>) on local variable 'i', <a href="file:///home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/hmac.hpp#line=254">hmac.hpp</a> [40]  (0.000 ns)
+	'add' operation 5 bit ('add_ln254', <a href="file:///home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/hmac.hpp#line=254">hmac.hpp</a>) [42]  (1.780 ns)
+	'store' operation 0 bit ('i_write_ln254', <a href="file:///home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/hmac.hpp#line=254">hmac.hpp</a>) of variable 'add_ln254', <a href="file:///home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/hmac.hpp#line=254">hmac.hpp</a> on local variable 'i', <a href="file:///home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/hmac.hpp#line=254">hmac.hpp</a> [51]  (1.588 ns)
 
 </td>
 <td align="left"><a href="http:///docs.xilinx.com/access/sources/dita/map?Doc_Version=2024.2%20English&url=ug1399-vitis-hls">Vitis HLS User Guide (UG1399)</a></td>
@@ -3811,40 +3823,45 @@ window.onload = function () { addSorting(); }
 <td align="left"><a href="http:///docs.xilinx.com/access/sources/dita/map?Doc_Version=2024.2%20English&url=ug1399-vitis-hls">Vitis HLS User Guide (UG1399)</a></td>
 </tr>
 <tr>
-<td align="left">1</td>
-<td align="left">Latency</td>
-<td align="left">WARNING</td>
+<td align="left">17</td>
+<td align="left">Throughput</td>
+<td align="left">ADVISORY</td>
 <td align="left"><undefined></td>
-<td align="left">HLS Latency Related</td>
-<td align="left">Accelerator.test_hmac_sha256.Latency</td>
-<td align="left">Cannot flatten loop 'LOOP_SHA256_DIGEST_NBLK' (<a href="file:///home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp#line=748">sha224_256.hpp</a>) in function 'xf::security::internal::sha256Digest<256>' the outer loop is not a perfect loop because there is nontrivial logic in the loop latch.
+<td align="left">HLS Throughput Related</td>
+<td align="left">Accelerator.test_hmac_sha256.Throughput</td>
+<td align="left">Pipelining result : Target II = 16, Final II = 16, Depth = 19, loop 'LOOP_SHA256_GEN_FULL_BLKS'
 </td>
 <td align="left"><a href="http:///docs.xilinx.com/access/sources/dita/map?Doc_Version=2024.2%20English&url=ug1399-vitis-hls">Vitis HLS User Guide (UG1399)</a></td>
 </tr>
 <tr>
-<td align="left">53</td>
+<td align="left">13</td>
 <td align="left">Kernel</td>
 <td align="left">WARNING</td>
 <td align="left"><undefined></td>
 <td align="left">HLS Kernel Related</td>
 <td align="left">Accelerator.test_hmac_sha256.Kernel</td>
-<td align="left">Cannot meet target clock period in 'add' operation 32 bit ('add_ln661', <a href="file:///home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp#line=661">sha224_256.hpp</a>-><a href="file:///home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp#line=775">sha224_256.hpp</a>) (combination delay: 4.023 ns) to honor II constraint (II=1) in region 'loop 'LOOP_SHA256_UPDATE_64_ROUNDS''.
+<td align="left">Estimated clock period (3.825 ns) exceeds the target (target clock period: 3.330 ns, clock uncertainty: 1.050 ns, effective delay budget: 2.280 ns).
 </td>
 <td align="left"><a href="http:///docs.xilinx.com/access/sources/dita/map?Doc_Version=2024.2%20English&url=ug1399-vitis-hls">Vitis HLS User Guide (UG1399)</a></td>
 </tr>
 <tr>
-<td align="left">41</td>
+<td align="left">57</td>
 <td align="left">Kernel</td>
 <td align="left">WARNING</td>
 <td align="left"><undefined></td>
 <td align="left">HLS Kernel Related</td>
 <td align="left">Accelerator.test_hmac_sha256.Kernel</td>
-<td align="left">Cannot meet target clock period in 'add' operation 32 bit ('add_ln599', <a href="file:///home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp#line=599">sha224_256.hpp</a>) (combination delay: 4.023 ns) to honor II constraint (II=1) in region 'loop 'LOOP_SHA256_PREPARE_WT64''.
+<td align="left">The critical path in module 'mergeKopad_32_64_256_32_64_Pipeline_LOOP_MERGE_KOPAD_HASH_WRITE' consists of the following:
+	'store' operation 0 bit ('i_1_write_ln270', <a href="file:///home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/hmac.hpp#line=270">hmac.hpp</a>) of constant 0 on local variable 'i', <a href="file:///home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/hmac.hpp#line=270">hmac.hpp</a> [21]  (1.588 ns)
+	'load' operation 4 bit ('i', <a href="file:///home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/hmac.hpp#line=270">hmac.hpp</a>) on local variable 'i', <a href="file:///home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/hmac.hpp#line=270">hmac.hpp</a> [24]  (0.000 ns)
+	'add' operation 4 bit ('add_ln270', <a href="file:///home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/hmac.hpp#line=270">hmac.hpp</a>) [26]  (1.735 ns)
+	'store' operation 0 bit ('i_1_write_ln270', <a href="file:///home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/hmac.hpp#line=270">hmac.hpp</a>) of variable 'add_ln270', <a href="file:///home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/hmac.hpp#line=270">hmac.hpp</a> on local variable 'i', <a href="file:///home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/hmac.hpp#line=270">hmac.hpp</a> [35]  (1.588 ns)
+
 </td>
 <td align="left"><a href="http:///docs.xilinx.com/access/sources/dita/map?Doc_Version=2024.2%20English&url=ug1399-vitis-hls">Vitis HLS User Guide (UG1399)</a></td>
 </tr>
 <tr>
-<td align="left">24</td>
+<td align="left">4</td>
 <td align="left">Kernel</td>
 <td align="left">WARNING</td>
 <td align="left"><undefined></td>
@@ -3855,26 +3872,27 @@ window.onload = function () { addSorting(); }
 <td align="left"><a href="http:///docs.xilinx.com/access/sources/dita/map?Doc_Version=2024.2%20English&url=ug1399-vitis-hls">Vitis HLS User Guide (UG1399)</a></td>
 </tr>
 <tr>
-<td align="left">12</td>
-<td align="left">Throughput</td>
-<td align="left">ADVISORY</td>
-<td align="left"><undefined></td>
-<td align="left">HLS Throughput Related</td>
-<td align="left">Accelerator.test_hmac_sha256.Throughput</td>
-<td align="left">Pipelining result : Target II = 1, Final II = 2, Depth = 3, loop 'LOOP_MERGE_KIPAD_MSG_WRITE'
-</td>
-<td align="left"><a href="http:///docs.xilinx.com/access/sources/dita/map?Doc_Version=2024.2%20English&url=ug1399-vitis-hls">Vitis HLS User Guide (UG1399)</a></td>
-</tr>
-<tr>
-<td align="left">32</td>
+<td align="left">48</td>
 <td align="left">Kernel</td>
 <td align="left">WARNING</td>
 <td align="left"><undefined></td>
 <td align="left">HLS Kernel Related</td>
 <td align="left">Accelerator.test_hmac_sha256.Kernel</td>
-<td align="left">The critical path in module 'dup_strm' consists of the following:
-	'call' operation 0 bit ('_ln511', <a href="file:///home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp#line=511">sha224_256.hpp</a>) to 'dup_strm_Pipeline_VITIS_LOOP_513_1' [21]  (3.176 ns)
+<td align="left">The critical path in module 'sha256Digest_256_Pipeline_LOOP_SHA256_UPDATE_64_ROUNDS' consists of the following:
+	'sparsemux' operation 32 bit ('Kt', <a href="file:///home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp#line=725">sha224_256.hpp</a>) [74]  (3.136 ns)
+	'add' operation 32 bit ('t1_sum1', <a href="file:///home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp#line=611">sha224_256.hpp</a>-><a href="file:///home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp#line=725">sha224_256.hpp</a>) [97]  (2.236 ns)
 
+</td>
+<td align="left"><a href="http:///docs.xilinx.com/access/sources/dita/map?Doc_Version=2024.2%20English&url=ug1399-vitis-hls">Vitis HLS User Guide (UG1399)</a></td>
+</tr>
+<tr>
+<td align="left">44</td>
+<td align="left">Throughput</td>
+<td align="left">WARNING</td>
+<td align="left"><undefined></td>
+<td align="left">HLS Throughput Related</td>
+<td align="left">Accelerator.test_hmac_sha256.Throughput</td>
+<td align="left">The II Violation in module 'sha256Digest_256_Pipeline_LOOP_SHA256_UPDATE_64_ROUNDS' (loop 'LOOP_SHA256_UPDATE_64_ROUNDS'): Unable to enforce a carried dependence constraint (II = 2, distance = 1, offset = 0) between 'store' operation 0 bit ('f_1_write_ln707', <a href="file:///home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp#line=707">sha224_256.hpp</a>) of variable 'new_e', <a href="file:///home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp#line=624">sha224_256.hpp</a>-><a href="file:///home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp#line=725">sha224_256.hpp</a> on local variable 'f', <a href="file:///home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp#line=707">sha224_256.hpp</a> and 'load' operation 32 bit ('e', <a href="file:///home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp#line=605">sha224_256.hpp</a>-><a href="file:///home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp#line=725">sha224_256.hpp</a>) on local variable 'f', <a href="file:///home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp#line=707">sha224_256.hpp</a>.
 </td>
 <td align="left"><a href="http:///docs.xilinx.com/access/sources/dita/map?Doc_Version=2024.2%20English&url=ug1399-vitis-hls">Vitis HLS User Guide (UG1399)</a></td>
 </tr>
@@ -3893,332 +3911,6 @@ window.onload = function () { addSorting(); }
 <td align="left"><a href="http:///docs.xilinx.com/access/sources/dita/map?Doc_Version=2024.2%20English&url=ug1399-vitis-hls">Vitis HLS User Guide (UG1399)</a></td>
 </tr>
 <tr>
-<td align="left">66</td>
-<td align="left">Kernel</td>
-<td align="left">WARNING</td>
-<td align="left"><undefined></td>
-<td align="left">HLS Kernel Related</td>
-<td align="left">Accelerator.test_hmac_sha256.Kernel</td>
-<td align="left">Estimated clock period (4.956 ns) exceeds the target (target clock period: 3.330 ns, clock uncertainty: 1.050 ns, effective delay budget: 2.280 ns).
-</td>
-<td align="left"><a href="http:///docs.xilinx.com/access/sources/dita/map?Doc_Version=2024.2%20English&url=ug1399-vitis-hls">Vitis HLS User Guide (UG1399)</a></td>
-</tr>
-<tr>
-<td align="left">7</td>
-<td align="left">Kernel</td>
-<td align="left">WARNING</td>
-<td align="left"><undefined></td>
-<td align="left">HLS Kernel Related</td>
-<td align="left">Accelerator.test_hmac_sha256.Kernel</td>
-<td align="left">The critical path in module 'kpad_32_64_256_32_64_sha256_wrapper_s' consists of the following:
-	'call' operation 0 bit ('_ln0') to 'kpad<32, 64, 256, 32, 64, sha256_wrapper>_Pipeline_VITIS_LOOP_120_2' [22]  (4.911 ns)
-
-</td>
-<td align="left"><a href="http:///docs.xilinx.com/access/sources/dita/map?Doc_Version=2024.2%20English&url=ug1399-vitis-hls">Vitis HLS User Guide (UG1399)</a></td>
-</tr>
-<tr>
-<td align="left">59</td>
-<td align="left">Kernel</td>
-<td align="left">WARNING</td>
-<td align="left"><undefined></td>
-<td align="left">HLS Kernel Related</td>
-<td align="left">Accelerator.test_hmac_sha256.Kernel</td>
-<td align="left">The critical path in module 'sha256Digest_256_s' consists of the following:
-	'phi' operation 64 bit ('n') with incoming values : ('n', <a href="file:///home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp#line=748">sha224_256.hpp</a>) [42]  (0.000 ns)
-	'icmp' operation 1 bit ('icmp_ln748', <a href="file:///home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp#line=748">sha224_256.hpp</a>) [43]  (2.451 ns)
-
-</td>
-<td align="left"><a href="http:///docs.xilinx.com/access/sources/dita/map?Doc_Version=2024.2%20English&url=ug1399-vitis-hls">Vitis HLS User Guide (UG1399)</a></td>
-</tr>
-<tr>
-<td align="left">47</td>
-<td align="left">Kernel</td>
-<td align="left">WARNING</td>
-<td align="left"><undefined></td>
-<td align="left">HLS Kernel Related</td>
-<td align="left">Accelerator.test_hmac_sha256.Kernel</td>
-<td align="left">The critical path in module 'generateMsgSchedule' consists of the following:
-	'call' operation 0 bit ('_ln540', <a href="file:///home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp#line=540">sha224_256.hpp</a>) to 'generateMsgSchedule_Pipeline_LOOP_SHA256_EMIT_INIT_QUADS' [176]  (3.176 ns)
-
-</td>
-<td align="left"><a href="http:///docs.xilinx.com/access/sources/dita/map?Doc_Version=2024.2%20English&url=ug1399-vitis-hls">Vitis HLS User Guide (UG1399)</a></td>
-</tr>
-<tr>
-<td align="left">30</td>
-<td align="left">Kernel</td>
-<td align="left">WARNING</td>
-<td align="left"><undefined></td>
-<td align="left">HLS Kernel Related</td>
-<td align="left">Accelerator.test_hmac_sha256.Kernel</td>
-<td align="left">The critical path in module 'dup_strm_Pipeline_VITIS_LOOP_513_1' consists of the following:
-	fifo read operation ('e', <a href="file:///home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp#line=523">sha224_256.hpp</a>) on port 'end_nblk_strm' (<a href="file:///home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp#line=523">sha224_256.hpp</a>) [34]  (1.140 ns)
-	multiplexor before 'phi' operation 1 bit ('e') with incoming values : ('e_read', <a href="file:///home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp#line=505">sha224_256.hpp</a>) ('e', <a href="file:///home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp#line=523">sha224_256.hpp</a>) [23]  (1.588 ns)
-	'phi' operation 1 bit ('e') with incoming values : ('e_read', <a href="file:///home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp#line=505">sha224_256.hpp</a>) ('e', <a href="file:///home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp#line=523">sha224_256.hpp</a>) [23]  (0.000 ns)
-
-</td>
-<td align="left"><a href="http:///docs.xilinx.com/access/sources/dita/map?Doc_Version=2024.2%20English&url=ug1399-vitis-hls">Vitis HLS User Guide (UG1399)</a></td>
-</tr>
-<tr>
-<td align="left">50</td>
-<td align="left">Kernel</td>
-<td align="left">WARNING</td>
-<td align="left"><undefined></td>
-<td align="left">HLS Kernel Related</td>
-<td align="left">Accelerator.test_hmac_sha256.Kernel</td>
-<td align="left">Cannot meet target clock period in 'add' operation 32 bit ('add_ln661_9', <a href="file:///home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp#line=661">sha224_256.hpp</a>-><a href="file:///home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp#line=777">sha224_256.hpp</a>) (combination delay: 4.023 ns) to honor II constraint (II=1) in region 'loop 'LOOP_SHA256_UPDATE_64_ROUNDS''.
-</td>
-<td align="left"><a href="http:///docs.xilinx.com/access/sources/dita/map?Doc_Version=2024.2%20English&url=ug1399-vitis-hls">Vitis HLS User Guide (UG1399)</a></td>
-</tr>
-<tr>
-<td align="left">38</td>
-<td align="left">Kernel</td>
-<td align="left">WARNING</td>
-<td align="left"><undefined></td>
-<td align="left">HLS Kernel Related</td>
-<td align="left">Accelerator.test_hmac_sha256.Kernel</td>
-<td align="left">Cannot meet target clock period in 'add' operation 32 bit ('add_ln585_1', <a href="file:///home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp#line=585">sha224_256.hpp</a>) (combination delay: 4.023 ns) to honor II constraint (II=1) in region 'loop 'LOOP_SHA256_PREPARE_WT64''.
-</td>
-<td align="left"><a href="http:///docs.xilinx.com/access/sources/dita/map?Doc_Version=2024.2%20English&url=ug1399-vitis-hls">Vitis HLS User Guide (UG1399)</a></td>
-</tr>
-<tr>
-<td align="left">17</td>
-<td align="left">Throughput</td>
-<td align="left">ADVISORY</td>
-<td align="left"><undefined></td>
-<td align="left">HLS Throughput Related</td>
-<td align="left">Accelerator.test_hmac_sha256.Throughput</td>
-<td align="left">Pipelining result : Target II = 16, Final II = 16, Depth = 19, loop 'LOOP_SHA256_GEN_FULL_BLKS'
-</td>
-<td align="left"><a href="http:///docs.xilinx.com/access/sources/dita/map?Doc_Version=2024.2%20English&url=ug1399-vitis-hls">Vitis HLS User Guide (UG1399)</a></td>
-</tr>
-<tr>
-<td align="left">64</td>
-<td align="left">Kernel</td>
-<td align="left">WARNING</td>
-<td align="left"><undefined></td>
-<td align="left">HLS Kernel Related</td>
-<td align="left">Accelerator.test_hmac_sha256.Kernel</td>
-<td align="left">Estimated clock period (4.911 ns) exceeds the target (target clock period: 3.330 ns, clock uncertainty: 1.050 ns, effective delay budget: 2.280 ns).
-</td>
-<td align="left"><a href="http:///docs.xilinx.com/access/sources/dita/map?Doc_Version=2024.2%20English&url=ug1399-vitis-hls">Vitis HLS User Guide (UG1399)</a></td>
-</tr>
-<tr>
-<td align="left">5</td>
-<td align="left">Kernel</td>
-<td align="left">WARNING</td>
-<td align="left"><undefined></td>
-<td align="left">HLS Kernel Related</td>
-<td align="left">Accelerator.test_hmac_sha256.Kernel</td>
-<td align="left">The critical path in module 'kpad_32_64_256_32_64_sha256_wrapper_Pipeline_VITIS_LOOP_120_2' consists of the following:
-	'store' operation 0 bit ('i_02_write_ln120', <a href="file:///home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/hmac.hpp#line=120">hmac.hpp</a>) of constant 0 on local variable 'i', <a href="file:///home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/hmac.hpp#line=120">hmac.hpp</a> [6]  (1.588 ns)
-	'load' operation 4 bit ('i', <a href="file:///home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/hmac.hpp#line=120">hmac.hpp</a>) on local variable 'i', <a href="file:///home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/hmac.hpp#line=120">hmac.hpp</a> [10]  (0.000 ns)
-	'add' operation 4 bit ('i', <a href="file:///home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/hmac.hpp#line=120">hmac.hpp</a>) [12]  (1.735 ns)
-	'store' operation 0 bit ('i_02_write_ln120', <a href="file:///home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/hmac.hpp#line=120">hmac.hpp</a>) of variable 'i', <a href="file:///home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/hmac.hpp#line=120">hmac.hpp</a> on local variable 'i', <a href="file:///home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/hmac.hpp#line=120">hmac.hpp</a> [23]  (1.588 ns)
-
-</td>
-<td align="left"><a href="http:///docs.xilinx.com/access/sources/dita/map?Doc_Version=2024.2%20English&url=ug1399-vitis-hls">Vitis HLS User Guide (UG1399)</a></td>
-</tr>
-<tr>
-<td align="left">57</td>
-<td align="left">Latency</td>
-<td align="left">WARNING</td>
-<td align="left"><undefined></td>
-<td align="left">HLS Latency Related</td>
-<td align="left">Accelerator.test_hmac_sha256.Latency</td>
-<td align="left">User specified latency constraint discarded for region xcl_latency.LOOP_SHA256_UPDATE_64_ROUNDS.1 since region contains function calls with variable latency.
-</td>
-<td align="left"><a href="http:///docs.xilinx.com/access/sources/dita/map?Doc_Version=2024.2%20English&url=ug1399-vitis-hls">Vitis HLS User Guide (UG1399)</a></td>
-</tr>
-<tr>
-<td align="left">45</td>
-<td align="left">Latency</td>
-<td align="left">WARNING</td>
-<td align="left"><undefined></td>
-<td align="left">HLS Latency Related</td>
-<td align="left">Accelerator.test_hmac_sha256.Latency</td>
-<td align="left">User specified latency constraint discarded for region xcl_latency.LOOP_SHA256_INIT_STORE.0 since region contains function calls with variable latency.
-</td>
-<td align="left"><a href="http:///docs.xilinx.com/access/sources/dita/map?Doc_Version=2024.2%20English&url=ug1399-vitis-hls">Vitis HLS User Guide (UG1399)</a></td>
-</tr>
-<tr>
-<td align="left">28</td>
-<td align="left">Throughput</td>
-<td align="left">ADVISORY</td>
-<td align="left"><undefined></td>
-<td align="left">HLS Throughput Related</td>
-<td align="left">Accelerator.test_hmac_sha256.Throughput</td>
-<td align="left">Pipelining result : Target II = 1, Final II = 1, Depth = 2, loop 'VITIS_LOOP_513_1'
-</td>
-<td align="left"><a href="http:///docs.xilinx.com/access/sources/dita/map?Doc_Version=2024.2%20English&url=ug1399-vitis-hls">Vitis HLS User Guide (UG1399)</a></td>
-</tr>
-<tr>
-<td align="left">48</td>
-<td align="left">Kernel</td>
-<td align="left">WARNING</td>
-<td align="left"><undefined></td>
-<td align="left">HLS Kernel Related</td>
-<td align="left">Accelerator.test_hmac_sha256.Kernel</td>
-<td align="left">Cannot meet target clock period in 'add' operation 32 bit ('new_e', <a href="file:///home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp#line=671">sha224_256.hpp</a>-><a href="file:///home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp#line=776">sha224_256.hpp</a>) (combination delay: 4.023 ns) to honor II constraint (II=1) in region 'loop 'LOOP_SHA256_UPDATE_64_ROUNDS''.
-</td>
-<td align="left"><a href="http:///docs.xilinx.com/access/sources/dita/map?Doc_Version=2024.2%20English&url=ug1399-vitis-hls">Vitis HLS User Guide (UG1399)</a></td>
-</tr>
-<tr>
-<td align="left">36</td>
-<td align="left">Kernel</td>
-<td align="left">WARNING</td>
-<td align="left"><undefined></td>
-<td align="left">HLS Kernel Related</td>
-<td align="left">Accelerator.test_hmac_sha256.Kernel</td>
-<td align="left">Cannot meet target clock period in 'add' operation 32 bit ('W', <a href="file:///home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp#line=613">sha224_256.hpp</a>) (combination delay: 4.023 ns) to honor II constraint (II=1) in region 'loop 'LOOP_SHA256_PREPARE_WT64''.
-</td>
-<td align="left"><a href="http:///docs.xilinx.com/access/sources/dita/map?Doc_Version=2024.2%20English&url=ug1399-vitis-hls">Vitis HLS User Guide (UG1399)</a></td>
-</tr>
-<tr>
-<td align="left">23</td>
-<td align="left">Throughput</td>
-<td align="left">ADVISORY</td>
-<td align="left"><undefined></td>
-<td align="left">HLS Throughput Related</td>
-<td align="left">Accelerator.test_hmac_sha256.Throughput</td>
-<td align="left">Pipelining result : Target II = 1, Final II = 1, Depth = 1, loop 'LOOP_SHA256_GEN_COPY_TAIL_AND_ONE'
-</td>
-<td align="left"><a href="http:///docs.xilinx.com/access/sources/dita/map?Doc_Version=2024.2%20English&url=ug1399-vitis-hls">Vitis HLS User Guide (UG1399)</a></td>
-</tr>
-<tr>
-<td align="left">11</td>
-<td align="left">Throughput</td>
-<td align="left">WARNING</td>
-<td align="left"><undefined></td>
-<td align="left">HLS Throughput Related</td>
-<td align="left">Accelerator.test_hmac_sha256.Throughput</td>
-<td align="left">Unable to schedule the loop exit test ('icmp' operation 1 bit ('icmp_ln189', <a href="file:///home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/hmac.hpp#line=189">hmac.hpp</a>)) in the first pipeline iteration (II = 1 cycles).
-</td>
-<td align="left"><a href="http:///docs.xilinx.com/access/sources/dita/map?Doc_Version=2024.2%20English&url=ug1399-vitis-hls">Vitis HLS User Guide (UG1399)</a></td>
-</tr>
-<tr>
-<td align="left">63</td>
-<td align="left">Throughput</td>
-<td align="left">ADVISORY</td>
-<td align="left"><undefined></td>
-<td align="left">HLS Throughput Related</td>
-<td align="left">Accelerator.test_hmac_sha256.Throughput</td>
-<td align="left">Pipelining result : Target II = 1, Final II = 1, Depth = 2, loop 'LOOP_MERGE_KOPAD_HASH_WRITE'
-</td>
-<td align="left"><a href="http:///docs.xilinx.com/access/sources/dita/map?Doc_Version=2024.2%20English&url=ug1399-vitis-hls">Vitis HLS User Guide (UG1399)</a></td>
-</tr>
-<tr>
-<td align="left">2</td>
-<td align="left">Latency</td>
-<td align="left">WARNING</td>
-<td align="left"><undefined></td>
-<td align="left">HLS Latency Related</td>
-<td align="left">Accelerator.test_hmac_sha256.Latency</td>
-<td align="left">Cannot flatten loop 'VITIS_LOOP_118_1' (<a href="file:///home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/hmac.hpp#line=118">hmac.hpp</a>) in function 'xf::security::internal::kpad<32, 64, 256, 32, 64, sha256_wrapper>' the outer loop is not a perfect loop because there is nontrivial logic in the loop latch.
-</td>
-<td align="left"><a href="http:///docs.xilinx.com/access/sources/dita/map?Doc_Version=2024.2%20English&url=ug1399-vitis-hls">Vitis HLS User Guide (UG1399)</a></td>
-</tr>
-<tr>
-<td align="left">54</td>
-<td align="left">Throughput</td>
-<td align="left">ADVISORY</td>
-<td align="left"><undefined></td>
-<td align="left">HLS Throughput Related</td>
-<td align="left">Accelerator.test_hmac_sha256.Throughput</td>
-<td align="left">Pipelining result : Target II = 1, Final II = 1, Depth = 4, loop 'LOOP_SHA256_UPDATE_64_ROUNDS'
-</td>
-<td align="left"><a href="http:///docs.xilinx.com/access/sources/dita/map?Doc_Version=2024.2%20English&url=ug1399-vitis-hls">Vitis HLS User Guide (UG1399)</a></td>
-</tr>
-<tr>
-<td align="left">42</td>
-<td align="left">Throughput</td>
-<td align="left">ADVISORY</td>
-<td align="left"><undefined></td>
-<td align="left">HLS Throughput Related</td>
-<td align="left">Accelerator.test_hmac_sha256.Throughput</td>
-<td align="left">Pipelining result : Target II = 1, Final II = 1, Depth = 4, loop 'LOOP_SHA256_PREPARE_WT64'
-</td>
-<td align="left"><a href="http:///docs.xilinx.com/access/sources/dita/map?Doc_Version=2024.2%20English&url=ug1399-vitis-hls">Vitis HLS User Guide (UG1399)</a></td>
-</tr>
-<tr>
-<td align="left">21</td>
-<td align="left">Kernel</td>
-<td align="left">WARNING</td>
-<td align="left"><undefined></td>
-<td align="left">HLS Kernel Related</td>
-<td align="left">Accelerator.test_hmac_sha256.Kernel</td>
-<td align="left">Estimated clock period (4.911 ns) exceeds the target (target clock period: 3.330 ns, clock uncertainty: 1.050 ns, effective delay budget: 2.280 ns).
-</td>
-<td align="left"><a href="http:///docs.xilinx.com/access/sources/dita/map?Doc_Version=2024.2%20English&url=ug1399-vitis-hls">Vitis HLS User Guide (UG1399)</a></td>
-</tr>
-<tr>
-<td align="left">68</td>
-<td align="left">Kernel</td>
-<td align="left">ADVISORY</td>
-<td align="left"><undefined></td>
-<td align="left">HLS Kernel Related</td>
-<td align="left">Accelerator.test_hmac_sha256.Kernel</td>
-<td align="left">**** Estimated Fmax: 15.72 MHz
-</td>
-<td align="left"><a href="http:///docs.xilinx.com/access/sources/dita/map?Doc_Version=2024.2%20English&url=ug1399-vitis-hls">Vitis HLS User Guide (UG1399)</a></td>
-</tr>
-<tr>
-<td align="left">9</td>
-<td align="left">Kernel</td>
-<td align="left">WARNING</td>
-<td align="left"><undefined></td>
-<td align="left">HLS Kernel Related</td>
-<td align="left">Accelerator.test_hmac_sha256.Kernel</td>
-<td align="left">Estimated clock period (4.956 ns) exceeds the target (target clock period: 3.330 ns, clock uncertainty: 1.050 ns, effective delay budget: 2.280 ns).
-</td>
-<td align="left"><a href="http:///docs.xilinx.com/access/sources/dita/map?Doc_Version=2024.2%20English&url=ug1399-vitis-hls">Vitis HLS User Guide (UG1399)</a></td>
-</tr>
-<tr>
-<td align="left">61</td>
-<td align="left">Kernel</td>
-<td align="left">WARNING</td>
-<td align="left"><undefined></td>
-<td align="left">HLS Kernel Related</td>
-<td align="left">Accelerator.test_hmac_sha256.Kernel</td>
-<td align="left">Estimated clock period (4.956 ns) exceeds the target (target clock period: 3.330 ns, clock uncertainty: 1.050 ns, effective delay budget: 2.280 ns).
-</td>
-<td align="left"><a href="http:///docs.xilinx.com/access/sources/dita/map?Doc_Version=2024.2%20English&url=ug1399-vitis-hls">Vitis HLS User Guide (UG1399)</a></td>
-</tr>
-<tr>
-<td align="left">52</td>
-<td align="left">Kernel</td>
-<td align="left">WARNING</td>
-<td align="left"><undefined></td>
-<td align="left">HLS Kernel Related</td>
-<td align="left">Accelerator.test_hmac_sha256.Kernel</td>
-<td align="left">Cannot meet target clock period in 'add' operation 32 bit ('add_ln661_14', <a href="file:///home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp#line=661">sha224_256.hpp</a>-><a href="file:///home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp#line=778">sha224_256.hpp</a>) (combination delay: 4.023 ns) to honor II constraint (II=1) in region 'loop 'LOOP_SHA256_UPDATE_64_ROUNDS''.
-</td>
-<td align="left"><a href="http:///docs.xilinx.com/access/sources/dita/map?Doc_Version=2024.2%20English&url=ug1399-vitis-hls">Vitis HLS User Guide (UG1399)</a></td>
-</tr>
-<tr>
-<td align="left">40</td>
-<td align="left">Kernel</td>
-<td align="left">WARNING</td>
-<td align="left"><undefined></td>
-<td align="left">HLS Kernel Related</td>
-<td align="left">Accelerator.test_hmac_sha256.Kernel</td>
-<td align="left">Cannot meet target clock period in 'add' operation 32 bit ('add_ln613', <a href="file:///home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp#line=613">sha224_256.hpp</a>) (combination delay: 4.023 ns) to honor II constraint (II=1) in region 'loop 'LOOP_SHA256_PREPARE_WT64''.
-</td>
-<td align="left"><a href="http:///docs.xilinx.com/access/sources/dita/map?Doc_Version=2024.2%20English&url=ug1399-vitis-hls">Vitis HLS User Guide (UG1399)</a></td>
-</tr>
-<tr>
-<td align="left">27</td>
-<td align="left">Kernel</td>
-<td align="left">WARNING</td>
-<td align="left"><undefined></td>
-<td align="left">HLS Kernel Related</td>
-<td align="left">Accelerator.test_hmac_sha256.Kernel</td>
-<td align="left">The critical path in module 'preProcessing' consists of the following:
-	'call' operation 0 bit ('_ln160', <a href="file:///home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp#line=160">sha224_256.hpp</a>) to 'preProcessing_Pipeline_LOOP_SHA256_READ_TAIL_FULL' [268]  (4.911 ns)
-
-</td>
-<td align="left"><a href="http:///docs.xilinx.com/access/sources/dita/map?Doc_Version=2024.2%20English&url=ug1399-vitis-hls">Vitis HLS User Guide (UG1399)</a></td>
-</tr>
-<tr>
 <td align="left">15</td>
 <td align="left">Kernel</td>
 <td align="left">WARNING</td>
@@ -4230,29 +3922,15 @@ window.onload = function () { addSorting(); }
 <td align="left"><a href="http:///docs.xilinx.com/access/sources/dita/map?Doc_Version=2024.2%20English&url=ug1399-vitis-hls">Vitis HLS User Guide (UG1399)</a></td>
 </tr>
 <tr>
-<td align="left">35</td>
+<td align="left">59</td>
 <td align="left">Kernel</td>
 <td align="left">WARNING</td>
 <td align="left"><undefined></td>
 <td align="left">HLS Kernel Related</td>
 <td align="left">Accelerator.test_hmac_sha256.Kernel</td>
-<td align="left">The critical path in module 'generateMsgSchedule_Pipeline_LOOP_SHA256_EMIT_INIT_QUADS' consists of the following:
-	'store' operation 0 bit ('t_write_ln562', <a href="file:///home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp#line=562">sha224_256.hpp</a>) of constant 0 on local variable 't', <a href="file:///home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp#line=562">sha224_256.hpp</a> [37]  (1.588 ns)
-	'load' operation 5 bit ('t', <a href="file:///home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp#line=562">sha224_256.hpp</a>) on local variable 't', <a href="file:///home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp#line=562">sha224_256.hpp</a> [40]  (0.000 ns)
-	'add' operation 5 bit ('add_ln562', <a href="file:///home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp#line=562">sha224_256.hpp</a>) [54]  (1.780 ns)
-	'store' operation 0 bit ('t_write_ln562', <a href="file:///home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp#line=562">sha224_256.hpp</a>) of variable 'add_ln562', <a href="file:///home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp#line=562">sha224_256.hpp</a> on local variable 't', <a href="file:///home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp#line=562">sha224_256.hpp</a> [55]  (1.588 ns)
+<td align="left">The critical path in module 'mergeKopad_32_64_256_32_64_s' consists of the following:
+	'call' operation 0 bit ('_ln250', <a href="file:///home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/hmac.hpp#line=250">hmac.hpp</a>) to 'mergeKopad<32, 64, 256, 32, 64>_Pipeline_LOOP_MERGE_KOPAD_PAD_WRITE' [46]  (4.956 ns)
 
-</td>
-<td align="left"><a href="http:///docs.xilinx.com/access/sources/dita/map?Doc_Version=2024.2%20English&url=ug1399-vitis-hls">Vitis HLS User Guide (UG1399)</a></td>
-</tr>
-<tr>
-<td align="left">18</td>
-<td align="left">Kernel</td>
-<td align="left">WARNING</td>
-<td align="left"><undefined></td>
-<td align="left">HLS Kernel Related</td>
-<td align="left">Accelerator.test_hmac_sha256.Kernel</td>
-<td align="left">Estimated clock period (2.465 ns) exceeds the target (target clock period: 3.330 ns, clock uncertainty: 1.050 ns, effective delay budget: 2.280 ns).
 </td>
 <td align="left"><a href="http:///docs.xilinx.com/access/sources/dita/map?Doc_Version=2024.2%20English&url=ug1399-vitis-hls">Vitis HLS User Guide (UG1399)</a></td>
 </tr>
@@ -4268,13 +3946,219 @@ window.onload = function () { addSorting(); }
 <td align="left"><a href="http:///docs.xilinx.com/access/sources/dita/map?Doc_Version=2024.2%20English&url=ug1399-vitis-hls">Vitis HLS User Guide (UG1399)</a></td>
 </tr>
 <tr>
-<td align="left">58</td>
+<td align="left">50</td>
 <td align="left">Kernel</td>
 <td align="left">WARNING</td>
 <td align="left"><undefined></td>
 <td align="left">HLS Kernel Related</td>
 <td align="left">Accelerator.test_hmac_sha256.Kernel</td>
 <td align="left">Estimated clock period (2.451 ns) exceeds the target (target clock period: 3.330 ns, clock uncertainty: 1.050 ns, effective delay budget: 2.280 ns).
+</td>
+<td align="left"><a href="http:///docs.xilinx.com/access/sources/dita/map?Doc_Version=2024.2%20English&url=ug1399-vitis-hls">Vitis HLS User Guide (UG1399)</a></td>
+</tr>
+<tr>
+<td align="left">46</td>
+<td align="left">Throughput</td>
+<td align="left">ADVISORY</td>
+<td align="left"><undefined></td>
+<td align="left">HLS Throughput Related</td>
+<td align="left">Accelerator.test_hmac_sha256.Throughput</td>
+<td align="left">Pipelining result : Target II = 1, Final II = 4, Depth = 7, loop 'LOOP_SHA256_UPDATE_64_ROUNDS'
+</td>
+<td align="left"><a href="http:///docs.xilinx.com/access/sources/dita/map?Doc_Version=2024.2%20English&url=ug1399-vitis-hls">Vitis HLS User Guide (UG1399)</a></td>
+</tr>
+<tr>
+<td align="left">29</td>
+<td align="left">Kernel</td>
+<td align="left">WARNING</td>
+<td align="left"><undefined></td>
+<td align="left">HLS Kernel Related</td>
+<td align="left">Accelerator.test_hmac_sha256.Kernel</td>
+<td align="left">Estimated clock period (2.728 ns) exceeds the target (target clock period: 3.330 ns, clock uncertainty: 1.050 ns, effective delay budget: 2.280 ns).
+</td>
+<td align="left"><a href="http:///docs.xilinx.com/access/sources/dita/map?Doc_Version=2024.2%20English&url=ug1399-vitis-hls">Vitis HLS User Guide (UG1399)</a></td>
+</tr>
+<tr>
+<td align="left">9</td>
+<td align="left">Kernel</td>
+<td align="left">WARNING</td>
+<td align="left"><undefined></td>
+<td align="left">HLS Kernel Related</td>
+<td align="left">Accelerator.test_hmac_sha256.Kernel</td>
+<td align="left">Estimated clock period (4.956 ns) exceeds the target (target clock period: 3.330 ns, clock uncertainty: 1.050 ns, effective delay budget: 2.280 ns).
+</td>
+<td align="left"><a href="http:///docs.xilinx.com/access/sources/dita/map?Doc_Version=2024.2%20English&url=ug1399-vitis-hls">Vitis HLS User Guide (UG1399)</a></td>
+</tr>
+<tr>
+<td align="left">37</td>
+<td align="left">Throughput</td>
+<td align="left">ADVISORY</td>
+<td align="left"><undefined></td>
+<td align="left">HLS Throughput Related</td>
+<td align="left">Accelerator.test_hmac_sha256.Throughput</td>
+<td align="left">Pipelining result : Target II = 1, Final II = 1, Depth = 3, loop 'LOOP_SHA256_PREPARE_WT64'
+</td>
+<td align="left"><a href="http:///docs.xilinx.com/access/sources/dita/map?Doc_Version=2024.2%20English&url=ug1399-vitis-hls">Vitis HLS User Guide (UG1399)</a></td>
+</tr>
+<tr>
+<td align="left">20</td>
+<td align="left">Throughput</td>
+<td align="left">ADVISORY</td>
+<td align="left"><undefined></td>
+<td align="left">HLS Throughput Related</td>
+<td align="left">Accelerator.test_hmac_sha256.Throughput</td>
+<td align="left">Pipelining result : Target II = 1, Final II = 1, Depth = 2, loop 'LOOP_SHA256_READ_TAIL_FULL'
+</td>
+<td align="left"><a href="http:///docs.xilinx.com/access/sources/dita/map?Doc_Version=2024.2%20English&url=ug1399-vitis-hls">Vitis HLS User Guide (UG1399)</a></td>
+</tr>
+<tr>
+<td align="left">60</td>
+<td align="left">Kernel</td>
+<td align="left">ADVISORY</td>
+<td align="left"><undefined></td>
+<td align="left">HLS Kernel Related</td>
+<td align="left">Accelerator.test_hmac_sha256.Kernel</td>
+<td align="left">**** Estimated Fmax: 113.12 MHz
+</td>
+<td align="left"><a href="http:///docs.xilinx.com/access/sources/dita/map?Doc_Version=2024.2%20English&url=ug1399-vitis-hls">Vitis HLS User Guide (UG1399)</a></td>
+</tr>
+<tr>
+<td align="left">40</td>
+<td align="left">Latency</td>
+<td align="left">WARNING</td>
+<td align="left"><undefined></td>
+<td align="left">HLS Latency Related</td>
+<td align="left">Accelerator.test_hmac_sha256.Latency</td>
+<td align="left">User specified latency constraint discarded for region xcl_latency.LOOP_SHA256_INIT_STORE.0 since region contains function calls with variable latency.
+</td>
+<td align="left"><a href="http:///docs.xilinx.com/access/sources/dita/map?Doc_Version=2024.2%20English&url=ug1399-vitis-hls">Vitis HLS User Guide (UG1399)</a></td>
+</tr>
+<tr>
+<td align="left">31</td>
+<td align="left">Kernel</td>
+<td align="left">WARNING</td>
+<td align="left"><undefined></td>
+<td align="left">HLS Kernel Related</td>
+<td align="left">Accelerator.test_hmac_sha256.Kernel</td>
+<td align="left">Estimated clock period (3.176 ns) exceeds the target (target clock period: 3.330 ns, clock uncertainty: 1.050 ns, effective delay budget: 2.280 ns).
+</td>
+<td align="left"><a href="http:///docs.xilinx.com/access/sources/dita/map?Doc_Version=2024.2%20English&url=ug1399-vitis-hls">Vitis HLS User Guide (UG1399)</a></td>
+</tr>
+<tr>
+<td align="left">11</td>
+<td align="left">Throughput</td>
+<td align="left">WARNING</td>
+<td align="left"><undefined></td>
+<td align="left">HLS Throughput Related</td>
+<td align="left">Accelerator.test_hmac_sha256.Throughput</td>
+<td align="left">Unable to schedule the loop exit test ('icmp' operation 1 bit ('icmp_ln189', <a href="file:///home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/hmac.hpp#line=189">hmac.hpp</a>)) in the first pipeline iteration (II = 1 cycles).
+</td>
+<td align="left"><a href="http:///docs.xilinx.com/access/sources/dita/map?Doc_Version=2024.2%20English&url=ug1399-vitis-hls">Vitis HLS User Guide (UG1399)</a></td>
+</tr>
+<tr>
+<td align="left">39</td>
+<td align="left">Kernel</td>
+<td align="left">WARNING</td>
+<td align="left"><undefined></td>
+<td align="left">HLS Kernel Related</td>
+<td align="left">Accelerator.test_hmac_sha256.Kernel</td>
+<td align="left">The critical path in module 'generateMsgSchedule_Pipeline_LOOP_SHA256_PREPARE_WT64' consists of the following:
+	'add' operation 32 bit ('add_ln578_1', <a href="file:///home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp#line=578">sha224_256.hpp</a>) [265]  (2.236 ns)
+	'add' operation 32 bit ('W_next', <a href="file:///home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp#line=578">sha224_256.hpp</a>) [267]  (4.023 ns)
+	'xor' operation 32 bit ('sig1_cache', <a href="file:///home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp#line=583">sha224_256.hpp</a>) [287]  (0.993 ns)
+	'store' operation 0 bit ('sig1_cache_14_write_ln548', <a href="file:///home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp#line=548">sha224_256.hpp</a>) of variable 'sig1_cache', <a href="file:///home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp#line=583">sha224_256.hpp</a> on local variable 'sig1_cache', <a href="file:///home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp#line=548">sha224_256.hpp</a> [290]  (1.588 ns)
+
+</td>
+<td align="left"><a href="http:///docs.xilinx.com/access/sources/dita/map?Doc_Version=2024.2%20English&url=ug1399-vitis-hls">Vitis HLS User Guide (UG1399)</a></td>
+</tr>
+<tr>
+<td align="left">22</td>
+<td align="left">Kernel</td>
+<td align="left">WARNING</td>
+<td align="left"><undefined></td>
+<td align="left">HLS Kernel Related</td>
+<td align="left">Accelerator.test_hmac_sha256.Kernel</td>
+<td align="left">The critical path in module 'preProcessing_Pipeline_LOOP_SHA256_READ_TAIL_FULL' consists of the following:
+	'store' operation 0 bit ('idx_write_ln166', <a href="file:///home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp#line=166">sha224_256.hpp</a>) of constant 0 on local variable 'idx', <a href="file:///home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp#line=166">sha224_256.hpp</a> [33]  (1.588 ns)
+	'load' operation 4 bit ('idx', <a href="file:///home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp#line=166">sha224_256.hpp</a>) on local variable 'idx', <a href="file:///home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp#line=166">sha224_256.hpp</a> [36]  (0.000 ns)
+	'add' operation 4 bit ('add_ln166', <a href="file:///home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp#line=166">sha224_256.hpp</a>) [39]  (1.735 ns)
+	'store' operation 0 bit ('idx_write_ln166', <a href="file:///home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp#line=166">sha224_256.hpp</a>) of variable 'add_ln166', <a href="file:///home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp#line=166">sha224_256.hpp</a> on local variable 'idx', <a href="file:///home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp#line=166">sha224_256.hpp</a> [91]  (1.588 ns)
+
+</td>
+<td align="left"><a href="http:///docs.xilinx.com/access/sources/dita/map?Doc_Version=2024.2%20English&url=ug1399-vitis-hls">Vitis HLS User Guide (UG1399)</a></td>
+</tr>
+<tr>
+<td align="left">2</td>
+<td align="left">Latency</td>
+<td align="left">WARNING</td>
+<td align="left"><undefined></td>
+<td align="left">HLS Latency Related</td>
+<td align="left">Accelerator.test_hmac_sha256.Latency</td>
+<td align="left">Cannot flatten loop 'VITIS_LOOP_118_1' (<a href="file:///home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/hmac.hpp#line=118">hmac.hpp</a>) in function 'xf::security::internal::kpad<32, 64, 256, 32, 64, sha256_wrapper>' the outer loop is not a perfect loop because there is nontrivial logic in the loop latch.
+</td>
+<td align="left"><a href="http:///docs.xilinx.com/access/sources/dita/map?Doc_Version=2024.2%20English&url=ug1399-vitis-hls">Vitis HLS User Guide (UG1399)</a></td>
+</tr>
+<tr>
+<td align="left">42</td>
+<td align="left">Kernel</td>
+<td align="left">WARNING</td>
+<td align="left"><undefined></td>
+<td align="left">HLS Kernel Related</td>
+<td align="left">Accelerator.test_hmac_sha256.Kernel</td>
+<td align="left">The critical path in module 'generateMsgSchedule' consists of the following:
+	'call' operation 0 bit ('_ln540', <a href="file:///home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp#line=540">sha224_256.hpp</a>) to 'generateMsgSchedule_Pipeline_LOOP_SHA256_EMIT_INIT_WORDS' [176]  (4.956 ns)
+
+</td>
+<td align="left"><a href="http:///docs.xilinx.com/access/sources/dita/map?Doc_Version=2024.2%20English&url=ug1399-vitis-hls">Vitis HLS User Guide (UG1399)</a></td>
+</tr>
+<tr>
+<td align="left">25</td>
+<td align="left">Kernel</td>
+<td align="left">WARNING</td>
+<td align="left"><undefined></td>
+<td align="left">HLS Kernel Related</td>
+<td align="left">Accelerator.test_hmac_sha256.Kernel</td>
+<td align="left">The critical path in module 'preProcessing_Pipeline_LOOP_SHA256_GEN_COPY_TAIL_AND_ONE' consists of the following:
+	'store' operation 0 bit ('i_write_ln192', <a href="file:///home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp#line=192">sha224_256.hpp</a>) of constant 0 on local variable 'i', <a href="file:///home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp#line=192">sha224_256.hpp</a> [60]  (1.588 ns)
+	'load' operation 4 bit ('i', <a href="file:///home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp#line=192">sha224_256.hpp</a>) on local variable 'i', <a href="file:///home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp#line=192">sha224_256.hpp</a> [63]  (0.000 ns)
+	'icmp' operation 1 bit ('icmp_ln192', <a href="file:///home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp#line=192">sha224_256.hpp</a>) [64]  (1.735 ns)
+	'store' operation 0 bit ('i_write_ln192', <a href="file:///home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp#line=192">sha224_256.hpp</a>) of variable 'add_ln192', <a href="file:///home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp#line=192">sha224_256.hpp</a> on local variable 'i', <a href="file:///home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp#line=192">sha224_256.hpp</a> [120]  (1.588 ns)
+
+</td>
+<td align="left"><a href="http:///docs.xilinx.com/access/sources/dita/map?Doc_Version=2024.2%20English&url=ug1399-vitis-hls">Vitis HLS User Guide (UG1399)</a></td>
+</tr>
+<tr>
+<td align="left">53</td>
+<td align="left">Kernel</td>
+<td align="left">WARNING</td>
+<td align="left"><undefined></td>
+<td align="left">HLS Kernel Related</td>
+<td align="left">Accelerator.test_hmac_sha256.Kernel</td>
+<td align="left">Estimated clock period (4.956 ns) exceeds the target (target clock period: 3.330 ns, clock uncertainty: 1.050 ns, effective delay budget: 2.280 ns).
+</td>
+<td align="left"><a href="http:///docs.xilinx.com/access/sources/dita/map?Doc_Version=2024.2%20English&url=ug1399-vitis-hls">Vitis HLS User Guide (UG1399)</a></td>
+</tr>
+<tr>
+<td align="left">33</td>
+<td align="left">Throughput</td>
+<td align="left">ADVISORY</td>
+<td align="left"><undefined></td>
+<td align="left">HLS Throughput Related</td>
+<td align="left">Accelerator.test_hmac_sha256.Throughput</td>
+<td align="left">Pipelining result : Target II = 1, Final II = 1, Depth = 2, loop 'LOOP_SHA256_EMIT_INIT_WORDS'
+</td>
+<td align="left"><a href="http:///docs.xilinx.com/access/sources/dita/map?Doc_Version=2024.2%20English&url=ug1399-vitis-hls">Vitis HLS User Guide (UG1399)</a></td>
+</tr>
+<tr>
+<td align="left">16</td>
+<td align="left">Kernel</td>
+<td align="left">WARNING</td>
+<td align="left"><undefined></td>
+<td align="left">HLS Kernel Related</td>
+<td align="left">Accelerator.test_hmac_sha256.Kernel</td>
+<td align="left">The critical path in module 'mergeKipad_32_64_256_64_s' consists of the following:
+	'call' operation 0 bit ('_ln174', <a href="file:///home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/hmac.hpp#line=174">hmac.hpp</a>) to 'mergeKipad<32, 64, 256, 64>_Pipeline_LOOP_MERGE_KIPAD_PAD_WRITE' [55]  (4.956 ns)
+
 </td>
 <td align="left"><a href="http:///docs.xilinx.com/access/sources/dita/map?Doc_Version=2024.2%20English&url=ug1399-vitis-hls">Vitis HLS User Guide (UG1399)</a></td>
 </tr>

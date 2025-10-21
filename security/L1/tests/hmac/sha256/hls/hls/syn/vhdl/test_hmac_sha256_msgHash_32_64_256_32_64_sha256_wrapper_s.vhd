@@ -208,7 +208,7 @@ attribute shreg_extract : string;
     end component;
 
 
-    component test_hmac_sha256_fifo_w32_d128_D IS
+    component test_hmac_sha256_fifo_w32_d128_D_x IS
     port (
         clk : IN STD_LOGIC;
         reset : IN STD_LOGIC;
@@ -365,7 +365,7 @@ begin
         eMsgHashStrm_num_data_valid => ap_const_lv3_0,
         eMsgHashStrm_fifo_cap => ap_const_lv3_0);
 
-    mergeKipadStrm_U : component test_hmac_sha256_fifo_w32_d128_D
+    mergeKipadStrm_U : component test_hmac_sha256_fifo_w32_d128_D_x
     port map (
         clk => ap_clk,
         reset => ap_rst,

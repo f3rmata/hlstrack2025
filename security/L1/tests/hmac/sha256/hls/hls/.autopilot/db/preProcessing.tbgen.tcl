@@ -257,9 +257,6 @@ set RtlHierarchyInfo {[
 			{"Name" : "full_words_11_reload", "Type" : "None", "Direction" : "I"},
 			{"Name" : "full_words_12_reload", "Type" : "None", "Direction" : "I"},
 			{"Name" : "pad_word_4", "Type" : "None", "Direction" : "I"},
-			{"Name" : "b_19_out", "Type" : "Vld", "Direction" : "O"},
-			{"Name" : "b_18_out", "Type" : "Vld", "Direction" : "O"},
-			{"Name" : "b_17_out", "Type" : "Vld", "Direction" : "O"},
 			{"Name" : "b_16_out", "Type" : "Vld", "Direction" : "O"},
 			{"Name" : "b_15_out", "Type" : "Vld", "Direction" : "O"},
 			{"Name" : "b_14_out", "Type" : "Vld", "Direction" : "O"},
@@ -270,6 +267,9 @@ set RtlHierarchyInfo {[
 			{"Name" : "b_9_out", "Type" : "Vld", "Direction" : "O"},
 			{"Name" : "b_8_out", "Type" : "Vld", "Direction" : "O"},
 			{"Name" : "b_7_out", "Type" : "Vld", "Direction" : "O"},
+			{"Name" : "b_6_out", "Type" : "Vld", "Direction" : "O"},
+			{"Name" : "b_5_out", "Type" : "Vld", "Direction" : "O"},
+			{"Name" : "b_4_out", "Type" : "Vld", "Direction" : "O"},
 			{"Name" : "b_out", "Type" : "Vld", "Direction" : "O"}],
 		"Loop" : [
 			{"Name" : "LOOP_SHA256_GEN_COPY_TAIL_AND_ONE", "PipelineType" : "UPC",
@@ -323,9 +323,6 @@ set ArgLastReadFirstWriteLatency {
 		full_words_11_reload {Type I LastRead 0 FirstWrite -1}
 		full_words_12_reload {Type I LastRead 0 FirstWrite -1}
 		pad_word_4 {Type I LastRead 0 FirstWrite -1}
-		b_19_out {Type O LastRead -1 FirstWrite 0}
-		b_18_out {Type O LastRead -1 FirstWrite 0}
-		b_17_out {Type O LastRead -1 FirstWrite 0}
 		b_16_out {Type O LastRead -1 FirstWrite 0}
 		b_15_out {Type O LastRead -1 FirstWrite 0}
 		b_14_out {Type O LastRead -1 FirstWrite 0}
@@ -336,6 +333,9 @@ set ArgLastReadFirstWriteLatency {
 		b_9_out {Type O LastRead -1 FirstWrite 0}
 		b_8_out {Type O LastRead -1 FirstWrite 0}
 		b_7_out {Type O LastRead -1 FirstWrite 0}
+		b_6_out {Type O LastRead -1 FirstWrite 0}
+		b_5_out {Type O LastRead -1 FirstWrite 0}
+		b_4_out {Type O LastRead -1 FirstWrite 0}
 		b_out {Type O LastRead -1 FirstWrite 0}}}
 
 set hasDtUnsupportedChannel 0

@@ -6,79 +6,79 @@
 +---------------+-----------------------------+--------------+----------------------------------------------------------------------------------------+
 | Phase         | Step                        | Instructions | Description                                                                            |
 +---------------+-----------------------------+--------------+----------------------------------------------------------------------------------------+
-| Compile/Link  |                             | 19,927       | After all functions are compiled and linked into a single design                       |
+| Compile/Link  |                             | 5,887        | After all functions are compiled and linked into a single design                       |
 |               |                             |              |                                                                                        |
 | Unroll/Inline |                             |              | After user unroll and inline pragmas are applied                                       |
-|               | (1) unroll                  |  6,000       | user unroll pragmas are applied                                                        |
-|               | (2) simplification          |  4,842       | simplification of applied user unroll pragmas                                          |
-|               | (3) inline                  |  4,360       | user inline pragmas are applied                                                        |
-|               | (4) simplification          |  4,360       | simplification of applied user inline pragmas                                          |
+|               | (1) unroll                  | 5,502        | user unroll pragmas are applied                                                        |
+|               | (2) simplification          | 4,428        | simplification of applied user unroll pragmas                                          |
+|               | (3) inline                  | 3,942        | user inline pragmas are applied                                                        |
+|               | (4) simplification          | 3,830        | simplification of applied user inline pragmas                                          |
 |               |                             |              |                                                                                        |
 | Array/Struct  |                             |              | After user array partition and struct aggregate/disaggregate pragmas are applied       |
-|               | (1) array partition         |  5,639       | user array partition pragmas are applied                                               |
-|               | (2) simplification          |  3,639       | simplification of applied user array partition & struct aggregate/disaggregate pragmas |
-|               | (3) aggregate/disaggregate  |  3,651       | user struct aggregate/disaggregate pragmas are applied                                 |
-|               | (4) array reshape           |  4,385       | apply array reshape pragmas                                                            |
-|               | (5) access patterns         |  4,493       | array access pattern optmizations                                                      |
+|               | (1) array partition         | 4,123        | user array partition pragmas are applied                                               |
+|               | (2) simplification          | 2,803        | simplification of applied user array partition & struct aggregate/disaggregate pragmas |
+|               | (3) aggregate/disaggregate  | 2,815        | user struct aggregate/disaggregate pragmas are applied                                 |
+|               | (4) array reshape           | 3,549        | apply array reshape pragmas                                                            |
+|               | (5) access patterns         | 3,645        | array access pattern optmizations                                                      |
 |               |                             |              |                                                                                        |
 | Performance   |                             |              | After transformations are applied to meet performance pragma targets                   |
-|               | (1) loop simplification     |  4,487       | loop and instruction simplification                                                    |
-|               | (2) parallelization         |  4,386       | loops are unrolled or pipelined to meet performance targets                            |
-|               | (3) array partition         |  4,377       | arrays are partitioned to meet performance targets                                     |
-|               | (4) simplification          |  4,377       | simplification of design after performance transformations                             |
+|               | (1) loop simplification     | 3,639        | loop and instruction simplification                                                    |
+|               | (2) parallelization         | 3,550        | loops are unrolled or pipelined to meet performance targets                            |
+|               | (3) array partition         | 3,541        | arrays are partitioned to meet performance targets                                     |
+|               | (4) simplification          | 3,541        | simplification of design after performance transformations                             |
 |               |                             |              |                                                                                        |
 | HW Transforms |                             |              | After hardware transfomations                                                          |
-|               | (1) lowering                |  4,429       | initial conversion to HW specific instructions                                         |
-|               | (2) optimizations           |  5,010       | high level synthesis optimizations                                                     |
+|               | (1) lowering                | 3,593        | initial conversion to HW specific instructions                                         |
+|               | (2) optimizations           | 4,150        | high level synthesis optimizations                                                     |
 +---------------+-----------------------------+--------------+----------------------------------------------------------------------------------------+
 
 * Instructions per Function for each Compilation Phase
-+---------------------------------------+--------------------+-----------------+---------------+--------------+-------------+---------------+
-| Function                              | Location           | Compile/Link    | Unroll/Inline | Array/Struct | Performance | HW Transforms |
-+---------------------------------------+--------------------+-----------------+---------------+--------------+-------------+---------------+
-| + test_hmac_sha256                    | test.cpp:65        | 19,927          | 4,360         | 4,493        | 4,377       | 5,010         |
-|  + hmac<32, 64, 256, 32, 64, sh...    | hmac.hpp:383       | 19,919          |               |              |             |               |
-|   + hmacDataflow<32, 64, 256, 32...   | hmac.hpp:303       | 19,917          |               |              |             |               |
-|      kpad<32, 64, 256, 32, 64, sh...  | hmac.hpp:110       |   828           |               |              |             |               |
-|    + msgHash<32, 64, 256, 32, 64,...  | hmac.hpp:198       | 9,554           |               |              |             |               |
-|       mergeKipad<32, 64, 256, 64>     | hmac.hpp:143       |   356           |               |              |             |               |
-|     + hash                            | test.cpp:56        | 9,168           |               |              |             |               |
-|      + sha256<32>                     | sha224_256.hpp:922 | 9,166           |               |              |             |               |
-|       + sha256_top<32, 256>           | sha224_256.hpp:841 | 9,164           |               |              |             |               |
-|          preProcessing                | sha224_256.hpp:82  |   654           |               |              |             |               |
-|          dup_strm                     | sha224_256.hpp:505 |   106           |               |              |             |               |
-|          generateMsgSchedule          | sha224_256.hpp:530 | 2,781           |               |              |             |               |
-|        + sha256Digest<256>            | sha224_256.hpp:695 | 5,546           |               |              |             |               |
-|           sha256_round                | sha224_256.hpp:647 | 4,892 (4 calls) |               |              |             |               |
-|    + resHash<32, 64, 256, 32, 64,...  | hmac.hpp:279       | 9,477           |               |              |             |               |
-|       mergeKopad<32, 64, 256, 32, ... | hmac.hpp:225       |   279           |               |              |             |               |
-|     + hash                            | test.cpp:56        | 9,168           |               |              |             |               |
-|      + sha256<32>                     | sha224_256.hpp:922 | 9,166           |               |              |             |               |
-|       + sha256_top<32, 256>           | sha224_256.hpp:841 | 9,164           |               |              |             |               |
-|          preProcessing                | sha224_256.hpp:82  |   654           |               |              |             |               |
-|          dup_strm                     | sha224_256.hpp:505 |   106           |               |              |             |               |
-|          generateMsgSchedule          | sha224_256.hpp:530 | 2,781           |               |              |             |               |
-|        + sha256Digest<256>            | sha224_256.hpp:695 | 5,546           |               |              |             |               |
-|           sha256_round                | sha224_256.hpp:647 | 4,892 (4 calls) |               |              |             |               |
-|  + hmacDataflow<32, 64, 256, 32...    | hmac.hpp:303       |                 | 4,358         | 4,491        | 4,375       | 4,989         |
-|     kpad<32, 64, 256, 32, 64, sh...   | hmac.hpp:110       |                 |  213          |  214         |  213        |  230          |
-|   + msgHash<32, 64, 256, 32, 64,...   | hmac.hpp:198       |                 | 2,048         | 2,125        | 2,067       | 2,366         |
-|      mergeKipad<32, 64, 256, 64>      | hmac.hpp:143       |                 |   88          |   50         |   49        |   77          |
-|    + hash                             | test.cpp:56        |                 | 1,945         | 2,060        | 2,003       | 2,272         |
-|     + sha256_top<32, 256>             | sha224_256.hpp:841 |                 | 1,943         | 2,058        | 2,001       | 2,270         |
-|        preProcessing                  | sha224_256.hpp:82  |                 |  806          |  773         |  740        |  912          |
-|        dup_strm                       | sha224_256.hpp:505 |                 |   15          |   15         |   15        |   36          |
-|        generateMsgSchedule            | sha224_256.hpp:530 |                 |  670          |  836         |  835        |  884          |
-|        sha256Digest<256>              | sha224_256.hpp:695 |                 |  415          |  397         |  374        |  400          |
-|   + resHash<32, 64, 256, 32, 64,...   | hmac.hpp:279       |                 | 2,069         | 2,124        | 2,067       | 2,363         |
-|      mergeKopad<32, 64, 256, 32, ...  | hmac.hpp:225       |                 |  109          |   49         |   49        |   74          |
-|    + hash                             | test.cpp:56        |                 | 1,945         | 2,060        | 2,003       | 2,272         |
-|     + sha256_top<32, 256>             | sha224_256.hpp:841 |                 | 1,943         | 2,058        | 2,001       | 2,270         |
-|        preProcessing                  | sha224_256.hpp:82  |                 |  806          |  773         |  740        |  912          |
-|        dup_strm                       | sha224_256.hpp:505 |                 |   15          |   15         |   15        |   36          |
-|        generateMsgSchedule            | sha224_256.hpp:530 |                 |  670          |  836         |  835        |  884          |
-|        sha256Digest<256>              | sha224_256.hpp:695 |                 |  415          |  397         |  374        |  400          |
-+---------------------------------------+--------------------+-----------------+---------------+--------------+-------------+---------------+
++---------------------------------------+--------------------+--------------+---------------+--------------+-------------+---------------+
+| Function                              | Location           | Compile/Link | Unroll/Inline | Array/Struct | Performance | HW Transforms |
++---------------------------------------+--------------------+--------------+---------------+--------------+-------------+---------------+
+| + test_hmac_sha256                    | test.cpp:65        | 5,887        | 3,830         | 3,645        | 3,541       | 4,150         |
+|  + hmac<32, 64, 256, 32, 64, sh...    | hmac.hpp:383       | 5,879        |               |              |             |               |
+|   + hmacDataflow<32, 64, 256, 32...   | hmac.hpp:303       | 5,877        |               |              |             |               |
+|      kpad<32, 64, 256, 32, 64, sh...  | hmac.hpp:110       |  828         |               |              |             |               |
+|    + msgHash<32, 64, 256, 32, 64,...  | hmac.hpp:198       | 2,534        |               |              |             |               |
+|       mergeKipad<32, 64, 256, 64>     | hmac.hpp:143       |  356         |               |              |             |               |
+|     + hash                            | test.cpp:56        | 2,148        |               |              |             |               |
+|      + sha256<32>                     | sha224_256.hpp:869 | 2,146        |               |              |             |               |
+|       + sha256_top<32, 256>           | sha224_256.hpp:788 | 2,144        |               |              |             |               |
+|          preProcessing                | sha224_256.hpp:82  |  654         |               |              |             |               |
+|          dup_strm                     | sha224_256.hpp:505 |  106         |               |              |             |               |
+|          generateMsgSchedule          | sha224_256.hpp:530 |  737         |               |              |             |               |
+|        + sha256Digest<256>            | sha224_256.hpp:649 |  570         |               |              |             |               |
+|           sha256_round                | sha224_256.hpp:593 |   91         |               |              |             |               |
+|    + resHash<32, 64, 256, 32, 64,...  | hmac.hpp:279       | 2,457        |               |              |             |               |
+|       mergeKopad<32, 64, 256, 32, ... | hmac.hpp:225       |  279         |               |              |             |               |
+|     + hash                            | test.cpp:56        | 2,148        |               |              |             |               |
+|      + sha256<32>                     | sha224_256.hpp:869 | 2,146        |               |              |             |               |
+|       + sha256_top<32, 256>           | sha224_256.hpp:788 | 2,144        |               |              |             |               |
+|          preProcessing                | sha224_256.hpp:82  |  654         |               |              |             |               |
+|          dup_strm                     | sha224_256.hpp:505 |  106         |               |              |             |               |
+|          generateMsgSchedule          | sha224_256.hpp:530 |  737         |               |              |             |               |
+|        + sha256Digest<256>            | sha224_256.hpp:649 |  570         |               |              |             |               |
+|           sha256_round                | sha224_256.hpp:593 |   91         |               |              |             |               |
+|  + hmacDataflow<32, 64, 256, 32...    | hmac.hpp:303       |              | 3,828         | 3,643        | 3,539       | 4,129         |
+|     kpad<32, 64, 256, 32, 64, sh...   | hmac.hpp:110       |              |  213          |  214         |  213        |  230          |
+|   + msgHash<32, 64, 256, 32, 64,...   | hmac.hpp:198       |              | 1,783         | 1,701        | 1,649       | 1,936         |
+|      mergeKipad<32, 64, 256, 64>      | hmac.hpp:143       |              |   88          |   50         |   49        |   77          |
+|    + hash                             | test.cpp:56        |              | 1,680         | 1,636        | 1,585       | 1,842         |
+|     + sha256_top<32, 256>             | sha224_256.hpp:788 |              | 1,678         | 1,634        | 1,583       | 1,840         |
+|        preProcessing                  | sha224_256.hpp:82  |              |  806          |  773         |  740        |  912          |
+|        dup_strm                       | sha224_256.hpp:505 |              |   15          |   15         |   15        |   36          |
+|        generateMsgSchedule            | sha224_256.hpp:530 |              |  532          |  536         |  535        |  584          |
+|        sha256Digest<256>              | sha224_256.hpp:649 |              |  288          |  273         |  256        |  270          |
+|   + resHash<32, 64, 256, 32, 64,...   | hmac.hpp:279       |              | 1,804         | 1,700        | 1,649       | 1,933         |
+|      mergeKopad<32, 64, 256, 32, ...  | hmac.hpp:225       |              |  109          |   49         |   49        |   74          |
+|    + hash                             | test.cpp:56        |              | 1,680         | 1,636        | 1,585       | 1,842         |
+|     + sha256_top<32, 256>             | sha224_256.hpp:788 |              | 1,678         | 1,634        | 1,583       | 1,840         |
+|        preProcessing                  | sha224_256.hpp:82  |              |  806          |  773         |  740        |  912          |
+|        dup_strm                       | sha224_256.hpp:505 |              |   15          |   15         |   15        |   36          |
+|        generateMsgSchedule            | sha224_256.hpp:530 |              |  532          |  536         |  535        |  584          |
+|        sha256Digest<256>              | sha224_256.hpp:649 |              |  288          |  273         |  256        |  270          |
++---------------------------------------+--------------------+--------------+---------------+--------------+-------------+---------------+
 
 * Design Size Message Settings
 +---------------------------------------------+--------+------------------------------------------------------------------+

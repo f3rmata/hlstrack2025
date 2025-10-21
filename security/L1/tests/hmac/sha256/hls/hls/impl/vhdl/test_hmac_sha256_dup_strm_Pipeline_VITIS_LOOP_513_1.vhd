@@ -69,7 +69,7 @@ attribute shreg_extract : string;
     signal ap_enable_reg_pp0_iter0 : STD_LOGIC;
     signal ap_enable_reg_pp0_iter1 : STD_LOGIC := '0';
     signal ap_idle_pp0 : STD_LOGIC;
-    signal e_7_reg_106 : STD_LOGIC_VECTOR (0 downto 0);
+    signal e_6_reg_106 : STD_LOGIC_VECTOR (0 downto 0);
     signal ap_block_state2_pp0_stage0_iter1_grp1 : BOOLEAN;
     signal ap_block_pp0_stage0_subdone_grp1_done_reg : BOOLEAN := false;
     signal ap_block_pp0_stage0_subdone_grp1 : BOOLEAN;
@@ -80,7 +80,7 @@ attribute shreg_extract : string;
     signal ap_block_state2_pp0_stage0_iter1_grp3 : BOOLEAN;
     signal ap_block_pp0_stage0_subdone_grp3_done_reg : BOOLEAN := false;
     signal ap_block_pp0_stage0_subdone_grp3 : BOOLEAN;
-    signal ap_phi_mux_e_7_phi_fu_109_p4 : STD_LOGIC_VECTOR (0 downto 0);
+    signal ap_phi_mux_e_6_phi_fu_109_p4 : STD_LOGIC_VECTOR (0 downto 0);
     signal ap_condition_exit_pp0_iter0_stage0 : STD_LOGIC;
     signal ap_loop_exit_ready : STD_LOGIC;
     signal ap_ready_int : STD_LOGIC;
@@ -244,14 +244,14 @@ begin
     end process;
 
 
-    e_7_reg_106_assign_proc : process (ap_clk)
+    e_6_reg_106_assign_proc : process (ap_clk)
     begin
         if (ap_clk'event and ap_clk = '1') then
             if ((ap_const_logic_1 = ap_CS_fsm_pp0_stage0)) then
                 if ((ap_const_boolean_1 = ap_condition_260)) then 
-                    e_7_reg_106 <= end_nblk_strm_dout;
+                    e_6_reg_106 <= end_nblk_strm_dout;
                 elsif (((ap_const_boolean_0 = ap_block_pp0_stage0_subdone) and (ap_loop_init = ap_const_logic_1))) then 
-                    e_7_reg_106 <= e;
+                    e_6_reg_106 <= e;
                 end if;
             end if; 
         end if;
@@ -287,9 +287,9 @@ begin
     end process;
 
 
-    ap_block_pp0_stage0_11001_assign_proc : process(ap_enable_reg_pp0_iter1, end_nblk_strm_empty_n, e_7_reg_106, ap_block_state2_pp0_stage0_iter1_grp1, ap_block_pp0_stage0_subdone_grp1_done_reg, ap_block_state2_pp0_stage0_iter1_grp2, ap_block_pp0_stage0_subdone_grp2_done_reg, ap_block_state2_pp0_stage0_iter1_grp3, ap_block_pp0_stage0_subdone_grp3_done_reg)
+    ap_block_pp0_stage0_11001_assign_proc : process(ap_enable_reg_pp0_iter1, end_nblk_strm_empty_n, e_6_reg_106, ap_block_state2_pp0_stage0_iter1_grp1, ap_block_pp0_stage0_subdone_grp1_done_reg, ap_block_state2_pp0_stage0_iter1_grp2, ap_block_pp0_stage0_subdone_grp2_done_reg, ap_block_state2_pp0_stage0_iter1_grp3, ap_block_pp0_stage0_subdone_grp3_done_reg)
     begin
-                ap_block_pp0_stage0_11001 <= ((ap_enable_reg_pp0_iter1 = ap_const_logic_1) and (((ap_const_boolean_0 = ap_block_pp0_stage0_subdone_grp2_done_reg) and (ap_const_boolean_1 = ap_block_state2_pp0_stage0_iter1_grp2)) or ((ap_const_boolean_0 = ap_block_pp0_stage0_subdone_grp1_done_reg) and (ap_const_boolean_1 = ap_block_state2_pp0_stage0_iter1_grp1)) or ((e_7_reg_106 = ap_const_lv1_0) and (end_nblk_strm_empty_n = ap_const_logic_0)) or ((ap_const_boolean_0 = ap_block_pp0_stage0_subdone_grp3_done_reg) and (ap_const_boolean_1 = ap_block_state2_pp0_stage0_iter1_grp3))));
+                ap_block_pp0_stage0_11001 <= ((ap_enable_reg_pp0_iter1 = ap_const_logic_1) and (((ap_const_boolean_0 = ap_block_pp0_stage0_subdone_grp2_done_reg) and (ap_const_boolean_1 = ap_block_state2_pp0_stage0_iter1_grp2)) or ((ap_const_boolean_0 = ap_block_pp0_stage0_subdone_grp1_done_reg) and (ap_const_boolean_1 = ap_block_state2_pp0_stage0_iter1_grp1)) or ((e_6_reg_106 = ap_const_lv1_0) and (end_nblk_strm_empty_n = ap_const_logic_0)) or ((ap_const_boolean_0 = ap_block_pp0_stage0_subdone_grp3_done_reg) and (ap_const_boolean_1 = ap_block_state2_pp0_stage0_iter1_grp3))));
     end process;
 
 
@@ -314,9 +314,9 @@ begin
         ap_block_pp0_stage0_grp2 <= not((ap_const_boolean_1 = ap_const_boolean_1));
         ap_block_pp0_stage0_grp3 <= not((ap_const_boolean_1 = ap_const_boolean_1));
 
-    ap_block_pp0_stage0_subdone_assign_proc : process(ap_enable_reg_pp0_iter1, end_nblk_strm_empty_n, e_7_reg_106, ap_block_state2_pp0_stage0_iter1_grp1, ap_block_pp0_stage0_subdone_grp1_done_reg, ap_block_state2_pp0_stage0_iter1_grp2, ap_block_pp0_stage0_subdone_grp2_done_reg, ap_block_state2_pp0_stage0_iter1_grp3, ap_block_pp0_stage0_subdone_grp3_done_reg)
+    ap_block_pp0_stage0_subdone_assign_proc : process(ap_enable_reg_pp0_iter1, end_nblk_strm_empty_n, e_6_reg_106, ap_block_state2_pp0_stage0_iter1_grp1, ap_block_pp0_stage0_subdone_grp1_done_reg, ap_block_state2_pp0_stage0_iter1_grp2, ap_block_pp0_stage0_subdone_grp2_done_reg, ap_block_state2_pp0_stage0_iter1_grp3, ap_block_pp0_stage0_subdone_grp3_done_reg)
     begin
-                ap_block_pp0_stage0_subdone <= ((ap_enable_reg_pp0_iter1 = ap_const_logic_1) and (((ap_const_boolean_0 = ap_block_pp0_stage0_subdone_grp2_done_reg) and (ap_const_boolean_1 = ap_block_state2_pp0_stage0_iter1_grp2)) or ((ap_const_boolean_0 = ap_block_pp0_stage0_subdone_grp1_done_reg) and (ap_const_boolean_1 = ap_block_state2_pp0_stage0_iter1_grp1)) or ((e_7_reg_106 = ap_const_lv1_0) and (end_nblk_strm_empty_n = ap_const_logic_0)) or ((ap_const_boolean_0 = ap_block_pp0_stage0_subdone_grp3_done_reg) and (ap_const_boolean_1 = ap_block_state2_pp0_stage0_iter1_grp3))));
+                ap_block_pp0_stage0_subdone <= ((ap_enable_reg_pp0_iter1 = ap_const_logic_1) and (((ap_const_boolean_0 = ap_block_pp0_stage0_subdone_grp2_done_reg) and (ap_const_boolean_1 = ap_block_state2_pp0_stage0_iter1_grp2)) or ((ap_const_boolean_0 = ap_block_pp0_stage0_subdone_grp1_done_reg) and (ap_const_boolean_1 = ap_block_state2_pp0_stage0_iter1_grp1)) or ((e_6_reg_106 = ap_const_lv1_0) and (end_nblk_strm_empty_n = ap_const_logic_0)) or ((ap_const_boolean_0 = ap_block_pp0_stage0_subdone_grp3_done_reg) and (ap_const_boolean_1 = ap_block_state2_pp0_stage0_iter1_grp3))));
     end process;
 
 
@@ -338,39 +338,39 @@ begin
     end process;
 
 
-    ap_block_state2_pp0_stage0_iter1_grp1_assign_proc : process(nblk_strm_empty_n, nblk_strm_schedule_full_n, nblk_strm_digest_full_n, e_7_reg_106)
+    ap_block_state2_pp0_stage0_iter1_grp1_assign_proc : process(nblk_strm_empty_n, nblk_strm_schedule_full_n, nblk_strm_digest_full_n, e_6_reg_106)
     begin
-                ap_block_state2_pp0_stage0_iter1_grp1 <= (((e_7_reg_106 = ap_const_lv1_0) and (nblk_strm_digest_full_n = ap_const_logic_0)) or ((e_7_reg_106 = ap_const_lv1_0) and (nblk_strm_schedule_full_n = ap_const_logic_0)) or ((e_7_reg_106 = ap_const_lv1_0) and (nblk_strm_empty_n = ap_const_logic_0)));
+                ap_block_state2_pp0_stage0_iter1_grp1 <= (((e_6_reg_106 = ap_const_lv1_0) and (nblk_strm_digest_full_n = ap_const_logic_0)) or ((e_6_reg_106 = ap_const_lv1_0) and (nblk_strm_schedule_full_n = ap_const_logic_0)) or ((e_6_reg_106 = ap_const_lv1_0) and (nblk_strm_empty_n = ap_const_logic_0)));
     end process;
 
 
-    ap_block_state2_pp0_stage0_iter1_grp2_assign_proc : process(end_nblk_strm_schedule_full_n, e_7_reg_106)
+    ap_block_state2_pp0_stage0_iter1_grp2_assign_proc : process(end_nblk_strm_schedule_full_n, e_6_reg_106)
     begin
-                ap_block_state2_pp0_stage0_iter1_grp2 <= ((e_7_reg_106 = ap_const_lv1_0) and (end_nblk_strm_schedule_full_n = ap_const_logic_0));
+                ap_block_state2_pp0_stage0_iter1_grp2 <= ((e_6_reg_106 = ap_const_lv1_0) and (end_nblk_strm_schedule_full_n = ap_const_logic_0));
     end process;
 
 
-    ap_block_state2_pp0_stage0_iter1_grp3_assign_proc : process(end_nblk_strm_digest_full_n, e_7_reg_106)
+    ap_block_state2_pp0_stage0_iter1_grp3_assign_proc : process(end_nblk_strm_digest_full_n, e_6_reg_106)
     begin
-                ap_block_state2_pp0_stage0_iter1_grp3 <= ((e_7_reg_106 = ap_const_lv1_0) and (end_nblk_strm_digest_full_n = ap_const_logic_0));
+                ap_block_state2_pp0_stage0_iter1_grp3 <= ((e_6_reg_106 = ap_const_lv1_0) and (end_nblk_strm_digest_full_n = ap_const_logic_0));
     end process;
 
 
-    ap_condition_255_assign_proc : process(ap_enable_reg_pp0_iter1, e_7_reg_106, ap_block_pp0_stage0)
+    ap_condition_255_assign_proc : process(ap_enable_reg_pp0_iter1, e_6_reg_106, ap_block_pp0_stage0)
     begin
-                ap_condition_255 <= ((ap_const_boolean_0 = ap_block_pp0_stage0) and (e_7_reg_106 = ap_const_lv1_0) and (ap_enable_reg_pp0_iter1 = ap_const_logic_1));
+                ap_condition_255 <= ((ap_const_boolean_0 = ap_block_pp0_stage0) and (e_6_reg_106 = ap_const_lv1_0) and (ap_enable_reg_pp0_iter1 = ap_const_logic_1));
     end process;
 
 
-    ap_condition_260_assign_proc : process(ap_enable_reg_pp0_iter1, e_7_reg_106, ap_block_pp0_stage0_11001)
+    ap_condition_260_assign_proc : process(ap_enable_reg_pp0_iter1, e_6_reg_106, ap_block_pp0_stage0_11001)
     begin
-                ap_condition_260 <= ((ap_const_boolean_0 = ap_block_pp0_stage0_11001) and (e_7_reg_106 = ap_const_lv1_0) and (ap_enable_reg_pp0_iter1 = ap_const_logic_1));
+                ap_condition_260 <= ((ap_const_boolean_0 = ap_block_pp0_stage0_11001) and (e_6_reg_106 = ap_const_lv1_0) and (ap_enable_reg_pp0_iter1 = ap_const_logic_1));
     end process;
 
 
-    ap_condition_exit_pp0_iter0_stage0_assign_proc : process(ap_CS_fsm_pp0_stage0, ap_enable_reg_pp0_iter0, ap_block_pp0_stage0_subdone, ap_phi_mux_e_7_phi_fu_109_p4)
+    ap_condition_exit_pp0_iter0_stage0_assign_proc : process(ap_CS_fsm_pp0_stage0, ap_enable_reg_pp0_iter0, ap_block_pp0_stage0_subdone, ap_phi_mux_e_6_phi_fu_109_p4)
     begin
-        if (((ap_const_boolean_0 = ap_block_pp0_stage0_subdone) and (ap_enable_reg_pp0_iter0 = ap_const_logic_1) and (ap_const_logic_1 = ap_CS_fsm_pp0_stage0) and (ap_phi_mux_e_7_phi_fu_109_p4 = ap_const_lv1_1))) then 
+        if (((ap_const_boolean_0 = ap_block_pp0_stage0_subdone) and (ap_enable_reg_pp0_iter0 = ap_const_logic_1) and (ap_const_logic_1 = ap_CS_fsm_pp0_stage0) and (ap_phi_mux_e_6_phi_fu_109_p4 = ap_const_lv1_1))) then 
             ap_condition_exit_pp0_iter0_stage0 <= ap_const_logic_1;
         else 
             ap_condition_exit_pp0_iter0_stage0 <= ap_const_logic_0;
@@ -412,18 +412,18 @@ begin
 
     ap_loop_exit_ready <= ap_condition_exit_pp0_iter0_stage0;
 
-    ap_phi_mux_e_7_phi_fu_109_p4_assign_proc : process(ap_CS_fsm_pp0_stage0, end_nblk_strm_dout, e_7_reg_106, e, ap_loop_init, ap_condition_255)
+    ap_phi_mux_e_6_phi_fu_109_p4_assign_proc : process(ap_CS_fsm_pp0_stage0, end_nblk_strm_dout, e_6_reg_106, e, ap_loop_init, ap_condition_255)
     begin
         if ((ap_const_logic_1 = ap_CS_fsm_pp0_stage0)) then
             if ((ap_const_boolean_1 = ap_condition_255)) then 
-                ap_phi_mux_e_7_phi_fu_109_p4 <= end_nblk_strm_dout;
+                ap_phi_mux_e_6_phi_fu_109_p4 <= end_nblk_strm_dout;
             elsif ((ap_loop_init = ap_const_logic_1)) then 
-                ap_phi_mux_e_7_phi_fu_109_p4 <= e;
+                ap_phi_mux_e_6_phi_fu_109_p4 <= e;
             else 
-                ap_phi_mux_e_7_phi_fu_109_p4 <= e_7_reg_106;
+                ap_phi_mux_e_6_phi_fu_109_p4 <= e_6_reg_106;
             end if;
         else 
-            ap_phi_mux_e_7_phi_fu_109_p4 <= e_7_reg_106;
+            ap_phi_mux_e_6_phi_fu_109_p4 <= e_6_reg_106;
         end if; 
     end process;
 
@@ -439,9 +439,9 @@ begin
     end process;
 
 
-    end_nblk_strm_blk_n_assign_proc : process(ap_CS_fsm_pp0_stage0, ap_enable_reg_pp0_iter1, end_nblk_strm_empty_n, e_7_reg_106, ap_block_pp0_stage0)
+    end_nblk_strm_blk_n_assign_proc : process(ap_CS_fsm_pp0_stage0, ap_enable_reg_pp0_iter1, end_nblk_strm_empty_n, e_6_reg_106, ap_block_pp0_stage0)
     begin
-        if (((ap_const_boolean_0 = ap_block_pp0_stage0) and (e_7_reg_106 = ap_const_lv1_0) and (ap_enable_reg_pp0_iter1 = ap_const_logic_1) and (ap_const_logic_1 = ap_CS_fsm_pp0_stage0))) then 
+        if (((ap_const_boolean_0 = ap_block_pp0_stage0) and (e_6_reg_106 = ap_const_lv1_0) and (ap_enable_reg_pp0_iter1 = ap_const_logic_1) and (ap_const_logic_1 = ap_CS_fsm_pp0_stage0))) then 
             end_nblk_strm_blk_n <= end_nblk_strm_empty_n;
         else 
             end_nblk_strm_blk_n <= ap_const_logic_1;
@@ -449,9 +449,9 @@ begin
     end process;
 
 
-    end_nblk_strm_digest_blk_n_assign_proc : process(ap_CS_fsm_pp0_stage0, ap_enable_reg_pp0_iter1, end_nblk_strm_digest_full_n, e_7_reg_106, ap_block_pp0_stage0_subdone_grp3_done_reg, ap_block_pp0_stage0_grp3)
+    end_nblk_strm_digest_blk_n_assign_proc : process(ap_CS_fsm_pp0_stage0, ap_enable_reg_pp0_iter1, end_nblk_strm_digest_full_n, e_6_reg_106, ap_block_pp0_stage0_subdone_grp3_done_reg, ap_block_pp0_stage0_grp3)
     begin
-        if (((ap_const_boolean_0 = ap_block_pp0_stage0_grp3) and (ap_const_boolean_0 = ap_block_pp0_stage0_subdone_grp3_done_reg) and (e_7_reg_106 = ap_const_lv1_0) and (ap_enable_reg_pp0_iter1 = ap_const_logic_1) and (ap_const_logic_1 = ap_CS_fsm_pp0_stage0))) then 
+        if (((ap_const_boolean_0 = ap_block_pp0_stage0_grp3) and (ap_const_boolean_0 = ap_block_pp0_stage0_subdone_grp3_done_reg) and (e_6_reg_106 = ap_const_lv1_0) and (ap_enable_reg_pp0_iter1 = ap_const_logic_1) and (ap_const_logic_1 = ap_CS_fsm_pp0_stage0))) then 
             end_nblk_strm_digest_blk_n <= end_nblk_strm_digest_full_n;
         else 
             end_nblk_strm_digest_blk_n <= ap_const_logic_1;
@@ -460,9 +460,9 @@ begin
 
     end_nblk_strm_digest_din <= ap_const_lv1_0;
 
-    end_nblk_strm_digest_write_assign_proc : process(ap_CS_fsm_pp0_stage0, ap_enable_reg_pp0_iter1, e_7_reg_106, ap_block_pp0_stage0_subdone_grp3_done_reg, ap_block_pp0_stage0_11001_grp3)
+    end_nblk_strm_digest_write_assign_proc : process(ap_CS_fsm_pp0_stage0, ap_enable_reg_pp0_iter1, e_6_reg_106, ap_block_pp0_stage0_subdone_grp3_done_reg, ap_block_pp0_stage0_11001_grp3)
     begin
-        if (((ap_const_boolean_0 = ap_block_pp0_stage0_11001_grp3) and (ap_const_boolean_0 = ap_block_pp0_stage0_subdone_grp3_done_reg) and (e_7_reg_106 = ap_const_lv1_0) and (ap_enable_reg_pp0_iter1 = ap_const_logic_1) and (ap_const_logic_1 = ap_CS_fsm_pp0_stage0))) then 
+        if (((ap_const_boolean_0 = ap_block_pp0_stage0_11001_grp3) and (ap_const_boolean_0 = ap_block_pp0_stage0_subdone_grp3_done_reg) and (e_6_reg_106 = ap_const_lv1_0) and (ap_enable_reg_pp0_iter1 = ap_const_logic_1) and (ap_const_logic_1 = ap_CS_fsm_pp0_stage0))) then 
             end_nblk_strm_digest_write <= ap_const_logic_1;
         else 
             end_nblk_strm_digest_write <= ap_const_logic_0;
@@ -470,9 +470,9 @@ begin
     end process;
 
 
-    end_nblk_strm_read_assign_proc : process(ap_CS_fsm_pp0_stage0, ap_enable_reg_pp0_iter1, e_7_reg_106, ap_block_pp0_stage0_11001)
+    end_nblk_strm_read_assign_proc : process(ap_CS_fsm_pp0_stage0, ap_enable_reg_pp0_iter1, e_6_reg_106, ap_block_pp0_stage0_11001)
     begin
-        if (((ap_const_boolean_0 = ap_block_pp0_stage0_11001) and (e_7_reg_106 = ap_const_lv1_0) and (ap_enable_reg_pp0_iter1 = ap_const_logic_1) and (ap_const_logic_1 = ap_CS_fsm_pp0_stage0))) then 
+        if (((ap_const_boolean_0 = ap_block_pp0_stage0_11001) and (e_6_reg_106 = ap_const_lv1_0) and (ap_enable_reg_pp0_iter1 = ap_const_logic_1) and (ap_const_logic_1 = ap_CS_fsm_pp0_stage0))) then 
             end_nblk_strm_read <= ap_const_logic_1;
         else 
             end_nblk_strm_read <= ap_const_logic_0;
@@ -480,9 +480,9 @@ begin
     end process;
 
 
-    end_nblk_strm_schedule_blk_n_assign_proc : process(ap_CS_fsm_pp0_stage0, ap_enable_reg_pp0_iter1, end_nblk_strm_schedule_full_n, e_7_reg_106, ap_block_pp0_stage0_subdone_grp2_done_reg, ap_block_pp0_stage0_grp2)
+    end_nblk_strm_schedule_blk_n_assign_proc : process(ap_CS_fsm_pp0_stage0, ap_enable_reg_pp0_iter1, end_nblk_strm_schedule_full_n, e_6_reg_106, ap_block_pp0_stage0_subdone_grp2_done_reg, ap_block_pp0_stage0_grp2)
     begin
-        if (((ap_const_boolean_0 = ap_block_pp0_stage0_subdone_grp2_done_reg) and (ap_const_boolean_0 = ap_block_pp0_stage0_grp2) and (e_7_reg_106 = ap_const_lv1_0) and (ap_enable_reg_pp0_iter1 = ap_const_logic_1) and (ap_const_logic_1 = ap_CS_fsm_pp0_stage0))) then 
+        if (((ap_const_boolean_0 = ap_block_pp0_stage0_subdone_grp2_done_reg) and (ap_const_boolean_0 = ap_block_pp0_stage0_grp2) and (e_6_reg_106 = ap_const_lv1_0) and (ap_enable_reg_pp0_iter1 = ap_const_logic_1) and (ap_const_logic_1 = ap_CS_fsm_pp0_stage0))) then 
             end_nblk_strm_schedule_blk_n <= end_nblk_strm_schedule_full_n;
         else 
             end_nblk_strm_schedule_blk_n <= ap_const_logic_1;
@@ -491,9 +491,9 @@ begin
 
     end_nblk_strm_schedule_din <= ap_const_lv1_0;
 
-    end_nblk_strm_schedule_write_assign_proc : process(ap_CS_fsm_pp0_stage0, ap_enable_reg_pp0_iter1, e_7_reg_106, ap_block_pp0_stage0_subdone_grp2_done_reg, ap_block_pp0_stage0_11001_grp2)
+    end_nblk_strm_schedule_write_assign_proc : process(ap_CS_fsm_pp0_stage0, ap_enable_reg_pp0_iter1, e_6_reg_106, ap_block_pp0_stage0_subdone_grp2_done_reg, ap_block_pp0_stage0_11001_grp2)
     begin
-        if (((ap_const_boolean_0 = ap_block_pp0_stage0_subdone_grp2_done_reg) and (ap_const_boolean_0 = ap_block_pp0_stage0_11001_grp2) and (e_7_reg_106 = ap_const_lv1_0) and (ap_enable_reg_pp0_iter1 = ap_const_logic_1) and (ap_const_logic_1 = ap_CS_fsm_pp0_stage0))) then 
+        if (((ap_const_boolean_0 = ap_block_pp0_stage0_subdone_grp2_done_reg) and (ap_const_boolean_0 = ap_block_pp0_stage0_11001_grp2) and (e_6_reg_106 = ap_const_lv1_0) and (ap_enable_reg_pp0_iter1 = ap_const_logic_1) and (ap_const_logic_1 = ap_CS_fsm_pp0_stage0))) then 
             end_nblk_strm_schedule_write <= ap_const_logic_1;
         else 
             end_nblk_strm_schedule_write <= ap_const_logic_0;
@@ -501,9 +501,9 @@ begin
     end process;
 
 
-    nblk_strm_blk_n_assign_proc : process(ap_CS_fsm_pp0_stage0, ap_enable_reg_pp0_iter1, nblk_strm_empty_n, e_7_reg_106, ap_block_pp0_stage0_subdone_grp1_done_reg, ap_block_pp0_stage0_grp1)
+    nblk_strm_blk_n_assign_proc : process(ap_CS_fsm_pp0_stage0, ap_enable_reg_pp0_iter1, nblk_strm_empty_n, e_6_reg_106, ap_block_pp0_stage0_subdone_grp1_done_reg, ap_block_pp0_stage0_grp1)
     begin
-        if (((ap_const_boolean_0 = ap_block_pp0_stage0_subdone_grp1_done_reg) and (ap_const_boolean_0 = ap_block_pp0_stage0_grp1) and (e_7_reg_106 = ap_const_lv1_0) and (ap_enable_reg_pp0_iter1 = ap_const_logic_1) and (ap_const_logic_1 = ap_CS_fsm_pp0_stage0))) then 
+        if (((ap_const_boolean_0 = ap_block_pp0_stage0_subdone_grp1_done_reg) and (ap_const_boolean_0 = ap_block_pp0_stage0_grp1) and (e_6_reg_106 = ap_const_lv1_0) and (ap_enable_reg_pp0_iter1 = ap_const_logic_1) and (ap_const_logic_1 = ap_CS_fsm_pp0_stage0))) then 
             nblk_strm_blk_n <= nblk_strm_empty_n;
         else 
             nblk_strm_blk_n <= ap_const_logic_1;
@@ -511,9 +511,9 @@ begin
     end process;
 
 
-    nblk_strm_digest_blk_n_assign_proc : process(ap_CS_fsm_pp0_stage0, ap_enable_reg_pp0_iter1, nblk_strm_digest_full_n, e_7_reg_106, ap_block_pp0_stage0_subdone_grp1_done_reg, ap_block_pp0_stage0_grp1)
+    nblk_strm_digest_blk_n_assign_proc : process(ap_CS_fsm_pp0_stage0, ap_enable_reg_pp0_iter1, nblk_strm_digest_full_n, e_6_reg_106, ap_block_pp0_stage0_subdone_grp1_done_reg, ap_block_pp0_stage0_grp1)
     begin
-        if (((ap_const_boolean_0 = ap_block_pp0_stage0_subdone_grp1_done_reg) and (ap_const_boolean_0 = ap_block_pp0_stage0_grp1) and (e_7_reg_106 = ap_const_lv1_0) and (ap_enable_reg_pp0_iter1 = ap_const_logic_1) and (ap_const_logic_1 = ap_CS_fsm_pp0_stage0))) then 
+        if (((ap_const_boolean_0 = ap_block_pp0_stage0_subdone_grp1_done_reg) and (ap_const_boolean_0 = ap_block_pp0_stage0_grp1) and (e_6_reg_106 = ap_const_lv1_0) and (ap_enable_reg_pp0_iter1 = ap_const_logic_1) and (ap_const_logic_1 = ap_CS_fsm_pp0_stage0))) then 
             nblk_strm_digest_blk_n <= nblk_strm_digest_full_n;
         else 
             nblk_strm_digest_blk_n <= ap_const_logic_1;
@@ -522,9 +522,9 @@ begin
 
     nblk_strm_digest_din <= nblk_strm_dout;
 
-    nblk_strm_digest_write_assign_proc : process(ap_CS_fsm_pp0_stage0, ap_enable_reg_pp0_iter1, e_7_reg_106, ap_block_pp0_stage0_subdone_grp1_done_reg, ap_block_pp0_stage0_11001_grp1)
+    nblk_strm_digest_write_assign_proc : process(ap_CS_fsm_pp0_stage0, ap_enable_reg_pp0_iter1, e_6_reg_106, ap_block_pp0_stage0_subdone_grp1_done_reg, ap_block_pp0_stage0_11001_grp1)
     begin
-        if (((ap_const_boolean_0 = ap_block_pp0_stage0_subdone_grp1_done_reg) and (ap_const_boolean_0 = ap_block_pp0_stage0_11001_grp1) and (e_7_reg_106 = ap_const_lv1_0) and (ap_enable_reg_pp0_iter1 = ap_const_logic_1) and (ap_const_logic_1 = ap_CS_fsm_pp0_stage0))) then 
+        if (((ap_const_boolean_0 = ap_block_pp0_stage0_subdone_grp1_done_reg) and (ap_const_boolean_0 = ap_block_pp0_stage0_11001_grp1) and (e_6_reg_106 = ap_const_lv1_0) and (ap_enable_reg_pp0_iter1 = ap_const_logic_1) and (ap_const_logic_1 = ap_CS_fsm_pp0_stage0))) then 
             nblk_strm_digest_write <= ap_const_logic_1;
         else 
             nblk_strm_digest_write <= ap_const_logic_0;
@@ -532,9 +532,9 @@ begin
     end process;
 
 
-    nblk_strm_read_assign_proc : process(ap_CS_fsm_pp0_stage0, ap_enable_reg_pp0_iter1, e_7_reg_106, ap_block_pp0_stage0_subdone_grp1_done_reg, ap_block_pp0_stage0_11001_grp1)
+    nblk_strm_read_assign_proc : process(ap_CS_fsm_pp0_stage0, ap_enable_reg_pp0_iter1, e_6_reg_106, ap_block_pp0_stage0_subdone_grp1_done_reg, ap_block_pp0_stage0_11001_grp1)
     begin
-        if (((ap_const_boolean_0 = ap_block_pp0_stage0_subdone_grp1_done_reg) and (ap_const_boolean_0 = ap_block_pp0_stage0_11001_grp1) and (e_7_reg_106 = ap_const_lv1_0) and (ap_enable_reg_pp0_iter1 = ap_const_logic_1) and (ap_const_logic_1 = ap_CS_fsm_pp0_stage0))) then 
+        if (((ap_const_boolean_0 = ap_block_pp0_stage0_subdone_grp1_done_reg) and (ap_const_boolean_0 = ap_block_pp0_stage0_11001_grp1) and (e_6_reg_106 = ap_const_lv1_0) and (ap_enable_reg_pp0_iter1 = ap_const_logic_1) and (ap_const_logic_1 = ap_CS_fsm_pp0_stage0))) then 
             nblk_strm_read <= ap_const_logic_1;
         else 
             nblk_strm_read <= ap_const_logic_0;
@@ -542,9 +542,9 @@ begin
     end process;
 
 
-    nblk_strm_schedule_blk_n_assign_proc : process(ap_CS_fsm_pp0_stage0, ap_enable_reg_pp0_iter1, nblk_strm_schedule_full_n, e_7_reg_106, ap_block_pp0_stage0_subdone_grp1_done_reg, ap_block_pp0_stage0_grp1)
+    nblk_strm_schedule_blk_n_assign_proc : process(ap_CS_fsm_pp0_stage0, ap_enable_reg_pp0_iter1, nblk_strm_schedule_full_n, e_6_reg_106, ap_block_pp0_stage0_subdone_grp1_done_reg, ap_block_pp0_stage0_grp1)
     begin
-        if (((ap_const_boolean_0 = ap_block_pp0_stage0_subdone_grp1_done_reg) and (ap_const_boolean_0 = ap_block_pp0_stage0_grp1) and (e_7_reg_106 = ap_const_lv1_0) and (ap_enable_reg_pp0_iter1 = ap_const_logic_1) and (ap_const_logic_1 = ap_CS_fsm_pp0_stage0))) then 
+        if (((ap_const_boolean_0 = ap_block_pp0_stage0_subdone_grp1_done_reg) and (ap_const_boolean_0 = ap_block_pp0_stage0_grp1) and (e_6_reg_106 = ap_const_lv1_0) and (ap_enable_reg_pp0_iter1 = ap_const_logic_1) and (ap_const_logic_1 = ap_CS_fsm_pp0_stage0))) then 
             nblk_strm_schedule_blk_n <= nblk_strm_schedule_full_n;
         else 
             nblk_strm_schedule_blk_n <= ap_const_logic_1;
@@ -553,9 +553,9 @@ begin
 
     nblk_strm_schedule_din <= nblk_strm_dout;
 
-    nblk_strm_schedule_write_assign_proc : process(ap_CS_fsm_pp0_stage0, ap_enable_reg_pp0_iter1, e_7_reg_106, ap_block_pp0_stage0_subdone_grp1_done_reg, ap_block_pp0_stage0_11001_grp1)
+    nblk_strm_schedule_write_assign_proc : process(ap_CS_fsm_pp0_stage0, ap_enable_reg_pp0_iter1, e_6_reg_106, ap_block_pp0_stage0_subdone_grp1_done_reg, ap_block_pp0_stage0_11001_grp1)
     begin
-        if (((ap_const_boolean_0 = ap_block_pp0_stage0_subdone_grp1_done_reg) and (ap_const_boolean_0 = ap_block_pp0_stage0_11001_grp1) and (e_7_reg_106 = ap_const_lv1_0) and (ap_enable_reg_pp0_iter1 = ap_const_logic_1) and (ap_const_logic_1 = ap_CS_fsm_pp0_stage0))) then 
+        if (((ap_const_boolean_0 = ap_block_pp0_stage0_subdone_grp1_done_reg) and (ap_const_boolean_0 = ap_block_pp0_stage0_11001_grp1) and (e_6_reg_106 = ap_const_lv1_0) and (ap_enable_reg_pp0_iter1 = ap_const_logic_1) and (ap_const_logic_1 = ap_CS_fsm_pp0_stage0))) then 
             nblk_strm_schedule_write <= ap_const_logic_1;
         else 
             nblk_strm_schedule_write <= ap_const_logic_0;

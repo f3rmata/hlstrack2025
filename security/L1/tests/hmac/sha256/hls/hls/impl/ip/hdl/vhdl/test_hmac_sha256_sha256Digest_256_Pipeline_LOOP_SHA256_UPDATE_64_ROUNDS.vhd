@@ -16,442 +16,335 @@ port (
     ap_done : OUT STD_LOGIC;
     ap_idle : OUT STD_LOGIC;
     ap_ready : OUT STD_LOGIC;
-    w_quad_strm_dout : IN STD_LOGIC_VECTOR (127 downto 0);
-    w_quad_strm_empty_n : IN STD_LOGIC;
-    w_quad_strm_read : OUT STD_LOGIC;
-    w_quad_strm_num_data_valid : IN STD_LOGIC_VECTOR (6 downto 0);
-    w_quad_strm_fifo_cap : IN STD_LOGIC_VECTOR (6 downto 0);
     h : IN STD_LOGIC_VECTOR (31 downto 0);
     g : IN STD_LOGIC_VECTOR (31 downto 0);
     f : IN STD_LOGIC_VECTOR (31 downto 0);
-    a : IN STD_LOGIC_VECTOR (31 downto 0);
-    b : IN STD_LOGIC_VECTOR (31 downto 0);
-    c : IN STD_LOGIC_VECTOR (31 downto 0);
-    d : IN STD_LOGIC_VECTOR (31 downto 0);
     e : IN STD_LOGIC_VECTOR (31 downto 0);
-    add_ln7828_out : OUT STD_LOGIC_VECTOR (31 downto 0);
-    add_ln7828_out_ap_vld : OUT STD_LOGIC;
-    add_ln7837_out : OUT STD_LOGIC_VECTOR (31 downto 0);
-    add_ln7837_out_ap_vld : OUT STD_LOGIC;
-    add_ln7846_out : OUT STD_LOGIC_VECTOR (31 downto 0);
-    add_ln7846_out_ap_vld : OUT STD_LOGIC;
-    add_ln7855_out : OUT STD_LOGIC_VECTOR (31 downto 0);
-    add_ln7855_out_ap_vld : OUT STD_LOGIC;
-    add_ln7864_out : OUT STD_LOGIC_VECTOR (31 downto 0);
-    add_ln7864_out_ap_vld : OUT STD_LOGIC;
-    add_ln7873_out : OUT STD_LOGIC_VECTOR (31 downto 0);
-    add_ln7873_out_ap_vld : OUT STD_LOGIC;
-    add_ln7882_out : OUT STD_LOGIC_VECTOR (31 downto 0);
-    add_ln7882_out_ap_vld : OUT STD_LOGIC;
-    add_ln7891_out : OUT STD_LOGIC_VECTOR (31 downto 0);
-    add_ln7891_out_ap_vld : OUT STD_LOGIC );
+    d : IN STD_LOGIC_VECTOR (31 downto 0);
+    c : IN STD_LOGIC_VECTOR (31 downto 0);
+    b : IN STD_LOGIC_VECTOR (31 downto 0);
+    a : IN STD_LOGIC_VECTOR (31 downto 0);
+    w_strm_dout : IN STD_LOGIC_VECTOR (31 downto 0);
+    w_strm_empty_n : IN STD_LOGIC;
+    w_strm_read : OUT STD_LOGIC;
+    w_strm_num_data_valid : IN STD_LOGIC_VECTOR (7 downto 0);
+    w_strm_fifo_cap : IN STD_LOGIC_VECTOR (7 downto 0);
+    add_ln7298_out : OUT STD_LOGIC_VECTOR (31 downto 0);
+    add_ln7298_out_ap_vld : OUT STD_LOGIC;
+    add_ln7307_out : OUT STD_LOGIC_VECTOR (31 downto 0);
+    add_ln7307_out_ap_vld : OUT STD_LOGIC;
+    add_ln7316_out : OUT STD_LOGIC_VECTOR (31 downto 0);
+    add_ln7316_out_ap_vld : OUT STD_LOGIC;
+    add_ln7325_out : OUT STD_LOGIC_VECTOR (31 downto 0);
+    add_ln7325_out_ap_vld : OUT STD_LOGIC;
+    add_ln7334_out : OUT STD_LOGIC_VECTOR (31 downto 0);
+    add_ln7334_out_ap_vld : OUT STD_LOGIC;
+    add_ln7343_out : OUT STD_LOGIC_VECTOR (31 downto 0);
+    add_ln7343_out_ap_vld : OUT STD_LOGIC;
+    add_ln7352_out : OUT STD_LOGIC_VECTOR (31 downto 0);
+    add_ln7352_out_ap_vld : OUT STD_LOGIC;
+    add_ln7361_out : OUT STD_LOGIC_VECTOR (31 downto 0);
+    add_ln7361_out_ap_vld : OUT STD_LOGIC );
 end;
 
 
 architecture behav of test_hmac_sha256_sha256Digest_256_Pipeline_LOOP_SHA256_UPDATE_64_ROUNDS is 
     constant ap_const_logic_1 : STD_LOGIC := '1';
     constant ap_const_logic_0 : STD_LOGIC := '0';
-    constant ap_ST_fsm_pp0_stage0 : STD_LOGIC_VECTOR (0 downto 0) := "1";
+    constant ap_ST_fsm_pp0_stage0 : STD_LOGIC_VECTOR (3 downto 0) := "0001";
+    constant ap_ST_fsm_pp0_stage1 : STD_LOGIC_VECTOR (3 downto 0) := "0010";
+    constant ap_ST_fsm_pp0_stage2 : STD_LOGIC_VECTOR (3 downto 0) := "0100";
+    constant ap_ST_fsm_pp0_stage3 : STD_LOGIC_VECTOR (3 downto 0) := "1000";
     constant ap_const_lv32_0 : STD_LOGIC_VECTOR (31 downto 0) := "00000000000000000000000000000000";
     constant ap_const_boolean_1 : BOOLEAN := true;
+    constant ap_const_lv32_2 : STD_LOGIC_VECTOR (31 downto 0) := "00000000000000000000000000000010";
     constant ap_const_boolean_0 : BOOLEAN := false;
     constant ap_const_lv1_1 : STD_LOGIC_VECTOR (0 downto 0) := "1";
-    constant ap_const_lv7_0 : STD_LOGIC_VECTOR (6 downto 0) := "0000000";
+    constant ap_const_lv32_3 : STD_LOGIC_VECTOR (31 downto 0) := "00000000000000000000000000000011";
+    constant ap_const_lv32_1 : STD_LOGIC_VECTOR (31 downto 0) := "00000000000000000000000000000001";
     constant ap_const_lv1_0 : STD_LOGIC_VECTOR (0 downto 0) := "0";
-    constant ap_const_lv32_6 : STD_LOGIC_VECTOR (31 downto 0) := "00000000000000000000000000000110";
-    constant ap_const_lv7_4 : STD_LOGIC_VECTOR (6 downto 0) := "0000100";
-    constant ap_const_lv32_20 : STD_LOGIC_VECTOR (31 downto 0) := "00000000000000000000000000100000";
-    constant ap_const_lv32_40 : STD_LOGIC_VECTOR (31 downto 0) := "00000000000000000000000001000000";
-    constant ap_const_lv32_60 : STD_LOGIC_VECTOR (31 downto 0) := "00000000000000000000000001100000";
+    constant ap_const_lv7_0 : STD_LOGIC_VECTOR (6 downto 0) := "0000000";
+    constant ap_const_lv7_40 : STD_LOGIC_VECTOR (6 downto 0) := "1000000";
+    constant ap_const_lv7_1 : STD_LOGIC_VECTOR (6 downto 0) := "0000001";
     constant ap_const_lv32_428A2F98 : STD_LOGIC_VECTOR (31 downto 0) := "01000010100010100010111110011000";
+    constant ap_const_lv32_71374491 : STD_LOGIC_VECTOR (31 downto 0) := "01110001001101110100010010010001";
+    constant ap_const_lv32_B5C0FBCF : STD_LOGIC_VECTOR (31 downto 0) := "10110101110000001111101111001111";
+    constant ap_const_lv32_E9B5DBA5 : STD_LOGIC_VECTOR (31 downto 0) := "11101001101101011101101110100101";
     constant ap_const_lv32_3956C25B : STD_LOGIC_VECTOR (31 downto 0) := "00111001010101101100001001011011";
+    constant ap_const_lv32_59F111F1 : STD_LOGIC_VECTOR (31 downto 0) := "01011001111100010001000111110001";
+    constant ap_const_lv32_923F82A4 : STD_LOGIC_VECTOR (31 downto 0) := "10010010001111111000001010100100";
+    constant ap_const_lv32_AB1C5ED5 : STD_LOGIC_VECTOR (31 downto 0) := "10101011000111000101111011010101";
     constant ap_const_lv32_D807AA98 : STD_LOGIC_VECTOR (31 downto 0) := "11011000000001111010101010011000";
+    constant ap_const_lv32_12835B01 : STD_LOGIC_VECTOR (31 downto 0) := "00010010100000110101101100000001";
+    constant ap_const_lv32_243185BE : STD_LOGIC_VECTOR (31 downto 0) := "00100100001100011000010110111110";
+    constant ap_const_lv32_550C7DC3 : STD_LOGIC_VECTOR (31 downto 0) := "01010101000011000111110111000011";
     constant ap_const_lv32_72BE5D74 : STD_LOGIC_VECTOR (31 downto 0) := "01110010101111100101110101110100";
+    constant ap_const_lv32_80DEB1FE : STD_LOGIC_VECTOR (31 downto 0) := "10000000110111101011000111111110";
+    constant ap_const_lv32_9BDC06A7 : STD_LOGIC_VECTOR (31 downto 0) := "10011011110111000000011010100111";
+    constant ap_const_lv32_C19BF174 : STD_LOGIC_VECTOR (31 downto 0) := "11000001100110111111000101110100";
     constant ap_const_lv32_E49B69C1 : STD_LOGIC_VECTOR (31 downto 0) := "11100100100110110110100111000001";
+    constant ap_const_lv32_EFBE4786 : STD_LOGIC_VECTOR (31 downto 0) := "11101111101111100100011110000110";
+    constant ap_const_lv32_FC19DC6 : STD_LOGIC_VECTOR (31 downto 0) := "00001111110000011001110111000110";
+    constant ap_const_lv32_240CA1CC : STD_LOGIC_VECTOR (31 downto 0) := "00100100000011001010000111001100";
     constant ap_const_lv32_2DE92C6F : STD_LOGIC_VECTOR (31 downto 0) := "00101101111010010010110001101111";
+    constant ap_const_lv32_4A7484AA : STD_LOGIC_VECTOR (31 downto 0) := "01001010011101001000010010101010";
+    constant ap_const_lv32_5CB0A9DC : STD_LOGIC_VECTOR (31 downto 0) := "01011100101100001010100111011100";
+    constant ap_const_lv32_76F988DA : STD_LOGIC_VECTOR (31 downto 0) := "01110110111110011000100011011010";
     constant ap_const_lv32_983E5152 : STD_LOGIC_VECTOR (31 downto 0) := "10011000001111100101000101010010";
+    constant ap_const_lv32_A831C66D : STD_LOGIC_VECTOR (31 downto 0) := "10101000001100011100011001101101";
+    constant ap_const_lv32_B00327C8 : STD_LOGIC_VECTOR (31 downto 0) := "10110000000000110010011111001000";
+    constant ap_const_lv32_BF597FC7 : STD_LOGIC_VECTOR (31 downto 0) := "10111111010110010111111111000111";
     constant ap_const_lv32_C6E00BF3 : STD_LOGIC_VECTOR (31 downto 0) := "11000110111000000000101111110011";
+    constant ap_const_lv32_D5A79147 : STD_LOGIC_VECTOR (31 downto 0) := "11010101101001111001000101000111";
+    constant ap_const_lv32_6CA6351 : STD_LOGIC_VECTOR (31 downto 0) := "00000110110010100110001101010001";
+    constant ap_const_lv32_14292967 : STD_LOGIC_VECTOR (31 downto 0) := "00010100001010010010100101100111";
     constant ap_const_lv32_27B70A85 : STD_LOGIC_VECTOR (31 downto 0) := "00100111101101110000101010000101";
+    constant ap_const_lv32_2E1B2138 : STD_LOGIC_VECTOR (31 downto 0) := "00101110000110110010000100111000";
+    constant ap_const_lv32_4D2C6DFC : STD_LOGIC_VECTOR (31 downto 0) := "01001101001011000110110111111100";
+    constant ap_const_lv32_53380D13 : STD_LOGIC_VECTOR (31 downto 0) := "01010011001110000000110100010011";
     constant ap_const_lv32_650A7354 : STD_LOGIC_VECTOR (31 downto 0) := "01100101000010100111001101010100";
+    constant ap_const_lv32_766A0ABB : STD_LOGIC_VECTOR (31 downto 0) := "01110110011010100000101010111011";
+    constant ap_const_lv32_81C2C92E : STD_LOGIC_VECTOR (31 downto 0) := "10000001110000101100100100101110";
+    constant ap_const_lv32_92722C85 : STD_LOGIC_VECTOR (31 downto 0) := "10010010011100100010110010000101";
     constant ap_const_lv32_A2BFE8A1 : STD_LOGIC_VECTOR (31 downto 0) := "10100010101111111110100010100001";
+    constant ap_const_lv32_A81A664B : STD_LOGIC_VECTOR (31 downto 0) := "10101000000110100110011001001011";
+    constant ap_const_lv32_C24B8B70 : STD_LOGIC_VECTOR (31 downto 0) := "11000010010010111000101101110000";
+    constant ap_const_lv32_C76C51A3 : STD_LOGIC_VECTOR (31 downto 0) := "11000111011011000101000110100011";
     constant ap_const_lv32_D192E819 : STD_LOGIC_VECTOR (31 downto 0) := "11010001100100101110100000011001";
+    constant ap_const_lv32_D6990624 : STD_LOGIC_VECTOR (31 downto 0) := "11010110100110010000011000100100";
+    constant ap_const_lv32_F40E3585 : STD_LOGIC_VECTOR (31 downto 0) := "11110100000011100011010110000101";
+    constant ap_const_lv32_106AA070 : STD_LOGIC_VECTOR (31 downto 0) := "00010000011010101010000001110000";
     constant ap_const_lv32_19A4C116 : STD_LOGIC_VECTOR (31 downto 0) := "00011001101001001100000100010110";
+    constant ap_const_lv32_1E376C08 : STD_LOGIC_VECTOR (31 downto 0) := "00011110001101110110110000001000";
+    constant ap_const_lv32_2748774C : STD_LOGIC_VECTOR (31 downto 0) := "00100111010010000111011101001100";
+    constant ap_const_lv32_34B0BCB5 : STD_LOGIC_VECTOR (31 downto 0) := "00110100101100001011110010110101";
     constant ap_const_lv32_391C0CB3 : STD_LOGIC_VECTOR (31 downto 0) := "00111001000111000000110010110011";
+    constant ap_const_lv32_4ED8AA4A : STD_LOGIC_VECTOR (31 downto 0) := "01001110110110001010101001001010";
+    constant ap_const_lv32_5B9CCA4F : STD_LOGIC_VECTOR (31 downto 0) := "01011011100111001100101001001111";
+    constant ap_const_lv32_682E6FF3 : STD_LOGIC_VECTOR (31 downto 0) := "01101000001011100110111111110011";
     constant ap_const_lv32_748F82EE : STD_LOGIC_VECTOR (31 downto 0) := "01110100100011111000001011101110";
+    constant ap_const_lv32_78A5636F : STD_LOGIC_VECTOR (31 downto 0) := "01111000101001010110001101101111";
+    constant ap_const_lv32_84C87814 : STD_LOGIC_VECTOR (31 downto 0) := "10000100110010000111100000010100";
+    constant ap_const_lv32_8CC70208 : STD_LOGIC_VECTOR (31 downto 0) := "10001100110001110000001000001000";
     constant ap_const_lv32_90BEFFFA : STD_LOGIC_VECTOR (31 downto 0) := "10010000101111101111111111111010";
+    constant ap_const_lv32_A4506CEB : STD_LOGIC_VECTOR (31 downto 0) := "10100100010100000110110011101011";
+    constant ap_const_lv32_BEF9A3F7 : STD_LOGIC_VECTOR (31 downto 0) := "10111110111110011010001111110111";
+    constant ap_const_lv32_C67178F2 : STD_LOGIC_VECTOR (31 downto 0) := "11000110011100010111100011110010";
+    constant ap_const_lv32_6 : STD_LOGIC_VECTOR (31 downto 0) := "00000000000000000000000000000110";
     constant ap_const_lv32_1F : STD_LOGIC_VECTOR (31 downto 0) := "00000000000000000000000000011111";
     constant ap_const_lv32_B : STD_LOGIC_VECTOR (31 downto 0) := "00000000000000000000000000001011";
     constant ap_const_lv32_19 : STD_LOGIC_VECTOR (31 downto 0) := "00000000000000000000000000011001";
     constant ap_const_lv32_FFFFFFFF : STD_LOGIC_VECTOR (31 downto 0) := "11111111111111111111111111111111";
-    constant ap_const_lv32_2 : STD_LOGIC_VECTOR (31 downto 0) := "00000000000000000000000000000010";
     constant ap_const_lv32_D : STD_LOGIC_VECTOR (31 downto 0) := "00000000000000000000000000001101";
     constant ap_const_lv32_16 : STD_LOGIC_VECTOR (31 downto 0) := "00000000000000000000000000010110";
-    constant ap_const_lv32_71374491 : STD_LOGIC_VECTOR (31 downto 0) := "01110001001101110100010010010001";
-    constant ap_const_lv32_59F111F1 : STD_LOGIC_VECTOR (31 downto 0) := "01011001111100010001000111110001";
-    constant ap_const_lv32_12835B01 : STD_LOGIC_VECTOR (31 downto 0) := "00010010100000110101101100000001";
-    constant ap_const_lv32_80DEB1FE : STD_LOGIC_VECTOR (31 downto 0) := "10000000110111101011000111111110";
-    constant ap_const_lv32_EFBE4786 : STD_LOGIC_VECTOR (31 downto 0) := "11101111101111100100011110000110";
-    constant ap_const_lv32_4A7484AA : STD_LOGIC_VECTOR (31 downto 0) := "01001010011101001000010010101010";
-    constant ap_const_lv32_A831C66D : STD_LOGIC_VECTOR (31 downto 0) := "10101000001100011100011001101101";
-    constant ap_const_lv32_D5A79147 : STD_LOGIC_VECTOR (31 downto 0) := "11010101101001111001000101000111";
-    constant ap_const_lv32_2E1B2138 : STD_LOGIC_VECTOR (31 downto 0) := "00101110000110110010000100111000";
-    constant ap_const_lv32_766A0ABB : STD_LOGIC_VECTOR (31 downto 0) := "01110110011010100000101010111011";
-    constant ap_const_lv32_A81A664B : STD_LOGIC_VECTOR (31 downto 0) := "10101000000110100110011001001011";
-    constant ap_const_lv32_D6990624 : STD_LOGIC_VECTOR (31 downto 0) := "11010110100110010000011000100100";
-    constant ap_const_lv32_1E376C08 : STD_LOGIC_VECTOR (31 downto 0) := "00011110001101110110110000001000";
-    constant ap_const_lv32_4ED8AA4A : STD_LOGIC_VECTOR (31 downto 0) := "01001110110110001010101001001010";
-    constant ap_const_lv32_78A5636F : STD_LOGIC_VECTOR (31 downto 0) := "01111000101001010110001101101111";
-    constant ap_const_lv32_A4506CEB : STD_LOGIC_VECTOR (31 downto 0) := "10100100010100000110110011101011";
-    constant ap_const_lv32_B5C0FBCF : STD_LOGIC_VECTOR (31 downto 0) := "10110101110000001111101111001111";
-    constant ap_const_lv32_923F82A4 : STD_LOGIC_VECTOR (31 downto 0) := "10010010001111111000001010100100";
-    constant ap_const_lv32_243185BE : STD_LOGIC_VECTOR (31 downto 0) := "00100100001100011000010110111110";
-    constant ap_const_lv32_9BDC06A7 : STD_LOGIC_VECTOR (31 downto 0) := "10011011110111000000011010100111";
-    constant ap_const_lv32_FC19DC6 : STD_LOGIC_VECTOR (31 downto 0) := "00001111110000011001110111000110";
-    constant ap_const_lv32_5CB0A9DC : STD_LOGIC_VECTOR (31 downto 0) := "01011100101100001010100111011100";
-    constant ap_const_lv32_B00327C8 : STD_LOGIC_VECTOR (31 downto 0) := "10110000000000110010011111001000";
-    constant ap_const_lv32_6CA6351 : STD_LOGIC_VECTOR (31 downto 0) := "00000110110010100110001101010001";
-    constant ap_const_lv32_4D2C6DFC : STD_LOGIC_VECTOR (31 downto 0) := "01001101001011000110110111111100";
-    constant ap_const_lv32_81C2C92E : STD_LOGIC_VECTOR (31 downto 0) := "10000001110000101100100100101110";
-    constant ap_const_lv32_C24B8B70 : STD_LOGIC_VECTOR (31 downto 0) := "11000010010010111000101101110000";
-    constant ap_const_lv32_F40E3585 : STD_LOGIC_VECTOR (31 downto 0) := "11110100000011100011010110000101";
-    constant ap_const_lv32_2748774C : STD_LOGIC_VECTOR (31 downto 0) := "00100111010010000111011101001100";
-    constant ap_const_lv32_5B9CCA4F : STD_LOGIC_VECTOR (31 downto 0) := "01011011100111001100101001001111";
-    constant ap_const_lv32_84C87814 : STD_LOGIC_VECTOR (31 downto 0) := "10000100110010000111100000010100";
-    constant ap_const_lv32_BEF9A3F7 : STD_LOGIC_VECTOR (31 downto 0) := "10111110111110011010001111110111";
-    constant ap_const_lv32_E9B5DBA5 : STD_LOGIC_VECTOR (31 downto 0) := "11101001101101011101101110100101";
-    constant ap_const_lv32_AB1C5ED5 : STD_LOGIC_VECTOR (31 downto 0) := "10101011000111000101111011010101";
-    constant ap_const_lv32_550C7DC3 : STD_LOGIC_VECTOR (31 downto 0) := "01010101000011000111110111000011";
-    constant ap_const_lv32_C19BF174 : STD_LOGIC_VECTOR (31 downto 0) := "11000001100110111111000101110100";
-    constant ap_const_lv32_240CA1CC : STD_LOGIC_VECTOR (31 downto 0) := "00100100000011001010000111001100";
-    constant ap_const_lv32_76F988DA : STD_LOGIC_VECTOR (31 downto 0) := "01110110111110011000100011011010";
-    constant ap_const_lv32_BF597FC7 : STD_LOGIC_VECTOR (31 downto 0) := "10111111010110010111111111000111";
-    constant ap_const_lv32_14292967 : STD_LOGIC_VECTOR (31 downto 0) := "00010100001010010010100101100111";
-    constant ap_const_lv32_53380D13 : STD_LOGIC_VECTOR (31 downto 0) := "01010011001110000000110100010011";
-    constant ap_const_lv32_92722C85 : STD_LOGIC_VECTOR (31 downto 0) := "10010010011100100010110010000101";
-    constant ap_const_lv32_C76C51A3 : STD_LOGIC_VECTOR (31 downto 0) := "11000111011011000101000110100011";
-    constant ap_const_lv32_106AA070 : STD_LOGIC_VECTOR (31 downto 0) := "00010000011010101010000001110000";
-    constant ap_const_lv32_34B0BCB5 : STD_LOGIC_VECTOR (31 downto 0) := "00110100101100001011110010110101";
-    constant ap_const_lv32_682E6FF3 : STD_LOGIC_VECTOR (31 downto 0) := "01101000001011100110111111110011";
-    constant ap_const_lv32_8CC70208 : STD_LOGIC_VECTOR (31 downto 0) := "10001100110001110000001000001000";
-    constant ap_const_lv32_C67178F2 : STD_LOGIC_VECTOR (31 downto 0) := "11000110011100010111100011110010";
 
 attribute shreg_extract : string;
-    signal ap_CS_fsm : STD_LOGIC_VECTOR (0 downto 0) := "1";
+    signal ap_CS_fsm : STD_LOGIC_VECTOR (3 downto 0) := "0001";
     attribute fsm_encoding : string;
     attribute fsm_encoding of ap_CS_fsm : signal is "none";
     signal ap_CS_fsm_pp0_stage0 : STD_LOGIC;
     attribute fsm_encoding of ap_CS_fsm_pp0_stage0 : signal is "none";
     signal ap_enable_reg_pp0_iter0 : STD_LOGIC;
     signal ap_enable_reg_pp0_iter1 : STD_LOGIC := '0';
-    signal ap_enable_reg_pp0_iter2 : STD_LOGIC := '0';
-    signal ap_enable_reg_pp0_iter3 : STD_LOGIC := '0';
     signal ap_idle_pp0 : STD_LOGIC;
-    signal ap_block_pp0_stage0_subdone : BOOLEAN;
-    signal tmp_fu_512_p3 : STD_LOGIC_VECTOR (0 downto 0);
-    signal ap_condition_exit_pp0_iter0_stage0 : STD_LOGIC;
+    signal ap_CS_fsm_pp0_stage2 : STD_LOGIC;
+    attribute fsm_encoding of ap_CS_fsm_pp0_stage2 : signal is "none";
+    signal ap_block_pp0_stage2_subdone : BOOLEAN;
+    signal ap_enable_reg_pp0_iter0_reg : STD_LOGIC := '0';
+    signal icmp_ln720_reg_1481 : STD_LOGIC_VECTOR (0 downto 0);
+    signal ap_condition_exit_pp0_iter0_stage2 : STD_LOGIC;
     signal ap_loop_exit_ready : STD_LOGIC;
     signal ap_ready_int : STD_LOGIC;
-    signal w_quad_strm_blk_n : STD_LOGIC;
-    signal ap_block_pp0_stage0_grp1 : BOOLEAN;
-    signal ap_block_pp0_stage0_11001_grp0 : BOOLEAN;
-    signal ap_block_pp0_stage0_subdone_grp0_done_reg : BOOLEAN := false;
-    signal ap_block_pp0_stage0_subdone_grp0 : BOOLEAN;
-    signal ap_block_pp0_stage0_11001_grp1 : BOOLEAN;
-    signal tmp_reg_2155 : STD_LOGIC_VECTOR (0 downto 0);
+    signal ap_CS_fsm_pp0_stage3 : STD_LOGIC;
+    attribute fsm_encoding of ap_CS_fsm_pp0_stage3 : signal is "none";
+    signal ap_block_pp0_stage3_subdone : BOOLEAN;
+    signal w_strm_blk_n : STD_LOGIC;
+    signal ap_CS_fsm_pp0_stage1 : STD_LOGIC;
+    attribute fsm_encoding of ap_CS_fsm_pp0_stage1 : signal is "none";
+    signal ap_block_pp0_stage1_grp1 : BOOLEAN;
     signal ap_block_pp0_stage0_11001 : BOOLEAN;
-    signal tmp_reg_2155_pp0_iter1_reg : STD_LOGIC_VECTOR (0 downto 0);
-    signal trunc_ln766_fu_520_p1 : STD_LOGIC_VECTOR (5 downto 0);
-    signal trunc_ln766_reg_2159 : STD_LOGIC_VECTOR (5 downto 0);
-    signal new_e_fu_892_p2 : STD_LOGIC_VECTOR (31 downto 0);
-    signal new_e_reg_2172 : STD_LOGIC_VECTOR (31 downto 0);
-    signal new_a_fu_904_p2 : STD_LOGIC_VECTOR (31 downto 0);
-    signal new_a_reg_2177 : STD_LOGIC_VECTOR (31 downto 0);
-    signal new_e_1_fu_1209_p2 : STD_LOGIC_VECTOR (31 downto 0);
-    signal new_e_1_reg_2183 : STD_LOGIC_VECTOR (31 downto 0);
-    signal new_a_1_fu_1221_p2 : STD_LOGIC_VECTOR (31 downto 0);
-    signal new_a_1_reg_2188 : STD_LOGIC_VECTOR (31 downto 0);
-    signal and_ln664_5_fu_1466_p2 : STD_LOGIC_VECTOR (31 downto 0);
-    signal and_ln664_5_reg_2194 : STD_LOGIC_VECTOR (31 downto 0);
-    signal new_e_2_fu_1526_p2 : STD_LOGIC_VECTOR (31 downto 0);
-    signal new_e_2_reg_2204 : STD_LOGIC_VECTOR (31 downto 0);
-    signal add_ln676_4_fu_1532_p2 : STD_LOGIC_VECTOR (31 downto 0);
-    signal T1_3_fu_1735_p2 : STD_LOGIC_VECTOR (31 downto 0);
-    signal T1_3_reg_2214 : STD_LOGIC_VECTOR (31 downto 0);
-    signal grp_fu_1538_p2 : STD_LOGIC_VECTOR (31 downto 0);
-    signal grp_fu_1741_p2 : STD_LOGIC_VECTOR (31 downto 0);
-    signal new_a_3_fu_1876_p2 : STD_LOGIC_VECTOR (31 downto 0);
-    signal d_1_fu_286 : STD_LOGIC_VECTOR (31 downto 0) := "00000000000000000000000000000000";
+    signal t_1_reg_1475 : STD_LOGIC_VECTOR (6 downto 0);
+    signal icmp_ln720_fu_624_p2 : STD_LOGIC_VECTOR (0 downto 0);
+    signal ap_block_state2_pp0_stage1_iter0_grp1 : BOOLEAN;
+    signal ap_block_pp0_stage1_11001_grp1 : BOOLEAN;
+    signal add_ln720_fu_636_p2 : STD_LOGIC_VECTOR (6 downto 0);
+    signal add_ln720_reg_1495 : STD_LOGIC_VECTOR (6 downto 0);
+    signal ap_block_pp0_stage1_11001_grp0 : BOOLEAN;
+    signal ap_block_pp0_stage1_subdone_grp0_done_reg : BOOLEAN := false;
+    signal ap_block_pp0_stage1_subdone_grp0 : BOOLEAN;
+    signal ap_block_pp0_stage1_subdone : BOOLEAN;
+    signal Kt_assign_fu_650_p131 : STD_LOGIC_VECTOR (31 downto 0);
+    signal xor_ln615_1_fu_1022_p2 : STD_LOGIC_VECTOR (31 downto 0);
+    signal xor_ln615_1_reg_1525 : STD_LOGIC_VECTOR (31 downto 0);
+    signal ap_block_pp0_stage2_11001 : BOOLEAN;
+    signal c_3_reg_1535 : STD_LOGIC_VECTOR (31 downto 0);
+    signal grp_fu_956_p2 : STD_LOGIC_VECTOR (31 downto 0);
+    signal grp_fu_998_p2 : STD_LOGIC_VECTOR (31 downto 0);
+    signal xor_ln618_2_fu_1163_p2 : STD_LOGIC_VECTOR (31 downto 0);
+    signal xor_ln618_2_reg_1556 : STD_LOGIC_VECTOR (31 downto 0);
+    signal xor_ln618_3_fu_1169_p2 : STD_LOGIC_VECTOR (31 downto 0);
+    signal xor_ln618_3_reg_1561 : STD_LOGIC_VECTOR (31 downto 0);
+    signal grp_fu_1109_p2 : STD_LOGIC_VECTOR (31 downto 0);
+    signal ap_block_pp0_stage3_11001 : BOOLEAN;
+    signal grp_fu_1219_p2 : STD_LOGIC_VECTOR (31 downto 0);
+    signal grp_fu_1224_p2 : STD_LOGIC_VECTOR (31 downto 0);
+    signal grp_fu_1246_p2 : STD_LOGIC_VECTOR (31 downto 0);
+    signal grp_fu_1252_p2 : STD_LOGIC_VECTOR (31 downto 0);
+    signal t_fu_398 : STD_LOGIC_VECTOR (6 downto 0) := "0000000";
     signal ap_loop_init : STD_LOGIC;
-    signal d_2_fu_290 : STD_LOGIC_VECTOR (31 downto 0) := "00000000000000000000000000000000";
-    signal ap_sig_allocacmp_d_2_load : STD_LOGIC_VECTOR (31 downto 0);
-    signal d_3_fu_294 : STD_LOGIC_VECTOR (31 downto 0) := "00000000000000000000000000000000";
-    signal h_2_fu_298 : STD_LOGIC_VECTOR (31 downto 0) := "00000000000000000000000000000000";
-    signal ap_sig_allocacmp_h_2_load : STD_LOGIC_VECTOR (31 downto 0);
-    signal h_3_fu_302 : STD_LOGIC_VECTOR (31 downto 0) := "00000000000000000000000000000000";
-    signal d_4_fu_306 : STD_LOGIC_VECTOR (31 downto 0) := "00000000000000000000000000000000";
-    signal ap_sig_allocacmp_d_4_load : STD_LOGIC_VECTOR (31 downto 0);
-    signal h_4_fu_310 : STD_LOGIC_VECTOR (31 downto 0) := "00000000000000000000000000000000";
-    signal h_1_fu_314 : STD_LOGIC_VECTOR (31 downto 0) := "00000000000000000000000000000000";
-    signal t_fu_318 : STD_LOGIC_VECTOR (6 downto 0) := "0000000";
-    signal add_ln766_fu_524_p2 : STD_LOGIC_VECTOR (6 downto 0);
     signal ap_sig_allocacmp_t_1 : STD_LOGIC_VECTOR (6 downto 0);
     signal ap_block_pp0_stage0 : BOOLEAN;
-    signal add_ln7891_fu_322 : STD_LOGIC_VECTOR (31 downto 0) := "00000000000000000000000000000000";
-    signal grp_fu_1913_p2 : STD_LOGIC_VECTOR (31 downto 0);
-    signal ap_block_pp0_stage0_grp0 : BOOLEAN;
-    signal ap_loop_exit_ready_pp0_iter1_reg : STD_LOGIC;
-    signal ap_loop_exit_ready_pp0_iter2_reg : STD_LOGIC;
-    signal add_ln7882_fu_326 : STD_LOGIC_VECTOR (31 downto 0) := "00000000000000000000000000000000";
-    signal grp_fu_1909_p2 : STD_LOGIC_VECTOR (31 downto 0);
-    signal add_ln7873_fu_330 : STD_LOGIC_VECTOR (31 downto 0) := "00000000000000000000000000000000";
-    signal grp_fu_1905_p2 : STD_LOGIC_VECTOR (31 downto 0);
-    signal add_ln7864_fu_334 : STD_LOGIC_VECTOR (31 downto 0) := "00000000000000000000000000000000";
-    signal grp_fu_1900_p2 : STD_LOGIC_VECTOR (31 downto 0);
-    signal add_ln7855_fu_338 : STD_LOGIC_VECTOR (31 downto 0) := "00000000000000000000000000000000";
-    signal grp_fu_1896_p2 : STD_LOGIC_VECTOR (31 downto 0);
-    signal add_ln7846_fu_342 : STD_LOGIC_VECTOR (31 downto 0) := "00000000000000000000000000000000";
-    signal grp_fu_1892_p2 : STD_LOGIC_VECTOR (31 downto 0);
-    signal add_ln7837_fu_346 : STD_LOGIC_VECTOR (31 downto 0) := "00000000000000000000000000000000";
-    signal grp_fu_1887_p2 : STD_LOGIC_VECTOR (31 downto 0);
-    signal add_ln7828_fu_350 : STD_LOGIC_VECTOR (31 downto 0) := "00000000000000000000000000000000";
-    signal grp_fu_1882_p2 : STD_LOGIC_VECTOR (31 downto 0);
-    signal ap_block_pp0_stage0_01001_grp1 : BOOLEAN;
-    signal ap_block_pp0_stage0_01001_grp0 : BOOLEAN;
-    signal Kt_assign_fu_587_p33 : STD_LOGIC_VECTOR (31 downto 0);
-    signal xor_ln661_fu_700_p2 : STD_LOGIC_VECTOR (31 downto 0);
-    signal trunc_ln659_fu_668_p1 : STD_LOGIC_VECTOR (5 downto 0);
-    signal lshr_ln_fu_658_p4 : STD_LOGIC_VECTOR (25 downto 0);
-    signal trunc_ln659_1_fu_682_p1 : STD_LOGIC_VECTOR (10 downto 0);
-    signal lshr_ln659_1_fu_672_p4 : STD_LOGIC_VECTOR (20 downto 0);
-    signal and_ln661_fu_706_p2 : STD_LOGIC_VECTOR (31 downto 0);
-    signal and_ln661_1_fu_712_p2 : STD_LOGIC_VECTOR (31 downto 0);
-    signal trunc_ln659_2_fu_696_p1 : STD_LOGIC_VECTOR (24 downto 0);
-    signal lshr_ln659_2_fu_686_p4 : STD_LOGIC_VECTOR (6 downto 0);
-    signal or_ln661_1_fu_726_p3 : STD_LOGIC_VECTOR (31 downto 0);
-    signal or_ln_fu_718_p3 : STD_LOGIC_VECTOR (31 downto 0);
-    signal xor_ln661_2_fu_748_p2 : STD_LOGIC_VECTOR (31 downto 0);
-    signal or_ln661_2_fu_740_p3 : STD_LOGIC_VECTOR (31 downto 0);
-    signal add_ln661_1_fu_760_p0 : STD_LOGIC_VECTOR (31 downto 0);
-    signal Kt_assign_fu_587_p35 : STD_LOGIC_VECTOR (31 downto 0);
-    signal add_ln661_1_fu_760_p2 : STD_LOGIC_VECTOR (31 downto 0);
-    signal add_ln661_fu_772_p0 : STD_LOGIC_VECTOR (31 downto 0);
-    signal add_ln661_fu_772_p1 : STD_LOGIC_VECTOR (31 downto 0);
-    signal add_ln661_fu_772_p2 : STD_LOGIC_VECTOR (31 downto 0);
-    signal add_ln661_2_fu_766_p2 : STD_LOGIC_VECTOR (31 downto 0);
-    signal trunc_ln664_fu_794_p1 : STD_LOGIC_VECTOR (1 downto 0);
-    signal lshr_ln1_fu_784_p4 : STD_LOGIC_VECTOR (29 downto 0);
-    signal trunc_ln664_1_fu_808_p1 : STD_LOGIC_VECTOR (12 downto 0);
-    signal lshr_ln664_1_fu_798_p4 : STD_LOGIC_VECTOR (18 downto 0);
-    signal trunc_ln664_2_fu_822_p1 : STD_LOGIC_VECTOR (21 downto 0);
-    signal lshr_ln664_2_fu_812_p4 : STD_LOGIC_VECTOR (9 downto 0);
-    signal or_ln664_1_fu_840_p3 : STD_LOGIC_VECTOR (31 downto 0);
-    signal or_ln664_2_fu_854_p3 : STD_LOGIC_VECTOR (31 downto 0);
-    signal xor_ln664_fu_868_p2 : STD_LOGIC_VECTOR (31 downto 0);
-    signal or_ln1_fu_832_p3 : STD_LOGIC_VECTOR (31 downto 0);
-    signal and_ln664_fu_826_p2 : STD_LOGIC_VECTOR (31 downto 0);
-    signal and_ln664_2_fu_862_p2 : STD_LOGIC_VECTOR (31 downto 0);
-    signal xor_ln664_2_fu_880_p2 : STD_LOGIC_VECTOR (31 downto 0);
-    signal and_ln664_1_fu_848_p2 : STD_LOGIC_VECTOR (31 downto 0);
-    signal T1_fu_778_p2 : STD_LOGIC_VECTOR (31 downto 0);
-    signal add_ln676_fu_898_p0 : STD_LOGIC_VECTOR (31 downto 0);
-    signal add_ln676_fu_898_p2 : STD_LOGIC_VECTOR (31 downto 0);
-    signal new_a_fu_904_p1 : STD_LOGIC_VECTOR (31 downto 0);
-    signal Kt_assign_1_fu_910_p33 : STD_LOGIC_VECTOR (31 downto 0);
-    signal xor_ln661_4_fu_1023_p2 : STD_LOGIC_VECTOR (31 downto 0);
-    signal trunc_ln659_3_fu_991_p1 : STD_LOGIC_VECTOR (5 downto 0);
-    signal lshr_ln659_3_fu_981_p4 : STD_LOGIC_VECTOR (25 downto 0);
-    signal trunc_ln659_4_fu_1005_p1 : STD_LOGIC_VECTOR (10 downto 0);
-    signal lshr_ln659_4_fu_995_p4 : STD_LOGIC_VECTOR (20 downto 0);
-    signal and_ln661_2_fu_1029_p2 : STD_LOGIC_VECTOR (31 downto 0);
-    signal and_ln661_3_fu_1035_p2 : STD_LOGIC_VECTOR (31 downto 0);
-    signal trunc_ln659_5_fu_1019_p1 : STD_LOGIC_VECTOR (24 downto 0);
-    signal lshr_ln659_5_fu_1009_p4 : STD_LOGIC_VECTOR (6 downto 0);
-    signal or_ln661_4_fu_1049_p3 : STD_LOGIC_VECTOR (31 downto 0);
-    signal or_ln661_3_fu_1041_p3 : STD_LOGIC_VECTOR (31 downto 0);
-    signal xor_ln661_6_fu_1071_p2 : STD_LOGIC_VECTOR (31 downto 0);
-    signal or_ln661_5_fu_1063_p3 : STD_LOGIC_VECTOR (31 downto 0);
-    signal Kt_assign_1_fu_910_p35 : STD_LOGIC_VECTOR (31 downto 0);
-    signal add_ln661_4_fu_1083_p1 : STD_LOGIC_VECTOR (31 downto 0);
-    signal add_ln661_4_fu_1083_p2 : STD_LOGIC_VECTOR (31 downto 0);
-    signal add_ln661_5_fu_1095_p0 : STD_LOGIC_VECTOR (31 downto 0);
-    signal add_ln661_5_fu_1095_p1 : STD_LOGIC_VECTOR (31 downto 0);
-    signal add_ln661_5_fu_1095_p2 : STD_LOGIC_VECTOR (31 downto 0);
-    signal add_ln661_6_fu_1089_p2 : STD_LOGIC_VECTOR (31 downto 0);
-    signal trunc_ln664_3_fu_1117_p1 : STD_LOGIC_VECTOR (1 downto 0);
-    signal lshr_ln664_3_fu_1107_p4 : STD_LOGIC_VECTOR (29 downto 0);
-    signal trunc_ln664_4_fu_1131_p1 : STD_LOGIC_VECTOR (12 downto 0);
-    signal lshr_ln664_4_fu_1121_p4 : STD_LOGIC_VECTOR (18 downto 0);
-    signal trunc_ln664_5_fu_1145_p1 : STD_LOGIC_VECTOR (21 downto 0);
-    signal lshr_ln664_5_fu_1135_p4 : STD_LOGIC_VECTOR (9 downto 0);
-    signal or_ln664_4_fu_1163_p3 : STD_LOGIC_VECTOR (31 downto 0);
-    signal or_ln664_5_fu_1177_p3 : STD_LOGIC_VECTOR (31 downto 0);
-    signal xor_ln664_4_fu_1185_p2 : STD_LOGIC_VECTOR (31 downto 0);
-    signal or_ln664_3_fu_1155_p3 : STD_LOGIC_VECTOR (31 downto 0);
-    signal and_ln664_3_fu_1149_p2 : STD_LOGIC_VECTOR (31 downto 0);
-    signal xor_ln664_6_fu_1197_p2 : STD_LOGIC_VECTOR (31 downto 0);
-    signal and_ln664_4_fu_1171_p2 : STD_LOGIC_VECTOR (31 downto 0);
-    signal T1_1_fu_1101_p2 : STD_LOGIC_VECTOR (31 downto 0);
-    signal add_ln676_2_fu_1215_p0 : STD_LOGIC_VECTOR (31 downto 0);
-    signal add_ln676_2_fu_1215_p2 : STD_LOGIC_VECTOR (31 downto 0);
-    signal new_a_1_fu_1221_p1 : STD_LOGIC_VECTOR (31 downto 0);
-    signal Kt_assign_2_fu_1227_p33 : STD_LOGIC_VECTOR (31 downto 0);
-    signal xor_ln661_8_fu_1346_p2 : STD_LOGIC_VECTOR (31 downto 0);
-    signal trunc_ln659_6_fu_1308_p1 : STD_LOGIC_VECTOR (5 downto 0);
-    signal lshr_ln659_6_fu_1298_p4 : STD_LOGIC_VECTOR (25 downto 0);
-    signal trunc_ln659_7_fu_1322_p1 : STD_LOGIC_VECTOR (10 downto 0);
-    signal lshr_ln659_7_fu_1312_p4 : STD_LOGIC_VECTOR (20 downto 0);
-    signal and_ln661_4_fu_1340_p2 : STD_LOGIC_VECTOR (31 downto 0);
-    signal and_ln661_5_fu_1352_p2 : STD_LOGIC_VECTOR (31 downto 0);
-    signal trunc_ln659_8_fu_1336_p1 : STD_LOGIC_VECTOR (24 downto 0);
-    signal lshr_ln659_8_fu_1326_p4 : STD_LOGIC_VECTOR (6 downto 0);
-    signal or_ln661_7_fu_1366_p3 : STD_LOGIC_VECTOR (31 downto 0);
-    signal or_ln661_6_fu_1358_p3 : STD_LOGIC_VECTOR (31 downto 0);
-    signal xor_ln661_10_fu_1388_p2 : STD_LOGIC_VECTOR (31 downto 0);
-    signal or_ln661_8_fu_1380_p3 : STD_LOGIC_VECTOR (31 downto 0);
-    signal Kt_assign_2_fu_1227_p35 : STD_LOGIC_VECTOR (31 downto 0);
-    signal add_ln661_8_fu_1400_p1 : STD_LOGIC_VECTOR (31 downto 0);
-    signal add_ln661_8_fu_1400_p2 : STD_LOGIC_VECTOR (31 downto 0);
-    signal add_ln661_9_fu_1412_p0 : STD_LOGIC_VECTOR (31 downto 0);
-    signal add_ln661_9_fu_1412_p1 : STD_LOGIC_VECTOR (31 downto 0);
-    signal add_ln661_9_fu_1412_p2 : STD_LOGIC_VECTOR (31 downto 0);
-    signal add_ln661_10_fu_1406_p2 : STD_LOGIC_VECTOR (31 downto 0);
-    signal trunc_ln664_6_fu_1434_p1 : STD_LOGIC_VECTOR (1 downto 0);
-    signal lshr_ln664_6_fu_1424_p4 : STD_LOGIC_VECTOR (29 downto 0);
-    signal trunc_ln664_7_fu_1448_p1 : STD_LOGIC_VECTOR (12 downto 0);
-    signal lshr_ln664_7_fu_1438_p4 : STD_LOGIC_VECTOR (18 downto 0);
-    signal trunc_ln664_8_fu_1462_p1 : STD_LOGIC_VECTOR (21 downto 0);
-    signal lshr_ln664_8_fu_1452_p4 : STD_LOGIC_VECTOR (9 downto 0);
-    signal or_ln664_7_fu_1480_p3 : STD_LOGIC_VECTOR (31 downto 0);
-    signal or_ln664_8_fu_1494_p3 : STD_LOGIC_VECTOR (31 downto 0);
-    signal xor_ln664_8_fu_1502_p2 : STD_LOGIC_VECTOR (31 downto 0);
-    signal or_ln664_6_fu_1472_p3 : STD_LOGIC_VECTOR (31 downto 0);
-    signal xor_ln664_10_fu_1514_p2 : STD_LOGIC_VECTOR (31 downto 0);
-    signal and_ln664_6_fu_1488_p2 : STD_LOGIC_VECTOR (31 downto 0);
-    signal T1_2_fu_1418_p2 : STD_LOGIC_VECTOR (31 downto 0);
-    signal add_ln676_4_fu_1532_p0 : STD_LOGIC_VECTOR (31 downto 0);
-    signal grp_fu_1538_p1 : STD_LOGIC_VECTOR (31 downto 0);
-    signal Kt_assign_3_fu_1544_p33 : STD_LOGIC_VECTOR (31 downto 0);
-    signal xor_ln661_12_fu_1663_p2 : STD_LOGIC_VECTOR (31 downto 0);
-    signal trunc_ln659_9_fu_1625_p1 : STD_LOGIC_VECTOR (5 downto 0);
-    signal lshr_ln659_9_fu_1615_p4 : STD_LOGIC_VECTOR (25 downto 0);
-    signal trunc_ln659_10_fu_1639_p1 : STD_LOGIC_VECTOR (10 downto 0);
-    signal lshr_ln659_s_fu_1629_p4 : STD_LOGIC_VECTOR (20 downto 0);
-    signal and_ln661_6_fu_1657_p2 : STD_LOGIC_VECTOR (31 downto 0);
-    signal and_ln661_7_fu_1669_p2 : STD_LOGIC_VECTOR (31 downto 0);
-    signal trunc_ln659_11_fu_1653_p1 : STD_LOGIC_VECTOR (24 downto 0);
-    signal lshr_ln659_10_fu_1643_p4 : STD_LOGIC_VECTOR (6 downto 0);
-    signal or_ln661_s_fu_1683_p3 : STD_LOGIC_VECTOR (31 downto 0);
-    signal or_ln661_9_fu_1675_p3 : STD_LOGIC_VECTOR (31 downto 0);
-    signal xor_ln661_14_fu_1705_p2 : STD_LOGIC_VECTOR (31 downto 0);
-    signal or_ln661_10_fu_1697_p3 : STD_LOGIC_VECTOR (31 downto 0);
-    signal add_ln661_14_fu_1717_p0 : STD_LOGIC_VECTOR (31 downto 0);
-    signal add_ln661_14_fu_1717_p2 : STD_LOGIC_VECTOR (31 downto 0);
-    signal Kt_assign_3_fu_1544_p35 : STD_LOGIC_VECTOR (31 downto 0);
-    signal add_ln661_12_fu_1723_p2 : STD_LOGIC_VECTOR (31 downto 0);
-    signal add_ln661_13_fu_1729_p1 : STD_LOGIC_VECTOR (31 downto 0);
-    signal add_ln661_13_fu_1729_p2 : STD_LOGIC_VECTOR (31 downto 0);
-    signal T1_3_fu_1735_p1 : STD_LOGIC_VECTOR (31 downto 0);
-    signal trunc_ln664_9_fu_1782_p1 : STD_LOGIC_VECTOR (1 downto 0);
-    signal lshr_ln664_9_fu_1772_p4 : STD_LOGIC_VECTOR (29 downto 0);
-    signal trunc_ln664_10_fu_1796_p1 : STD_LOGIC_VECTOR (12 downto 0);
-    signal lshr_ln664_s_fu_1786_p4 : STD_LOGIC_VECTOR (18 downto 0);
-    signal trunc_ln664_11_fu_1810_p1 : STD_LOGIC_VECTOR (21 downto 0);
-    signal lshr_ln664_10_fu_1800_p4 : STD_LOGIC_VECTOR (9 downto 0);
-    signal or_ln675_1_fu_1832_p3 : STD_LOGIC_VECTOR (31 downto 0);
-    signal or_ln675_2_fu_1840_p3 : STD_LOGIC_VECTOR (31 downto 0);
-    signal xor_ln675_fu_1848_p2 : STD_LOGIC_VECTOR (31 downto 0);
-    signal or_ln2_fu_1824_p3 : STD_LOGIC_VECTOR (31 downto 0);
-    signal and_ln664_7_fu_1814_p2 : STD_LOGIC_VECTOR (31 downto 0);
-    signal xor_ln675_2_fu_1860_p2 : STD_LOGIC_VECTOR (31 downto 0);
-    signal and_ln664_8_fu_1819_p2 : STD_LOGIC_VECTOR (31 downto 0);
-    signal add_ln675_fu_1871_p0 : STD_LOGIC_VECTOR (31 downto 0);
-    signal add_ln675_fu_1871_p2 : STD_LOGIC_VECTOR (31 downto 0);
-    signal new_a_3_fu_1876_p1 : STD_LOGIC_VECTOR (31 downto 0);
-    signal grp_fu_1538_ce : STD_LOGIC;
-    signal grp_fu_1741_ce : STD_LOGIC;
-    signal grp_fu_1882_ce : STD_LOGIC;
-    signal grp_fu_1887_ce : STD_LOGIC;
-    signal grp_fu_1892_ce : STD_LOGIC;
-    signal grp_fu_1896_ce : STD_LOGIC;
-    signal grp_fu_1900_ce : STD_LOGIC;
-    signal grp_fu_1905_ce : STD_LOGIC;
-    signal grp_fu_1909_ce : STD_LOGIC;
-    signal grp_fu_1913_ce : STD_LOGIC;
+    signal c_1_fu_402 : STD_LOGIC_VECTOR (31 downto 0) := "00000000000000000000000000000000";
+    signal ap_block_pp0_stage2 : BOOLEAN;
+    signal d_1_fu_406 : STD_LOGIC_VECTOR (31 downto 0) := "00000000000000000000000000000000";
+    signal g_1_fu_410 : STD_LOGIC_VECTOR (31 downto 0) := "00000000000000000000000000000000";
+    signal b_1_fu_414 : STD_LOGIC_VECTOR (31 downto 0) := "00000000000000000000000000000000";
+    signal h_1_fu_418 : STD_LOGIC_VECTOR (31 downto 0) := "00000000000000000000000000000000";
+    signal add_ln7361_fu_422 : STD_LOGIC_VECTOR (31 downto 0) := "00000000000000000000000000000000";
+    signal grp_fu_1038_p2 : STD_LOGIC_VECTOR (31 downto 0);
+    signal add_ln7352_fu_426 : STD_LOGIC_VECTOR (31 downto 0) := "00000000000000000000000000000000";
+    signal grp_fu_1033_p2 : STD_LOGIC_VECTOR (31 downto 0);
+    signal add_ln7343_fu_430 : STD_LOGIC_VECTOR (31 downto 0) := "00000000000000000000000000000000";
+    signal grp_fu_1028_p2 : STD_LOGIC_VECTOR (31 downto 0);
+    signal add_ln7334_fu_434 : STD_LOGIC_VECTOR (31 downto 0) := "00000000000000000000000000000000";
+    signal grp_fu_1267_p2 : STD_LOGIC_VECTOR (31 downto 0);
+    signal add_ln7325_fu_438 : STD_LOGIC_VECTOR (31 downto 0) := "00000000000000000000000000000000";
+    signal grp_fu_1185_p2 : STD_LOGIC_VECTOR (31 downto 0);
+    signal add_ln7316_fu_442 : STD_LOGIC_VECTOR (31 downto 0) := "00000000000000000000000000000000";
+    signal grp_fu_1180_p2 : STD_LOGIC_VECTOR (31 downto 0);
+    signal add_ln7307_fu_446 : STD_LOGIC_VECTOR (31 downto 0) := "00000000000000000000000000000000";
+    signal grp_fu_1175_p2 : STD_LOGIC_VECTOR (31 downto 0);
+    signal add_ln7298_fu_450 : STD_LOGIC_VECTOR (31 downto 0) := "00000000000000000000000000000000";
+    signal grp_fu_1262_p2 : STD_LOGIC_VECTOR (31 downto 0);
+    signal d_2_fu_454 : STD_LOGIC_VECTOR (31 downto 0) := "00000000000000000000000000000000";
+    signal f_1_fu_458 : STD_LOGIC_VECTOR (31 downto 0) := "00000000000000000000000000000000";
+    signal ap_sig_allocacmp_e_3 : STD_LOGIC_VECTOR (31 downto 0);
+    signal h_2_fu_462 : STD_LOGIC_VECTOR (31 downto 0) := "00000000000000000000000000000000";
+    signal ap_block_pp0_stage2_01001 : BOOLEAN;
+    signal ap_block_pp0_stage1_grp0 : BOOLEAN;
+    signal Kt_assign_fu_650_p129 : STD_LOGIC_VECTOR (31 downto 0);
+    signal Kt_assign_fu_650_p130 : STD_LOGIC_VECTOR (5 downto 0);
+    signal trunc_ln605_fu_924_p1 : STD_LOGIC_VECTOR (5 downto 0);
+    signal lshr_ln_fu_914_p4 : STD_LOGIC_VECTOR (25 downto 0);
+    signal trunc_ln605_1_fu_938_p1 : STD_LOGIC_VECTOR (10 downto 0);
+    signal lshr_ln605_1_fu_928_p4 : STD_LOGIC_VECTOR (20 downto 0);
+    signal trunc_ln605_2_fu_952_p1 : STD_LOGIC_VECTOR (24 downto 0);
+    signal lshr_ln605_2_fu_942_p4 : STD_LOGIC_VECTOR (6 downto 0);
+    signal or_ln611_1_fu_970_p3 : STD_LOGIC_VECTOR (31 downto 0);
+    signal or_ln611_2_fu_978_p3 : STD_LOGIC_VECTOR (31 downto 0);
+    signal xor_ln611_fu_986_p2 : STD_LOGIC_VECTOR (31 downto 0);
+    signal or_ln_fu_962_p3 : STD_LOGIC_VECTOR (31 downto 0);
+    signal grp_fu_998_p1 : STD_LOGIC_VECTOR (31 downto 0);
+    signal xor_ln615_fu_1004_p2 : STD_LOGIC_VECTOR (31 downto 0);
+    signal and_ln615_fu_1010_p2 : STD_LOGIC_VECTOR (31 downto 0);
+    signal and_ln615_1_fu_1016_p2 : STD_LOGIC_VECTOR (31 downto 0);
+    signal trunc_ln606_fu_1077_p1 : STD_LOGIC_VECTOR (1 downto 0);
+    signal lshr_ln1_fu_1067_p4 : STD_LOGIC_VECTOR (29 downto 0);
+    signal trunc_ln606_1_fu_1091_p1 : STD_LOGIC_VECTOR (12 downto 0);
+    signal lshr_ln606_1_fu_1081_p4 : STD_LOGIC_VECTOR (18 downto 0);
+    signal trunc_ln606_2_fu_1105_p1 : STD_LOGIC_VECTOR (21 downto 0);
+    signal lshr_ln606_2_fu_1095_p4 : STD_LOGIC_VECTOR (9 downto 0);
+    signal xor_ln618_fu_1139_p2 : STD_LOGIC_VECTOR (31 downto 0);
+    signal or_ln618_1_fu_1123_p3 : STD_LOGIC_VECTOR (31 downto 0);
+    signal or_ln618_2_fu_1131_p3 : STD_LOGIC_VECTOR (31 downto 0);
+    signal xor_ln618_1_fu_1157_p2 : STD_LOGIC_VECTOR (31 downto 0);
+    signal or_ln1_fu_1115_p3 : STD_LOGIC_VECTOR (31 downto 0);
+    signal and_ln618_fu_1145_p2 : STD_LOGIC_VECTOR (31 downto 0);
+    signal and_ln618_1_fu_1151_p2 : STD_LOGIC_VECTOR (31 downto 0);
+    signal ap_block_pp0_stage3 : BOOLEAN;
+    signal grp_fu_956_ce : STD_LOGIC;
+    signal grp_fu_998_ce : STD_LOGIC;
+    signal grp_fu_1028_ce : STD_LOGIC;
+    signal grp_fu_1033_ce : STD_LOGIC;
+    signal grp_fu_1038_ce : STD_LOGIC;
+    signal grp_fu_1109_ce : STD_LOGIC;
+    signal grp_fu_1175_ce : STD_LOGIC;
+    signal grp_fu_1180_ce : STD_LOGIC;
+    signal grp_fu_1185_ce : STD_LOGIC;
+    signal grp_fu_1219_ce : STD_LOGIC;
+    signal grp_fu_1224_ce : STD_LOGIC;
+    signal grp_fu_1246_ce : STD_LOGIC;
+    signal ap_block_pp0_stage1_11001 : BOOLEAN;
+    signal grp_fu_1252_ce : STD_LOGIC;
+    signal grp_fu_1262_ce : STD_LOGIC;
+    signal grp_fu_1267_ce : STD_LOGIC;
     signal ap_done_reg : STD_LOGIC := '0';
     signal ap_continue_int : STD_LOGIC;
     signal ap_done_int : STD_LOGIC;
-    signal ap_NS_fsm : STD_LOGIC_VECTOR (0 downto 0);
+    signal ap_NS_fsm : STD_LOGIC_VECTOR (3 downto 0);
+    signal ap_block_pp0_stage0_subdone : BOOLEAN;
+    signal ap_idle_pp0_1to1 : STD_LOGIC;
     signal ap_enable_pp0 : STD_LOGIC;
     signal ap_start_int : STD_LOGIC;
     signal ap_ready_sig : STD_LOGIC;
     signal ap_done_sig : STD_LOGIC;
-    signal Kt_assign_fu_587_p1 : STD_LOGIC_VECTOR (5 downto 0);
-    signal Kt_assign_fu_587_p3 : STD_LOGIC_VECTOR (5 downto 0);
-    signal Kt_assign_fu_587_p5 : STD_LOGIC_VECTOR (5 downto 0);
-    signal Kt_assign_fu_587_p7 : STD_LOGIC_VECTOR (5 downto 0);
-    signal Kt_assign_fu_587_p9 : STD_LOGIC_VECTOR (5 downto 0);
-    signal Kt_assign_fu_587_p11 : STD_LOGIC_VECTOR (5 downto 0);
-    signal Kt_assign_fu_587_p13 : STD_LOGIC_VECTOR (5 downto 0);
-    signal Kt_assign_fu_587_p15 : STD_LOGIC_VECTOR (5 downto 0);
-    signal Kt_assign_fu_587_p17 : STD_LOGIC_VECTOR (5 downto 0);
-    signal Kt_assign_fu_587_p19 : STD_LOGIC_VECTOR (5 downto 0);
-    signal Kt_assign_fu_587_p21 : STD_LOGIC_VECTOR (5 downto 0);
-    signal Kt_assign_fu_587_p23 : STD_LOGIC_VECTOR (5 downto 0);
-    signal Kt_assign_fu_587_p25 : STD_LOGIC_VECTOR (5 downto 0);
-    signal Kt_assign_fu_587_p27 : STD_LOGIC_VECTOR (5 downto 0);
-    signal Kt_assign_fu_587_p29 : STD_LOGIC_VECTOR (5 downto 0);
-    signal Kt_assign_fu_587_p31 : STD_LOGIC_VECTOR (5 downto 0);
-    signal Kt_assign_1_fu_910_p1 : STD_LOGIC_VECTOR (5 downto 0);
-    signal Kt_assign_1_fu_910_p3 : STD_LOGIC_VECTOR (5 downto 0);
-    signal Kt_assign_1_fu_910_p5 : STD_LOGIC_VECTOR (5 downto 0);
-    signal Kt_assign_1_fu_910_p7 : STD_LOGIC_VECTOR (5 downto 0);
-    signal Kt_assign_1_fu_910_p9 : STD_LOGIC_VECTOR (5 downto 0);
-    signal Kt_assign_1_fu_910_p11 : STD_LOGIC_VECTOR (5 downto 0);
-    signal Kt_assign_1_fu_910_p13 : STD_LOGIC_VECTOR (5 downto 0);
-    signal Kt_assign_1_fu_910_p15 : STD_LOGIC_VECTOR (5 downto 0);
-    signal Kt_assign_1_fu_910_p17 : STD_LOGIC_VECTOR (5 downto 0);
-    signal Kt_assign_1_fu_910_p19 : STD_LOGIC_VECTOR (5 downto 0);
-    signal Kt_assign_1_fu_910_p21 : STD_LOGIC_VECTOR (5 downto 0);
-    signal Kt_assign_1_fu_910_p23 : STD_LOGIC_VECTOR (5 downto 0);
-    signal Kt_assign_1_fu_910_p25 : STD_LOGIC_VECTOR (5 downto 0);
-    signal Kt_assign_1_fu_910_p27 : STD_LOGIC_VECTOR (5 downto 0);
-    signal Kt_assign_1_fu_910_p29 : STD_LOGIC_VECTOR (5 downto 0);
-    signal Kt_assign_1_fu_910_p31 : STD_LOGIC_VECTOR (5 downto 0);
-    signal Kt_assign_2_fu_1227_p1 : STD_LOGIC_VECTOR (5 downto 0);
-    signal Kt_assign_2_fu_1227_p3 : STD_LOGIC_VECTOR (5 downto 0);
-    signal Kt_assign_2_fu_1227_p5 : STD_LOGIC_VECTOR (5 downto 0);
-    signal Kt_assign_2_fu_1227_p7 : STD_LOGIC_VECTOR (5 downto 0);
-    signal Kt_assign_2_fu_1227_p9 : STD_LOGIC_VECTOR (5 downto 0);
-    signal Kt_assign_2_fu_1227_p11 : STD_LOGIC_VECTOR (5 downto 0);
-    signal Kt_assign_2_fu_1227_p13 : STD_LOGIC_VECTOR (5 downto 0);
-    signal Kt_assign_2_fu_1227_p15 : STD_LOGIC_VECTOR (5 downto 0);
-    signal Kt_assign_2_fu_1227_p17 : STD_LOGIC_VECTOR (5 downto 0);
-    signal Kt_assign_2_fu_1227_p19 : STD_LOGIC_VECTOR (5 downto 0);
-    signal Kt_assign_2_fu_1227_p21 : STD_LOGIC_VECTOR (5 downto 0);
-    signal Kt_assign_2_fu_1227_p23 : STD_LOGIC_VECTOR (5 downto 0);
-    signal Kt_assign_2_fu_1227_p25 : STD_LOGIC_VECTOR (5 downto 0);
-    signal Kt_assign_2_fu_1227_p27 : STD_LOGIC_VECTOR (5 downto 0);
-    signal Kt_assign_2_fu_1227_p29 : STD_LOGIC_VECTOR (5 downto 0);
-    signal Kt_assign_2_fu_1227_p31 : STD_LOGIC_VECTOR (5 downto 0);
-    signal Kt_assign_3_fu_1544_p1 : STD_LOGIC_VECTOR (5 downto 0);
-    signal Kt_assign_3_fu_1544_p3 : STD_LOGIC_VECTOR (5 downto 0);
-    signal Kt_assign_3_fu_1544_p5 : STD_LOGIC_VECTOR (5 downto 0);
-    signal Kt_assign_3_fu_1544_p7 : STD_LOGIC_VECTOR (5 downto 0);
-    signal Kt_assign_3_fu_1544_p9 : STD_LOGIC_VECTOR (5 downto 0);
-    signal Kt_assign_3_fu_1544_p11 : STD_LOGIC_VECTOR (5 downto 0);
-    signal Kt_assign_3_fu_1544_p13 : STD_LOGIC_VECTOR (5 downto 0);
-    signal Kt_assign_3_fu_1544_p15 : STD_LOGIC_VECTOR (5 downto 0);
-    signal Kt_assign_3_fu_1544_p17 : STD_LOGIC_VECTOR (5 downto 0);
-    signal Kt_assign_3_fu_1544_p19 : STD_LOGIC_VECTOR (5 downto 0);
-    signal Kt_assign_3_fu_1544_p21 : STD_LOGIC_VECTOR (5 downto 0);
-    signal Kt_assign_3_fu_1544_p23 : STD_LOGIC_VECTOR (5 downto 0);
-    signal Kt_assign_3_fu_1544_p25 : STD_LOGIC_VECTOR (5 downto 0);
-    signal Kt_assign_3_fu_1544_p27 : STD_LOGIC_VECTOR (5 downto 0);
-    signal Kt_assign_3_fu_1544_p29 : STD_LOGIC_VECTOR (5 downto 0);
-    signal Kt_assign_3_fu_1544_p31 : STD_LOGIC_VECTOR (5 downto 0);
+    signal Kt_assign_fu_650_p1 : STD_LOGIC_VECTOR (5 downto 0);
+    signal Kt_assign_fu_650_p3 : STD_LOGIC_VECTOR (5 downto 0);
+    signal Kt_assign_fu_650_p5 : STD_LOGIC_VECTOR (5 downto 0);
+    signal Kt_assign_fu_650_p7 : STD_LOGIC_VECTOR (5 downto 0);
+    signal Kt_assign_fu_650_p9 : STD_LOGIC_VECTOR (5 downto 0);
+    signal Kt_assign_fu_650_p11 : STD_LOGIC_VECTOR (5 downto 0);
+    signal Kt_assign_fu_650_p13 : STD_LOGIC_VECTOR (5 downto 0);
+    signal Kt_assign_fu_650_p15 : STD_LOGIC_VECTOR (5 downto 0);
+    signal Kt_assign_fu_650_p17 : STD_LOGIC_VECTOR (5 downto 0);
+    signal Kt_assign_fu_650_p19 : STD_LOGIC_VECTOR (5 downto 0);
+    signal Kt_assign_fu_650_p21 : STD_LOGIC_VECTOR (5 downto 0);
+    signal Kt_assign_fu_650_p23 : STD_LOGIC_VECTOR (5 downto 0);
+    signal Kt_assign_fu_650_p25 : STD_LOGIC_VECTOR (5 downto 0);
+    signal Kt_assign_fu_650_p27 : STD_LOGIC_VECTOR (5 downto 0);
+    signal Kt_assign_fu_650_p29 : STD_LOGIC_VECTOR (5 downto 0);
+    signal Kt_assign_fu_650_p31 : STD_LOGIC_VECTOR (5 downto 0);
+    signal Kt_assign_fu_650_p33 : STD_LOGIC_VECTOR (5 downto 0);
+    signal Kt_assign_fu_650_p35 : STD_LOGIC_VECTOR (5 downto 0);
+    signal Kt_assign_fu_650_p37 : STD_LOGIC_VECTOR (5 downto 0);
+    signal Kt_assign_fu_650_p39 : STD_LOGIC_VECTOR (5 downto 0);
+    signal Kt_assign_fu_650_p41 : STD_LOGIC_VECTOR (5 downto 0);
+    signal Kt_assign_fu_650_p43 : STD_LOGIC_VECTOR (5 downto 0);
+    signal Kt_assign_fu_650_p45 : STD_LOGIC_VECTOR (5 downto 0);
+    signal Kt_assign_fu_650_p47 : STD_LOGIC_VECTOR (5 downto 0);
+    signal Kt_assign_fu_650_p49 : STD_LOGIC_VECTOR (5 downto 0);
+    signal Kt_assign_fu_650_p51 : STD_LOGIC_VECTOR (5 downto 0);
+    signal Kt_assign_fu_650_p53 : STD_LOGIC_VECTOR (5 downto 0);
+    signal Kt_assign_fu_650_p55 : STD_LOGIC_VECTOR (5 downto 0);
+    signal Kt_assign_fu_650_p57 : STD_LOGIC_VECTOR (5 downto 0);
+    signal Kt_assign_fu_650_p59 : STD_LOGIC_VECTOR (5 downto 0);
+    signal Kt_assign_fu_650_p61 : STD_LOGIC_VECTOR (5 downto 0);
+    signal Kt_assign_fu_650_p63 : STD_LOGIC_VECTOR (5 downto 0);
+    signal Kt_assign_fu_650_p65 : STD_LOGIC_VECTOR (5 downto 0);
+    signal Kt_assign_fu_650_p67 : STD_LOGIC_VECTOR (5 downto 0);
+    signal Kt_assign_fu_650_p69 : STD_LOGIC_VECTOR (5 downto 0);
+    signal Kt_assign_fu_650_p71 : STD_LOGIC_VECTOR (5 downto 0);
+    signal Kt_assign_fu_650_p73 : STD_LOGIC_VECTOR (5 downto 0);
+    signal Kt_assign_fu_650_p75 : STD_LOGIC_VECTOR (5 downto 0);
+    signal Kt_assign_fu_650_p77 : STD_LOGIC_VECTOR (5 downto 0);
+    signal Kt_assign_fu_650_p79 : STD_LOGIC_VECTOR (5 downto 0);
+    signal Kt_assign_fu_650_p81 : STD_LOGIC_VECTOR (5 downto 0);
+    signal Kt_assign_fu_650_p83 : STD_LOGIC_VECTOR (5 downto 0);
+    signal Kt_assign_fu_650_p85 : STD_LOGIC_VECTOR (5 downto 0);
+    signal Kt_assign_fu_650_p87 : STD_LOGIC_VECTOR (5 downto 0);
+    signal Kt_assign_fu_650_p89 : STD_LOGIC_VECTOR (5 downto 0);
+    signal Kt_assign_fu_650_p91 : STD_LOGIC_VECTOR (5 downto 0);
+    signal Kt_assign_fu_650_p93 : STD_LOGIC_VECTOR (5 downto 0);
+    signal Kt_assign_fu_650_p95 : STD_LOGIC_VECTOR (5 downto 0);
+    signal Kt_assign_fu_650_p97 : STD_LOGIC_VECTOR (5 downto 0);
+    signal Kt_assign_fu_650_p99 : STD_LOGIC_VECTOR (5 downto 0);
+    signal Kt_assign_fu_650_p101 : STD_LOGIC_VECTOR (5 downto 0);
+    signal Kt_assign_fu_650_p103 : STD_LOGIC_VECTOR (5 downto 0);
+    signal Kt_assign_fu_650_p105 : STD_LOGIC_VECTOR (5 downto 0);
+    signal Kt_assign_fu_650_p107 : STD_LOGIC_VECTOR (5 downto 0);
+    signal Kt_assign_fu_650_p109 : STD_LOGIC_VECTOR (5 downto 0);
+    signal Kt_assign_fu_650_p111 : STD_LOGIC_VECTOR (5 downto 0);
+    signal Kt_assign_fu_650_p113 : STD_LOGIC_VECTOR (5 downto 0);
+    signal Kt_assign_fu_650_p115 : STD_LOGIC_VECTOR (5 downto 0);
+    signal Kt_assign_fu_650_p117 : STD_LOGIC_VECTOR (5 downto 0);
+    signal Kt_assign_fu_650_p119 : STD_LOGIC_VECTOR (5 downto 0);
+    signal Kt_assign_fu_650_p121 : STD_LOGIC_VECTOR (5 downto 0);
+    signal Kt_assign_fu_650_p123 : STD_LOGIC_VECTOR (5 downto 0);
+    signal Kt_assign_fu_650_p125 : STD_LOGIC_VECTOR (5 downto 0);
+    signal Kt_assign_fu_650_p127 : STD_LOGIC_VECTOR (5 downto 0);
     signal ap_ce_reg : STD_LOGIC;
 
-    component test_hmac_sha256_sparsemux_33_6_32_1_1 IS
+    component test_hmac_sha256_sparsemux_129_6_32_1_1 IS
     generic (
         ID : INTEGER;
         NUM_STAGE : INTEGER;
@@ -487,6 +380,102 @@ attribute shreg_extract : string;
         din14_WIDTH : INTEGER;
         CASE15 : STD_LOGIC_VECTOR (5 downto 0);
         din15_WIDTH : INTEGER;
+        CASE16 : STD_LOGIC_VECTOR (5 downto 0);
+        din16_WIDTH : INTEGER;
+        CASE17 : STD_LOGIC_VECTOR (5 downto 0);
+        din17_WIDTH : INTEGER;
+        CASE18 : STD_LOGIC_VECTOR (5 downto 0);
+        din18_WIDTH : INTEGER;
+        CASE19 : STD_LOGIC_VECTOR (5 downto 0);
+        din19_WIDTH : INTEGER;
+        CASE20 : STD_LOGIC_VECTOR (5 downto 0);
+        din20_WIDTH : INTEGER;
+        CASE21 : STD_LOGIC_VECTOR (5 downto 0);
+        din21_WIDTH : INTEGER;
+        CASE22 : STD_LOGIC_VECTOR (5 downto 0);
+        din22_WIDTH : INTEGER;
+        CASE23 : STD_LOGIC_VECTOR (5 downto 0);
+        din23_WIDTH : INTEGER;
+        CASE24 : STD_LOGIC_VECTOR (5 downto 0);
+        din24_WIDTH : INTEGER;
+        CASE25 : STD_LOGIC_VECTOR (5 downto 0);
+        din25_WIDTH : INTEGER;
+        CASE26 : STD_LOGIC_VECTOR (5 downto 0);
+        din26_WIDTH : INTEGER;
+        CASE27 : STD_LOGIC_VECTOR (5 downto 0);
+        din27_WIDTH : INTEGER;
+        CASE28 : STD_LOGIC_VECTOR (5 downto 0);
+        din28_WIDTH : INTEGER;
+        CASE29 : STD_LOGIC_VECTOR (5 downto 0);
+        din29_WIDTH : INTEGER;
+        CASE30 : STD_LOGIC_VECTOR (5 downto 0);
+        din30_WIDTH : INTEGER;
+        CASE31 : STD_LOGIC_VECTOR (5 downto 0);
+        din31_WIDTH : INTEGER;
+        CASE32 : STD_LOGIC_VECTOR (5 downto 0);
+        din32_WIDTH : INTEGER;
+        CASE33 : STD_LOGIC_VECTOR (5 downto 0);
+        din33_WIDTH : INTEGER;
+        CASE34 : STD_LOGIC_VECTOR (5 downto 0);
+        din34_WIDTH : INTEGER;
+        CASE35 : STD_LOGIC_VECTOR (5 downto 0);
+        din35_WIDTH : INTEGER;
+        CASE36 : STD_LOGIC_VECTOR (5 downto 0);
+        din36_WIDTH : INTEGER;
+        CASE37 : STD_LOGIC_VECTOR (5 downto 0);
+        din37_WIDTH : INTEGER;
+        CASE38 : STD_LOGIC_VECTOR (5 downto 0);
+        din38_WIDTH : INTEGER;
+        CASE39 : STD_LOGIC_VECTOR (5 downto 0);
+        din39_WIDTH : INTEGER;
+        CASE40 : STD_LOGIC_VECTOR (5 downto 0);
+        din40_WIDTH : INTEGER;
+        CASE41 : STD_LOGIC_VECTOR (5 downto 0);
+        din41_WIDTH : INTEGER;
+        CASE42 : STD_LOGIC_VECTOR (5 downto 0);
+        din42_WIDTH : INTEGER;
+        CASE43 : STD_LOGIC_VECTOR (5 downto 0);
+        din43_WIDTH : INTEGER;
+        CASE44 : STD_LOGIC_VECTOR (5 downto 0);
+        din44_WIDTH : INTEGER;
+        CASE45 : STD_LOGIC_VECTOR (5 downto 0);
+        din45_WIDTH : INTEGER;
+        CASE46 : STD_LOGIC_VECTOR (5 downto 0);
+        din46_WIDTH : INTEGER;
+        CASE47 : STD_LOGIC_VECTOR (5 downto 0);
+        din47_WIDTH : INTEGER;
+        CASE48 : STD_LOGIC_VECTOR (5 downto 0);
+        din48_WIDTH : INTEGER;
+        CASE49 : STD_LOGIC_VECTOR (5 downto 0);
+        din49_WIDTH : INTEGER;
+        CASE50 : STD_LOGIC_VECTOR (5 downto 0);
+        din50_WIDTH : INTEGER;
+        CASE51 : STD_LOGIC_VECTOR (5 downto 0);
+        din51_WIDTH : INTEGER;
+        CASE52 : STD_LOGIC_VECTOR (5 downto 0);
+        din52_WIDTH : INTEGER;
+        CASE53 : STD_LOGIC_VECTOR (5 downto 0);
+        din53_WIDTH : INTEGER;
+        CASE54 : STD_LOGIC_VECTOR (5 downto 0);
+        din54_WIDTH : INTEGER;
+        CASE55 : STD_LOGIC_VECTOR (5 downto 0);
+        din55_WIDTH : INTEGER;
+        CASE56 : STD_LOGIC_VECTOR (5 downto 0);
+        din56_WIDTH : INTEGER;
+        CASE57 : STD_LOGIC_VECTOR (5 downto 0);
+        din57_WIDTH : INTEGER;
+        CASE58 : STD_LOGIC_VECTOR (5 downto 0);
+        din58_WIDTH : INTEGER;
+        CASE59 : STD_LOGIC_VECTOR (5 downto 0);
+        din59_WIDTH : INTEGER;
+        CASE60 : STD_LOGIC_VECTOR (5 downto 0);
+        din60_WIDTH : INTEGER;
+        CASE61 : STD_LOGIC_VECTOR (5 downto 0);
+        din61_WIDTH : INTEGER;
+        CASE62 : STD_LOGIC_VECTOR (5 downto 0);
+        din62_WIDTH : INTEGER;
+        CASE63 : STD_LOGIC_VECTOR (5 downto 0);
+        din63_WIDTH : INTEGER;
         def_WIDTH : INTEGER;
         sel_WIDTH : INTEGER;
         dout_WIDTH : INTEGER );
@@ -507,22 +496,56 @@ attribute shreg_extract : string;
         din13 : IN STD_LOGIC_VECTOR (31 downto 0);
         din14 : IN STD_LOGIC_VECTOR (31 downto 0);
         din15 : IN STD_LOGIC_VECTOR (31 downto 0);
+        din16 : IN STD_LOGIC_VECTOR (31 downto 0);
+        din17 : IN STD_LOGIC_VECTOR (31 downto 0);
+        din18 : IN STD_LOGIC_VECTOR (31 downto 0);
+        din19 : IN STD_LOGIC_VECTOR (31 downto 0);
+        din20 : IN STD_LOGIC_VECTOR (31 downto 0);
+        din21 : IN STD_LOGIC_VECTOR (31 downto 0);
+        din22 : IN STD_LOGIC_VECTOR (31 downto 0);
+        din23 : IN STD_LOGIC_VECTOR (31 downto 0);
+        din24 : IN STD_LOGIC_VECTOR (31 downto 0);
+        din25 : IN STD_LOGIC_VECTOR (31 downto 0);
+        din26 : IN STD_LOGIC_VECTOR (31 downto 0);
+        din27 : IN STD_LOGIC_VECTOR (31 downto 0);
+        din28 : IN STD_LOGIC_VECTOR (31 downto 0);
+        din29 : IN STD_LOGIC_VECTOR (31 downto 0);
+        din30 : IN STD_LOGIC_VECTOR (31 downto 0);
+        din31 : IN STD_LOGIC_VECTOR (31 downto 0);
+        din32 : IN STD_LOGIC_VECTOR (31 downto 0);
+        din33 : IN STD_LOGIC_VECTOR (31 downto 0);
+        din34 : IN STD_LOGIC_VECTOR (31 downto 0);
+        din35 : IN STD_LOGIC_VECTOR (31 downto 0);
+        din36 : IN STD_LOGIC_VECTOR (31 downto 0);
+        din37 : IN STD_LOGIC_VECTOR (31 downto 0);
+        din38 : IN STD_LOGIC_VECTOR (31 downto 0);
+        din39 : IN STD_LOGIC_VECTOR (31 downto 0);
+        din40 : IN STD_LOGIC_VECTOR (31 downto 0);
+        din41 : IN STD_LOGIC_VECTOR (31 downto 0);
+        din42 : IN STD_LOGIC_VECTOR (31 downto 0);
+        din43 : IN STD_LOGIC_VECTOR (31 downto 0);
+        din44 : IN STD_LOGIC_VECTOR (31 downto 0);
+        din45 : IN STD_LOGIC_VECTOR (31 downto 0);
+        din46 : IN STD_LOGIC_VECTOR (31 downto 0);
+        din47 : IN STD_LOGIC_VECTOR (31 downto 0);
+        din48 : IN STD_LOGIC_VECTOR (31 downto 0);
+        din49 : IN STD_LOGIC_VECTOR (31 downto 0);
+        din50 : IN STD_LOGIC_VECTOR (31 downto 0);
+        din51 : IN STD_LOGIC_VECTOR (31 downto 0);
+        din52 : IN STD_LOGIC_VECTOR (31 downto 0);
+        din53 : IN STD_LOGIC_VECTOR (31 downto 0);
+        din54 : IN STD_LOGIC_VECTOR (31 downto 0);
+        din55 : IN STD_LOGIC_VECTOR (31 downto 0);
+        din56 : IN STD_LOGIC_VECTOR (31 downto 0);
+        din57 : IN STD_LOGIC_VECTOR (31 downto 0);
+        din58 : IN STD_LOGIC_VECTOR (31 downto 0);
+        din59 : IN STD_LOGIC_VECTOR (31 downto 0);
+        din60 : IN STD_LOGIC_VECTOR (31 downto 0);
+        din61 : IN STD_LOGIC_VECTOR (31 downto 0);
+        din62 : IN STD_LOGIC_VECTOR (31 downto 0);
+        din63 : IN STD_LOGIC_VECTOR (31 downto 0);
         def : IN STD_LOGIC_VECTOR (31 downto 0);
         sel : IN STD_LOGIC_VECTOR (5 downto 0);
-        dout : OUT STD_LOGIC_VECTOR (31 downto 0) );
-    end component;
-
-
-    component test_hmac_sha256_add_32ns_32ns_32_1_1 IS
-    generic (
-        ID : INTEGER;
-        NUM_STAGE : INTEGER;
-        din0_WIDTH : INTEGER;
-        din1_WIDTH : INTEGER;
-        dout_WIDTH : INTEGER );
-    port (
-        din0 : IN STD_LOGIC_VECTOR (31 downto 0);
-        din1 : IN STD_LOGIC_VECTOR (31 downto 0);
         dout : OUT STD_LOGIC_VECTOR (31 downto 0) );
     end component;
 
@@ -563,427 +586,211 @@ attribute shreg_extract : string;
 
 
 begin
-    sparsemux_33_6_32_1_1_U228 : component test_hmac_sha256_sparsemux_33_6_32_1_1
+    sparsemux_129_6_32_1_1_U203 : component test_hmac_sha256_sparsemux_129_6_32_1_1
     generic map (
         ID => 1,
         NUM_STAGE => 1,
         CASE0 => "000000",
         din0_WIDTH => 32,
-        CASE1 => "000100",
+        CASE1 => "000001",
         din1_WIDTH => 32,
-        CASE2 => "001000",
+        CASE2 => "000010",
         din2_WIDTH => 32,
-        CASE3 => "001100",
+        CASE3 => "000011",
         din3_WIDTH => 32,
-        CASE4 => "010000",
+        CASE4 => "000100",
         din4_WIDTH => 32,
-        CASE5 => "010100",
+        CASE5 => "000101",
         din5_WIDTH => 32,
-        CASE6 => "011000",
+        CASE6 => "000110",
         din6_WIDTH => 32,
-        CASE7 => "011100",
+        CASE7 => "000111",
         din7_WIDTH => 32,
-        CASE8 => "100000",
+        CASE8 => "001000",
         din8_WIDTH => 32,
-        CASE9 => "100100",
+        CASE9 => "001001",
         din9_WIDTH => 32,
-        CASE10 => "101000",
+        CASE10 => "001010",
         din10_WIDTH => 32,
-        CASE11 => "101100",
+        CASE11 => "001011",
         din11_WIDTH => 32,
-        CASE12 => "110000",
+        CASE12 => "001100",
         din12_WIDTH => 32,
-        CASE13 => "110100",
+        CASE13 => "001101",
         din13_WIDTH => 32,
-        CASE14 => "111000",
+        CASE14 => "001110",
         din14_WIDTH => 32,
-        CASE15 => "111100",
+        CASE15 => "001111",
         din15_WIDTH => 32,
+        CASE16 => "010000",
+        din16_WIDTH => 32,
+        CASE17 => "010001",
+        din17_WIDTH => 32,
+        CASE18 => "010010",
+        din18_WIDTH => 32,
+        CASE19 => "010011",
+        din19_WIDTH => 32,
+        CASE20 => "010100",
+        din20_WIDTH => 32,
+        CASE21 => "010101",
+        din21_WIDTH => 32,
+        CASE22 => "010110",
+        din22_WIDTH => 32,
+        CASE23 => "010111",
+        din23_WIDTH => 32,
+        CASE24 => "011000",
+        din24_WIDTH => 32,
+        CASE25 => "011001",
+        din25_WIDTH => 32,
+        CASE26 => "011010",
+        din26_WIDTH => 32,
+        CASE27 => "011011",
+        din27_WIDTH => 32,
+        CASE28 => "011100",
+        din28_WIDTH => 32,
+        CASE29 => "011101",
+        din29_WIDTH => 32,
+        CASE30 => "011110",
+        din30_WIDTH => 32,
+        CASE31 => "011111",
+        din31_WIDTH => 32,
+        CASE32 => "100000",
+        din32_WIDTH => 32,
+        CASE33 => "100001",
+        din33_WIDTH => 32,
+        CASE34 => "100010",
+        din34_WIDTH => 32,
+        CASE35 => "100011",
+        din35_WIDTH => 32,
+        CASE36 => "100100",
+        din36_WIDTH => 32,
+        CASE37 => "100101",
+        din37_WIDTH => 32,
+        CASE38 => "100110",
+        din38_WIDTH => 32,
+        CASE39 => "100111",
+        din39_WIDTH => 32,
+        CASE40 => "101000",
+        din40_WIDTH => 32,
+        CASE41 => "101001",
+        din41_WIDTH => 32,
+        CASE42 => "101010",
+        din42_WIDTH => 32,
+        CASE43 => "101011",
+        din43_WIDTH => 32,
+        CASE44 => "101100",
+        din44_WIDTH => 32,
+        CASE45 => "101101",
+        din45_WIDTH => 32,
+        CASE46 => "101110",
+        din46_WIDTH => 32,
+        CASE47 => "101111",
+        din47_WIDTH => 32,
+        CASE48 => "110000",
+        din48_WIDTH => 32,
+        CASE49 => "110001",
+        din49_WIDTH => 32,
+        CASE50 => "110010",
+        din50_WIDTH => 32,
+        CASE51 => "110011",
+        din51_WIDTH => 32,
+        CASE52 => "110100",
+        din52_WIDTH => 32,
+        CASE53 => "110101",
+        din53_WIDTH => 32,
+        CASE54 => "110110",
+        din54_WIDTH => 32,
+        CASE55 => "110111",
+        din55_WIDTH => 32,
+        CASE56 => "111000",
+        din56_WIDTH => 32,
+        CASE57 => "111001",
+        din57_WIDTH => 32,
+        CASE58 => "111010",
+        din58_WIDTH => 32,
+        CASE59 => "111011",
+        din59_WIDTH => 32,
+        CASE60 => "111100",
+        din60_WIDTH => 32,
+        CASE61 => "111101",
+        din61_WIDTH => 32,
+        CASE62 => "111110",
+        din62_WIDTH => 32,
+        CASE63 => "111111",
+        din63_WIDTH => 32,
         def_WIDTH => 32,
         sel_WIDTH => 6,
         dout_WIDTH => 32)
     port map (
         din0 => ap_const_lv32_428A2F98,
-        din1 => ap_const_lv32_3956C25B,
-        din2 => ap_const_lv32_D807AA98,
-        din3 => ap_const_lv32_72BE5D74,
-        din4 => ap_const_lv32_E49B69C1,
-        din5 => ap_const_lv32_2DE92C6F,
-        din6 => ap_const_lv32_983E5152,
-        din7 => ap_const_lv32_C6E00BF3,
-        din8 => ap_const_lv32_27B70A85,
-        din9 => ap_const_lv32_650A7354,
-        din10 => ap_const_lv32_A2BFE8A1,
-        din11 => ap_const_lv32_D192E819,
-        din12 => ap_const_lv32_19A4C116,
-        din13 => ap_const_lv32_391C0CB3,
-        din14 => ap_const_lv32_748F82EE,
-        din15 => ap_const_lv32_90BEFFFA,
-        def => Kt_assign_fu_587_p33,
-        sel => trunc_ln766_reg_2159,
-        dout => Kt_assign_fu_587_p35);
+        din1 => ap_const_lv32_71374491,
+        din2 => ap_const_lv32_B5C0FBCF,
+        din3 => ap_const_lv32_E9B5DBA5,
+        din4 => ap_const_lv32_3956C25B,
+        din5 => ap_const_lv32_59F111F1,
+        din6 => ap_const_lv32_923F82A4,
+        din7 => ap_const_lv32_AB1C5ED5,
+        din8 => ap_const_lv32_D807AA98,
+        din9 => ap_const_lv32_12835B01,
+        din10 => ap_const_lv32_243185BE,
+        din11 => ap_const_lv32_550C7DC3,
+        din12 => ap_const_lv32_72BE5D74,
+        din13 => ap_const_lv32_80DEB1FE,
+        din14 => ap_const_lv32_9BDC06A7,
+        din15 => ap_const_lv32_C19BF174,
+        din16 => ap_const_lv32_E49B69C1,
+        din17 => ap_const_lv32_EFBE4786,
+        din18 => ap_const_lv32_FC19DC6,
+        din19 => ap_const_lv32_240CA1CC,
+        din20 => ap_const_lv32_2DE92C6F,
+        din21 => ap_const_lv32_4A7484AA,
+        din22 => ap_const_lv32_5CB0A9DC,
+        din23 => ap_const_lv32_76F988DA,
+        din24 => ap_const_lv32_983E5152,
+        din25 => ap_const_lv32_A831C66D,
+        din26 => ap_const_lv32_B00327C8,
+        din27 => ap_const_lv32_BF597FC7,
+        din28 => ap_const_lv32_C6E00BF3,
+        din29 => ap_const_lv32_D5A79147,
+        din30 => ap_const_lv32_6CA6351,
+        din31 => ap_const_lv32_14292967,
+        din32 => ap_const_lv32_27B70A85,
+        din33 => ap_const_lv32_2E1B2138,
+        din34 => ap_const_lv32_4D2C6DFC,
+        din35 => ap_const_lv32_53380D13,
+        din36 => ap_const_lv32_650A7354,
+        din37 => ap_const_lv32_766A0ABB,
+        din38 => ap_const_lv32_81C2C92E,
+        din39 => ap_const_lv32_92722C85,
+        din40 => ap_const_lv32_A2BFE8A1,
+        din41 => ap_const_lv32_A81A664B,
+        din42 => ap_const_lv32_C24B8B70,
+        din43 => ap_const_lv32_C76C51A3,
+        din44 => ap_const_lv32_D192E819,
+        din45 => ap_const_lv32_D6990624,
+        din46 => ap_const_lv32_F40E3585,
+        din47 => ap_const_lv32_106AA070,
+        din48 => ap_const_lv32_19A4C116,
+        din49 => ap_const_lv32_1E376C08,
+        din50 => ap_const_lv32_2748774C,
+        din51 => ap_const_lv32_34B0BCB5,
+        din52 => ap_const_lv32_391C0CB3,
+        din53 => ap_const_lv32_4ED8AA4A,
+        din54 => ap_const_lv32_5B9CCA4F,
+        din55 => ap_const_lv32_682E6FF3,
+        din56 => ap_const_lv32_748F82EE,
+        din57 => ap_const_lv32_78A5636F,
+        din58 => ap_const_lv32_84C87814,
+        din59 => ap_const_lv32_8CC70208,
+        din60 => ap_const_lv32_90BEFFFA,
+        din61 => ap_const_lv32_A4506CEB,
+        din62 => ap_const_lv32_BEF9A3F7,
+        din63 => ap_const_lv32_C67178F2,
+        def => Kt_assign_fu_650_p129,
+        sel => Kt_assign_fu_650_p130,
+        dout => Kt_assign_fu_650_p131);
 
-    add_32ns_32ns_32_1_1_U229 : component test_hmac_sha256_add_32ns_32ns_32_1_1
-    generic map (
-        ID => 1,
-        NUM_STAGE => 1,
-        din0_WIDTH => 32,
-        din1_WIDTH => 32,
-        dout_WIDTH => 32)
-    port map (
-        din0 => add_ln661_1_fu_760_p0,
-        din1 => Kt_assign_fu_587_p35,
-        dout => add_ln661_1_fu_760_p2);
-
-    add_32ns_32ns_32_1_1_U230 : component test_hmac_sha256_add_32ns_32ns_32_1_1
-    generic map (
-        ID => 1,
-        NUM_STAGE => 1,
-        din0_WIDTH => 32,
-        din1_WIDTH => 32,
-        dout_WIDTH => 32)
-    port map (
-        din0 => add_ln661_1_fu_760_p2,
-        din1 => h_1_fu_314,
-        dout => add_ln661_2_fu_766_p2);
-
-    add_32ns_32ns_32_1_1_U231 : component test_hmac_sha256_add_32ns_32ns_32_1_1
-    generic map (
-        ID => 1,
-        NUM_STAGE => 1,
-        din0_WIDTH => 32,
-        din1_WIDTH => 32,
-        dout_WIDTH => 32)
-    port map (
-        din0 => add_ln661_fu_772_p0,
-        din1 => add_ln661_fu_772_p1,
-        dout => add_ln661_fu_772_p2);
-
-    add_32ns_32ns_32_1_1_U232 : component test_hmac_sha256_add_32ns_32ns_32_1_1
-    generic map (
-        ID => 1,
-        NUM_STAGE => 1,
-        din0_WIDTH => 32,
-        din1_WIDTH => 32,
-        dout_WIDTH => 32)
-    port map (
-        din0 => add_ln661_fu_772_p2,
-        din1 => add_ln661_2_fu_766_p2,
-        dout => T1_fu_778_p2);
-
-    add_32ns_32ns_32_1_1_U233 : component test_hmac_sha256_add_32ns_32ns_32_1_1
-    generic map (
-        ID => 1,
-        NUM_STAGE => 1,
-        din0_WIDTH => 32,
-        din1_WIDTH => 32,
-        dout_WIDTH => 32)
-    port map (
-        din0 => T1_fu_778_p2,
-        din1 => d_1_fu_286,
-        dout => new_e_fu_892_p2);
-
-    add_32ns_32ns_32_1_1_U234 : component test_hmac_sha256_add_32ns_32ns_32_1_1
-    generic map (
-        ID => 1,
-        NUM_STAGE => 1,
-        din0_WIDTH => 32,
-        din1_WIDTH => 32,
-        dout_WIDTH => 32)
-    port map (
-        din0 => add_ln676_fu_898_p0,
-        din1 => T1_fu_778_p2,
-        dout => add_ln676_fu_898_p2);
-
-    add_32ns_32ns_32_1_1_U235 : component test_hmac_sha256_add_32ns_32ns_32_1_1
-    generic map (
-        ID => 1,
-        NUM_STAGE => 1,
-        din0_WIDTH => 32,
-        din1_WIDTH => 32,
-        dout_WIDTH => 32)
-    port map (
-        din0 => add_ln676_fu_898_p2,
-        din1 => new_a_fu_904_p1,
-        dout => new_a_fu_904_p2);
-
-    sparsemux_33_6_32_1_1_U236 : component test_hmac_sha256_sparsemux_33_6_32_1_1
-    generic map (
-        ID => 1,
-        NUM_STAGE => 1,
-        CASE0 => "000000",
-        din0_WIDTH => 32,
-        CASE1 => "000100",
-        din1_WIDTH => 32,
-        CASE2 => "001000",
-        din2_WIDTH => 32,
-        CASE3 => "001100",
-        din3_WIDTH => 32,
-        CASE4 => "010000",
-        din4_WIDTH => 32,
-        CASE5 => "010100",
-        din5_WIDTH => 32,
-        CASE6 => "011000",
-        din6_WIDTH => 32,
-        CASE7 => "011100",
-        din7_WIDTH => 32,
-        CASE8 => "100000",
-        din8_WIDTH => 32,
-        CASE9 => "100100",
-        din9_WIDTH => 32,
-        CASE10 => "101000",
-        din10_WIDTH => 32,
-        CASE11 => "101100",
-        din11_WIDTH => 32,
-        CASE12 => "110000",
-        din12_WIDTH => 32,
-        CASE13 => "110100",
-        din13_WIDTH => 32,
-        CASE14 => "111000",
-        din14_WIDTH => 32,
-        CASE15 => "111100",
-        din15_WIDTH => 32,
-        def_WIDTH => 32,
-        sel_WIDTH => 6,
-        dout_WIDTH => 32)
-    port map (
-        din0 => ap_const_lv32_71374491,
-        din1 => ap_const_lv32_59F111F1,
-        din2 => ap_const_lv32_12835B01,
-        din3 => ap_const_lv32_80DEB1FE,
-        din4 => ap_const_lv32_EFBE4786,
-        din5 => ap_const_lv32_4A7484AA,
-        din6 => ap_const_lv32_A831C66D,
-        din7 => ap_const_lv32_D5A79147,
-        din8 => ap_const_lv32_2E1B2138,
-        din9 => ap_const_lv32_766A0ABB,
-        din10 => ap_const_lv32_A81A664B,
-        din11 => ap_const_lv32_D6990624,
-        din12 => ap_const_lv32_1E376C08,
-        din13 => ap_const_lv32_4ED8AA4A,
-        din14 => ap_const_lv32_78A5636F,
-        din15 => ap_const_lv32_A4506CEB,
-        def => Kt_assign_1_fu_910_p33,
-        sel => trunc_ln766_reg_2159,
-        dout => Kt_assign_1_fu_910_p35);
-
-    add_32ns_32ns_32_1_1_U237 : component test_hmac_sha256_add_32ns_32ns_32_1_1
-    generic map (
-        ID => 1,
-        NUM_STAGE => 1,
-        din0_WIDTH => 32,
-        din1_WIDTH => 32,
-        dout_WIDTH => 32)
-    port map (
-        din0 => Kt_assign_1_fu_910_p35,
-        din1 => add_ln661_4_fu_1083_p1,
-        dout => add_ln661_4_fu_1083_p2);
-
-    add_32ns_32ns_32_1_1_U238 : component test_hmac_sha256_add_32ns_32ns_32_1_1
-    generic map (
-        ID => 1,
-        NUM_STAGE => 1,
-        din0_WIDTH => 32,
-        din1_WIDTH => 32,
-        dout_WIDTH => 32)
-    port map (
-        din0 => add_ln661_4_fu_1083_p2,
-        din1 => h_4_fu_310,
-        dout => add_ln661_6_fu_1089_p2);
-
-    add_32ns_32ns_32_1_1_U239 : component test_hmac_sha256_add_32ns_32ns_32_1_1
-    generic map (
-        ID => 1,
-        NUM_STAGE => 1,
-        din0_WIDTH => 32,
-        din1_WIDTH => 32,
-        dout_WIDTH => 32)
-    port map (
-        din0 => add_ln661_5_fu_1095_p0,
-        din1 => add_ln661_5_fu_1095_p1,
-        dout => add_ln661_5_fu_1095_p2);
-
-    add_32ns_32ns_32_1_1_U240 : component test_hmac_sha256_add_32ns_32ns_32_1_1
-    generic map (
-        ID => 1,
-        NUM_STAGE => 1,
-        din0_WIDTH => 32,
-        din1_WIDTH => 32,
-        dout_WIDTH => 32)
-    port map (
-        din0 => add_ln661_5_fu_1095_p2,
-        din1 => add_ln661_6_fu_1089_p2,
-        dout => T1_1_fu_1101_p2);
-
-    add_32ns_32ns_32_1_1_U241 : component test_hmac_sha256_add_32ns_32ns_32_1_1
-    generic map (
-        ID => 1,
-        NUM_STAGE => 1,
-        din0_WIDTH => 32,
-        din1_WIDTH => 32,
-        dout_WIDTH => 32)
-    port map (
-        din0 => T1_1_fu_1101_p2,
-        din1 => d_3_fu_294,
-        dout => new_e_1_fu_1209_p2);
-
-    add_32ns_32ns_32_1_1_U242 : component test_hmac_sha256_add_32ns_32ns_32_1_1
-    generic map (
-        ID => 1,
-        NUM_STAGE => 1,
-        din0_WIDTH => 32,
-        din1_WIDTH => 32,
-        dout_WIDTH => 32)
-    port map (
-        din0 => add_ln676_2_fu_1215_p0,
-        din1 => T1_1_fu_1101_p2,
-        dout => add_ln676_2_fu_1215_p2);
-
-    add_32ns_32ns_32_1_1_U243 : component test_hmac_sha256_add_32ns_32ns_32_1_1
-    generic map (
-        ID => 1,
-        NUM_STAGE => 1,
-        din0_WIDTH => 32,
-        din1_WIDTH => 32,
-        dout_WIDTH => 32)
-    port map (
-        din0 => add_ln676_2_fu_1215_p2,
-        din1 => new_a_1_fu_1221_p1,
-        dout => new_a_1_fu_1221_p2);
-
-    sparsemux_33_6_32_1_1_U244 : component test_hmac_sha256_sparsemux_33_6_32_1_1
-    generic map (
-        ID => 1,
-        NUM_STAGE => 1,
-        CASE0 => "000000",
-        din0_WIDTH => 32,
-        CASE1 => "000100",
-        din1_WIDTH => 32,
-        CASE2 => "001000",
-        din2_WIDTH => 32,
-        CASE3 => "001100",
-        din3_WIDTH => 32,
-        CASE4 => "010000",
-        din4_WIDTH => 32,
-        CASE5 => "010100",
-        din5_WIDTH => 32,
-        CASE6 => "011000",
-        din6_WIDTH => 32,
-        CASE7 => "011100",
-        din7_WIDTH => 32,
-        CASE8 => "100000",
-        din8_WIDTH => 32,
-        CASE9 => "100100",
-        din9_WIDTH => 32,
-        CASE10 => "101000",
-        din10_WIDTH => 32,
-        CASE11 => "101100",
-        din11_WIDTH => 32,
-        CASE12 => "110000",
-        din12_WIDTH => 32,
-        CASE13 => "110100",
-        din13_WIDTH => 32,
-        CASE14 => "111000",
-        din14_WIDTH => 32,
-        CASE15 => "111100",
-        din15_WIDTH => 32,
-        def_WIDTH => 32,
-        sel_WIDTH => 6,
-        dout_WIDTH => 32)
-    port map (
-        din0 => ap_const_lv32_B5C0FBCF,
-        din1 => ap_const_lv32_923F82A4,
-        din2 => ap_const_lv32_243185BE,
-        din3 => ap_const_lv32_9BDC06A7,
-        din4 => ap_const_lv32_FC19DC6,
-        din5 => ap_const_lv32_5CB0A9DC,
-        din6 => ap_const_lv32_B00327C8,
-        din7 => ap_const_lv32_6CA6351,
-        din8 => ap_const_lv32_4D2C6DFC,
-        din9 => ap_const_lv32_81C2C92E,
-        din10 => ap_const_lv32_C24B8B70,
-        din11 => ap_const_lv32_F40E3585,
-        din12 => ap_const_lv32_2748774C,
-        din13 => ap_const_lv32_5B9CCA4F,
-        din14 => ap_const_lv32_84C87814,
-        din15 => ap_const_lv32_BEF9A3F7,
-        def => Kt_assign_2_fu_1227_p33,
-        sel => trunc_ln766_reg_2159,
-        dout => Kt_assign_2_fu_1227_p35);
-
-    add_32ns_32ns_32_1_1_U245 : component test_hmac_sha256_add_32ns_32ns_32_1_1
-    generic map (
-        ID => 1,
-        NUM_STAGE => 1,
-        din0_WIDTH => 32,
-        din1_WIDTH => 32,
-        dout_WIDTH => 32)
-    port map (
-        din0 => Kt_assign_2_fu_1227_p35,
-        din1 => add_ln661_8_fu_1400_p1,
-        dout => add_ln661_8_fu_1400_p2);
-
-    add_32ns_32ns_32_1_1_U246 : component test_hmac_sha256_add_32ns_32ns_32_1_1
-    generic map (
-        ID => 1,
-        NUM_STAGE => 1,
-        din0_WIDTH => 32,
-        din1_WIDTH => 32,
-        dout_WIDTH => 32)
-    port map (
-        din0 => add_ln661_8_fu_1400_p2,
-        din1 => h_3_fu_302,
-        dout => add_ln661_10_fu_1406_p2);
-
-    add_32ns_32ns_32_1_1_U247 : component test_hmac_sha256_add_32ns_32ns_32_1_1
-    generic map (
-        ID => 1,
-        NUM_STAGE => 1,
-        din0_WIDTH => 32,
-        din1_WIDTH => 32,
-        dout_WIDTH => 32)
-    port map (
-        din0 => add_ln661_9_fu_1412_p0,
-        din1 => add_ln661_9_fu_1412_p1,
-        dout => add_ln661_9_fu_1412_p2);
-
-    add_32ns_32ns_32_1_1_U248 : component test_hmac_sha256_add_32ns_32ns_32_1_1
-    generic map (
-        ID => 1,
-        NUM_STAGE => 1,
-        din0_WIDTH => 32,
-        din1_WIDTH => 32,
-        dout_WIDTH => 32)
-    port map (
-        din0 => add_ln661_9_fu_1412_p2,
-        din1 => add_ln661_10_fu_1406_p2,
-        dout => T1_2_fu_1418_p2);
-
-    add_32ns_32ns_32_1_1_U249 : component test_hmac_sha256_add_32ns_32ns_32_1_1
-    generic map (
-        ID => 1,
-        NUM_STAGE => 1,
-        din0_WIDTH => 32,
-        din1_WIDTH => 32,
-        dout_WIDTH => 32)
-    port map (
-        din0 => T1_2_fu_1418_p2,
-        din1 => ap_sig_allocacmp_d_4_load,
-        dout => new_e_2_fu_1526_p2);
-
-    add_32ns_32ns_32_1_1_U250 : component test_hmac_sha256_add_32ns_32ns_32_1_1
-    generic map (
-        ID => 1,
-        NUM_STAGE => 1,
-        din0_WIDTH => 32,
-        din1_WIDTH => 32,
-        dout_WIDTH => 32)
-    port map (
-        din0 => add_ln676_4_fu_1532_p0,
-        din1 => T1_2_fu_1418_p2,
-        dout => add_ln676_4_fu_1532_p2);
-
-    add_32ns_32ns_32_2_1_U251 : component test_hmac_sha256_add_32ns_32ns_32_2_1
+    add_32ns_32ns_32_2_1_U204 : component test_hmac_sha256_add_32ns_32ns_32_2_1
     generic map (
         ID => 1,
         NUM_STAGE => 2,
@@ -993,120 +800,12 @@ begin
     port map (
         clk => ap_clk,
         reset => ap_rst,
-        din0 => add_ln676_4_fu_1532_p2,
-        din1 => grp_fu_1538_p1,
-        ce => grp_fu_1538_ce,
-        dout => grp_fu_1538_p2);
+        din0 => w_strm_dout,
+        din1 => h_1_fu_418,
+        ce => grp_fu_956_ce,
+        dout => grp_fu_956_p2);
 
-    sparsemux_33_6_32_1_1_U252 : component test_hmac_sha256_sparsemux_33_6_32_1_1
-    generic map (
-        ID => 1,
-        NUM_STAGE => 1,
-        CASE0 => "000000",
-        din0_WIDTH => 32,
-        CASE1 => "000100",
-        din1_WIDTH => 32,
-        CASE2 => "001000",
-        din2_WIDTH => 32,
-        CASE3 => "001100",
-        din3_WIDTH => 32,
-        CASE4 => "010000",
-        din4_WIDTH => 32,
-        CASE5 => "010100",
-        din5_WIDTH => 32,
-        CASE6 => "011000",
-        din6_WIDTH => 32,
-        CASE7 => "011100",
-        din7_WIDTH => 32,
-        CASE8 => "100000",
-        din8_WIDTH => 32,
-        CASE9 => "100100",
-        din9_WIDTH => 32,
-        CASE10 => "101000",
-        din10_WIDTH => 32,
-        CASE11 => "101100",
-        din11_WIDTH => 32,
-        CASE12 => "110000",
-        din12_WIDTH => 32,
-        CASE13 => "110100",
-        din13_WIDTH => 32,
-        CASE14 => "111000",
-        din14_WIDTH => 32,
-        CASE15 => "111100",
-        din15_WIDTH => 32,
-        def_WIDTH => 32,
-        sel_WIDTH => 6,
-        dout_WIDTH => 32)
-    port map (
-        din0 => ap_const_lv32_E9B5DBA5,
-        din1 => ap_const_lv32_AB1C5ED5,
-        din2 => ap_const_lv32_550C7DC3,
-        din3 => ap_const_lv32_C19BF174,
-        din4 => ap_const_lv32_240CA1CC,
-        din5 => ap_const_lv32_76F988DA,
-        din6 => ap_const_lv32_BF597FC7,
-        din7 => ap_const_lv32_14292967,
-        din8 => ap_const_lv32_53380D13,
-        din9 => ap_const_lv32_92722C85,
-        din10 => ap_const_lv32_C76C51A3,
-        din11 => ap_const_lv32_106AA070,
-        din12 => ap_const_lv32_34B0BCB5,
-        din13 => ap_const_lv32_682E6FF3,
-        din14 => ap_const_lv32_8CC70208,
-        din15 => ap_const_lv32_C67178F2,
-        def => Kt_assign_3_fu_1544_p33,
-        sel => trunc_ln766_reg_2159,
-        dout => Kt_assign_3_fu_1544_p35);
-
-    add_32ns_32ns_32_1_1_U253 : component test_hmac_sha256_add_32ns_32ns_32_1_1
-    generic map (
-        ID => 1,
-        NUM_STAGE => 1,
-        din0_WIDTH => 32,
-        din1_WIDTH => 32,
-        dout_WIDTH => 32)
-    port map (
-        din0 => add_ln661_14_fu_1717_p0,
-        din1 => ap_sig_allocacmp_h_2_load,
-        dout => add_ln661_14_fu_1717_p2);
-
-    add_32ns_32ns_32_1_1_U254 : component test_hmac_sha256_add_32ns_32ns_32_1_1
-    generic map (
-        ID => 1,
-        NUM_STAGE => 1,
-        din0_WIDTH => 32,
-        din1_WIDTH => 32,
-        dout_WIDTH => 32)
-    port map (
-        din0 => add_ln661_14_fu_1717_p2,
-        din1 => Kt_assign_3_fu_1544_p35,
-        dout => add_ln661_12_fu_1723_p2);
-
-    add_32ns_32ns_32_1_1_U255 : component test_hmac_sha256_add_32ns_32ns_32_1_1
-    generic map (
-        ID => 1,
-        NUM_STAGE => 1,
-        din0_WIDTH => 32,
-        din1_WIDTH => 32,
-        dout_WIDTH => 32)
-    port map (
-        din0 => add_ln661_12_fu_1723_p2,
-        din1 => add_ln661_13_fu_1729_p1,
-        dout => add_ln661_13_fu_1729_p2);
-
-    add_32ns_32ns_32_1_1_U256 : component test_hmac_sha256_add_32ns_32ns_32_1_1
-    generic map (
-        ID => 1,
-        NUM_STAGE => 1,
-        din0_WIDTH => 32,
-        din1_WIDTH => 32,
-        dout_WIDTH => 32)
-    port map (
-        din0 => add_ln661_13_fu_1729_p2,
-        din1 => T1_3_fu_1735_p1,
-        dout => T1_3_fu_1735_p2);
-
-    add_32ns_32ns_32_2_1_U257 : component test_hmac_sha256_add_32ns_32ns_32_2_1
+    add_32ns_32ns_32_2_1_U205 : component test_hmac_sha256_add_32ns_32ns_32_2_1
     generic map (
         ID => 1,
         NUM_STAGE => 2,
@@ -1116,36 +815,12 @@ begin
     port map (
         clk => ap_clk,
         reset => ap_rst,
-        din0 => T1_3_fu_1735_p2,
-        din1 => ap_sig_allocacmp_d_2_load,
-        ce => grp_fu_1741_ce,
-        dout => grp_fu_1741_p2);
+        din0 => Kt_assign_fu_650_p131,
+        din1 => grp_fu_998_p1,
+        ce => grp_fu_998_ce,
+        dout => grp_fu_998_p2);
 
-    add_32ns_32ns_32_1_1_U258 : component test_hmac_sha256_add_32ns_32ns_32_1_1
-    generic map (
-        ID => 1,
-        NUM_STAGE => 1,
-        din0_WIDTH => 32,
-        din1_WIDTH => 32,
-        dout_WIDTH => 32)
-    port map (
-        din0 => add_ln675_fu_1871_p0,
-        din1 => T1_3_reg_2214,
-        dout => add_ln675_fu_1871_p2);
-
-    add_32ns_32ns_32_1_1_U259 : component test_hmac_sha256_add_32ns_32ns_32_1_1
-    generic map (
-        ID => 1,
-        NUM_STAGE => 1,
-        din0_WIDTH => 32,
-        din1_WIDTH => 32,
-        dout_WIDTH => 32)
-    port map (
-        din0 => add_ln675_fu_1871_p2,
-        din1 => new_a_3_fu_1876_p1,
-        dout => new_a_3_fu_1876_p2);
-
-    add_32ns_32ns_32_2_1_U260 : component test_hmac_sha256_add_32ns_32ns_32_2_1
+    add_32ns_32ns_32_2_1_U206 : component test_hmac_sha256_add_32ns_32ns_32_2_1
     generic map (
         ID => 1,
         NUM_STAGE => 2,
@@ -1155,87 +830,12 @@ begin
     port map (
         clk => ap_clk,
         reset => ap_rst,
-        din0 => new_a_3_fu_1876_p2,
-        din1 => a,
-        ce => grp_fu_1882_ce,
-        dout => grp_fu_1882_p2);
-
-    add_32ns_32ns_32_2_1_U261 : component test_hmac_sha256_add_32ns_32ns_32_2_1
-    generic map (
-        ID => 1,
-        NUM_STAGE => 2,
-        din0_WIDTH => 32,
-        din1_WIDTH => 32,
-        dout_WIDTH => 32)
-    port map (
-        clk => ap_clk,
-        reset => ap_rst,
-        din0 => grp_fu_1538_p2,
-        din1 => b,
-        ce => grp_fu_1887_ce,
-        dout => grp_fu_1887_p2);
-
-    add_32ns_32ns_32_2_1_U262 : component test_hmac_sha256_add_32ns_32ns_32_2_1
-    generic map (
-        ID => 1,
-        NUM_STAGE => 2,
-        din0_WIDTH => 32,
-        din1_WIDTH => 32,
-        dout_WIDTH => 32)
-    port map (
-        clk => ap_clk,
-        reset => ap_rst,
-        din0 => new_a_1_reg_2188,
-        din1 => c,
-        ce => grp_fu_1892_ce,
-        dout => grp_fu_1892_p2);
-
-    add_32ns_32ns_32_2_1_U263 : component test_hmac_sha256_add_32ns_32ns_32_2_1
-    generic map (
-        ID => 1,
-        NUM_STAGE => 2,
-        din0_WIDTH => 32,
-        din1_WIDTH => 32,
-        dout_WIDTH => 32)
-    port map (
-        clk => ap_clk,
-        reset => ap_rst,
-        din0 => new_a_reg_2177,
-        din1 => d,
-        ce => grp_fu_1896_ce,
-        dout => grp_fu_1896_p2);
-
-    add_32ns_32ns_32_2_1_U264 : component test_hmac_sha256_add_32ns_32ns_32_2_1
-    generic map (
-        ID => 1,
-        NUM_STAGE => 2,
-        din0_WIDTH => 32,
-        din1_WIDTH => 32,
-        dout_WIDTH => 32)
-    port map (
-        clk => ap_clk,
-        reset => ap_rst,
-        din0 => grp_fu_1741_p2,
-        din1 => e,
-        ce => grp_fu_1900_ce,
-        dout => grp_fu_1900_p2);
-
-    add_32ns_32ns_32_2_1_U265 : component test_hmac_sha256_add_32ns_32ns_32_2_1
-    generic map (
-        ID => 1,
-        NUM_STAGE => 2,
-        din0_WIDTH => 32,
-        din1_WIDTH => 32,
-        dout_WIDTH => 32)
-    port map (
-        clk => ap_clk,
-        reset => ap_rst,
-        din0 => new_e_2_reg_2204,
+        din0 => ap_sig_allocacmp_e_3,
         din1 => f,
-        ce => grp_fu_1905_ce,
-        dout => grp_fu_1905_p2);
+        ce => grp_fu_1028_ce,
+        dout => grp_fu_1028_p2);
 
-    add_32ns_32ns_32_2_1_U266 : component test_hmac_sha256_add_32ns_32ns_32_2_1
+    add_32ns_32ns_32_2_1_U207 : component test_hmac_sha256_add_32ns_32ns_32_2_1
     generic map (
         ID => 1,
         NUM_STAGE => 2,
@@ -1245,12 +845,12 @@ begin
     port map (
         clk => ap_clk,
         reset => ap_rst,
-        din0 => new_e_1_reg_2183,
+        din0 => g_1_fu_410,
         din1 => g,
-        ce => grp_fu_1909_ce,
-        dout => grp_fu_1909_p2);
+        ce => grp_fu_1033_ce,
+        dout => grp_fu_1033_p2);
 
-    add_32ns_32ns_32_2_1_U267 : component test_hmac_sha256_add_32ns_32ns_32_2_1
+    add_32ns_32ns_32_2_1_U208 : component test_hmac_sha256_add_32ns_32ns_32_2_1
     generic map (
         ID => 1,
         NUM_STAGE => 2,
@@ -1260,10 +860,160 @@ begin
     port map (
         clk => ap_clk,
         reset => ap_rst,
-        din0 => new_e_reg_2172,
+        din0 => h_2_fu_462,
         din1 => h,
-        ce => grp_fu_1913_ce,
-        dout => grp_fu_1913_p2);
+        ce => grp_fu_1038_ce,
+        dout => grp_fu_1038_p2);
+
+    add_32ns_32ns_32_2_1_U209 : component test_hmac_sha256_add_32ns_32ns_32_2_1
+    generic map (
+        ID => 1,
+        NUM_STAGE => 2,
+        din0_WIDTH => 32,
+        din1_WIDTH => 32,
+        dout_WIDTH => 32)
+    port map (
+        clk => ap_clk,
+        reset => ap_rst,
+        din0 => grp_fu_998_p2,
+        din1 => grp_fu_956_p2,
+        ce => grp_fu_1109_ce,
+        dout => grp_fu_1109_p2);
+
+    add_32ns_32ns_32_2_1_U210 : component test_hmac_sha256_add_32ns_32ns_32_2_1
+    generic map (
+        ID => 1,
+        NUM_STAGE => 2,
+        din0_WIDTH => 32,
+        din1_WIDTH => 32,
+        dout_WIDTH => 32)
+    port map (
+        clk => ap_clk,
+        reset => ap_rst,
+        din0 => b_1_fu_414,
+        din1 => b,
+        ce => grp_fu_1175_ce,
+        dout => grp_fu_1175_p2);
+
+    add_32ns_32ns_32_2_1_U211 : component test_hmac_sha256_add_32ns_32ns_32_2_1
+    generic map (
+        ID => 1,
+        NUM_STAGE => 2,
+        din0_WIDTH => 32,
+        din1_WIDTH => 32,
+        dout_WIDTH => 32)
+    port map (
+        clk => ap_clk,
+        reset => ap_rst,
+        din0 => c_1_fu_402,
+        din1 => c,
+        ce => grp_fu_1180_ce,
+        dout => grp_fu_1180_p2);
+
+    add_32ns_32ns_32_2_1_U212 : component test_hmac_sha256_add_32ns_32ns_32_2_1
+    generic map (
+        ID => 1,
+        NUM_STAGE => 2,
+        din0_WIDTH => 32,
+        din1_WIDTH => 32,
+        dout_WIDTH => 32)
+    port map (
+        clk => ap_clk,
+        reset => ap_rst,
+        din0 => d_2_fu_454,
+        din1 => d,
+        ce => grp_fu_1185_ce,
+        dout => grp_fu_1185_p2);
+
+    add_32ns_32ns_32_2_1_U213 : component test_hmac_sha256_add_32ns_32ns_32_2_1
+    generic map (
+        ID => 1,
+        NUM_STAGE => 2,
+        din0_WIDTH => 32,
+        din1_WIDTH => 32,
+        dout_WIDTH => 32)
+    port map (
+        clk => ap_clk,
+        reset => ap_rst,
+        din0 => grp_fu_1109_p2,
+        din1 => xor_ln615_1_reg_1525,
+        ce => grp_fu_1219_ce,
+        dout => grp_fu_1219_p2);
+
+    add_32ns_32ns_32_2_1_U214 : component test_hmac_sha256_add_32ns_32ns_32_2_1
+    generic map (
+        ID => 1,
+        NUM_STAGE => 2,
+        din0_WIDTH => 32,
+        din1_WIDTH => 32,
+        dout_WIDTH => 32)
+    port map (
+        clk => ap_clk,
+        reset => ap_rst,
+        din0 => xor_ln618_2_reg_1556,
+        din1 => xor_ln618_3_reg_1561,
+        ce => grp_fu_1224_ce,
+        dout => grp_fu_1224_p2);
+
+    add_32ns_32ns_32_2_1_U215 : component test_hmac_sha256_add_32ns_32ns_32_2_1
+    generic map (
+        ID => 1,
+        NUM_STAGE => 2,
+        din0_WIDTH => 32,
+        din1_WIDTH => 32,
+        dout_WIDTH => 32)
+    port map (
+        clk => ap_clk,
+        reset => ap_rst,
+        din0 => grp_fu_1219_p2,
+        din1 => d_1_fu_406,
+        ce => grp_fu_1246_ce,
+        dout => grp_fu_1246_p2);
+
+    add_32ns_32ns_32_2_1_U216 : component test_hmac_sha256_add_32ns_32ns_32_2_1
+    generic map (
+        ID => 1,
+        NUM_STAGE => 2,
+        din0_WIDTH => 32,
+        din1_WIDTH => 32,
+        dout_WIDTH => 32)
+    port map (
+        clk => ap_clk,
+        reset => ap_rst,
+        din0 => grp_fu_1219_p2,
+        din1 => grp_fu_1224_p2,
+        ce => grp_fu_1252_ce,
+        dout => grp_fu_1252_p2);
+
+    add_32ns_32ns_32_2_1_U217 : component test_hmac_sha256_add_32ns_32ns_32_2_1
+    generic map (
+        ID => 1,
+        NUM_STAGE => 2,
+        din0_WIDTH => 32,
+        din1_WIDTH => 32,
+        dout_WIDTH => 32)
+    port map (
+        clk => ap_clk,
+        reset => ap_rst,
+        din0 => grp_fu_1252_p2,
+        din1 => a,
+        ce => grp_fu_1262_ce,
+        dout => grp_fu_1262_p2);
+
+    add_32ns_32ns_32_2_1_U218 : component test_hmac_sha256_add_32ns_32ns_32_2_1
+    generic map (
+        ID => 1,
+        NUM_STAGE => 2,
+        din0_WIDTH => 32,
+        din1_WIDTH => 32,
+        dout_WIDTH => 32)
+    port map (
+        clk => ap_clk,
+        reset => ap_rst,
+        din0 => grp_fu_1246_p2,
+        din1 => e,
+        ce => grp_fu_1267_ce,
+        dout => grp_fu_1267_p2);
 
     flow_control_loop_pipe_sequential_init_U : component test_hmac_sha256_flow_control_loop_pipe_sequential_init
     port map (
@@ -1275,7 +1025,7 @@ begin
         ap_start_int => ap_start_int,
         ap_loop_init => ap_loop_init,
         ap_ready_int => ap_ready_int,
-        ap_loop_exit_ready => ap_condition_exit_pp0_iter0_stage0,
+        ap_loop_exit_ready => ap_condition_exit_pp0_iter0_stage2,
         ap_loop_exit_done => ap_done_int,
         ap_continue_int => ap_continue_int,
         ap_done_int => ap_done_int);
@@ -1296,16 +1046,18 @@ begin
     end process;
 
 
-    ap_block_pp0_stage0_subdone_grp0_done_reg_assign_proc : process(ap_clk)
+    ap_block_pp0_stage1_subdone_grp0_done_reg_assign_proc : process(ap_clk)
     begin
         if (ap_clk'event and ap_clk =  '1') then
             if (ap_rst = '1') then
-                ap_block_pp0_stage0_subdone_grp0_done_reg <= ap_const_boolean_0;
+                ap_block_pp0_stage1_subdone_grp0_done_reg <= ap_const_boolean_0;
             else
-                if ((ap_const_boolean_0 = ap_block_pp0_stage0_subdone)) then 
-                    ap_block_pp0_stage0_subdone_grp0_done_reg <= ap_const_boolean_0;
-                elsif ((ap_const_boolean_0 = ap_block_pp0_stage0_subdone_grp0)) then 
-                    ap_block_pp0_stage0_subdone_grp0_done_reg <= ap_const_boolean_1;
+                if ((ap_const_logic_1 = ap_CS_fsm_pp0_stage1)) then
+                    if ((ap_const_boolean_0 = ap_block_pp0_stage1_subdone)) then 
+                        ap_block_pp0_stage1_subdone_grp0_done_reg <= ap_const_boolean_0;
+                    elsif ((ap_const_boolean_0 = ap_block_pp0_stage1_subdone_grp0)) then 
+                        ap_block_pp0_stage1_subdone_grp0_done_reg <= ap_const_boolean_1;
+                    end if;
                 end if; 
             end if;
         end if;
@@ -1320,8 +1072,24 @@ begin
             else
                 if ((ap_continue_int = ap_const_logic_1)) then 
                     ap_done_reg <= ap_const_logic_0;
-                elsif (((ap_const_boolean_0 = ap_block_pp0_stage0_subdone) and (ap_loop_exit_ready_pp0_iter2_reg = ap_const_logic_1))) then 
+                elsif (((ap_loop_exit_ready = ap_const_logic_1) and (ap_const_boolean_0 = ap_block_pp0_stage2_subdone) and (ap_const_logic_1 = ap_CS_fsm_pp0_stage2))) then 
                     ap_done_reg <= ap_const_logic_1;
+                end if; 
+            end if;
+        end if;
+    end process;
+
+
+    ap_enable_reg_pp0_iter0_reg_assign_proc : process(ap_clk)
+    begin
+        if (ap_clk'event and ap_clk =  '1') then
+            if (ap_rst = '1') then
+                ap_enable_reg_pp0_iter0_reg <= ap_const_logic_0;
+            else
+                if ((ap_const_logic_1 = ap_condition_exit_pp0_iter0_stage2)) then 
+                    ap_enable_reg_pp0_iter0_reg <= ap_const_logic_0;
+                elsif ((ap_const_logic_1 = ap_CS_fsm_pp0_stage0)) then 
+                    ap_enable_reg_pp0_iter0_reg <= ap_start_int;
                 end if; 
             end if;
         end if;
@@ -1334,193 +1102,160 @@ begin
             if (ap_rst = '1') then
                 ap_enable_reg_pp0_iter1 <= ap_const_logic_0;
             else
-                if ((ap_const_logic_1 = ap_condition_exit_pp0_iter0_stage0)) then 
+                if (((ap_const_boolean_0 = ap_block_pp0_stage2_subdone) and (ap_enable_reg_pp0_iter1 = ap_const_logic_1) and (ap_const_logic_1 = ap_CS_fsm_pp0_stage2))) then 
                     ap_enable_reg_pp0_iter1 <= ap_const_logic_0;
-                elsif (((ap_const_boolean_0 = ap_block_pp0_stage0_subdone) and (ap_const_logic_1 = ap_CS_fsm_pp0_stage0))) then 
-                    ap_enable_reg_pp0_iter1 <= ap_start_int;
+                elsif (((ap_const_boolean_0 = ap_block_pp0_stage3_subdone) and (ap_const_logic_1 = ap_CS_fsm_pp0_stage3))) then 
+                    ap_enable_reg_pp0_iter1 <= ap_enable_reg_pp0_iter0;
                 end if; 
             end if;
         end if;
     end process;
 
 
-    ap_enable_reg_pp0_iter2_assign_proc : process(ap_clk)
-    begin
-        if (ap_clk'event and ap_clk =  '1') then
-            if (ap_rst = '1') then
-                ap_enable_reg_pp0_iter2 <= ap_const_logic_0;
-            else
-                if ((ap_const_boolean_0 = ap_block_pp0_stage0_subdone)) then 
-                    ap_enable_reg_pp0_iter2 <= ap_enable_reg_pp0_iter1;
-                end if; 
-            end if;
-        end if;
-    end process;
-
-
-    ap_enable_reg_pp0_iter3_assign_proc : process(ap_clk)
-    begin
-        if (ap_clk'event and ap_clk =  '1') then
-            if (ap_rst = '1') then
-                ap_enable_reg_pp0_iter3 <= ap_const_logic_0;
-            else
-                if ((ap_const_boolean_0 = ap_block_pp0_stage0_subdone)) then 
-                    ap_enable_reg_pp0_iter3 <= ap_enable_reg_pp0_iter2;
-                end if; 
-            end if;
-        end if;
-    end process;
-
-
-    d_1_fu_286_assign_proc : process (ap_clk)
+    b_1_fu_414_assign_proc : process (ap_clk)
     begin
         if (ap_clk'event and ap_clk = '1') then
-            if (((ap_const_boolean_0 = ap_block_pp0_stage0_11001_grp1) and (ap_const_logic_1 = ap_CS_fsm_pp0_stage0))) then
-                if ((ap_loop_init = ap_const_logic_1)) then 
-                    d_1_fu_286 <= d;
-                elsif ((ap_enable_reg_pp0_iter1 = ap_const_logic_1)) then 
-                    d_1_fu_286 <= new_a_fu_904_p2;
-                end if;
+            if (((ap_const_boolean_0 = ap_block_pp0_stage0_11001) and (ap_loop_init = ap_const_logic_1) and (ap_const_logic_1 = ap_CS_fsm_pp0_stage0))) then 
+                b_1_fu_414 <= a;
+            elsif (((ap_const_boolean_0 = ap_block_pp0_stage1_subdone_grp0_done_reg) and (ap_const_boolean_0 = ap_block_pp0_stage1_11001_grp0) and (ap_enable_reg_pp0_iter1 = ap_const_logic_1) and (ap_const_logic_1 = ap_CS_fsm_pp0_stage1))) then 
+                b_1_fu_414 <= grp_fu_1252_p2;
             end if; 
         end if;
     end process;
 
-    d_2_fu_290_assign_proc : process (ap_clk)
+    c_1_fu_402_assign_proc : process (ap_clk)
     begin
         if (ap_clk'event and ap_clk = '1') then
-            if ((ap_const_boolean_0 = ap_block_pp0_stage0_11001_grp1)) then
-                if (((ap_loop_init = ap_const_logic_1) and (ap_const_logic_1 = ap_CS_fsm_pp0_stage0))) then 
-                    d_2_fu_290 <= a;
-                elsif ((ap_enable_reg_pp0_iter2 = ap_const_logic_1)) then 
-                    d_2_fu_290 <= new_a_3_fu_1876_p2;
-                end if;
+            if (((ap_const_boolean_0 = ap_block_pp0_stage0_11001) and (ap_loop_init = ap_const_logic_1) and (ap_const_logic_1 = ap_CS_fsm_pp0_stage0))) then 
+                c_1_fu_402 <= b;
+            elsif (((icmp_ln720_reg_1481 = ap_const_lv1_0) and (ap_enable_reg_pp0_iter0_reg = ap_const_logic_1) and (ap_const_boolean_0 = ap_block_pp0_stage2_11001) and (ap_const_logic_1 = ap_CS_fsm_pp0_stage2))) then 
+                c_1_fu_402 <= b_1_fu_414;
             end if; 
         end if;
     end process;
 
-    d_3_fu_294_assign_proc : process (ap_clk)
-    begin
-        if (ap_clk'event and ap_clk = '1') then
-            if (((ap_const_boolean_0 = ap_block_pp0_stage0_11001_grp1) and (ap_const_logic_1 = ap_CS_fsm_pp0_stage0))) then
-                if ((ap_loop_init = ap_const_logic_1)) then 
-                    d_3_fu_294 <= c;
-                elsif ((ap_enable_reg_pp0_iter1 = ap_const_logic_1)) then 
-                    d_3_fu_294 <= new_a_1_fu_1221_p2;
-                end if;
-            end if; 
-        end if;
-    end process;
-
-    d_4_fu_306_assign_proc : process (ap_clk)
-    begin
-        if (ap_clk'event and ap_clk = '1') then
-            if ((ap_const_boolean_0 = ap_block_pp0_stage0_11001_grp1)) then
-                if (((ap_loop_init = ap_const_logic_1) and (ap_const_logic_1 = ap_CS_fsm_pp0_stage0))) then 
-                    d_4_fu_306 <= b;
-                elsif ((ap_enable_reg_pp0_iter2 = ap_const_logic_1)) then 
-                    d_4_fu_306 <= grp_fu_1538_p2;
-                end if;
-            end if; 
-        end if;
-    end process;
-
-    h_1_fu_314_assign_proc : process (ap_clk)
-    begin
-        if (ap_clk'event and ap_clk = '1') then
-            if (((ap_const_boolean_0 = ap_block_pp0_stage0_11001_grp1) and (ap_const_logic_1 = ap_CS_fsm_pp0_stage0))) then
-                if ((ap_loop_init = ap_const_logic_1)) then 
-                    h_1_fu_314 <= h;
-                elsif ((ap_enable_reg_pp0_iter1 = ap_const_logic_1)) then 
-                    h_1_fu_314 <= new_e_fu_892_p2;
-                end if;
-            end if; 
-        end if;
-    end process;
-
-    h_2_fu_298_assign_proc : process (ap_clk)
-    begin
-        if (ap_clk'event and ap_clk = '1') then
-            if ((ap_const_boolean_0 = ap_block_pp0_stage0_11001_grp1)) then
-                if (((ap_loop_init = ap_const_logic_1) and (ap_const_logic_1 = ap_CS_fsm_pp0_stage0))) then 
-                    h_2_fu_298 <= e;
-                elsif ((ap_enable_reg_pp0_iter2 = ap_const_logic_1)) then 
-                    h_2_fu_298 <= grp_fu_1741_p2;
-                end if;
-            end if; 
-        end if;
-    end process;
-
-    h_3_fu_302_assign_proc : process (ap_clk)
-    begin
-        if (ap_clk'event and ap_clk = '1') then
-            if (((ap_const_boolean_0 = ap_block_pp0_stage0_11001_grp1) and (ap_const_logic_1 = ap_CS_fsm_pp0_stage0))) then
-                if ((ap_loop_init = ap_const_logic_1)) then 
-                    h_3_fu_302 <= f;
-                elsif ((ap_enable_reg_pp0_iter1 = ap_const_logic_1)) then 
-                    h_3_fu_302 <= new_e_2_fu_1526_p2;
-                end if;
-            end if; 
-        end if;
-    end process;
-
-    h_4_fu_310_assign_proc : process (ap_clk)
-    begin
-        if (ap_clk'event and ap_clk = '1') then
-            if (((ap_const_boolean_0 = ap_block_pp0_stage0_11001_grp1) and (ap_const_logic_1 = ap_CS_fsm_pp0_stage0))) then
-                if ((ap_loop_init = ap_const_logic_1)) then 
-                    h_4_fu_310 <= g;
-                elsif ((ap_enable_reg_pp0_iter1 = ap_const_logic_1)) then 
-                    h_4_fu_310 <= new_e_1_fu_1209_p2;
-                end if;
-            end if; 
-        end if;
-    end process;
-
-    t_fu_318_assign_proc : process (ap_clk)
+    d_1_fu_406_assign_proc : process (ap_clk)
     begin
         if (ap_clk'event and ap_clk = '1') then
             if (((ap_const_boolean_0 = ap_block_pp0_stage0_11001) and (ap_const_logic_1 = ap_CS_fsm_pp0_stage0))) then
-                if (((tmp_fu_512_p3 = ap_const_lv1_0) and (ap_enable_reg_pp0_iter0 = ap_const_logic_1))) then 
-                    t_fu_318 <= add_ln766_fu_524_p2;
-                elsif ((ap_loop_init = ap_const_logic_1)) then 
-                    t_fu_318 <= ap_const_lv7_0;
+                if ((ap_loop_init = ap_const_logic_1)) then 
+                    d_1_fu_406 <= d;
+                elsif ((ap_enable_reg_pp0_iter1 = ap_const_logic_1)) then 
+                    d_1_fu_406 <= c_3_reg_1535;
                 end if;
+            end if; 
+        end if;
+    end process;
+
+    d_2_fu_454_assign_proc : process (ap_clk)
+    begin
+        if (ap_clk'event and ap_clk = '1') then
+            if (((ap_const_boolean_0 = ap_block_pp0_stage0_11001) and (ap_loop_init = ap_const_logic_1) and (ap_const_logic_1 = ap_CS_fsm_pp0_stage0))) then 
+                d_2_fu_454 <= c;
+            elsif (((icmp_ln720_reg_1481 = ap_const_lv1_0) and (ap_enable_reg_pp0_iter0_reg = ap_const_logic_1) and (ap_const_boolean_0 = ap_block_pp0_stage2_11001) and (ap_const_logic_1 = ap_CS_fsm_pp0_stage2))) then 
+                d_2_fu_454 <= c_1_fu_402;
+            end if; 
+        end if;
+    end process;
+
+    f_1_fu_458_assign_proc : process (ap_clk)
+    begin
+        if (ap_clk'event and ap_clk = '1') then
+            if (((ap_const_boolean_0 = ap_block_pp0_stage0_11001) and (ap_loop_init = ap_const_logic_1) and (ap_const_logic_1 = ap_CS_fsm_pp0_stage0))) then 
+                f_1_fu_458 <= e;
+            elsif (((ap_const_boolean_0 = ap_block_pp0_stage1_11001_grp1) and (ap_enable_reg_pp0_iter1 = ap_const_logic_1) and (ap_const_logic_1 = ap_CS_fsm_pp0_stage1))) then 
+                f_1_fu_458 <= grp_fu_1246_p2;
+            end if; 
+        end if;
+    end process;
+
+    g_1_fu_410_assign_proc : process (ap_clk)
+    begin
+        if (ap_clk'event and ap_clk = '1') then
+            if (((ap_const_boolean_0 = ap_block_pp0_stage0_11001) and (ap_loop_init = ap_const_logic_1) and (ap_const_logic_1 = ap_CS_fsm_pp0_stage0))) then 
+                g_1_fu_410 <= f;
+            elsif (((icmp_ln720_reg_1481 = ap_const_lv1_0) and (ap_enable_reg_pp0_iter0_reg = ap_const_logic_1) and (ap_const_boolean_0 = ap_block_pp0_stage1_11001_grp1) and (ap_const_logic_1 = ap_CS_fsm_pp0_stage1))) then 
+                g_1_fu_410 <= ap_sig_allocacmp_e_3;
+            end if; 
+        end if;
+    end process;
+
+    h_1_fu_418_assign_proc : process (ap_clk)
+    begin
+        if (ap_clk'event and ap_clk = '1') then
+            if (((ap_const_boolean_0 = ap_block_pp0_stage0_11001) and (ap_loop_init = ap_const_logic_1) and (ap_const_logic_1 = ap_CS_fsm_pp0_stage0))) then 
+                h_1_fu_418 <= h;
+            elsif (((icmp_ln720_reg_1481 = ap_const_lv1_0) and (ap_enable_reg_pp0_iter0_reg = ap_const_logic_1) and (ap_const_boolean_0 = ap_block_pp0_stage1_11001_grp1) and (ap_const_logic_1 = ap_CS_fsm_pp0_stage1))) then 
+                h_1_fu_418 <= h_2_fu_462;
+            end if; 
+        end if;
+    end process;
+
+    h_2_fu_462_assign_proc : process (ap_clk)
+    begin
+        if (ap_clk'event and ap_clk = '1') then
+            if (((ap_const_boolean_0 = ap_block_pp0_stage0_11001) and (ap_loop_init = ap_const_logic_1) and (ap_const_logic_1 = ap_CS_fsm_pp0_stage0))) then 
+                h_2_fu_462 <= g;
+            elsif (((icmp_ln720_reg_1481 = ap_const_lv1_0) and (ap_enable_reg_pp0_iter0_reg = ap_const_logic_1) and (ap_const_boolean_0 = ap_block_pp0_stage1_11001_grp1) and (ap_const_logic_1 = ap_CS_fsm_pp0_stage1))) then 
+                h_2_fu_462 <= g_1_fu_410;
+            end if; 
+        end if;
+    end process;
+
+    t_fu_398_assign_proc : process (ap_clk)
+    begin
+        if (ap_clk'event and ap_clk = '1') then
+            if (((ap_const_boolean_0 = ap_block_pp0_stage0_11001) and (ap_loop_init = ap_const_logic_1) and (ap_const_logic_1 = ap_CS_fsm_pp0_stage0))) then 
+                t_fu_398 <= ap_const_lv7_0;
+            elsif (((icmp_ln720_reg_1481 = ap_const_lv1_0) and (ap_enable_reg_pp0_iter0_reg = ap_const_logic_1) and (ap_const_boolean_0 = ap_block_pp0_stage2_11001) and (ap_const_logic_1 = ap_CS_fsm_pp0_stage2))) then 
+                t_fu_398 <= add_ln720_reg_1495;
             end if; 
         end if;
     end process;
     process (ap_clk)
     begin
         if (ap_clk'event and ap_clk = '1') then
-            if (((ap_const_boolean_0 = ap_block_pp0_stage0_11001_grp1) and (ap_const_logic_1 = ap_CS_fsm_pp0_stage0))) then
-                T1_3_reg_2214 <= T1_3_fu_1735_p2;
-                and_ln664_5_reg_2194 <= and_ln664_5_fu_1466_p2;
-                new_a_1_reg_2188 <= new_a_1_fu_1221_p2;
-                new_a_reg_2177 <= new_a_fu_904_p2;
-                new_e_1_reg_2183 <= new_e_1_fu_1209_p2;
-                new_e_2_reg_2204 <= new_e_2_fu_1526_p2;
-                new_e_reg_2172 <= new_e_fu_892_p2;
+            if (((ap_const_boolean_0 = ap_block_pp0_stage1_subdone_grp0_done_reg) and (ap_const_boolean_0 = ap_block_pp0_stage1_11001_grp0) and (ap_const_logic_1 = ap_CS_fsm_pp0_stage1))) then
+                add_ln720_reg_1495 <= add_ln720_fu_636_p2;
             end if;
         end if;
     end process;
     process (ap_clk)
     begin
         if (ap_clk'event and ap_clk = '1') then
-            if (((ap_const_boolean_0 = ap_block_pp0_stage0_11001_grp1) and (ap_enable_reg_pp0_iter3 = ap_const_logic_1))) then
-                add_ln7828_fu_350 <= grp_fu_1882_p2;
-                add_ln7837_fu_346 <= grp_fu_1887_p2;
-                add_ln7864_fu_334 <= grp_fu_1900_p2;
+            if (((ap_const_boolean_0 = ap_block_pp0_stage2_11001) and (ap_enable_reg_pp0_iter1 = ap_const_logic_1) and (ap_const_logic_1 = ap_CS_fsm_pp0_stage2))) then
+                add_ln7298_fu_450 <= grp_fu_1262_p2;
+                add_ln7334_fu_434 <= grp_fu_1267_p2;
             end if;
         end if;
     end process;
     process (ap_clk)
     begin
         if (ap_clk'event and ap_clk = '1') then
-            if (((ap_const_boolean_0 = ap_block_pp0_stage0_subdone_grp0_done_reg) and (ap_const_boolean_0 = ap_block_pp0_stage0_11001_grp0) and (ap_enable_reg_pp0_iter3 = ap_const_logic_1))) then
-                add_ln7846_fu_342 <= grp_fu_1892_p2;
-                add_ln7855_fu_338 <= grp_fu_1896_p2;
-                add_ln7873_fu_330 <= grp_fu_1905_p2;
-                add_ln7882_fu_326 <= grp_fu_1909_p2;
-                add_ln7891_fu_322 <= grp_fu_1913_p2;
+            if (((icmp_ln720_reg_1481 = ap_const_lv1_0) and (ap_enable_reg_pp0_iter0_reg = ap_const_logic_1) and (ap_const_boolean_0 = ap_block_pp0_stage3_11001) and (ap_const_logic_1 = ap_CS_fsm_pp0_stage3))) then
+                add_ln7307_fu_446 <= grp_fu_1175_p2;
+                add_ln7316_fu_442 <= grp_fu_1180_p2;
+                add_ln7325_fu_438 <= grp_fu_1185_p2;
+            end if;
+        end if;
+    end process;
+    process (ap_clk)
+    begin
+        if (ap_clk'event and ap_clk = '1') then
+            if (((icmp_ln720_reg_1481 = ap_const_lv1_0) and (ap_enable_reg_pp0_iter0_reg = ap_const_logic_1) and (ap_const_boolean_0 = ap_block_pp0_stage2_11001) and (ap_const_logic_1 = ap_CS_fsm_pp0_stage2))) then
+                add_ln7343_fu_430 <= grp_fu_1028_p2;
+                add_ln7352_fu_426 <= grp_fu_1033_p2;
+                add_ln7361_fu_422 <= grp_fu_1038_p2;
+            end if;
+        end if;
+    end process;
+    process (ap_clk)
+    begin
+        if (ap_clk'event and ap_clk = '1') then
+            if (((ap_const_boolean_0 = ap_block_pp0_stage2_11001) and (ap_const_logic_1 = ap_CS_fsm_pp0_stage2))) then
+                c_3_reg_1535 <= d_2_fu_454;
+                xor_ln618_2_reg_1556 <= xor_ln618_2_fu_1163_p2;
+                xor_ln618_3_reg_1561 <= xor_ln618_3_fu_1169_p2;
             end if;
         end if;
     end process;
@@ -1528,196 +1263,205 @@ begin
     begin
         if (ap_clk'event and ap_clk = '1') then
             if (((ap_const_boolean_0 = ap_block_pp0_stage0_11001) and (ap_const_logic_1 = ap_CS_fsm_pp0_stage0))) then
-                ap_loop_exit_ready_pp0_iter1_reg <= ap_loop_exit_ready;
-                ap_loop_exit_ready_pp0_iter2_reg <= ap_loop_exit_ready_pp0_iter1_reg;
-                tmp_reg_2155 <= ap_sig_allocacmp_t_1(6 downto 6);
-                tmp_reg_2155_pp0_iter1_reg <= tmp_reg_2155;
-                trunc_ln766_reg_2159 <= trunc_ln766_fu_520_p1;
+                icmp_ln720_reg_1481 <= icmp_ln720_fu_624_p2;
+                t_1_reg_1475 <= ap_sig_allocacmp_t_1;
+            end if;
+        end if;
+    end process;
+    process (ap_clk)
+    begin
+        if (ap_clk'event and ap_clk = '1') then
+            if (((ap_const_boolean_0 = ap_block_pp0_stage1_11001_grp1) and (ap_const_logic_1 = ap_CS_fsm_pp0_stage1))) then
+                xor_ln615_1_reg_1525 <= xor_ln615_1_fu_1022_p2;
             end if;
         end if;
     end process;
 
-    ap_NS_fsm_assign_proc : process (ap_CS_fsm)
+    ap_NS_fsm_assign_proc : process (ap_CS_fsm, ap_block_pp0_stage2_subdone, ap_condition_exit_pp0_iter0_stage2, ap_block_pp0_stage3_subdone, ap_block_pp0_stage1_subdone, ap_block_pp0_stage0_subdone, ap_idle_pp0_1to1, ap_start_int)
     begin
         case ap_CS_fsm is
             when ap_ST_fsm_pp0_stage0 => 
-                ap_NS_fsm <= ap_ST_fsm_pp0_stage0;
+                if ((not(((ap_start_int = ap_const_logic_0) and (ap_idle_pp0_1to1 = ap_const_logic_1))) and (ap_const_boolean_0 = ap_block_pp0_stage0_subdone))) then
+                    ap_NS_fsm <= ap_ST_fsm_pp0_stage1;
+                else
+                    ap_NS_fsm <= ap_ST_fsm_pp0_stage0;
+                end if;
+            when ap_ST_fsm_pp0_stage1 => 
+                if ((ap_const_boolean_0 = ap_block_pp0_stage1_subdone)) then
+                    ap_NS_fsm <= ap_ST_fsm_pp0_stage2;
+                else
+                    ap_NS_fsm <= ap_ST_fsm_pp0_stage1;
+                end if;
+            when ap_ST_fsm_pp0_stage2 => 
+                if ((ap_const_logic_1 = ap_condition_exit_pp0_iter0_stage2)) then
+                    ap_NS_fsm <= ap_ST_fsm_pp0_stage0;
+                elsif ((ap_const_boolean_0 = ap_block_pp0_stage2_subdone)) then
+                    ap_NS_fsm <= ap_ST_fsm_pp0_stage3;
+                else
+                    ap_NS_fsm <= ap_ST_fsm_pp0_stage2;
+                end if;
+            when ap_ST_fsm_pp0_stage3 => 
+                if ((ap_const_boolean_0 = ap_block_pp0_stage3_subdone)) then
+                    ap_NS_fsm <= ap_ST_fsm_pp0_stage0;
+                else
+                    ap_NS_fsm <= ap_ST_fsm_pp0_stage3;
+                end if;
             when others =>  
-                ap_NS_fsm <= "X";
+                ap_NS_fsm <= "XXXX";
         end case;
     end process;
-    Kt_assign_1_fu_910_p33 <= "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX";
-    Kt_assign_2_fu_1227_p33 <= "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX";
-    Kt_assign_3_fu_1544_p33 <= "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX";
-    Kt_assign_fu_587_p33 <= "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX";
-    T1_3_fu_1735_p1 <= (xor_ln661_14_fu_1705_p2 xor or_ln661_10_fu_1697_p3);
-    add_ln661_13_fu_1729_p1 <= (and_ln661_7_fu_1669_p2 xor and_ln661_6_fu_1657_p2);
-    add_ln661_14_fu_1717_p0 <= w_quad_strm_dout(127 downto 96);
-    add_ln661_1_fu_760_p0 <= (and_ln661_fu_706_p2 xor and_ln661_1_fu_712_p2);
-    add_ln661_4_fu_1083_p1 <= (and_ln661_3_fu_1035_p2 xor and_ln661_2_fu_1029_p2);
-    add_ln661_5_fu_1095_p0 <= (xor_ln661_6_fu_1071_p2 xor or_ln661_5_fu_1063_p3);
-    add_ln661_5_fu_1095_p1 <= w_quad_strm_dout(63 downto 32);
-    add_ln661_8_fu_1400_p1 <= (and_ln661_5_fu_1352_p2 xor and_ln661_4_fu_1340_p2);
-    add_ln661_9_fu_1412_p0 <= (xor_ln661_10_fu_1388_p2 xor or_ln661_8_fu_1380_p3);
-    add_ln661_9_fu_1412_p1 <= w_quad_strm_dout(95 downto 64);
-    add_ln661_fu_772_p0 <= (xor_ln661_2_fu_748_p2 xor or_ln661_2_fu_740_p3);
-    add_ln661_fu_772_p1 <= w_quad_strm_dout(32 - 1 downto 0);
-    add_ln675_fu_1871_p0 <= (xor_ln675_2_fu_1860_p2 xor and_ln664_8_fu_1819_p2);
-    add_ln676_2_fu_1215_p0 <= (xor_ln664_6_fu_1197_p2 xor and_ln664_4_fu_1171_p2);
-    add_ln676_4_fu_1532_p0 <= (xor_ln664_10_fu_1514_p2 xor and_ln664_6_fu_1488_p2);
-    add_ln676_fu_898_p0 <= (xor_ln664_fu_868_p2 xor or_ln1_fu_832_p3);
-    add_ln766_fu_524_p2 <= std_logic_vector(unsigned(ap_sig_allocacmp_t_1) + unsigned(ap_const_lv7_4));
-    add_ln7828_out <= add_ln7828_fu_350;
+    Kt_assign_fu_650_p129 <= "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX";
+    Kt_assign_fu_650_p130 <= t_1_reg_1475(6 - 1 downto 0);
+    add_ln720_fu_636_p2 <= std_logic_vector(unsigned(t_1_reg_1475) + unsigned(ap_const_lv7_1));
+    add_ln7298_out <= add_ln7298_fu_450;
 
-    add_ln7828_out_ap_vld_assign_proc : process(ap_block_pp0_stage0_11001_grp1, tmp_reg_2155_pp0_iter1_reg, ap_loop_exit_ready_pp0_iter2_reg)
+    add_ln7298_out_ap_vld_assign_proc : process(ap_CS_fsm_pp0_stage2, icmp_ln720_reg_1481, ap_loop_exit_ready, ap_block_pp0_stage2_11001)
     begin
-        if (((ap_const_boolean_0 = ap_block_pp0_stage0_11001_grp1) and (ap_loop_exit_ready_pp0_iter2_reg = ap_const_logic_1) and (tmp_reg_2155_pp0_iter1_reg = ap_const_lv1_1))) then 
-            add_ln7828_out_ap_vld <= ap_const_logic_1;
+        if (((ap_loop_exit_ready = ap_const_logic_1) and (icmp_ln720_reg_1481 = ap_const_lv1_1) and (ap_const_boolean_0 = ap_block_pp0_stage2_11001) and (ap_const_logic_1 = ap_CS_fsm_pp0_stage2))) then 
+            add_ln7298_out_ap_vld <= ap_const_logic_1;
         else 
-            add_ln7828_out_ap_vld <= ap_const_logic_0;
+            add_ln7298_out_ap_vld <= ap_const_logic_0;
         end if; 
     end process;
 
-    add_ln7837_out <= add_ln7837_fu_346;
+    add_ln7307_out <= add_ln7307_fu_446;
 
-    add_ln7837_out_ap_vld_assign_proc : process(ap_block_pp0_stage0_11001_grp1, tmp_reg_2155_pp0_iter1_reg, ap_loop_exit_ready_pp0_iter2_reg)
+    add_ln7307_out_ap_vld_assign_proc : process(ap_CS_fsm_pp0_stage2, icmp_ln720_reg_1481, ap_loop_exit_ready, ap_block_pp0_stage2_11001)
     begin
-        if (((ap_const_boolean_0 = ap_block_pp0_stage0_11001_grp1) and (ap_loop_exit_ready_pp0_iter2_reg = ap_const_logic_1) and (tmp_reg_2155_pp0_iter1_reg = ap_const_lv1_1))) then 
-            add_ln7837_out_ap_vld <= ap_const_logic_1;
+        if (((ap_loop_exit_ready = ap_const_logic_1) and (icmp_ln720_reg_1481 = ap_const_lv1_1) and (ap_const_boolean_0 = ap_block_pp0_stage2_11001) and (ap_const_logic_1 = ap_CS_fsm_pp0_stage2))) then 
+            add_ln7307_out_ap_vld <= ap_const_logic_1;
         else 
-            add_ln7837_out_ap_vld <= ap_const_logic_0;
+            add_ln7307_out_ap_vld <= ap_const_logic_0;
         end if; 
     end process;
 
-    add_ln7846_out <= add_ln7846_fu_342;
+    add_ln7316_out <= add_ln7316_fu_442;
 
-    add_ln7846_out_ap_vld_assign_proc : process(ap_block_pp0_stage0_11001_grp0, ap_block_pp0_stage0_subdone_grp0_done_reg, tmp_reg_2155_pp0_iter1_reg, ap_loop_exit_ready_pp0_iter2_reg)
+    add_ln7316_out_ap_vld_assign_proc : process(ap_CS_fsm_pp0_stage2, icmp_ln720_reg_1481, ap_loop_exit_ready, ap_block_pp0_stage2_11001)
     begin
-        if (((ap_const_boolean_0 = ap_block_pp0_stage0_subdone_grp0_done_reg) and (ap_const_boolean_0 = ap_block_pp0_stage0_11001_grp0) and (ap_loop_exit_ready_pp0_iter2_reg = ap_const_logic_1) and (tmp_reg_2155_pp0_iter1_reg = ap_const_lv1_1))) then 
-            add_ln7846_out_ap_vld <= ap_const_logic_1;
+        if (((ap_loop_exit_ready = ap_const_logic_1) and (icmp_ln720_reg_1481 = ap_const_lv1_1) and (ap_const_boolean_0 = ap_block_pp0_stage2_11001) and (ap_const_logic_1 = ap_CS_fsm_pp0_stage2))) then 
+            add_ln7316_out_ap_vld <= ap_const_logic_1;
         else 
-            add_ln7846_out_ap_vld <= ap_const_logic_0;
+            add_ln7316_out_ap_vld <= ap_const_logic_0;
         end if; 
     end process;
 
-    add_ln7855_out <= add_ln7855_fu_338;
+    add_ln7325_out <= add_ln7325_fu_438;
 
-    add_ln7855_out_ap_vld_assign_proc : process(ap_block_pp0_stage0_11001_grp0, ap_block_pp0_stage0_subdone_grp0_done_reg, tmp_reg_2155_pp0_iter1_reg, ap_loop_exit_ready_pp0_iter2_reg)
+    add_ln7325_out_ap_vld_assign_proc : process(ap_CS_fsm_pp0_stage2, icmp_ln720_reg_1481, ap_loop_exit_ready, ap_block_pp0_stage2_11001)
     begin
-        if (((ap_const_boolean_0 = ap_block_pp0_stage0_subdone_grp0_done_reg) and (ap_const_boolean_0 = ap_block_pp0_stage0_11001_grp0) and (ap_loop_exit_ready_pp0_iter2_reg = ap_const_logic_1) and (tmp_reg_2155_pp0_iter1_reg = ap_const_lv1_1))) then 
-            add_ln7855_out_ap_vld <= ap_const_logic_1;
+        if (((ap_loop_exit_ready = ap_const_logic_1) and (icmp_ln720_reg_1481 = ap_const_lv1_1) and (ap_const_boolean_0 = ap_block_pp0_stage2_11001) and (ap_const_logic_1 = ap_CS_fsm_pp0_stage2))) then 
+            add_ln7325_out_ap_vld <= ap_const_logic_1;
         else 
-            add_ln7855_out_ap_vld <= ap_const_logic_0;
+            add_ln7325_out_ap_vld <= ap_const_logic_0;
         end if; 
     end process;
 
-    add_ln7864_out <= add_ln7864_fu_334;
+    add_ln7334_out <= add_ln7334_fu_434;
 
-    add_ln7864_out_ap_vld_assign_proc : process(ap_block_pp0_stage0_11001_grp1, tmp_reg_2155_pp0_iter1_reg, ap_loop_exit_ready_pp0_iter2_reg)
+    add_ln7334_out_ap_vld_assign_proc : process(ap_CS_fsm_pp0_stage2, icmp_ln720_reg_1481, ap_loop_exit_ready, ap_block_pp0_stage2_11001)
     begin
-        if (((ap_const_boolean_0 = ap_block_pp0_stage0_11001_grp1) and (ap_loop_exit_ready_pp0_iter2_reg = ap_const_logic_1) and (tmp_reg_2155_pp0_iter1_reg = ap_const_lv1_1))) then 
-            add_ln7864_out_ap_vld <= ap_const_logic_1;
+        if (((ap_loop_exit_ready = ap_const_logic_1) and (icmp_ln720_reg_1481 = ap_const_lv1_1) and (ap_const_boolean_0 = ap_block_pp0_stage2_11001) and (ap_const_logic_1 = ap_CS_fsm_pp0_stage2))) then 
+            add_ln7334_out_ap_vld <= ap_const_logic_1;
         else 
-            add_ln7864_out_ap_vld <= ap_const_logic_0;
+            add_ln7334_out_ap_vld <= ap_const_logic_0;
         end if; 
     end process;
 
-    add_ln7873_out <= add_ln7873_fu_330;
+    add_ln7343_out <= add_ln7343_fu_430;
 
-    add_ln7873_out_ap_vld_assign_proc : process(ap_block_pp0_stage0_11001_grp0, ap_block_pp0_stage0_subdone_grp0_done_reg, tmp_reg_2155_pp0_iter1_reg, ap_loop_exit_ready_pp0_iter2_reg)
+    add_ln7343_out_ap_vld_assign_proc : process(ap_CS_fsm_pp0_stage2, icmp_ln720_reg_1481, ap_loop_exit_ready, ap_block_pp0_stage2_11001)
     begin
-        if (((ap_const_boolean_0 = ap_block_pp0_stage0_subdone_grp0_done_reg) and (ap_const_boolean_0 = ap_block_pp0_stage0_11001_grp0) and (ap_loop_exit_ready_pp0_iter2_reg = ap_const_logic_1) and (tmp_reg_2155_pp0_iter1_reg = ap_const_lv1_1))) then 
-            add_ln7873_out_ap_vld <= ap_const_logic_1;
+        if (((ap_loop_exit_ready = ap_const_logic_1) and (icmp_ln720_reg_1481 = ap_const_lv1_1) and (ap_const_boolean_0 = ap_block_pp0_stage2_11001) and (ap_const_logic_1 = ap_CS_fsm_pp0_stage2))) then 
+            add_ln7343_out_ap_vld <= ap_const_logic_1;
         else 
-            add_ln7873_out_ap_vld <= ap_const_logic_0;
+            add_ln7343_out_ap_vld <= ap_const_logic_0;
         end if; 
     end process;
 
-    add_ln7882_out <= add_ln7882_fu_326;
+    add_ln7352_out <= add_ln7352_fu_426;
 
-    add_ln7882_out_ap_vld_assign_proc : process(ap_block_pp0_stage0_11001_grp0, ap_block_pp0_stage0_subdone_grp0_done_reg, tmp_reg_2155_pp0_iter1_reg, ap_loop_exit_ready_pp0_iter2_reg)
+    add_ln7352_out_ap_vld_assign_proc : process(ap_CS_fsm_pp0_stage2, icmp_ln720_reg_1481, ap_loop_exit_ready, ap_block_pp0_stage2_11001)
     begin
-        if (((ap_const_boolean_0 = ap_block_pp0_stage0_subdone_grp0_done_reg) and (ap_const_boolean_0 = ap_block_pp0_stage0_11001_grp0) and (ap_loop_exit_ready_pp0_iter2_reg = ap_const_logic_1) and (tmp_reg_2155_pp0_iter1_reg = ap_const_lv1_1))) then 
-            add_ln7882_out_ap_vld <= ap_const_logic_1;
+        if (((ap_loop_exit_ready = ap_const_logic_1) and (icmp_ln720_reg_1481 = ap_const_lv1_1) and (ap_const_boolean_0 = ap_block_pp0_stage2_11001) and (ap_const_logic_1 = ap_CS_fsm_pp0_stage2))) then 
+            add_ln7352_out_ap_vld <= ap_const_logic_1;
         else 
-            add_ln7882_out_ap_vld <= ap_const_logic_0;
+            add_ln7352_out_ap_vld <= ap_const_logic_0;
         end if; 
     end process;
 
-    add_ln7891_out <= add_ln7891_fu_322;
+    add_ln7361_out <= add_ln7361_fu_422;
 
-    add_ln7891_out_ap_vld_assign_proc : process(ap_block_pp0_stage0_11001_grp0, ap_block_pp0_stage0_subdone_grp0_done_reg, tmp_reg_2155_pp0_iter1_reg, ap_loop_exit_ready_pp0_iter2_reg)
+    add_ln7361_out_ap_vld_assign_proc : process(ap_CS_fsm_pp0_stage2, icmp_ln720_reg_1481, ap_loop_exit_ready, ap_block_pp0_stage2_11001)
     begin
-        if (((ap_const_boolean_0 = ap_block_pp0_stage0_subdone_grp0_done_reg) and (ap_const_boolean_0 = ap_block_pp0_stage0_11001_grp0) and (ap_loop_exit_ready_pp0_iter2_reg = ap_const_logic_1) and (tmp_reg_2155_pp0_iter1_reg = ap_const_lv1_1))) then 
-            add_ln7891_out_ap_vld <= ap_const_logic_1;
+        if (((ap_loop_exit_ready = ap_const_logic_1) and (icmp_ln720_reg_1481 = ap_const_lv1_1) and (ap_const_boolean_0 = ap_block_pp0_stage2_11001) and (ap_const_logic_1 = ap_CS_fsm_pp0_stage2))) then 
+            add_ln7361_out_ap_vld <= ap_const_logic_1;
         else 
-            add_ln7891_out_ap_vld <= ap_const_logic_0;
+            add_ln7361_out_ap_vld <= ap_const_logic_0;
         end if; 
     end process;
 
-    and_ln661_1_fu_712_p2 <= (xor_ln661_fu_700_p2 and h_4_fu_310);
-    and_ln661_2_fu_1029_p2 <= (new_e_fu_892_p2 and ap_sig_allocacmp_h_2_load);
-    and_ln661_3_fu_1035_p2 <= (xor_ln661_4_fu_1023_p2 and h_3_fu_302);
-    and_ln661_4_fu_1340_p2 <= (new_e_fu_892_p2 and new_e_1_fu_1209_p2);
-    and_ln661_5_fu_1352_p2 <= (xor_ln661_8_fu_1346_p2 and ap_sig_allocacmp_h_2_load);
-    and_ln661_6_fu_1657_p2 <= (new_e_2_fu_1526_p2 and new_e_1_fu_1209_p2);
-    and_ln661_7_fu_1669_p2 <= (xor_ln661_12_fu_1663_p2 and new_e_fu_892_p2);
-    and_ln661_fu_706_p2 <= (h_3_fu_302 and ap_sig_allocacmp_h_2_load);
-    and_ln664_1_fu_848_p2 <= (d_3_fu_294 and ap_sig_allocacmp_d_2_load);
-    and_ln664_2_fu_862_p2 <= (d_3_fu_294 and ap_sig_allocacmp_d_4_load);
-    and_ln664_3_fu_1149_p2 <= (new_a_fu_904_p2 and ap_sig_allocacmp_d_2_load);
-    and_ln664_4_fu_1171_p2 <= (new_a_fu_904_p2 and ap_sig_allocacmp_d_4_load);
-    and_ln664_5_fu_1466_p2 <= (new_a_fu_904_p2 and new_a_1_fu_1221_p2);
-    and_ln664_6_fu_1488_p2 <= (new_a_1_fu_1221_p2 and ap_sig_allocacmp_d_2_load);
-    and_ln664_7_fu_1814_p2 <= (new_a_1_reg_2188 and grp_fu_1538_p2);
-    and_ln664_8_fu_1819_p2 <= (new_a_reg_2177 and grp_fu_1538_p2);
-    and_ln664_fu_826_p2 <= (ap_sig_allocacmp_d_4_load and ap_sig_allocacmp_d_2_load);
+    and_ln615_1_fu_1016_p2 <= (xor_ln615_fu_1004_p2 and h_2_fu_462);
+    and_ln615_fu_1010_p2 <= (g_1_fu_410 and ap_sig_allocacmp_e_3);
+    and_ln618_1_fu_1151_p2 <= (d_2_fu_454 and c_1_fu_402);
+    and_ln618_fu_1145_p2 <= (xor_ln618_fu_1139_p2 and b_1_fu_414);
     ap_CS_fsm_pp0_stage0 <= ap_CS_fsm(0);
+    ap_CS_fsm_pp0_stage1 <= ap_CS_fsm(1);
+    ap_CS_fsm_pp0_stage2 <= ap_CS_fsm(2);
+    ap_CS_fsm_pp0_stage3 <= ap_CS_fsm(3);
         ap_block_pp0_stage0 <= not((ap_const_boolean_1 = ap_const_boolean_1));
-        ap_block_pp0_stage0_01001_grp0 <= not((ap_const_boolean_1 = ap_const_boolean_1));
+        ap_block_pp0_stage0_11001 <= not((ap_const_boolean_1 = ap_const_boolean_1));
+        ap_block_pp0_stage0_subdone <= not((ap_const_boolean_1 = ap_const_boolean_1));
 
-    ap_block_pp0_stage0_01001_grp1_assign_proc : process(ap_enable_reg_pp0_iter1, w_quad_strm_empty_n)
+    ap_block_pp0_stage1_11001_assign_proc : process(ap_enable_reg_pp0_iter0_reg, ap_block_state2_pp0_stage1_iter0_grp1)
     begin
-                ap_block_pp0_stage0_01001_grp1 <= ((w_quad_strm_empty_n = ap_const_logic_0) and (ap_enable_reg_pp0_iter1 = ap_const_logic_1));
+                ap_block_pp0_stage1_11001 <= ((ap_enable_reg_pp0_iter0_reg = ap_const_logic_1) and (ap_const_boolean_1 = ap_block_state2_pp0_stage1_iter0_grp1));
+    end process;
+
+        ap_block_pp0_stage1_11001_grp0 <= not((ap_const_boolean_1 = ap_const_boolean_1));
+
+    ap_block_pp0_stage1_11001_grp1_assign_proc : process(ap_enable_reg_pp0_iter0_reg, ap_block_state2_pp0_stage1_iter0_grp1)
+    begin
+                ap_block_pp0_stage1_11001_grp1 <= ((ap_enable_reg_pp0_iter0_reg = ap_const_logic_1) and (ap_const_boolean_1 = ap_block_state2_pp0_stage1_iter0_grp1));
+    end process;
+
+        ap_block_pp0_stage1_grp0 <= not((ap_const_boolean_1 = ap_const_boolean_1));
+        ap_block_pp0_stage1_grp1 <= not((ap_const_boolean_1 = ap_const_boolean_1));
+
+    ap_block_pp0_stage1_subdone_assign_proc : process(ap_enable_reg_pp0_iter0_reg, ap_block_state2_pp0_stage1_iter0_grp1)
+    begin
+                ap_block_pp0_stage1_subdone <= ((ap_enable_reg_pp0_iter0_reg = ap_const_logic_1) and (ap_const_boolean_1 = ap_block_state2_pp0_stage1_iter0_grp1));
+    end process;
+
+        ap_block_pp0_stage1_subdone_grp0 <= not((ap_const_boolean_1 = ap_const_boolean_1));
+        ap_block_pp0_stage2 <= not((ap_const_boolean_1 = ap_const_boolean_1));
+        ap_block_pp0_stage2_01001 <= not((ap_const_boolean_1 = ap_const_boolean_1));
+        ap_block_pp0_stage2_11001 <= not((ap_const_boolean_1 = ap_const_boolean_1));
+        ap_block_pp0_stage2_subdone <= not((ap_const_boolean_1 = ap_const_boolean_1));
+        ap_block_pp0_stage3 <= not((ap_const_boolean_1 = ap_const_boolean_1));
+        ap_block_pp0_stage3_11001 <= not((ap_const_boolean_1 = ap_const_boolean_1));
+        ap_block_pp0_stage3_subdone <= not((ap_const_boolean_1 = ap_const_boolean_1));
+
+    ap_block_state2_pp0_stage1_iter0_grp1_assign_proc : process(icmp_ln720_reg_1481, w_strm_empty_n)
+    begin
+                ap_block_state2_pp0_stage1_iter0_grp1 <= ((w_strm_empty_n = ap_const_logic_0) and (icmp_ln720_reg_1481 = ap_const_lv1_0));
     end process;
 
 
-    ap_block_pp0_stage0_11001_assign_proc : process(ap_enable_reg_pp0_iter1, w_quad_strm_empty_n)
+    ap_condition_exit_pp0_iter0_stage2_assign_proc : process(ap_CS_fsm_pp0_stage2, ap_block_pp0_stage2_subdone, ap_enable_reg_pp0_iter0_reg, icmp_ln720_reg_1481)
     begin
-                ap_block_pp0_stage0_11001 <= ((w_quad_strm_empty_n = ap_const_logic_0) and (ap_enable_reg_pp0_iter1 = ap_const_logic_1));
-    end process;
-
-        ap_block_pp0_stage0_11001_grp0 <= not((ap_const_boolean_1 = ap_const_boolean_1));
-
-    ap_block_pp0_stage0_11001_grp1_assign_proc : process(ap_enable_reg_pp0_iter1, w_quad_strm_empty_n)
-    begin
-                ap_block_pp0_stage0_11001_grp1 <= ((w_quad_strm_empty_n = ap_const_logic_0) and (ap_enable_reg_pp0_iter1 = ap_const_logic_1));
-    end process;
-
-        ap_block_pp0_stage0_grp0 <= not((ap_const_boolean_1 = ap_const_boolean_1));
-        ap_block_pp0_stage0_grp1 <= not((ap_const_boolean_1 = ap_const_boolean_1));
-
-    ap_block_pp0_stage0_subdone_assign_proc : process(ap_enable_reg_pp0_iter1, w_quad_strm_empty_n)
-    begin
-                ap_block_pp0_stage0_subdone <= ((w_quad_strm_empty_n = ap_const_logic_0) and (ap_enable_reg_pp0_iter1 = ap_const_logic_1));
-    end process;
-
-        ap_block_pp0_stage0_subdone_grp0 <= not((ap_const_boolean_1 = ap_const_boolean_1));
-
-    ap_condition_exit_pp0_iter0_stage0_assign_proc : process(ap_CS_fsm_pp0_stage0, ap_enable_reg_pp0_iter0, ap_block_pp0_stage0_subdone, tmp_fu_512_p3)
-    begin
-        if (((tmp_fu_512_p3 = ap_const_lv1_1) and (ap_const_boolean_0 = ap_block_pp0_stage0_subdone) and (ap_enable_reg_pp0_iter0 = ap_const_logic_1) and (ap_const_logic_1 = ap_CS_fsm_pp0_stage0))) then 
-            ap_condition_exit_pp0_iter0_stage0 <= ap_const_logic_1;
+        if (((icmp_ln720_reg_1481 = ap_const_lv1_1) and (ap_enable_reg_pp0_iter0_reg = ap_const_logic_1) and (ap_const_boolean_0 = ap_block_pp0_stage2_subdone) and (ap_const_logic_1 = ap_CS_fsm_pp0_stage2))) then 
+            ap_condition_exit_pp0_iter0_stage2 <= ap_const_logic_1;
         else 
-            ap_condition_exit_pp0_iter0_stage0 <= ap_const_logic_0;
+            ap_condition_exit_pp0_iter0_stage2 <= ap_const_logic_0;
         end if; 
     end process;
 
     ap_done <= ap_done_sig;
 
-    ap_done_int_assign_proc : process(ap_block_pp0_stage0_subdone, ap_loop_exit_ready_pp0_iter2_reg, ap_done_reg)
+    ap_done_int_assign_proc : process(ap_CS_fsm_pp0_stage2, ap_block_pp0_stage2_subdone, ap_loop_exit_ready, ap_done_reg)
     begin
-        if (((ap_const_boolean_0 = ap_block_pp0_stage0_subdone) and (ap_loop_exit_ready_pp0_iter2_reg = ap_const_logic_1))) then 
+        if (((ap_loop_exit_ready = ap_const_logic_1) and (ap_const_boolean_0 = ap_block_pp0_stage2_subdone) and (ap_const_logic_1 = ap_CS_fsm_pp0_stage2))) then 
             ap_done_int <= ap_const_logic_1;
         else 
             ap_done_int <= ap_done_reg;
@@ -1725,11 +1469,20 @@ begin
     end process;
 
     ap_enable_pp0 <= (ap_idle_pp0 xor ap_const_logic_1);
-    ap_enable_reg_pp0_iter0 <= ap_start_int;
+
+    ap_enable_reg_pp0_iter0_assign_proc : process(ap_CS_fsm_pp0_stage0, ap_enable_reg_pp0_iter0_reg, ap_start_int)
+    begin
+        if ((ap_const_logic_1 = ap_CS_fsm_pp0_stage0)) then 
+            ap_enable_reg_pp0_iter0 <= ap_start_int;
+        else 
+            ap_enable_reg_pp0_iter0 <= ap_enable_reg_pp0_iter0_reg;
+        end if; 
+    end process;
+
 
     ap_idle_assign_proc : process(ap_CS_fsm_pp0_stage0, ap_idle_pp0, ap_start_int)
     begin
-        if (((ap_idle_pp0 = ap_const_logic_1) and (ap_const_logic_1 = ap_CS_fsm_pp0_stage0) and (ap_start_int = ap_const_logic_0))) then 
+        if (((ap_start_int = ap_const_logic_0) and (ap_idle_pp0 = ap_const_logic_1) and (ap_const_logic_1 = ap_CS_fsm_pp0_stage0))) then 
             ap_idle <= ap_const_logic_1;
         else 
             ap_idle <= ap_const_logic_0;
@@ -1737,21 +1490,31 @@ begin
     end process;
 
 
-    ap_idle_pp0_assign_proc : process(ap_enable_reg_pp0_iter0, ap_enable_reg_pp0_iter1, ap_enable_reg_pp0_iter2, ap_enable_reg_pp0_iter3)
+    ap_idle_pp0_assign_proc : process(ap_enable_reg_pp0_iter0, ap_enable_reg_pp0_iter1)
     begin
-        if (((ap_enable_reg_pp0_iter3 = ap_const_logic_0) and (ap_enable_reg_pp0_iter2 = ap_const_logic_0) and (ap_enable_reg_pp0_iter1 = ap_const_logic_0) and (ap_enable_reg_pp0_iter0 = ap_const_logic_0))) then 
+        if (((ap_enable_reg_pp0_iter1 = ap_const_logic_0) and (ap_enable_reg_pp0_iter0 = ap_const_logic_0))) then 
             ap_idle_pp0 <= ap_const_logic_1;
         else 
             ap_idle_pp0 <= ap_const_logic_0;
         end if; 
     end process;
 
-    ap_loop_exit_ready <= ap_condition_exit_pp0_iter0_stage0;
+
+    ap_idle_pp0_1to1_assign_proc : process(ap_enable_reg_pp0_iter1)
+    begin
+        if ((ap_enable_reg_pp0_iter1 = ap_const_logic_0)) then 
+            ap_idle_pp0_1to1 <= ap_const_logic_1;
+        else 
+            ap_idle_pp0_1to1 <= ap_const_logic_0;
+        end if; 
+    end process;
+
+    ap_loop_exit_ready <= ap_condition_exit_pp0_iter0_stage2;
     ap_ready <= ap_ready_sig;
 
-    ap_ready_int_assign_proc : process(ap_CS_fsm_pp0_stage0, ap_enable_reg_pp0_iter0, ap_block_pp0_stage0_subdone)
+    ap_ready_int_assign_proc : process(ap_enable_reg_pp0_iter0_reg, ap_CS_fsm_pp0_stage3, ap_block_pp0_stage3_subdone)
     begin
-        if (((ap_const_boolean_0 = ap_block_pp0_stage0_subdone) and (ap_enable_reg_pp0_iter0 = ap_const_logic_1) and (ap_const_logic_1 = ap_CS_fsm_pp0_stage0))) then 
+        if (((ap_enable_reg_pp0_iter0_reg = ap_const_logic_1) and (ap_const_boolean_0 = ap_block_pp0_stage3_subdone) and (ap_const_logic_1 = ap_CS_fsm_pp0_stage3))) then 
             ap_ready_int <= ap_const_logic_1;
         else 
             ap_ready_int <= ap_const_logic_0;
@@ -1759,257 +1522,220 @@ begin
     end process;
 
 
-    ap_sig_allocacmp_d_2_load_assign_proc : process(ap_enable_reg_pp0_iter2, ap_block_pp0_stage0_grp1, new_a_3_fu_1876_p2, d_2_fu_290)
+    ap_sig_allocacmp_e_3_assign_proc : process(ap_enable_reg_pp0_iter1, ap_CS_fsm_pp0_stage1, ap_block_pp0_stage1_grp1, grp_fu_1246_p2, f_1_fu_458)
     begin
-        if (((ap_const_boolean_0 = ap_block_pp0_stage0_grp1) and (ap_enable_reg_pp0_iter2 = ap_const_logic_1))) then 
-            ap_sig_allocacmp_d_2_load <= new_a_3_fu_1876_p2;
+        if (((ap_const_boolean_0 = ap_block_pp0_stage1_grp1) and (ap_enable_reg_pp0_iter1 = ap_const_logic_1) and (ap_const_logic_1 = ap_CS_fsm_pp0_stage1))) then 
+            ap_sig_allocacmp_e_3 <= grp_fu_1246_p2;
         else 
-            ap_sig_allocacmp_d_2_load <= d_2_fu_290;
+            ap_sig_allocacmp_e_3 <= f_1_fu_458;
         end if; 
     end process;
 
 
-    ap_sig_allocacmp_d_4_load_assign_proc : process(ap_enable_reg_pp0_iter2, ap_block_pp0_stage0_grp1, grp_fu_1538_p2, d_4_fu_306)
-    begin
-        if (((ap_const_boolean_0 = ap_block_pp0_stage0_grp1) and (ap_enable_reg_pp0_iter2 = ap_const_logic_1))) then 
-            ap_sig_allocacmp_d_4_load <= grp_fu_1538_p2;
-        else 
-            ap_sig_allocacmp_d_4_load <= d_4_fu_306;
-        end if; 
-    end process;
-
-
-    ap_sig_allocacmp_h_2_load_assign_proc : process(ap_enable_reg_pp0_iter2, ap_block_pp0_stage0_grp1, grp_fu_1741_p2, h_2_fu_298)
-    begin
-        if (((ap_const_boolean_0 = ap_block_pp0_stage0_grp1) and (ap_enable_reg_pp0_iter2 = ap_const_logic_1))) then 
-            ap_sig_allocacmp_h_2_load <= grp_fu_1741_p2;
-        else 
-            ap_sig_allocacmp_h_2_load <= h_2_fu_298;
-        end if; 
-    end process;
-
-
-    ap_sig_allocacmp_t_1_assign_proc : process(ap_CS_fsm_pp0_stage0, ap_loop_init, t_fu_318, ap_block_pp0_stage0)
+    ap_sig_allocacmp_t_1_assign_proc : process(ap_CS_fsm_pp0_stage0, t_fu_398, ap_loop_init, ap_block_pp0_stage0)
     begin
         if (((ap_const_boolean_0 = ap_block_pp0_stage0) and (ap_loop_init = ap_const_logic_1) and (ap_const_logic_1 = ap_CS_fsm_pp0_stage0))) then 
             ap_sig_allocacmp_t_1 <= ap_const_lv7_0;
         else 
-            ap_sig_allocacmp_t_1 <= t_fu_318;
+            ap_sig_allocacmp_t_1 <= t_fu_398;
         end if; 
     end process;
 
 
-    grp_fu_1538_ce_assign_proc : process(ap_CS_fsm_pp0_stage0, ap_block_pp0_stage0_11001_grp1)
+    grp_fu_1028_ce_assign_proc : process(ap_CS_fsm_pp0_stage2, ap_CS_fsm_pp0_stage1, ap_block_pp0_stage1_11001_grp1, ap_block_pp0_stage2_11001)
     begin
-        if (((ap_const_boolean_0 = ap_block_pp0_stage0_11001_grp1) and (ap_const_logic_1 = ap_CS_fsm_pp0_stage0))) then 
-            grp_fu_1538_ce <= ap_const_logic_1;
+        if ((((ap_const_boolean_0 = ap_block_pp0_stage2_11001) and (ap_const_logic_1 = ap_CS_fsm_pp0_stage2)) or ((ap_const_boolean_0 = ap_block_pp0_stage1_11001_grp1) and (ap_const_logic_1 = ap_CS_fsm_pp0_stage1)))) then 
+            grp_fu_1028_ce <= ap_const_logic_1;
         else 
-            grp_fu_1538_ce <= ap_const_logic_0;
+            grp_fu_1028_ce <= ap_const_logic_0;
         end if; 
     end process;
 
-    grp_fu_1538_p1 <= (xor_ln664_8_fu_1502_p2 xor or_ln664_6_fu_1472_p3);
 
-    grp_fu_1741_ce_assign_proc : process(ap_CS_fsm_pp0_stage0, ap_block_pp0_stage0_11001_grp1)
+    grp_fu_1033_ce_assign_proc : process(ap_CS_fsm_pp0_stage2, ap_CS_fsm_pp0_stage1, ap_block_pp0_stage1_11001_grp1, ap_block_pp0_stage2_11001)
     begin
-        if (((ap_const_boolean_0 = ap_block_pp0_stage0_11001_grp1) and (ap_const_logic_1 = ap_CS_fsm_pp0_stage0))) then 
-            grp_fu_1741_ce <= ap_const_logic_1;
+        if ((((ap_const_boolean_0 = ap_block_pp0_stage2_11001) and (ap_const_logic_1 = ap_CS_fsm_pp0_stage2)) or ((ap_const_boolean_0 = ap_block_pp0_stage1_11001_grp1) and (ap_const_logic_1 = ap_CS_fsm_pp0_stage1)))) then 
+            grp_fu_1033_ce <= ap_const_logic_1;
         else 
-            grp_fu_1741_ce <= ap_const_logic_0;
+            grp_fu_1033_ce <= ap_const_logic_0;
         end if; 
     end process;
 
 
-    grp_fu_1882_ce_assign_proc : process(ap_block_pp0_stage0_11001_grp1)
+    grp_fu_1038_ce_assign_proc : process(ap_CS_fsm_pp0_stage2, ap_CS_fsm_pp0_stage1, ap_block_pp0_stage1_11001_grp1, ap_block_pp0_stage2_11001)
     begin
-        if ((ap_const_boolean_0 = ap_block_pp0_stage0_11001_grp1)) then 
-            grp_fu_1882_ce <= ap_const_logic_1;
+        if ((((ap_const_boolean_0 = ap_block_pp0_stage2_11001) and (ap_const_logic_1 = ap_CS_fsm_pp0_stage2)) or ((ap_const_boolean_0 = ap_block_pp0_stage1_11001_grp1) and (ap_const_logic_1 = ap_CS_fsm_pp0_stage1)))) then 
+            grp_fu_1038_ce <= ap_const_logic_1;
         else 
-            grp_fu_1882_ce <= ap_const_logic_0;
+            grp_fu_1038_ce <= ap_const_logic_0;
         end if; 
     end process;
 
 
-    grp_fu_1887_ce_assign_proc : process(ap_block_pp0_stage0_11001_grp1)
+    grp_fu_1109_ce_assign_proc : process(ap_CS_fsm_pp0_stage2, ap_CS_fsm_pp0_stage3, ap_block_pp0_stage2_11001, ap_block_pp0_stage3_11001)
     begin
-        if ((ap_const_boolean_0 = ap_block_pp0_stage0_11001_grp1)) then 
-            grp_fu_1887_ce <= ap_const_logic_1;
+        if ((((ap_const_boolean_0 = ap_block_pp0_stage3_11001) and (ap_const_logic_1 = ap_CS_fsm_pp0_stage3)) or ((ap_const_boolean_0 = ap_block_pp0_stage2_11001) and (ap_const_logic_1 = ap_CS_fsm_pp0_stage2)))) then 
+            grp_fu_1109_ce <= ap_const_logic_1;
         else 
-            grp_fu_1887_ce <= ap_const_logic_0;
+            grp_fu_1109_ce <= ap_const_logic_0;
         end if; 
     end process;
 
 
-    grp_fu_1892_ce_assign_proc : process(ap_block_pp0_stage0_11001_grp0, ap_block_pp0_stage0_subdone_grp0_done_reg)
+    grp_fu_1175_ce_assign_proc : process(ap_CS_fsm_pp0_stage2, ap_CS_fsm_pp0_stage3, ap_block_pp0_stage2_11001, ap_block_pp0_stage3_11001)
     begin
-        if (((ap_const_boolean_0 = ap_block_pp0_stage0_subdone_grp0_done_reg) and (ap_const_boolean_0 = ap_block_pp0_stage0_11001_grp0))) then 
-            grp_fu_1892_ce <= ap_const_logic_1;
+        if ((((ap_const_boolean_0 = ap_block_pp0_stage3_11001) and (ap_const_logic_1 = ap_CS_fsm_pp0_stage3)) or ((ap_const_boolean_0 = ap_block_pp0_stage2_11001) and (ap_const_logic_1 = ap_CS_fsm_pp0_stage2)))) then 
+            grp_fu_1175_ce <= ap_const_logic_1;
         else 
-            grp_fu_1892_ce <= ap_const_logic_0;
+            grp_fu_1175_ce <= ap_const_logic_0;
         end if; 
     end process;
 
 
-    grp_fu_1896_ce_assign_proc : process(ap_block_pp0_stage0_11001_grp0, ap_block_pp0_stage0_subdone_grp0_done_reg)
+    grp_fu_1180_ce_assign_proc : process(ap_CS_fsm_pp0_stage2, ap_CS_fsm_pp0_stage3, ap_block_pp0_stage2_11001, ap_block_pp0_stage3_11001)
     begin
-        if (((ap_const_boolean_0 = ap_block_pp0_stage0_subdone_grp0_done_reg) and (ap_const_boolean_0 = ap_block_pp0_stage0_11001_grp0))) then 
-            grp_fu_1896_ce <= ap_const_logic_1;
+        if ((((ap_const_boolean_0 = ap_block_pp0_stage3_11001) and (ap_const_logic_1 = ap_CS_fsm_pp0_stage3)) or ((ap_const_boolean_0 = ap_block_pp0_stage2_11001) and (ap_const_logic_1 = ap_CS_fsm_pp0_stage2)))) then 
+            grp_fu_1180_ce <= ap_const_logic_1;
         else 
-            grp_fu_1896_ce <= ap_const_logic_0;
+            grp_fu_1180_ce <= ap_const_logic_0;
         end if; 
     end process;
 
 
-    grp_fu_1900_ce_assign_proc : process(ap_block_pp0_stage0_11001_grp1)
+    grp_fu_1185_ce_assign_proc : process(ap_CS_fsm_pp0_stage2, ap_CS_fsm_pp0_stage3, ap_block_pp0_stage2_11001, ap_block_pp0_stage3_11001)
     begin
-        if ((ap_const_boolean_0 = ap_block_pp0_stage0_11001_grp1)) then 
-            grp_fu_1900_ce <= ap_const_logic_1;
+        if ((((ap_const_boolean_0 = ap_block_pp0_stage3_11001) and (ap_const_logic_1 = ap_CS_fsm_pp0_stage3)) or ((ap_const_boolean_0 = ap_block_pp0_stage2_11001) and (ap_const_logic_1 = ap_CS_fsm_pp0_stage2)))) then 
+            grp_fu_1185_ce <= ap_const_logic_1;
         else 
-            grp_fu_1900_ce <= ap_const_logic_0;
+            grp_fu_1185_ce <= ap_const_logic_0;
         end if; 
     end process;
 
 
-    grp_fu_1905_ce_assign_proc : process(ap_block_pp0_stage0_11001_grp0, ap_block_pp0_stage0_subdone_grp0_done_reg)
+    grp_fu_1219_ce_assign_proc : process(ap_CS_fsm_pp0_stage0, ap_CS_fsm_pp0_stage3, ap_block_pp0_stage0_11001, ap_block_pp0_stage3_11001)
     begin
-        if (((ap_const_boolean_0 = ap_block_pp0_stage0_subdone_grp0_done_reg) and (ap_const_boolean_0 = ap_block_pp0_stage0_11001_grp0))) then 
-            grp_fu_1905_ce <= ap_const_logic_1;
+        if ((((ap_const_boolean_0 = ap_block_pp0_stage3_11001) and (ap_const_logic_1 = ap_CS_fsm_pp0_stage3)) or ((ap_const_boolean_0 = ap_block_pp0_stage0_11001) and (ap_const_logic_1 = ap_CS_fsm_pp0_stage0)))) then 
+            grp_fu_1219_ce <= ap_const_logic_1;
         else 
-            grp_fu_1905_ce <= ap_const_logic_0;
+            grp_fu_1219_ce <= ap_const_logic_0;
         end if; 
     end process;
 
 
-    grp_fu_1909_ce_assign_proc : process(ap_block_pp0_stage0_11001_grp0, ap_block_pp0_stage0_subdone_grp0_done_reg)
+    grp_fu_1224_ce_assign_proc : process(ap_CS_fsm_pp0_stage0, ap_CS_fsm_pp0_stage3, ap_block_pp0_stage0_11001, ap_block_pp0_stage3_11001)
     begin
-        if (((ap_const_boolean_0 = ap_block_pp0_stage0_subdone_grp0_done_reg) and (ap_const_boolean_0 = ap_block_pp0_stage0_11001_grp0))) then 
-            grp_fu_1909_ce <= ap_const_logic_1;
+        if ((((ap_const_boolean_0 = ap_block_pp0_stage3_11001) and (ap_const_logic_1 = ap_CS_fsm_pp0_stage3)) or ((ap_const_boolean_0 = ap_block_pp0_stage0_11001) and (ap_const_logic_1 = ap_CS_fsm_pp0_stage0)))) then 
+            grp_fu_1224_ce <= ap_const_logic_1;
         else 
-            grp_fu_1909_ce <= ap_const_logic_0;
+            grp_fu_1224_ce <= ap_const_logic_0;
         end if; 
     end process;
 
 
-    grp_fu_1913_ce_assign_proc : process(ap_block_pp0_stage0_11001_grp0, ap_block_pp0_stage0_subdone_grp0_done_reg)
+    grp_fu_1246_ce_assign_proc : process(ap_CS_fsm_pp0_stage0, ap_CS_fsm_pp0_stage1, ap_block_pp0_stage0_11001, ap_block_pp0_stage1_11001_grp1)
     begin
-        if (((ap_const_boolean_0 = ap_block_pp0_stage0_subdone_grp0_done_reg) and (ap_const_boolean_0 = ap_block_pp0_stage0_11001_grp0))) then 
-            grp_fu_1913_ce <= ap_const_logic_1;
+        if ((((ap_const_boolean_0 = ap_block_pp0_stage1_11001_grp1) and (ap_const_logic_1 = ap_CS_fsm_pp0_stage1)) or ((ap_const_boolean_0 = ap_block_pp0_stage0_11001) and (ap_const_logic_1 = ap_CS_fsm_pp0_stage0)))) then 
+            grp_fu_1246_ce <= ap_const_logic_1;
         else 
-            grp_fu_1913_ce <= ap_const_logic_0;
+            grp_fu_1246_ce <= ap_const_logic_0;
         end if; 
     end process;
 
-    lshr_ln1_fu_784_p4 <= ap_sig_allocacmp_d_2_load(31 downto 2);
-    lshr_ln659_10_fu_1643_p4 <= new_e_2_fu_1526_p2(31 downto 25);
-    lshr_ln659_1_fu_672_p4 <= ap_sig_allocacmp_h_2_load(31 downto 11);
-    lshr_ln659_2_fu_686_p4 <= ap_sig_allocacmp_h_2_load(31 downto 25);
-    lshr_ln659_3_fu_981_p4 <= new_e_fu_892_p2(31 downto 6);
-    lshr_ln659_4_fu_995_p4 <= new_e_fu_892_p2(31 downto 11);
-    lshr_ln659_5_fu_1009_p4 <= new_e_fu_892_p2(31 downto 25);
-    lshr_ln659_6_fu_1298_p4 <= new_e_1_fu_1209_p2(31 downto 6);
-    lshr_ln659_7_fu_1312_p4 <= new_e_1_fu_1209_p2(31 downto 11);
-    lshr_ln659_8_fu_1326_p4 <= new_e_1_fu_1209_p2(31 downto 25);
-    lshr_ln659_9_fu_1615_p4 <= new_e_2_fu_1526_p2(31 downto 6);
-    lshr_ln659_s_fu_1629_p4 <= new_e_2_fu_1526_p2(31 downto 11);
-    lshr_ln664_10_fu_1800_p4 <= grp_fu_1538_p2(31 downto 22);
-    lshr_ln664_1_fu_798_p4 <= ap_sig_allocacmp_d_2_load(31 downto 13);
-    lshr_ln664_2_fu_812_p4 <= ap_sig_allocacmp_d_2_load(31 downto 22);
-    lshr_ln664_3_fu_1107_p4 <= new_a_fu_904_p2(31 downto 2);
-    lshr_ln664_4_fu_1121_p4 <= new_a_fu_904_p2(31 downto 13);
-    lshr_ln664_5_fu_1135_p4 <= new_a_fu_904_p2(31 downto 22);
-    lshr_ln664_6_fu_1424_p4 <= new_a_1_fu_1221_p2(31 downto 2);
-    lshr_ln664_7_fu_1438_p4 <= new_a_1_fu_1221_p2(31 downto 13);
-    lshr_ln664_8_fu_1452_p4 <= new_a_1_fu_1221_p2(31 downto 22);
-    lshr_ln664_9_fu_1772_p4 <= grp_fu_1538_p2(31 downto 2);
-    lshr_ln664_s_fu_1786_p4 <= grp_fu_1538_p2(31 downto 13);
-    lshr_ln_fu_658_p4 <= ap_sig_allocacmp_h_2_load(31 downto 6);
-    new_a_1_fu_1221_p1 <= (xor_ln664_4_fu_1185_p2 xor or_ln664_3_fu_1155_p3);
-    new_a_3_fu_1876_p1 <= (xor_ln675_fu_1848_p2 xor or_ln2_fu_1824_p3);
-    new_a_fu_904_p1 <= (xor_ln664_2_fu_880_p2 xor and_ln664_1_fu_848_p2);
-    or_ln1_fu_832_p3 <= (trunc_ln664_fu_794_p1 & lshr_ln1_fu_784_p4);
-    or_ln2_fu_1824_p3 <= (trunc_ln664_9_fu_1782_p1 & lshr_ln664_9_fu_1772_p4);
-    or_ln661_10_fu_1697_p3 <= (trunc_ln659_11_fu_1653_p1 & lshr_ln659_10_fu_1643_p4);
-    or_ln661_1_fu_726_p3 <= (trunc_ln659_1_fu_682_p1 & lshr_ln659_1_fu_672_p4);
-    or_ln661_2_fu_740_p3 <= (trunc_ln659_2_fu_696_p1 & lshr_ln659_2_fu_686_p4);
-    or_ln661_3_fu_1041_p3 <= (trunc_ln659_3_fu_991_p1 & lshr_ln659_3_fu_981_p4);
-    or_ln661_4_fu_1049_p3 <= (trunc_ln659_4_fu_1005_p1 & lshr_ln659_4_fu_995_p4);
-    or_ln661_5_fu_1063_p3 <= (trunc_ln659_5_fu_1019_p1 & lshr_ln659_5_fu_1009_p4);
-    or_ln661_6_fu_1358_p3 <= (trunc_ln659_6_fu_1308_p1 & lshr_ln659_6_fu_1298_p4);
-    or_ln661_7_fu_1366_p3 <= (trunc_ln659_7_fu_1322_p1 & lshr_ln659_7_fu_1312_p4);
-    or_ln661_8_fu_1380_p3 <= (trunc_ln659_8_fu_1336_p1 & lshr_ln659_8_fu_1326_p4);
-    or_ln661_9_fu_1675_p3 <= (trunc_ln659_9_fu_1625_p1 & lshr_ln659_9_fu_1615_p4);
-    or_ln661_s_fu_1683_p3 <= (trunc_ln659_10_fu_1639_p1 & lshr_ln659_s_fu_1629_p4);
-    or_ln664_1_fu_840_p3 <= (trunc_ln664_1_fu_808_p1 & lshr_ln664_1_fu_798_p4);
-    or_ln664_2_fu_854_p3 <= (trunc_ln664_2_fu_822_p1 & lshr_ln664_2_fu_812_p4);
-    or_ln664_3_fu_1155_p3 <= (trunc_ln664_3_fu_1117_p1 & lshr_ln664_3_fu_1107_p4);
-    or_ln664_4_fu_1163_p3 <= (trunc_ln664_4_fu_1131_p1 & lshr_ln664_4_fu_1121_p4);
-    or_ln664_5_fu_1177_p3 <= (trunc_ln664_5_fu_1145_p1 & lshr_ln664_5_fu_1135_p4);
-    or_ln664_6_fu_1472_p3 <= (trunc_ln664_6_fu_1434_p1 & lshr_ln664_6_fu_1424_p4);
-    or_ln664_7_fu_1480_p3 <= (trunc_ln664_7_fu_1448_p1 & lshr_ln664_7_fu_1438_p4);
-    or_ln664_8_fu_1494_p3 <= (trunc_ln664_8_fu_1462_p1 & lshr_ln664_8_fu_1452_p4);
-    or_ln675_1_fu_1832_p3 <= (trunc_ln664_10_fu_1796_p1 & lshr_ln664_s_fu_1786_p4);
-    or_ln675_2_fu_1840_p3 <= (trunc_ln664_11_fu_1810_p1 & lshr_ln664_10_fu_1800_p4);
-    or_ln_fu_718_p3 <= (trunc_ln659_fu_668_p1 & lshr_ln_fu_658_p4);
-    tmp_fu_512_p3 <= ap_sig_allocacmp_t_1(6 downto 6);
-    trunc_ln659_10_fu_1639_p1 <= new_e_2_fu_1526_p2(11 - 1 downto 0);
-    trunc_ln659_11_fu_1653_p1 <= new_e_2_fu_1526_p2(25 - 1 downto 0);
-    trunc_ln659_1_fu_682_p1 <= ap_sig_allocacmp_h_2_load(11 - 1 downto 0);
-    trunc_ln659_2_fu_696_p1 <= ap_sig_allocacmp_h_2_load(25 - 1 downto 0);
-    trunc_ln659_3_fu_991_p1 <= new_e_fu_892_p2(6 - 1 downto 0);
-    trunc_ln659_4_fu_1005_p1 <= new_e_fu_892_p2(11 - 1 downto 0);
-    trunc_ln659_5_fu_1019_p1 <= new_e_fu_892_p2(25 - 1 downto 0);
-    trunc_ln659_6_fu_1308_p1 <= new_e_1_fu_1209_p2(6 - 1 downto 0);
-    trunc_ln659_7_fu_1322_p1 <= new_e_1_fu_1209_p2(11 - 1 downto 0);
-    trunc_ln659_8_fu_1336_p1 <= new_e_1_fu_1209_p2(25 - 1 downto 0);
-    trunc_ln659_9_fu_1625_p1 <= new_e_2_fu_1526_p2(6 - 1 downto 0);
-    trunc_ln659_fu_668_p1 <= ap_sig_allocacmp_h_2_load(6 - 1 downto 0);
-    trunc_ln664_10_fu_1796_p1 <= grp_fu_1538_p2(13 - 1 downto 0);
-    trunc_ln664_11_fu_1810_p1 <= grp_fu_1538_p2(22 - 1 downto 0);
-    trunc_ln664_1_fu_808_p1 <= ap_sig_allocacmp_d_2_load(13 - 1 downto 0);
-    trunc_ln664_2_fu_822_p1 <= ap_sig_allocacmp_d_2_load(22 - 1 downto 0);
-    trunc_ln664_3_fu_1117_p1 <= new_a_fu_904_p2(2 - 1 downto 0);
-    trunc_ln664_4_fu_1131_p1 <= new_a_fu_904_p2(13 - 1 downto 0);
-    trunc_ln664_5_fu_1145_p1 <= new_a_fu_904_p2(22 - 1 downto 0);
-    trunc_ln664_6_fu_1434_p1 <= new_a_1_fu_1221_p2(2 - 1 downto 0);
-    trunc_ln664_7_fu_1448_p1 <= new_a_1_fu_1221_p2(13 - 1 downto 0);
-    trunc_ln664_8_fu_1462_p1 <= new_a_1_fu_1221_p2(22 - 1 downto 0);
-    trunc_ln664_9_fu_1782_p1 <= grp_fu_1538_p2(2 - 1 downto 0);
-    trunc_ln664_fu_794_p1 <= ap_sig_allocacmp_d_2_load(2 - 1 downto 0);
-    trunc_ln766_fu_520_p1 <= ap_sig_allocacmp_t_1(6 - 1 downto 0);
 
-    w_quad_strm_blk_n_assign_proc : process(ap_CS_fsm_pp0_stage0, ap_enable_reg_pp0_iter1, w_quad_strm_empty_n, ap_block_pp0_stage0_grp1)
+    grp_fu_1252_ce_assign_proc : process(ap_CS_fsm_pp0_stage0, ap_CS_fsm_pp0_stage1, ap_block_pp0_stage0_11001, ap_block_pp0_stage1_11001_grp0, ap_block_pp0_stage1_subdone_grp0_done_reg)
     begin
-        if (((ap_const_boolean_0 = ap_block_pp0_stage0_grp1) and (ap_enable_reg_pp0_iter1 = ap_const_logic_1) and (ap_const_logic_1 = ap_CS_fsm_pp0_stage0))) then 
-            w_quad_strm_blk_n <= w_quad_strm_empty_n;
+        if ((((ap_const_boolean_0 = ap_block_pp0_stage1_subdone_grp0_done_reg) and (ap_const_boolean_0 = ap_block_pp0_stage1_11001_grp0) and (ap_const_logic_1 = ap_CS_fsm_pp0_stage1)) or ((ap_const_boolean_0 = ap_block_pp0_stage0_11001) and (ap_const_logic_1 = ap_CS_fsm_pp0_stage0)))) then 
+            grp_fu_1252_ce <= ap_const_logic_1;
         else 
-            w_quad_strm_blk_n <= ap_const_logic_1;
+            grp_fu_1252_ce <= ap_const_logic_0;
         end if; 
     end process;
 
 
-    w_quad_strm_read_assign_proc : process(ap_CS_fsm_pp0_stage0, ap_enable_reg_pp0_iter1, ap_block_pp0_stage0_11001_grp1)
+    grp_fu_1262_ce_assign_proc : process(ap_CS_fsm_pp0_stage2, ap_CS_fsm_pp0_stage1, ap_block_pp0_stage1_11001_grp0, ap_block_pp0_stage1_subdone_grp0_done_reg, ap_block_pp0_stage2_11001)
     begin
-        if (((ap_const_boolean_0 = ap_block_pp0_stage0_11001_grp1) and (ap_enable_reg_pp0_iter1 = ap_const_logic_1) and (ap_const_logic_1 = ap_CS_fsm_pp0_stage0))) then 
-            w_quad_strm_read <= ap_const_logic_1;
+        if ((((ap_const_boolean_0 = ap_block_pp0_stage2_11001) and (ap_const_logic_1 = ap_CS_fsm_pp0_stage2)) or ((ap_const_boolean_0 = ap_block_pp0_stage1_subdone_grp0_done_reg) and (ap_const_boolean_0 = ap_block_pp0_stage1_11001_grp0) and (ap_const_logic_1 = ap_CS_fsm_pp0_stage1)))) then 
+            grp_fu_1262_ce <= ap_const_logic_1;
         else 
-            w_quad_strm_read <= ap_const_logic_0;
+            grp_fu_1262_ce <= ap_const_logic_0;
         end if; 
     end process;
 
-    xor_ln661_10_fu_1388_p2 <= (or_ln661_7_fu_1366_p3 xor or_ln661_6_fu_1358_p3);
-    xor_ln661_12_fu_1663_p2 <= (new_e_2_fu_1526_p2 xor ap_const_lv32_FFFFFFFF);
-    xor_ln661_14_fu_1705_p2 <= (or_ln661_s_fu_1683_p3 xor or_ln661_9_fu_1675_p3);
-    xor_ln661_2_fu_748_p2 <= (or_ln_fu_718_p3 xor or_ln661_1_fu_726_p3);
-    xor_ln661_4_fu_1023_p2 <= (new_e_fu_892_p2 xor ap_const_lv32_FFFFFFFF);
-    xor_ln661_6_fu_1071_p2 <= (or_ln661_4_fu_1049_p3 xor or_ln661_3_fu_1041_p3);
-    xor_ln661_8_fu_1346_p2 <= (new_e_1_fu_1209_p2 xor ap_const_lv32_FFFFFFFF);
-    xor_ln661_fu_700_p2 <= (ap_sig_allocacmp_h_2_load xor ap_const_lv32_FFFFFFFF);
-    xor_ln664_10_fu_1514_p2 <= (and_ln664_5_fu_1466_p2 xor and_ln664_3_fu_1149_p2);
-    xor_ln664_2_fu_880_p2 <= (and_ln664_fu_826_p2 xor and_ln664_2_fu_862_p2);
-    xor_ln664_4_fu_1185_p2 <= (or_ln664_5_fu_1177_p3 xor or_ln664_4_fu_1163_p3);
-    xor_ln664_6_fu_1197_p2 <= (and_ln664_fu_826_p2 xor and_ln664_3_fu_1149_p2);
-    xor_ln664_8_fu_1502_p2 <= (or_ln664_8_fu_1494_p3 xor or_ln664_7_fu_1480_p3);
-    xor_ln664_fu_868_p2 <= (or_ln664_2_fu_854_p3 xor or_ln664_1_fu_840_p3);
-    xor_ln675_2_fu_1860_p2 <= (and_ln664_7_fu_1814_p2 xor and_ln664_5_reg_2194);
-    xor_ln675_fu_1848_p2 <= (or_ln675_2_fu_1840_p3 xor or_ln675_1_fu_1832_p3);
+
+    grp_fu_1267_ce_assign_proc : process(ap_CS_fsm_pp0_stage2, ap_CS_fsm_pp0_stage1, ap_block_pp0_stage1_11001_grp1, ap_block_pp0_stage2_11001)
+    begin
+        if ((((ap_const_boolean_0 = ap_block_pp0_stage2_11001) and (ap_const_logic_1 = ap_CS_fsm_pp0_stage2)) or ((ap_const_boolean_0 = ap_block_pp0_stage1_11001_grp1) and (ap_const_logic_1 = ap_CS_fsm_pp0_stage1)))) then 
+            grp_fu_1267_ce <= ap_const_logic_1;
+        else 
+            grp_fu_1267_ce <= ap_const_logic_0;
+        end if; 
+    end process;
+
+
+    grp_fu_956_ce_assign_proc : process(ap_CS_fsm_pp0_stage2, ap_CS_fsm_pp0_stage1, ap_block_pp0_stage1_11001_grp1, ap_block_pp0_stage2_11001)
+    begin
+        if ((((ap_const_boolean_0 = ap_block_pp0_stage2_11001) and (ap_const_logic_1 = ap_CS_fsm_pp0_stage2)) or ((ap_const_boolean_0 = ap_block_pp0_stage1_11001_grp1) and (ap_const_logic_1 = ap_CS_fsm_pp0_stage1)))) then 
+            grp_fu_956_ce <= ap_const_logic_1;
+        else 
+            grp_fu_956_ce <= ap_const_logic_0;
+        end if; 
+    end process;
+
+
+    grp_fu_998_ce_assign_proc : process(ap_CS_fsm_pp0_stage2, ap_CS_fsm_pp0_stage1, ap_block_pp0_stage1_11001_grp1, ap_block_pp0_stage2_11001)
+    begin
+        if ((((ap_const_boolean_0 = ap_block_pp0_stage2_11001) and (ap_const_logic_1 = ap_CS_fsm_pp0_stage2)) or ((ap_const_boolean_0 = ap_block_pp0_stage1_11001_grp1) and (ap_const_logic_1 = ap_CS_fsm_pp0_stage1)))) then 
+            grp_fu_998_ce <= ap_const_logic_1;
+        else 
+            grp_fu_998_ce <= ap_const_logic_0;
+        end if; 
+    end process;
+
+    grp_fu_998_p1 <= (xor_ln611_fu_986_p2 xor or_ln_fu_962_p3);
+    icmp_ln720_fu_624_p2 <= "1" when (ap_sig_allocacmp_t_1 = ap_const_lv7_40) else "0";
+    lshr_ln1_fu_1067_p4 <= b_1_fu_414(31 downto 2);
+    lshr_ln605_1_fu_928_p4 <= ap_sig_allocacmp_e_3(31 downto 11);
+    lshr_ln605_2_fu_942_p4 <= ap_sig_allocacmp_e_3(31 downto 25);
+    lshr_ln606_1_fu_1081_p4 <= b_1_fu_414(31 downto 13);
+    lshr_ln606_2_fu_1095_p4 <= b_1_fu_414(31 downto 22);
+    lshr_ln_fu_914_p4 <= ap_sig_allocacmp_e_3(31 downto 6);
+    or_ln1_fu_1115_p3 <= (trunc_ln606_fu_1077_p1 & lshr_ln1_fu_1067_p4);
+    or_ln611_1_fu_970_p3 <= (trunc_ln605_1_fu_938_p1 & lshr_ln605_1_fu_928_p4);
+    or_ln611_2_fu_978_p3 <= (trunc_ln605_2_fu_952_p1 & lshr_ln605_2_fu_942_p4);
+    or_ln618_1_fu_1123_p3 <= (trunc_ln606_1_fu_1091_p1 & lshr_ln606_1_fu_1081_p4);
+    or_ln618_2_fu_1131_p3 <= (trunc_ln606_2_fu_1105_p1 & lshr_ln606_2_fu_1095_p4);
+    or_ln_fu_962_p3 <= (trunc_ln605_fu_924_p1 & lshr_ln_fu_914_p4);
+    trunc_ln605_1_fu_938_p1 <= ap_sig_allocacmp_e_3(11 - 1 downto 0);
+    trunc_ln605_2_fu_952_p1 <= ap_sig_allocacmp_e_3(25 - 1 downto 0);
+    trunc_ln605_fu_924_p1 <= ap_sig_allocacmp_e_3(6 - 1 downto 0);
+    trunc_ln606_1_fu_1091_p1 <= b_1_fu_414(13 - 1 downto 0);
+    trunc_ln606_2_fu_1105_p1 <= b_1_fu_414(22 - 1 downto 0);
+    trunc_ln606_fu_1077_p1 <= b_1_fu_414(2 - 1 downto 0);
+
+    w_strm_blk_n_assign_proc : process(ap_enable_reg_pp0_iter0_reg, icmp_ln720_reg_1481, w_strm_empty_n, ap_CS_fsm_pp0_stage1, ap_block_pp0_stage1_grp1)
+    begin
+        if (((icmp_ln720_reg_1481 = ap_const_lv1_0) and (ap_enable_reg_pp0_iter0_reg = ap_const_logic_1) and (ap_const_boolean_0 = ap_block_pp0_stage1_grp1) and (ap_const_logic_1 = ap_CS_fsm_pp0_stage1))) then 
+            w_strm_blk_n <= w_strm_empty_n;
+        else 
+            w_strm_blk_n <= ap_const_logic_1;
+        end if; 
+    end process;
+
+
+    w_strm_read_assign_proc : process(ap_enable_reg_pp0_iter0_reg, icmp_ln720_reg_1481, ap_CS_fsm_pp0_stage1, ap_block_pp0_stage1_11001_grp1)
+    begin
+        if (((icmp_ln720_reg_1481 = ap_const_lv1_0) and (ap_enable_reg_pp0_iter0_reg = ap_const_logic_1) and (ap_const_boolean_0 = ap_block_pp0_stage1_11001_grp1) and (ap_const_logic_1 = ap_CS_fsm_pp0_stage1))) then 
+            w_strm_read <= ap_const_logic_1;
+        else 
+            w_strm_read <= ap_const_logic_0;
+        end if; 
+    end process;
+
+    xor_ln611_fu_986_p2 <= (or_ln611_2_fu_978_p3 xor or_ln611_1_fu_970_p3);
+    xor_ln615_1_fu_1022_p2 <= (and_ln615_fu_1010_p2 xor and_ln615_1_fu_1016_p2);
+    xor_ln615_fu_1004_p2 <= (ap_sig_allocacmp_e_3 xor ap_const_lv32_FFFFFFFF);
+    xor_ln618_1_fu_1157_p2 <= (or_ln618_2_fu_1131_p3 xor or_ln618_1_fu_1123_p3);
+    xor_ln618_2_fu_1163_p2 <= (xor_ln618_1_fu_1157_p2 xor or_ln1_fu_1115_p3);
+    xor_ln618_3_fu_1169_p2 <= (and_ln618_fu_1145_p2 xor and_ln618_1_fu_1151_p2);
+    xor_ln618_fu_1139_p2 <= (d_2_fu_454 xor c_1_fu_402);
 end behav;

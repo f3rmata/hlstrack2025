@@ -3,7 +3,7 @@
 ================================================================
 == Vitis HLS Report for 'kpad_32_64_256_32_64_sha256_wrapper_Pipeline_VITIS_LOOP_120_2'
 ================================================================
-* Date:           Mon Oct 20 17:57:15 2025
+* Date:           Tue Oct 21 00:04:30 2025
 
 * Version:        2024.2 (Build 5238294 on Nov  8 2024)
 * Project:        hls
@@ -87,7 +87,7 @@ IsGatedGlobalClock: 0
 State 1 <SV = 0> <Delay = 4.91>
 ST_1 : Operation 5 [1/1] (0.00ns)   --->   "%k1 = alloca i32 1" [/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/hmac.hpp:119]   --->   Operation 5 'alloca' 'k1' <Predicate = true> <Delay = 0.00>
 ST_1 : Operation 6 [1/1] (0.00ns)   --->   "%i_02 = alloca i32 1" [/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/hmac.hpp:120]   --->   Operation 6 'alloca' 'i_02' <Predicate = true> <Delay = 0.00>
-ST_1 : Operation 7 [1/1] (0.00ns)   --->   "%specinterface_ln0 = specinterface void @_ssdm_op_SpecInterface, i32 %keyStrm, void @empty_15, i32 0, i32 0, void @empty_17, i32 0, i32 0, void @empty_17, void @empty_17, void @empty_17, i32 0, i32 0, i32 0, i32 0, void @empty_17, void @empty_17, i32 4294967295, i32 0, i32 0"   --->   Operation 7 'specinterface' 'specinterface_ln0' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 7 [1/1] (0.00ns)   --->   "%specinterface_ln0 = specinterface void @_ssdm_op_SpecInterface, i32 %keyStrm, void @empty_24, i32 0, i32 0, void @empty_2, i32 0, i32 0, void @empty_2, void @empty_2, void @empty_2, i32 0, i32 0, i32 0, i32 0, void @empty_2, void @empty_2, i32 4294967295, i32 0, i32 0"   --->   Operation 7 'specinterface' 'specinterface_ln0' <Predicate = true> <Delay = 0.00>
 ST_1 : Operation 8 [1/1] (1.58ns)   --->   "%store_ln120 = store i4 0, i4 %i_02" [/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/hmac.hpp:120]   --->   Operation 8 'store' 'store_ln120' <Predicate = true> <Delay = 1.58>
 ST_1 : Operation 9 [1/1] (1.58ns)   --->   "%store_ln119 = store i512 0, i512 %k1" [/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/hmac.hpp:119]   --->   Operation 9 'store' 'store_ln119' <Predicate = true> <Delay = 1.58>
 ST_1 : Operation 10 [1/1] (0.00ns)   --->   "%br_ln120 = br void %for.inc" [/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/hmac.hpp:120]   --->   Operation 10 'br' 'br_ln120' <Predicate = true> <Delay = 0.00>
@@ -102,9 +102,9 @@ ST_1 : Operation 28 [1/1] (1.58ns)   --->   "%ret_ln0 = ret"   --->   Operation 
 
 State 2 <SV = 1> <Delay = 2.72>
 ST_2 : Operation 16 [1/1] (0.00ns)   --->   "%k1_load = load i512 %k1" [/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/hmac.hpp:124]   --->   Operation 16 'load' 'k1_load' <Predicate = true> <Delay = 0.00>
-ST_2 : Operation 17 [1/1] (0.00ns)   --->   "%specpipeline_ln121 = specpipeline void @_ssdm_op_SpecPipeline, i32 1, i32 0, i32 0, i32 0, void @empty_17" [/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/hmac.hpp:121]   --->   Operation 17 'specpipeline' 'specpipeline_ln121' <Predicate = true> <Delay = 0.00>
+ST_2 : Operation 17 [1/1] (0.00ns)   --->   "%specpipeline_ln121 = specpipeline void @_ssdm_op_SpecPipeline, i32 1, i32 0, i32 0, i32 0, void @empty_2" [/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/hmac.hpp:121]   --->   Operation 17 'specpipeline' 'specpipeline_ln121' <Predicate = true> <Delay = 0.00>
 ST_2 : Operation 18 [1/1] (0.00ns)   --->   "%speclooptripcount_ln119 = speclooptripcount void @_ssdm_op_SpecLoopTripCount, i64 8, i64 8, i64 8" [/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/hmac.hpp:119]   --->   Operation 18 'speclooptripcount' 'speclooptripcount_ln119' <Predicate = true> <Delay = 0.00>
-ST_2 : Operation 19 [1/1] (0.00ns)   --->   "%specloopname_ln120 = specloopname void @_ssdm_op_SpecLoopName, void @empty_1" [/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/hmac.hpp:120]   --->   Operation 19 'specloopname' 'specloopname_ln120' <Predicate = true> <Delay = 0.00>
+ST_2 : Operation 19 [1/1] (0.00ns)   --->   "%specloopname_ln120 = specloopname void @_ssdm_op_SpecLoopName, void @empty_26" [/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/hmac.hpp:120]   --->   Operation 19 'specloopname' 'specloopname_ln120' <Predicate = true> <Delay = 0.00>
 ST_2 : Operation 20 [1/1] ( I:1.14ns O:1.14ns )   --->   "%tmp = read i32 @_ssdm_op_Read.ap_fifo.volatile.i32P0A, i32 %keyStrm" [/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/hmac.hpp:122]   --->   Operation 20 'read' 'tmp' <Predicate = true> <Delay = 1.14> <CoreInst = "FIFO">   --->   Core 77 'FIFO' <Latency = 0> <II = 1> <Delay = 3.47> <Storage> <Opcode : 'read' 'write' 'nbread' 'nbwrite'> <Ports = 0> <Width = -1> <Depth = -1> <FIFO>
 ST_2 : Operation 21 [1/1] (0.00ns)   --->   "%tmp_s = partselect i224 @_ssdm_op_PartSelect.i224.i512.i32.i32, i512 %k1_load, i32 256, i32 479" [/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/hmac.hpp:124]   --->   Operation 21 'partselect' 'tmp_s' <Predicate = true> <Delay = 0.00>
 ST_2 : Operation 22 [1/1] (0.00ns)   --->   "%trunc_ln124 = trunc i512 %k1_load" [/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/hmac.hpp:124]   --->   Operation 22 'trunc' 'trunc_ln124' <Predicate = true> <Delay = 0.00>
@@ -202,7 +202,7 @@ ret_ln0                 (ret              ) [ 000]
 <pin id="9" dir="1" index="0" bw="1" slack="2147483647"/>
 </pin_list>
 <bind>
-<StgValue><ssdm name="empty_15"/></StgValue>
+<StgValue><ssdm name="empty_24"/></StgValue>
 </bind>
 </comp>
 
@@ -220,7 +220,7 @@ ret_ln0                 (ret              ) [ 000]
 <pin id="13" dir="1" index="0" bw="1" slack="2147483647"/>
 </pin_list>
 <bind>
-<StgValue><ssdm name="empty_17"/></StgValue>
+<StgValue><ssdm name="empty_2"/></StgValue>
 </bind>
 </comp>
 
@@ -310,7 +310,7 @@ ret_ln0                 (ret              ) [ 000]
 <pin id="33" dir="1" index="0" bw="1" slack="2147483647"/>
 </pin_list>
 <bind>
-<StgValue><ssdm name="empty_1"/></StgValue>
+<StgValue><ssdm name="empty_26"/></StgValue>
 </bind>
 </comp>
 

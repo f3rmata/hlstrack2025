@@ -24,11 +24,11 @@ module test_hmac_sha256_sha256Digest_256_s (
         end_nblk_strm_digest_read,
         end_nblk_strm_digest_num_data_valid,
         end_nblk_strm_digest_fifo_cap,
-        w_quad_strm_dout,
-        w_quad_strm_empty_n,
-        w_quad_strm_read,
-        w_quad_strm_num_data_valid,
-        w_quad_strm_fifo_cap,
+        w_strm_dout,
+        w_strm_empty_n,
+        w_strm_read,
+        w_strm_num_data_valid,
+        w_strm_fifo_cap,
         msgHashStrm_din,
         msgHashStrm_full_n,
         msgHashStrm_write,
@@ -68,11 +68,11 @@ input   end_nblk_strm_digest_empty_n;
 output   end_nblk_strm_digest_read;
 input  [5:0] end_nblk_strm_digest_num_data_valid;
 input  [5:0] end_nblk_strm_digest_fifo_cap;
-input  [127:0] w_quad_strm_dout;
-input   w_quad_strm_empty_n;
-output   w_quad_strm_read;
-input  [6:0] w_quad_strm_num_data_valid;
-input  [6:0] w_quad_strm_fifo_cap;
+input  [31:0] w_strm_dout;
+input   w_strm_empty_n;
+output   w_strm_read;
+input  [7:0] w_strm_num_data_valid;
+input  [7:0] w_strm_fifo_cap;
 output  [255:0] msgHashStrm_din;
 input   msgHashStrm_full_n;
 output   msgHashStrm_write;
@@ -100,7 +100,7 @@ reg    nblk_strm_digest_blk_n;
 wire    ap_CS_fsm_state3;
 reg    end_nblk_strm_digest_blk_n;
 wire    ap_CS_fsm_state7;
-reg   [0:0] icmp_ln748_reg_737;
+reg   [0:0] icmp_ln702_reg_737;
 reg    msgHashStrm_blk_n;
 reg    eMsgHashStrm_blk_n;
 reg   [0:0] end_flag_reg_727;
@@ -116,23 +116,23 @@ wire    grp_sha256Digest_256_Pipeline_LOOP_SHA256_UPDATE_64_ROUNDS_fu_273_ap_sta
 wire    grp_sha256Digest_256_Pipeline_LOOP_SHA256_UPDATE_64_ROUNDS_fu_273_ap_done;
 wire    grp_sha256Digest_256_Pipeline_LOOP_SHA256_UPDATE_64_ROUNDS_fu_273_ap_idle;
 wire    grp_sha256Digest_256_Pipeline_LOOP_SHA256_UPDATE_64_ROUNDS_fu_273_ap_ready;
-wire    grp_sha256Digest_256_Pipeline_LOOP_SHA256_UPDATE_64_ROUNDS_fu_273_w_quad_strm_read;
-wire   [31:0] grp_sha256Digest_256_Pipeline_LOOP_SHA256_UPDATE_64_ROUNDS_fu_273_add_ln7828_out;
-wire    grp_sha256Digest_256_Pipeline_LOOP_SHA256_UPDATE_64_ROUNDS_fu_273_add_ln7828_out_ap_vld;
-wire   [31:0] grp_sha256Digest_256_Pipeline_LOOP_SHA256_UPDATE_64_ROUNDS_fu_273_add_ln7837_out;
-wire    grp_sha256Digest_256_Pipeline_LOOP_SHA256_UPDATE_64_ROUNDS_fu_273_add_ln7837_out_ap_vld;
-wire   [31:0] grp_sha256Digest_256_Pipeline_LOOP_SHA256_UPDATE_64_ROUNDS_fu_273_add_ln7846_out;
-wire    grp_sha256Digest_256_Pipeline_LOOP_SHA256_UPDATE_64_ROUNDS_fu_273_add_ln7846_out_ap_vld;
-wire   [31:0] grp_sha256Digest_256_Pipeline_LOOP_SHA256_UPDATE_64_ROUNDS_fu_273_add_ln7855_out;
-wire    grp_sha256Digest_256_Pipeline_LOOP_SHA256_UPDATE_64_ROUNDS_fu_273_add_ln7855_out_ap_vld;
-wire   [31:0] grp_sha256Digest_256_Pipeline_LOOP_SHA256_UPDATE_64_ROUNDS_fu_273_add_ln7864_out;
-wire    grp_sha256Digest_256_Pipeline_LOOP_SHA256_UPDATE_64_ROUNDS_fu_273_add_ln7864_out_ap_vld;
-wire   [31:0] grp_sha256Digest_256_Pipeline_LOOP_SHA256_UPDATE_64_ROUNDS_fu_273_add_ln7873_out;
-wire    grp_sha256Digest_256_Pipeline_LOOP_SHA256_UPDATE_64_ROUNDS_fu_273_add_ln7873_out_ap_vld;
-wire   [31:0] grp_sha256Digest_256_Pipeline_LOOP_SHA256_UPDATE_64_ROUNDS_fu_273_add_ln7882_out;
-wire    grp_sha256Digest_256_Pipeline_LOOP_SHA256_UPDATE_64_ROUNDS_fu_273_add_ln7882_out_ap_vld;
-wire   [31:0] grp_sha256Digest_256_Pipeline_LOOP_SHA256_UPDATE_64_ROUNDS_fu_273_add_ln7891_out;
-wire    grp_sha256Digest_256_Pipeline_LOOP_SHA256_UPDATE_64_ROUNDS_fu_273_add_ln7891_out_ap_vld;
+wire    grp_sha256Digest_256_Pipeline_LOOP_SHA256_UPDATE_64_ROUNDS_fu_273_w_strm_read;
+wire   [31:0] grp_sha256Digest_256_Pipeline_LOOP_SHA256_UPDATE_64_ROUNDS_fu_273_add_ln7298_out;
+wire    grp_sha256Digest_256_Pipeline_LOOP_SHA256_UPDATE_64_ROUNDS_fu_273_add_ln7298_out_ap_vld;
+wire   [31:0] grp_sha256Digest_256_Pipeline_LOOP_SHA256_UPDATE_64_ROUNDS_fu_273_add_ln7307_out;
+wire    grp_sha256Digest_256_Pipeline_LOOP_SHA256_UPDATE_64_ROUNDS_fu_273_add_ln7307_out_ap_vld;
+wire   [31:0] grp_sha256Digest_256_Pipeline_LOOP_SHA256_UPDATE_64_ROUNDS_fu_273_add_ln7316_out;
+wire    grp_sha256Digest_256_Pipeline_LOOP_SHA256_UPDATE_64_ROUNDS_fu_273_add_ln7316_out_ap_vld;
+wire   [31:0] grp_sha256Digest_256_Pipeline_LOOP_SHA256_UPDATE_64_ROUNDS_fu_273_add_ln7325_out;
+wire    grp_sha256Digest_256_Pipeline_LOOP_SHA256_UPDATE_64_ROUNDS_fu_273_add_ln7325_out_ap_vld;
+wire   [31:0] grp_sha256Digest_256_Pipeline_LOOP_SHA256_UPDATE_64_ROUNDS_fu_273_add_ln7334_out;
+wire    grp_sha256Digest_256_Pipeline_LOOP_SHA256_UPDATE_64_ROUNDS_fu_273_add_ln7334_out_ap_vld;
+wire   [31:0] grp_sha256Digest_256_Pipeline_LOOP_SHA256_UPDATE_64_ROUNDS_fu_273_add_ln7343_out;
+wire    grp_sha256Digest_256_Pipeline_LOOP_SHA256_UPDATE_64_ROUNDS_fu_273_add_ln7343_out_ap_vld;
+wire   [31:0] grp_sha256Digest_256_Pipeline_LOOP_SHA256_UPDATE_64_ROUNDS_fu_273_add_ln7352_out;
+wire    grp_sha256Digest_256_Pipeline_LOOP_SHA256_UPDATE_64_ROUNDS_fu_273_add_ln7352_out_ap_vld;
+wire   [31:0] grp_sha256Digest_256_Pipeline_LOOP_SHA256_UPDATE_64_ROUNDS_fu_273_add_ln7361_out;
+wire    grp_sha256Digest_256_Pipeline_LOOP_SHA256_UPDATE_64_ROUNDS_fu_273_add_ln7361_out_ap_vld;
 reg   [0:0] end_flag_1_reg_156;
 wire    ap_CS_fsm_state2;
 reg   [63:0] n_reg_165;
@@ -150,35 +150,35 @@ reg    ap_block_state7_ignore_call3;
 wire    ap_CS_fsm_state8;
 wire    ap_CS_fsm_state4;
 wire   [7:0] t3_7_fu_562_p1;
-wire   [7:0] trunc_ln821_5_fu_576_p4;
+wire   [7:0] trunc_ln768_5_fu_576_p4;
 wire   [7:0] tmp_7_fu_566_p4;
 wire   [7:0] t0_7_fu_552_p4;
 wire   [7:0] t3_6_fu_528_p1;
-wire   [7:0] trunc_ln821_4_fu_542_p4;
+wire   [7:0] trunc_ln768_4_fu_542_p4;
 wire   [7:0] tmp_6_fu_532_p4;
 wire   [7:0] t0_6_fu_518_p4;
 wire   [7:0] t3_5_fu_494_p1;
-wire   [7:0] trunc_ln821_3_fu_508_p4;
+wire   [7:0] trunc_ln768_3_fu_508_p4;
 wire   [7:0] tmp_5_fu_498_p4;
 wire   [7:0] t0_5_fu_484_p4;
 wire   [7:0] t3_4_fu_460_p1;
-wire   [7:0] trunc_ln821_2_fu_474_p4;
+wire   [7:0] trunc_ln768_2_fu_474_p4;
 wire   [7:0] tmp_4_fu_464_p4;
 wire   [7:0] t0_4_fu_450_p4;
 wire   [7:0] t3_3_fu_426_p1;
-wire   [7:0] trunc_ln821_1_fu_440_p4;
+wire   [7:0] trunc_ln768_1_fu_440_p4;
 wire   [7:0] tmp_3_fu_430_p4;
 wire   [7:0] t0_3_fu_416_p4;
 wire   [7:0] t3_2_fu_392_p1;
-wire   [7:0] trunc_ln821_s_fu_406_p4;
+wire   [7:0] trunc_ln768_s_fu_406_p4;
 wire   [7:0] tmp_2_fu_396_p4;
 wire   [7:0] t0_2_fu_382_p4;
 wire   [7:0] t3_1_fu_358_p1;
-wire   [7:0] trunc_ln821_9_fu_372_p4;
+wire   [7:0] trunc_ln768_9_fu_372_p4;
 wire   [7:0] tmp_1_fu_362_p4;
 wire   [7:0] t0_1_fu_348_p4;
 wire   [7:0] t3_fu_324_p1;
-wire   [7:0] trunc_ln821_8_fu_338_p4;
+wire   [7:0] trunc_ln768_8_fu_338_p4;
 wire   [7:0] tmp_fu_328_p4;
 wire   [7:0] t0_fu_314_p4;
 reg   [8:0] ap_NS_fsm;
@@ -207,35 +207,35 @@ test_hmac_sha256_sha256Digest_256_Pipeline_LOOP_SHA256_UPDATE_64_ROUNDS grp_sha2
     .ap_done(grp_sha256Digest_256_Pipeline_LOOP_SHA256_UPDATE_64_ROUNDS_fu_273_ap_done),
     .ap_idle(grp_sha256Digest_256_Pipeline_LOOP_SHA256_UPDATE_64_ROUNDS_fu_273_ap_idle),
     .ap_ready(grp_sha256Digest_256_Pipeline_LOOP_SHA256_UPDATE_64_ROUNDS_fu_273_ap_ready),
-    .w_quad_strm_dout(w_quad_strm_dout),
-    .w_quad_strm_empty_n(w_quad_strm_empty_n),
-    .w_quad_strm_read(grp_sha256Digest_256_Pipeline_LOOP_SHA256_UPDATE_64_ROUNDS_fu_273_w_quad_strm_read),
-    .w_quad_strm_num_data_valid(7'd0),
-    .w_quad_strm_fifo_cap(7'd0),
     .h(h_reg_177),
     .g(g_reg_189),
     .f(f_reg_201),
-    .a(a_reg_261),
-    .b(b_reg_249),
-    .c(c_reg_237),
-    .d(d_reg_225),
     .e(e_reg_213),
-    .add_ln7828_out(grp_sha256Digest_256_Pipeline_LOOP_SHA256_UPDATE_64_ROUNDS_fu_273_add_ln7828_out),
-    .add_ln7828_out_ap_vld(grp_sha256Digest_256_Pipeline_LOOP_SHA256_UPDATE_64_ROUNDS_fu_273_add_ln7828_out_ap_vld),
-    .add_ln7837_out(grp_sha256Digest_256_Pipeline_LOOP_SHA256_UPDATE_64_ROUNDS_fu_273_add_ln7837_out),
-    .add_ln7837_out_ap_vld(grp_sha256Digest_256_Pipeline_LOOP_SHA256_UPDATE_64_ROUNDS_fu_273_add_ln7837_out_ap_vld),
-    .add_ln7846_out(grp_sha256Digest_256_Pipeline_LOOP_SHA256_UPDATE_64_ROUNDS_fu_273_add_ln7846_out),
-    .add_ln7846_out_ap_vld(grp_sha256Digest_256_Pipeline_LOOP_SHA256_UPDATE_64_ROUNDS_fu_273_add_ln7846_out_ap_vld),
-    .add_ln7855_out(grp_sha256Digest_256_Pipeline_LOOP_SHA256_UPDATE_64_ROUNDS_fu_273_add_ln7855_out),
-    .add_ln7855_out_ap_vld(grp_sha256Digest_256_Pipeline_LOOP_SHA256_UPDATE_64_ROUNDS_fu_273_add_ln7855_out_ap_vld),
-    .add_ln7864_out(grp_sha256Digest_256_Pipeline_LOOP_SHA256_UPDATE_64_ROUNDS_fu_273_add_ln7864_out),
-    .add_ln7864_out_ap_vld(grp_sha256Digest_256_Pipeline_LOOP_SHA256_UPDATE_64_ROUNDS_fu_273_add_ln7864_out_ap_vld),
-    .add_ln7873_out(grp_sha256Digest_256_Pipeline_LOOP_SHA256_UPDATE_64_ROUNDS_fu_273_add_ln7873_out),
-    .add_ln7873_out_ap_vld(grp_sha256Digest_256_Pipeline_LOOP_SHA256_UPDATE_64_ROUNDS_fu_273_add_ln7873_out_ap_vld),
-    .add_ln7882_out(grp_sha256Digest_256_Pipeline_LOOP_SHA256_UPDATE_64_ROUNDS_fu_273_add_ln7882_out),
-    .add_ln7882_out_ap_vld(grp_sha256Digest_256_Pipeline_LOOP_SHA256_UPDATE_64_ROUNDS_fu_273_add_ln7882_out_ap_vld),
-    .add_ln7891_out(grp_sha256Digest_256_Pipeline_LOOP_SHA256_UPDATE_64_ROUNDS_fu_273_add_ln7891_out),
-    .add_ln7891_out_ap_vld(grp_sha256Digest_256_Pipeline_LOOP_SHA256_UPDATE_64_ROUNDS_fu_273_add_ln7891_out_ap_vld)
+    .d(d_reg_225),
+    .c(c_reg_237),
+    .b(b_reg_249),
+    .a(a_reg_261),
+    .w_strm_dout(w_strm_dout),
+    .w_strm_empty_n(w_strm_empty_n),
+    .w_strm_read(grp_sha256Digest_256_Pipeline_LOOP_SHA256_UPDATE_64_ROUNDS_fu_273_w_strm_read),
+    .w_strm_num_data_valid(8'd0),
+    .w_strm_fifo_cap(8'd0),
+    .add_ln7298_out(grp_sha256Digest_256_Pipeline_LOOP_SHA256_UPDATE_64_ROUNDS_fu_273_add_ln7298_out),
+    .add_ln7298_out_ap_vld(grp_sha256Digest_256_Pipeline_LOOP_SHA256_UPDATE_64_ROUNDS_fu_273_add_ln7298_out_ap_vld),
+    .add_ln7307_out(grp_sha256Digest_256_Pipeline_LOOP_SHA256_UPDATE_64_ROUNDS_fu_273_add_ln7307_out),
+    .add_ln7307_out_ap_vld(grp_sha256Digest_256_Pipeline_LOOP_SHA256_UPDATE_64_ROUNDS_fu_273_add_ln7307_out_ap_vld),
+    .add_ln7316_out(grp_sha256Digest_256_Pipeline_LOOP_SHA256_UPDATE_64_ROUNDS_fu_273_add_ln7316_out),
+    .add_ln7316_out_ap_vld(grp_sha256Digest_256_Pipeline_LOOP_SHA256_UPDATE_64_ROUNDS_fu_273_add_ln7316_out_ap_vld),
+    .add_ln7325_out(grp_sha256Digest_256_Pipeline_LOOP_SHA256_UPDATE_64_ROUNDS_fu_273_add_ln7325_out),
+    .add_ln7325_out_ap_vld(grp_sha256Digest_256_Pipeline_LOOP_SHA256_UPDATE_64_ROUNDS_fu_273_add_ln7325_out_ap_vld),
+    .add_ln7334_out(grp_sha256Digest_256_Pipeline_LOOP_SHA256_UPDATE_64_ROUNDS_fu_273_add_ln7334_out),
+    .add_ln7334_out_ap_vld(grp_sha256Digest_256_Pipeline_LOOP_SHA256_UPDATE_64_ROUNDS_fu_273_add_ln7334_out_ap_vld),
+    .add_ln7343_out(grp_sha256Digest_256_Pipeline_LOOP_SHA256_UPDATE_64_ROUNDS_fu_273_add_ln7343_out),
+    .add_ln7343_out_ap_vld(grp_sha256Digest_256_Pipeline_LOOP_SHA256_UPDATE_64_ROUNDS_fu_273_add_ln7343_out_ap_vld),
+    .add_ln7352_out(grp_sha256Digest_256_Pipeline_LOOP_SHA256_UPDATE_64_ROUNDS_fu_273_add_ln7352_out),
+    .add_ln7352_out_ap_vld(grp_sha256Digest_256_Pipeline_LOOP_SHA256_UPDATE_64_ROUNDS_fu_273_add_ln7352_out_ap_vld),
+    .add_ln7361_out(grp_sha256Digest_256_Pipeline_LOOP_SHA256_UPDATE_64_ROUNDS_fu_273_add_ln7361_out),
+    .add_ln7361_out_ap_vld(grp_sha256Digest_256_Pipeline_LOOP_SHA256_UPDATE_64_ROUNDS_fu_273_add_ln7361_out_ap_vld)
 );
 
 test_hmac_sha256_icmp_64ns_64ns_1_3_1 #(
@@ -245,7 +245,7 @@ test_hmac_sha256_icmp_64ns_64ns_1_3_1 #(
     .din1_WIDTH( 64 ),
     .OP_CODE( 0 ),
     .dout_WIDTH( 1 ))
-icmp_64ns_64ns_1_3_1_U289(
+icmp_64ns_64ns_1_3_1_U237(
     .clk(ap_clk),
     .reset(ap_rst),
     .din0(n_reg_165),
@@ -260,7 +260,7 @@ test_hmac_sha256_add_64ns_64ns_64_3_1 #(
     .din0_WIDTH( 64 ),
     .din1_WIDTH( 64 ),
     .dout_WIDTH( 64 ))
-add_64ns_64ns_64_3_1_U290(
+add_64ns_64ns_64_3_1_U238(
     .clk(ap_clk),
     .reset(ap_rst),
     .din0(n_reg_165),
@@ -293,7 +293,7 @@ always @ (posedge ap_clk) begin
     if (ap_rst == 1'b1) begin
         grp_sha256Digest_256_Pipeline_LOOP_SHA256_UPDATE_64_ROUNDS_fu_273_ap_start_reg <= 1'b0;
     end else begin
-        if (((1'b0 == ap_block_state7_ignore_call3) & (icmp_ln748_reg_737 == 1'd0) & (1'b1 == ap_CS_fsm_state7))) begin
+        if (((1'b0 == ap_block_state7_ignore_call3) & (icmp_ln702_reg_737 == 1'd0) & (1'b1 == ap_CS_fsm_state7))) begin
             grp_sha256Digest_256_Pipeline_LOOP_SHA256_UPDATE_64_ROUNDS_fu_273_ap_start_reg <= 1'b1;
         end else if ((grp_sha256Digest_256_Pipeline_LOOP_SHA256_UPDATE_64_ROUNDS_fu_273_ap_ready == 1'b1)) begin
             grp_sha256Digest_256_Pipeline_LOOP_SHA256_UPDATE_64_ROUNDS_fu_273_ap_start_reg <= 1'b0;
@@ -303,7 +303,7 @@ end
 
 always @ (posedge ap_clk) begin
     if ((1'b1 == ap_CS_fsm_state9)) begin
-        a_reg_261 <= grp_sha256Digest_256_Pipeline_LOOP_SHA256_UPDATE_64_ROUNDS_fu_273_add_ln7828_out;
+        a_reg_261 <= grp_sha256Digest_256_Pipeline_LOOP_SHA256_UPDATE_64_ROUNDS_fu_273_add_ln7298_out;
     end else if (((1'b0 == ap_block_state3) & (end_flag_1_reg_156 == 1'd0) & (1'b1 == ap_CS_fsm_state3))) begin
         a_reg_261 <= 32'd1779033703;
     end
@@ -311,7 +311,7 @@ end
 
 always @ (posedge ap_clk) begin
     if ((1'b1 == ap_CS_fsm_state9)) begin
-        b_reg_249 <= grp_sha256Digest_256_Pipeline_LOOP_SHA256_UPDATE_64_ROUNDS_fu_273_add_ln7837_out;
+        b_reg_249 <= grp_sha256Digest_256_Pipeline_LOOP_SHA256_UPDATE_64_ROUNDS_fu_273_add_ln7307_out;
     end else if (((1'b0 == ap_block_state3) & (end_flag_1_reg_156 == 1'd0) & (1'b1 == ap_CS_fsm_state3))) begin
         b_reg_249 <= 32'd3144134277;
     end
@@ -319,7 +319,7 @@ end
 
 always @ (posedge ap_clk) begin
     if ((1'b1 == ap_CS_fsm_state9)) begin
-        c_reg_237 <= grp_sha256Digest_256_Pipeline_LOOP_SHA256_UPDATE_64_ROUNDS_fu_273_add_ln7846_out;
+        c_reg_237 <= grp_sha256Digest_256_Pipeline_LOOP_SHA256_UPDATE_64_ROUNDS_fu_273_add_ln7316_out;
     end else if (((1'b0 == ap_block_state3) & (end_flag_1_reg_156 == 1'd0) & (1'b1 == ap_CS_fsm_state3))) begin
         c_reg_237 <= 32'd1013904242;
     end
@@ -327,7 +327,7 @@ end
 
 always @ (posedge ap_clk) begin
     if ((1'b1 == ap_CS_fsm_state9)) begin
-        d_reg_225 <= grp_sha256Digest_256_Pipeline_LOOP_SHA256_UPDATE_64_ROUNDS_fu_273_add_ln7855_out;
+        d_reg_225 <= grp_sha256Digest_256_Pipeline_LOOP_SHA256_UPDATE_64_ROUNDS_fu_273_add_ln7325_out;
     end else if (((1'b0 == ap_block_state3) & (end_flag_1_reg_156 == 1'd0) & (1'b1 == ap_CS_fsm_state3))) begin
         d_reg_225 <= 32'd2773480762;
     end
@@ -335,14 +335,14 @@ end
 
 always @ (posedge ap_clk) begin
     if ((1'b1 == ap_CS_fsm_state9)) begin
-        e_reg_213 <= grp_sha256Digest_256_Pipeline_LOOP_SHA256_UPDATE_64_ROUNDS_fu_273_add_ln7864_out;
+        e_reg_213 <= grp_sha256Digest_256_Pipeline_LOOP_SHA256_UPDATE_64_ROUNDS_fu_273_add_ln7334_out;
     end else if (((1'b0 == ap_block_state3) & (end_flag_1_reg_156 == 1'd0) & (1'b1 == ap_CS_fsm_state3))) begin
         e_reg_213 <= 32'd1359893119;
     end
 end
 
 always @ (posedge ap_clk) begin
-    if (((1'b0 == ap_block_state7) & (icmp_ln748_reg_737 == 1'd1) & (1'b1 == ap_CS_fsm_state7))) begin
+    if (((1'b0 == ap_block_state7) & (icmp_ln702_reg_737 == 1'd1) & (1'b1 == ap_CS_fsm_state7))) begin
         end_flag_1_reg_156 <= end_nblk_strm_digest_dout;
     end else if ((1'b1 == ap_CS_fsm_state2)) begin
         end_flag_1_reg_156 <= end_flag_reg_727;
@@ -351,7 +351,7 @@ end
 
 always @ (posedge ap_clk) begin
     if ((1'b1 == ap_CS_fsm_state9)) begin
-        f_reg_201 <= grp_sha256Digest_256_Pipeline_LOOP_SHA256_UPDATE_64_ROUNDS_fu_273_add_ln7873_out;
+        f_reg_201 <= grp_sha256Digest_256_Pipeline_LOOP_SHA256_UPDATE_64_ROUNDS_fu_273_add_ln7343_out;
     end else if (((1'b0 == ap_block_state3) & (end_flag_1_reg_156 == 1'd0) & (1'b1 == ap_CS_fsm_state3))) begin
         f_reg_201 <= 32'd2600822924;
     end
@@ -359,7 +359,7 @@ end
 
 always @ (posedge ap_clk) begin
     if ((1'b1 == ap_CS_fsm_state9)) begin
-        g_reg_189 <= grp_sha256Digest_256_Pipeline_LOOP_SHA256_UPDATE_64_ROUNDS_fu_273_add_ln7882_out;
+        g_reg_189 <= grp_sha256Digest_256_Pipeline_LOOP_SHA256_UPDATE_64_ROUNDS_fu_273_add_ln7352_out;
     end else if (((1'b0 == ap_block_state3) & (end_flag_1_reg_156 == 1'd0) & (1'b1 == ap_CS_fsm_state3))) begin
         g_reg_189 <= 32'd528734635;
     end
@@ -367,7 +367,7 @@ end
 
 always @ (posedge ap_clk) begin
     if ((1'b1 == ap_CS_fsm_state9)) begin
-        h_reg_177 <= grp_sha256Digest_256_Pipeline_LOOP_SHA256_UPDATE_64_ROUNDS_fu_273_add_ln7891_out;
+        h_reg_177 <= grp_sha256Digest_256_Pipeline_LOOP_SHA256_UPDATE_64_ROUNDS_fu_273_add_ln7361_out;
     end else if (((1'b0 == ap_block_state3) & (end_flag_1_reg_156 == 1'd0) & (1'b1 == ap_CS_fsm_state3))) begin
         h_reg_177 <= 32'd1541459225;
     end
@@ -395,7 +395,7 @@ end
 
 always @ (posedge ap_clk) begin
     if ((1'b1 == ap_CS_fsm_state6)) begin
-        icmp_ln748_reg_737 <= grp_fu_303_p2;
+        icmp_ln702_reg_737 <= grp_fu_303_p2;
         n_1_reg_741 <= grp_fu_308_p2;
     end
 end
@@ -467,7 +467,7 @@ always @ (*) begin
 end
 
 always @ (*) begin
-    if ((((end_flag_1_reg_156 == 1'd1) & (1'b1 == ap_CS_fsm_state3)) | ((icmp_ln748_reg_737 == 1'd1) & (1'b1 == ap_CS_fsm_state7)))) begin
+    if ((((end_flag_1_reg_156 == 1'd1) & (1'b1 == ap_CS_fsm_state3)) | ((icmp_ln702_reg_737 == 1'd1) & (1'b1 == ap_CS_fsm_state7)))) begin
         eMsgHashStrm_blk_n = eMsgHashStrm_full_n;
     end else begin
         eMsgHashStrm_blk_n = 1'b1;
@@ -475,7 +475,7 @@ always @ (*) begin
 end
 
 always @ (*) begin
-    if (((1'b0 == ap_block_state7) & (icmp_ln748_reg_737 == 1'd1) & (1'b1 == ap_CS_fsm_state7))) begin
+    if (((1'b0 == ap_block_state7) & (icmp_ln702_reg_737 == 1'd1) & (1'b1 == ap_CS_fsm_state7))) begin
         eMsgHashStrm_din = 1'd0;
     end else if (((1'b0 == ap_block_state3) & (end_flag_1_reg_156 == 1'd1) & (1'b1 == ap_CS_fsm_state3))) begin
         eMsgHashStrm_din = 1'd1;
@@ -485,7 +485,7 @@ always @ (*) begin
 end
 
 always @ (*) begin
-    if ((((1'b0 == ap_block_state7) & (icmp_ln748_reg_737 == 1'd1) & (1'b1 == ap_CS_fsm_state7)) | ((1'b0 == ap_block_state3) & (end_flag_1_reg_156 == 1'd1) & (1'b1 == ap_CS_fsm_state3)))) begin
+    if ((((1'b0 == ap_block_state7) & (icmp_ln702_reg_737 == 1'd1) & (1'b1 == ap_CS_fsm_state7)) | ((1'b0 == ap_block_state3) & (end_flag_1_reg_156 == 1'd1) & (1'b1 == ap_CS_fsm_state3)))) begin
         eMsgHashStrm_write = 1'b1;
     end else begin
         eMsgHashStrm_write = 1'b0;
@@ -493,7 +493,7 @@ always @ (*) begin
 end
 
 always @ (*) begin
-    if ((((icmp_ln748_reg_737 == 1'd1) & (1'b1 == ap_CS_fsm_state7)) | (~((ap_done_reg == 1'b1) | (ap_start == 1'b0)) & (1'b1 == ap_CS_fsm_state1)))) begin
+    if ((((icmp_ln702_reg_737 == 1'd1) & (1'b1 == ap_CS_fsm_state7)) | (~((ap_done_reg == 1'b1) | (ap_start == 1'b0)) & (1'b1 == ap_CS_fsm_state1)))) begin
         end_nblk_strm_digest_blk_n = end_nblk_strm_digest_empty_n;
     end else begin
         end_nblk_strm_digest_blk_n = 1'b1;
@@ -501,7 +501,7 @@ always @ (*) begin
 end
 
 always @ (*) begin
-    if ((((1'b0 == ap_block_state1) & (1'b1 == ap_CS_fsm_state1)) | ((1'b0 == ap_block_state7) & (icmp_ln748_reg_737 == 1'd1) & (1'b1 == ap_CS_fsm_state7)))) begin
+    if ((((1'b0 == ap_block_state1) & (1'b1 == ap_CS_fsm_state1)) | ((1'b0 == ap_block_state7) & (icmp_ln702_reg_737 == 1'd1) & (1'b1 == ap_CS_fsm_state7)))) begin
         end_nblk_strm_digest_read = 1'b1;
     end else begin
         end_nblk_strm_digest_read = 1'b0;
@@ -509,7 +509,7 @@ always @ (*) begin
 end
 
 always @ (*) begin
-    if (((icmp_ln748_reg_737 == 1'd1) & (1'b1 == ap_CS_fsm_state7))) begin
+    if (((icmp_ln702_reg_737 == 1'd1) & (1'b1 == ap_CS_fsm_state7))) begin
         msgHashStrm_blk_n = msgHashStrm_full_n;
     end else begin
         msgHashStrm_blk_n = 1'b1;
@@ -517,7 +517,7 @@ always @ (*) begin
 end
 
 always @ (*) begin
-    if (((1'b0 == ap_block_state7) & (icmp_ln748_reg_737 == 1'd1) & (1'b1 == ap_CS_fsm_state7))) begin
+    if (((1'b0 == ap_block_state7) & (icmp_ln702_reg_737 == 1'd1) & (1'b1 == ap_CS_fsm_state7))) begin
         msgHashStrm_write = 1'b1;
     end else begin
         msgHashStrm_write = 1'b0;
@@ -571,9 +571,9 @@ always @ (*) begin
             ap_NS_fsm = ap_ST_fsm_state7;
         end
         ap_ST_fsm_state7 : begin
-            if (((1'b0 == ap_block_state7) & (icmp_ln748_reg_737 == 1'd1) & (1'b1 == ap_CS_fsm_state7))) begin
+            if (((1'b0 == ap_block_state7) & (icmp_ln702_reg_737 == 1'd1) & (1'b1 == ap_CS_fsm_state7))) begin
                 ap_NS_fsm = ap_ST_fsm_state3;
-            end else if (((1'b0 == ap_block_state7) & (icmp_ln748_reg_737 == 1'd0) & (1'b1 == ap_CS_fsm_state7))) begin
+            end else if (((1'b0 == ap_block_state7) & (icmp_ln702_reg_737 == 1'd0) & (1'b1 == ap_CS_fsm_state7))) begin
                 ap_NS_fsm = ap_ST_fsm_state8;
             end else begin
                 ap_NS_fsm = ap_ST_fsm_state7;
@@ -620,16 +620,16 @@ always @ (*) begin
 end
 
 always @ (*) begin
-    ap_block_state7 = (((icmp_ln748_reg_737 == 1'd1) & (end_nblk_strm_digest_empty_n == 1'b0)) | ((icmp_ln748_reg_737 == 1'd1) & (msgHashStrm_full_n == 1'b0)) | ((icmp_ln748_reg_737 == 1'd1) & (eMsgHashStrm_full_n == 1'b0)));
+    ap_block_state7 = (((icmp_ln702_reg_737 == 1'd1) & (end_nblk_strm_digest_empty_n == 1'b0)) | ((icmp_ln702_reg_737 == 1'd1) & (msgHashStrm_full_n == 1'b0)) | ((icmp_ln702_reg_737 == 1'd1) & (eMsgHashStrm_full_n == 1'b0)));
 end
 
 always @ (*) begin
-    ap_block_state7_ignore_call3 = (((icmp_ln748_reg_737 == 1'd1) & (end_nblk_strm_digest_empty_n == 1'b0)) | ((icmp_ln748_reg_737 == 1'd1) & (msgHashStrm_full_n == 1'b0)) | ((icmp_ln748_reg_737 == 1'd1) & (eMsgHashStrm_full_n == 1'b0)));
+    ap_block_state7_ignore_call3 = (((icmp_ln702_reg_737 == 1'd1) & (end_nblk_strm_digest_empty_n == 1'b0)) | ((icmp_ln702_reg_737 == 1'd1) & (msgHashStrm_full_n == 1'b0)) | ((icmp_ln702_reg_737 == 1'd1) & (eMsgHashStrm_full_n == 1'b0)));
 end
 
 assign grp_sha256Digest_256_Pipeline_LOOP_SHA256_UPDATE_64_ROUNDS_fu_273_ap_start = grp_sha256Digest_256_Pipeline_LOOP_SHA256_UPDATE_64_ROUNDS_fu_273_ap_start_reg;
 
-assign msgHashStrm_din = {{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{t3_7_fu_562_p1}, {trunc_ln821_5_fu_576_p4}}, {tmp_7_fu_566_p4}}, {t0_7_fu_552_p4}}, {t3_6_fu_528_p1}}, {trunc_ln821_4_fu_542_p4}}, {tmp_6_fu_532_p4}}, {t0_6_fu_518_p4}}, {t3_5_fu_494_p1}}, {trunc_ln821_3_fu_508_p4}}, {tmp_5_fu_498_p4}}, {t0_5_fu_484_p4}}, {t3_4_fu_460_p1}}, {trunc_ln821_2_fu_474_p4}}, {tmp_4_fu_464_p4}}, {t0_4_fu_450_p4}}, {t3_3_fu_426_p1}}, {trunc_ln821_1_fu_440_p4}}, {tmp_3_fu_430_p4}}, {t0_3_fu_416_p4}}, {t3_2_fu_392_p1}}, {trunc_ln821_s_fu_406_p4}}, {tmp_2_fu_396_p4}}, {t0_2_fu_382_p4}}, {t3_1_fu_358_p1}}, {trunc_ln821_9_fu_372_p4}}, {tmp_1_fu_362_p4}}, {t0_1_fu_348_p4}}, {t3_fu_324_p1}}, {trunc_ln821_8_fu_338_p4}}, {tmp_fu_328_p4}}, {t0_fu_314_p4}};
+assign msgHashStrm_din = {{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{t3_7_fu_562_p1}, {trunc_ln768_5_fu_576_p4}}, {tmp_7_fu_566_p4}}, {t0_7_fu_552_p4}}, {t3_6_fu_528_p1}}, {trunc_ln768_4_fu_542_p4}}, {tmp_6_fu_532_p4}}, {t0_6_fu_518_p4}}, {t3_5_fu_494_p1}}, {trunc_ln768_3_fu_508_p4}}, {tmp_5_fu_498_p4}}, {t0_5_fu_484_p4}}, {t3_4_fu_460_p1}}, {trunc_ln768_2_fu_474_p4}}, {tmp_4_fu_464_p4}}, {t0_4_fu_450_p4}}, {t3_3_fu_426_p1}}, {trunc_ln768_1_fu_440_p4}}, {tmp_3_fu_430_p4}}, {t0_3_fu_416_p4}}, {t3_2_fu_392_p1}}, {trunc_ln768_s_fu_406_p4}}, {tmp_2_fu_396_p4}}, {t0_2_fu_382_p4}}, {t3_1_fu_358_p1}}, {trunc_ln768_9_fu_372_p4}}, {tmp_1_fu_362_p4}}, {t0_1_fu_348_p4}}, {t3_fu_324_p1}}, {trunc_ln768_8_fu_338_p4}}, {tmp_fu_328_p4}}, {t0_fu_314_p4}};
 
 assign t0_1_fu_348_p4 = {{b_reg_249[31:24]}};
 
@@ -679,22 +679,22 @@ assign tmp_7_fu_566_p4 = {{h_reg_177[23:16]}};
 
 assign tmp_fu_328_p4 = {{a_reg_261[23:16]}};
 
-assign trunc_ln821_1_fu_440_p4 = {{d_reg_225[15:8]}};
+assign trunc_ln768_1_fu_440_p4 = {{d_reg_225[15:8]}};
 
-assign trunc_ln821_2_fu_474_p4 = {{e_reg_213[15:8]}};
+assign trunc_ln768_2_fu_474_p4 = {{e_reg_213[15:8]}};
 
-assign trunc_ln821_3_fu_508_p4 = {{f_reg_201[15:8]}};
+assign trunc_ln768_3_fu_508_p4 = {{f_reg_201[15:8]}};
 
-assign trunc_ln821_4_fu_542_p4 = {{g_reg_189[15:8]}};
+assign trunc_ln768_4_fu_542_p4 = {{g_reg_189[15:8]}};
 
-assign trunc_ln821_5_fu_576_p4 = {{h_reg_177[15:8]}};
+assign trunc_ln768_5_fu_576_p4 = {{h_reg_177[15:8]}};
 
-assign trunc_ln821_8_fu_338_p4 = {{a_reg_261[15:8]}};
+assign trunc_ln768_8_fu_338_p4 = {{a_reg_261[15:8]}};
 
-assign trunc_ln821_9_fu_372_p4 = {{b_reg_249[15:8]}};
+assign trunc_ln768_9_fu_372_p4 = {{b_reg_249[15:8]}};
 
-assign trunc_ln821_s_fu_406_p4 = {{c_reg_237[15:8]}};
+assign trunc_ln768_s_fu_406_p4 = {{c_reg_237[15:8]}};
 
-assign w_quad_strm_read = grp_sha256Digest_256_Pipeline_LOOP_SHA256_UPDATE_64_ROUNDS_fu_273_w_quad_strm_read;
+assign w_strm_read = grp_sha256Digest_256_Pipeline_LOOP_SHA256_UPDATE_64_ROUNDS_fu_273_w_strm_read;
 
 endmodule //test_hmac_sha256_sha256Digest_256_s

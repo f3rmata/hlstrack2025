@@ -28,12 +28,6 @@ module test_hmac_sha256_preProcessing_Pipeline_LOOP_SHA256_GEN_COPY_TAIL_AND_ONE
         full_words_11_reload,
         full_words_12_reload,
         pad_word_4,
-        b_19_out,
-        b_19_out_ap_vld,
-        b_18_out,
-        b_18_out_ap_vld,
-        b_17_out,
-        b_17_out_ap_vld,
         b_16_out,
         b_16_out_ap_vld,
         b_15_out,
@@ -54,6 +48,12 @@ module test_hmac_sha256_preProcessing_Pipeline_LOOP_SHA256_GEN_COPY_TAIL_AND_ONE
         b_8_out_ap_vld,
         b_7_out,
         b_7_out_ap_vld,
+        b_6_out,
+        b_6_out_ap_vld,
+        b_5_out,
+        b_5_out_ap_vld,
+        b_4_out,
+        b_4_out_ap_vld,
         b_out,
         b_out_ap_vld
 );
@@ -81,12 +81,6 @@ input  [31:0] full_words_10_reload;
 input  [31:0] full_words_11_reload;
 input  [31:0] full_words_12_reload;
 input  [31:0] pad_word_4;
-output  [31:0] b_19_out;
-output   b_19_out_ap_vld;
-output  [31:0] b_18_out;
-output   b_18_out_ap_vld;
-output  [31:0] b_17_out;
-output   b_17_out_ap_vld;
 output  [31:0] b_16_out;
 output   b_16_out_ap_vld;
 output  [31:0] b_15_out;
@@ -107,13 +101,16 @@ output  [31:0] b_8_out;
 output   b_8_out_ap_vld;
 output  [31:0] b_7_out;
 output   b_7_out_ap_vld;
+output  [31:0] b_6_out;
+output   b_6_out_ap_vld;
+output  [31:0] b_5_out;
+output   b_5_out_ap_vld;
+output  [31:0] b_4_out;
+output   b_4_out_ap_vld;
 output  [31:0] b_out;
 output   b_out_ap_vld;
 
 reg ap_idle;
-reg b_19_out_ap_vld;
-reg b_18_out_ap_vld;
-reg b_17_out_ap_vld;
 reg b_16_out_ap_vld;
 reg b_15_out_ap_vld;
 reg b_14_out_ap_vld;
@@ -124,6 +121,9 @@ reg b_10_out_ap_vld;
 reg b_9_out_ap_vld;
 reg b_8_out_ap_vld;
 reg b_7_out_ap_vld;
+reg b_6_out_ap_vld;
+reg b_5_out_ap_vld;
+reg b_4_out_ap_vld;
 reg b_out_ap_vld;
 
 (* fsm_encoding = "none" *) reg   [0:0] ap_CS_fsm;
@@ -140,19 +140,19 @@ reg   [3:0] ap_sig_allocacmp_i_1;
 wire   [3:0] i_1_load_fu_365_p1;
 reg   [31:0] b_fu_116;
 wire   [31:0] word_3_fu_460_p3;
-reg   [31:0] b_4_fu_120;
-reg   [31:0] b_5_fu_124;
-reg   [31:0] b_6_fu_128;
-reg   [31:0] b_7_fu_132;
-reg   [31:0] b_8_fu_136;
-reg   [31:0] b_9_fu_140;
-reg   [31:0] b_10_fu_144;
-reg   [31:0] b_11_fu_148;
-reg   [31:0] b_12_fu_152;
-reg   [31:0] b_13_fu_156;
-reg   [31:0] b_14_fu_160;
-reg   [31:0] b_15_fu_164;
-reg   [31:0] b_16_fu_168;
+reg   [31:0] b_3_fu_120;
+reg   [31:0] b_4_fu_124;
+reg   [31:0] b_5_fu_128;
+reg   [31:0] b_6_fu_132;
+reg   [31:0] b_7_fu_136;
+reg   [31:0] b_8_fu_140;
+reg   [31:0] b_9_fu_144;
+reg   [31:0] b_10_fu_148;
+reg   [31:0] b_11_fu_152;
+reg   [31:0] b_12_fu_156;
+reg   [31:0] b_13_fu_160;
+reg   [31:0] b_14_fu_164;
+reg   [31:0] b_15_fu_168;
 wire   [31:0] word_fu_386_p27;
 wire   [0:0] icmp_ln197_fu_446_p2;
 wire   [0:0] icmp_ln195_fu_380_p2;
@@ -186,19 +186,19 @@ initial begin
 #0 ap_CS_fsm = 1'd1;
 #0 i_fu_112 = 4'd0;
 #0 b_fu_116 = 32'd0;
-#0 b_4_fu_120 = 32'd0;
-#0 b_5_fu_124 = 32'd0;
-#0 b_6_fu_128 = 32'd0;
-#0 b_7_fu_132 = 32'd0;
-#0 b_8_fu_136 = 32'd0;
-#0 b_9_fu_140 = 32'd0;
-#0 b_10_fu_144 = 32'd0;
-#0 b_11_fu_148 = 32'd0;
-#0 b_12_fu_152 = 32'd0;
-#0 b_13_fu_156 = 32'd0;
-#0 b_14_fu_160 = 32'd0;
-#0 b_15_fu_164 = 32'd0;
-#0 b_16_fu_168 = 32'd0;
+#0 b_3_fu_120 = 32'd0;
+#0 b_4_fu_124 = 32'd0;
+#0 b_5_fu_128 = 32'd0;
+#0 b_6_fu_132 = 32'd0;
+#0 b_7_fu_136 = 32'd0;
+#0 b_8_fu_140 = 32'd0;
+#0 b_9_fu_144 = 32'd0;
+#0 b_10_fu_148 = 32'd0;
+#0 b_11_fu_152 = 32'd0;
+#0 b_12_fu_156 = 32'd0;
+#0 b_13_fu_160 = 32'd0;
+#0 b_14_fu_164 = 32'd0;
+#0 b_15_fu_168 = 32'd0;
 #0 ap_done_reg = 1'b0;
 end
 
@@ -299,80 +299,80 @@ always @ (posedge ap_clk) begin
 end
 
 always @ (posedge ap_clk) begin
-    if (((i_1_load_fu_365_p1 == 4'd7) & (icmp_ln192_fu_368_p2 == 1'd0) & (1'b0 == ap_block_state1_pp0_stage0_iter0) & (1'b1 == ap_CS_fsm_state1))) begin
-        b_10_fu_144 <= word_3_fu_460_p3;
-    end
-end
-
-always @ (posedge ap_clk) begin
     if (((i_1_load_fu_365_p1 == 4'd8) & (icmp_ln192_fu_368_p2 == 1'd0) & (1'b0 == ap_block_state1_pp0_stage0_iter0) & (1'b1 == ap_CS_fsm_state1))) begin
-        b_11_fu_148 <= word_3_fu_460_p3;
+        b_10_fu_148 <= word_3_fu_460_p3;
     end
 end
 
 always @ (posedge ap_clk) begin
     if (((i_1_load_fu_365_p1 == 4'd9) & (icmp_ln192_fu_368_p2 == 1'd0) & (1'b0 == ap_block_state1_pp0_stage0_iter0) & (1'b1 == ap_CS_fsm_state1))) begin
-        b_12_fu_152 <= word_3_fu_460_p3;
+        b_11_fu_152 <= word_3_fu_460_p3;
     end
 end
 
 always @ (posedge ap_clk) begin
     if (((i_1_load_fu_365_p1 == 4'd10) & (icmp_ln192_fu_368_p2 == 1'd0) & (1'b0 == ap_block_state1_pp0_stage0_iter0) & (1'b1 == ap_CS_fsm_state1))) begin
-        b_13_fu_156 <= word_3_fu_460_p3;
+        b_12_fu_156 <= word_3_fu_460_p3;
     end
 end
 
 always @ (posedge ap_clk) begin
     if (((i_1_load_fu_365_p1 == 4'd11) & (icmp_ln192_fu_368_p2 == 1'd0) & (1'b0 == ap_block_state1_pp0_stage0_iter0) & (1'b1 == ap_CS_fsm_state1))) begin
-        b_14_fu_160 <= word_3_fu_460_p3;
+        b_13_fu_160 <= word_3_fu_460_p3;
     end
 end
 
 always @ (posedge ap_clk) begin
     if (((i_1_load_fu_365_p1 == 4'd12) & (icmp_ln192_fu_368_p2 == 1'd0) & (1'b0 == ap_block_state1_pp0_stage0_iter0) & (1'b1 == ap_CS_fsm_state1))) begin
-        b_15_fu_164 <= word_3_fu_460_p3;
+        b_14_fu_164 <= word_3_fu_460_p3;
     end
 end
 
 always @ (posedge ap_clk) begin
     if (((1'b0 == ap_block_state1_pp0_stage0_iter0) & (1'b1 == ap_CS_fsm_state1) & (((i_1_load_fu_365_p1 == 4'd13) & (icmp_ln192_fu_368_p2 == 1'd0)) | ((i_1_load_fu_365_p1 == 4'd15) & (icmp_ln192_fu_368_p2 == 1'd0))))) begin
-        b_16_fu_168 <= word_3_fu_460_p3;
+        b_15_fu_168 <= word_3_fu_460_p3;
     end
 end
 
 always @ (posedge ap_clk) begin
     if (((i_1_load_fu_365_p1 == 4'd1) & (icmp_ln192_fu_368_p2 == 1'd0) & (1'b0 == ap_block_state1_pp0_stage0_iter0) & (1'b1 == ap_CS_fsm_state1))) begin
-        b_4_fu_120 <= word_3_fu_460_p3;
+        b_3_fu_120 <= word_3_fu_460_p3;
     end
 end
 
 always @ (posedge ap_clk) begin
     if (((i_1_load_fu_365_p1 == 4'd2) & (icmp_ln192_fu_368_p2 == 1'd0) & (1'b0 == ap_block_state1_pp0_stage0_iter0) & (1'b1 == ap_CS_fsm_state1))) begin
-        b_5_fu_124 <= word_3_fu_460_p3;
+        b_4_fu_124 <= word_3_fu_460_p3;
     end
 end
 
 always @ (posedge ap_clk) begin
     if (((i_1_load_fu_365_p1 == 4'd3) & (icmp_ln192_fu_368_p2 == 1'd0) & (1'b0 == ap_block_state1_pp0_stage0_iter0) & (1'b1 == ap_CS_fsm_state1))) begin
-        b_6_fu_128 <= word_3_fu_460_p3;
+        b_5_fu_128 <= word_3_fu_460_p3;
     end
 end
 
 always @ (posedge ap_clk) begin
     if (((i_1_load_fu_365_p1 == 4'd4) & (icmp_ln192_fu_368_p2 == 1'd0) & (1'b0 == ap_block_state1_pp0_stage0_iter0) & (1'b1 == ap_CS_fsm_state1))) begin
-        b_7_fu_132 <= word_3_fu_460_p3;
+        b_6_fu_132 <= word_3_fu_460_p3;
     end
 end
 
 always @ (posedge ap_clk) begin
     if (((i_1_load_fu_365_p1 == 4'd5) & (icmp_ln192_fu_368_p2 == 1'd0) & (1'b0 == ap_block_state1_pp0_stage0_iter0) & (1'b1 == ap_CS_fsm_state1))) begin
-        b_8_fu_136 <= word_3_fu_460_p3;
+        b_7_fu_136 <= word_3_fu_460_p3;
     end
 end
 
 always @ (posedge ap_clk) begin
     if (((i_1_load_fu_365_p1 == 4'd6) & (icmp_ln192_fu_368_p2 == 1'd0) & (1'b0 == ap_block_state1_pp0_stage0_iter0) & (1'b1 == ap_CS_fsm_state1))) begin
-        b_9_fu_140 <= word_3_fu_460_p3;
+        b_8_fu_140 <= word_3_fu_460_p3;
+    end
+end
+
+always @ (posedge ap_clk) begin
+    if (((i_1_load_fu_365_p1 == 4'd7) & (icmp_ln192_fu_368_p2 == 1'd0) & (1'b0 == ap_block_state1_pp0_stage0_iter0) & (1'b1 == ap_CS_fsm_state1))) begin
+        b_9_fu_144 <= word_3_fu_460_p3;
     end
 end
 
@@ -488,25 +488,25 @@ end
 
 always @ (*) begin
     if (((ap_loop_exit_ready == 1'b1) & (icmp_ln192_fu_368_p2 == 1'd1) & (1'b0 == ap_block_state1_pp0_stage0_iter0) & (1'b1 == ap_CS_fsm_state1))) begin
-        b_17_out_ap_vld = 1'b1;
+        b_4_out_ap_vld = 1'b1;
     end else begin
-        b_17_out_ap_vld = 1'b0;
+        b_4_out_ap_vld = 1'b0;
     end
 end
 
 always @ (*) begin
     if (((ap_loop_exit_ready == 1'b1) & (icmp_ln192_fu_368_p2 == 1'd1) & (1'b0 == ap_block_state1_pp0_stage0_iter0) & (1'b1 == ap_CS_fsm_state1))) begin
-        b_18_out_ap_vld = 1'b1;
+        b_5_out_ap_vld = 1'b1;
     end else begin
-        b_18_out_ap_vld = 1'b0;
+        b_5_out_ap_vld = 1'b0;
     end
 end
 
 always @ (*) begin
     if (((ap_loop_exit_ready == 1'b1) & (icmp_ln192_fu_368_p2 == 1'd1) & (1'b0 == ap_block_state1_pp0_stage0_iter0) & (1'b1 == ap_CS_fsm_state1))) begin
-        b_19_out_ap_vld = 1'b1;
+        b_6_out_ap_vld = 1'b1;
     end else begin
-        b_19_out_ap_vld = 1'b0;
+        b_6_out_ap_vld = 1'b0;
     end
 end
 
@@ -567,31 +567,31 @@ assign ap_loop_exit_ready = ap_condition_exit_pp0_iter0_stage0;
 
 assign ap_ready = ap_ready_sig;
 
-assign b_10_out = b_7_fu_132;
+assign b_10_out = b_9_fu_144;
 
-assign b_11_out = b_8_fu_136;
+assign b_11_out = b_10_fu_148;
 
-assign b_12_out = b_9_fu_140;
+assign b_12_out = b_11_fu_152;
 
-assign b_13_out = b_10_fu_144;
+assign b_13_out = b_12_fu_156;
 
-assign b_14_out = b_11_fu_148;
+assign b_14_out = b_13_fu_160;
 
-assign b_15_out = b_12_fu_152;
+assign b_15_out = b_14_fu_164;
 
-assign b_16_out = b_13_fu_156;
+assign b_16_out = b_15_fu_168;
 
-assign b_17_out = b_14_fu_160;
+assign b_4_out = b_3_fu_120;
 
-assign b_18_out = b_15_fu_164;
+assign b_5_out = b_4_fu_124;
 
-assign b_19_out = b_16_fu_168;
+assign b_6_out = b_5_fu_128;
 
-assign b_7_out = b_4_fu_120;
+assign b_7_out = b_6_fu_132;
 
-assign b_8_out = b_5_fu_124;
+assign b_8_out = b_7_fu_136;
 
-assign b_9_out = b_6_fu_128;
+assign b_9_out = b_8_fu_140;
 
 assign b_out = b_fu_116;
 

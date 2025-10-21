@@ -1609,7 +1609,7 @@
       <key>filename</key>
       <string>/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp</string>
       <key>line</key>
-      <integer>574</integer>
+      <integer>569</integer>
       <key>column</key>
       <integer>9</integer>
       <key>message</key>
@@ -1625,11 +1625,11 @@
       <key>filename</key>
       <string>/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp</string>
       <key>line</key>
-      <integer>575</integer>
+      <integer>570</integer>
       <key>column</key>
       <integer>9</integer>
       <key>message</key>
-      <string>HLS pragma dump _XLX_SEP_ PragmaIsValid=1_XLX_SEP_ PragmaType=loop_tripcount_XLX_SEP_ PragmaContext=_XLX_SEP_ PragmaFunction=generateMsgSchedule_XLX_SEP_ PragmaOptions=min = 12 max = 12_XLX_SEP_</string>
+      <string>HLS pragma dump _XLX_SEP_ PragmaIsValid=1_XLX_SEP_ PragmaType=loop_tripcount_XLX_SEP_ PragmaContext=_XLX_SEP_ PragmaFunction=generateMsgSchedule_XLX_SEP_ PragmaOptions=min = 48 max = 48_XLX_SEP_</string>
       <key>ID</key>
       <integer>5471</integer>
       <key>WarningOption</key>
@@ -1641,11 +1641,27 @@
       <key>filename</key>
       <string>/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp</string>
       <key>line</key>
-      <integer>577</integer>
+      <integer>604</integer>
       <key>column</key>
       <integer>9</integer>
       <key>message</key>
-      <string>HLS pragma dump _XLX_SEP_ PragmaIsValid=1_XLX_SEP_ PragmaType=array_partition_XLX_SEP_ PragmaContext=_XLX_SEP_ PragmaFunction=generateMsgSchedule_XLX_SEP_ PragmaOptions=variable = W_vals complete_XLX_SEP_</string>
+      <string>missing argument for &apos;variable&apos;</string>
+      <key>ID</key>
+      <integer>5561</integer>
+      <key>WarningOption</key>
+      <string>invalid-hls-pragmas</string>
+    </dict>
+    <dict>
+      <key>level</key>
+      <string>warning</string>
+      <key>filename</key>
+      <string>/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp</string>
+      <key>line</key>
+      <integer>604</integer>
+      <key>column</key>
+      <integer>9</integer>
+      <key>message</key>
+      <string>HLS pragma dump _XLX_SEP_ PragmaIsValid=0_XLX_SEP_ PragmaType=bind_op_XLX_SEP_ PragmaContext=_XLX_SEP_ PragmaFunction=sha256_round_XLX_SEP_ PragmaOptions=op=add impl=fabric_XLX_SEP_</string>
       <key>ID</key>
       <integer>5471</integer>
       <key>WarningOption</key>
@@ -1657,11 +1673,11 @@
       <key>filename</key>
       <string>/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp</string>
       <key>line</key>
-      <integer>657</integer>
+      <integer>610</integer>
       <key>column</key>
       <integer>9</integer>
       <key>message</key>
-      <string>HLS pragma dump _XLX_SEP_ PragmaIsValid=1_XLX_SEP_ PragmaType=inline_XLX_SEP_ PragmaContext=_XLX_SEP_ PragmaFunction=sha256_round_XLX_SEP_ PragmaOptions=_XLX_SEP_</string>
+      <string>HLS pragma dump _XLX_SEP_ PragmaIsValid=1_XLX_SEP_ PragmaType=bind_op_XLX_SEP_ PragmaContext=_XLX_SEP_ PragmaFunction=sha256_round_XLX_SEP_ PragmaOptions=variable = t1_sum0 op = add impl = fabric_XLX_SEP_</string>
       <key>ID</key>
       <integer>5471</integer>
       <key>WarningOption</key>
@@ -1673,7 +1689,103 @@
       <key>filename</key>
       <string>/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp</string>
       <key>line</key>
-      <integer>714</integer>
+      <integer>612</integer>
+      <key>column</key>
+      <integer>9</integer>
+      <key>message</key>
+      <string>HLS pragma dump _XLX_SEP_ PragmaIsValid=1_XLX_SEP_ PragmaType=bind_op_XLX_SEP_ PragmaContext=_XLX_SEP_ PragmaFunction=sha256_round_XLX_SEP_ PragmaOptions=variable = t1_sum1 op = add impl = fabric_XLX_SEP_</string>
+      <key>ID</key>
+      <integer>5471</integer>
+      <key>WarningOption</key>
+      <string>dump-hls-pragmas</string>
+    </dict>
+    <dict>
+      <key>level</key>
+      <string>warning</string>
+      <key>filename</key>
+      <string>/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp</string>
+      <key>line</key>
+      <integer>614</integer>
+      <key>column</key>
+      <integer>9</integer>
+      <key>message</key>
+      <string>HLS pragma dump _XLX_SEP_ PragmaIsValid=1_XLX_SEP_ PragmaType=bind_op_XLX_SEP_ PragmaContext=_XLX_SEP_ PragmaFunction=sha256_round_XLX_SEP_ PragmaOptions=variable = t1_base op = add impl = fabric_XLX_SEP_</string>
+      <key>ID</key>
+      <integer>5471</integer>
+      <key>WarningOption</key>
+      <string>dump-hls-pragmas</string>
+    </dict>
+    <dict>
+      <key>level</key>
+      <string>warning</string>
+      <key>filename</key>
+      <string>/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp</string>
+      <key>line</key>
+      <integer>616</integer>
+      <key>column</key>
+      <integer>9</integer>
+      <key>message</key>
+      <string>HLS pragma dump _XLX_SEP_ PragmaIsValid=1_XLX_SEP_ PragmaType=bind_op_XLX_SEP_ PragmaContext=_XLX_SEP_ PragmaFunction=sha256_round_XLX_SEP_ PragmaOptions=variable = T1 op = add impl = fabric_XLX_SEP_</string>
+      <key>ID</key>
+      <integer>5471</integer>
+      <key>WarningOption</key>
+      <string>dump-hls-pragmas</string>
+    </dict>
+    <dict>
+      <key>level</key>
+      <string>warning</string>
+      <key>filename</key>
+      <string>/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp</string>
+      <key>line</key>
+      <integer>619</integer>
+      <key>column</key>
+      <integer>9</integer>
+      <key>message</key>
+      <string>HLS pragma dump _XLX_SEP_ PragmaIsValid=1_XLX_SEP_ PragmaType=bind_op_XLX_SEP_ PragmaContext=_XLX_SEP_ PragmaFunction=sha256_round_XLX_SEP_ PragmaOptions=variable = T2 op = add impl = fabric_XLX_SEP_</string>
+      <key>ID</key>
+      <integer>5471</integer>
+      <key>WarningOption</key>
+      <string>dump-hls-pragmas</string>
+    </dict>
+    <dict>
+      <key>level</key>
+      <string>warning</string>
+      <key>filename</key>
+      <string>/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp</string>
+      <key>line</key>
+      <integer>625</integer>
+      <key>column</key>
+      <integer>9</integer>
+      <key>message</key>
+      <string>HLS pragma dump _XLX_SEP_ PragmaIsValid=1_XLX_SEP_ PragmaType=bind_op_XLX_SEP_ PragmaContext=_XLX_SEP_ PragmaFunction=sha256_round_XLX_SEP_ PragmaOptions=variable = new_e op = add impl = fabric_XLX_SEP_</string>
+      <key>ID</key>
+      <integer>5471</integer>
+      <key>WarningOption</key>
+      <string>dump-hls-pragmas</string>
+    </dict>
+    <dict>
+      <key>level</key>
+      <string>warning</string>
+      <key>filename</key>
+      <string>/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp</string>
+      <key>line</key>
+      <integer>630</integer>
+      <key>column</key>
+      <integer>9</integer>
+      <key>message</key>
+      <string>HLS pragma dump _XLX_SEP_ PragmaIsValid=1_XLX_SEP_ PragmaType=bind_op_XLX_SEP_ PragmaContext=_XLX_SEP_ PragmaFunction=sha256_round_XLX_SEP_ PragmaOptions=variable = new_a op = add impl = fabric_XLX_SEP_</string>
+      <key>ID</key>
+      <integer>5471</integer>
+      <key>WarningOption</key>
+      <string>dump-hls-pragmas</string>
+    </dict>
+    <dict>
+      <key>level</key>
+      <string>warning</string>
+      <key>filename</key>
+      <string>/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp</string>
+      <key>line</key>
+      <integer>668</integer>
       <key>column</key>
       <integer>9</integer>
       <key>message</key>
@@ -1689,7 +1801,7 @@
       <key>filename</key>
       <string>/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp</string>
       <key>line</key>
-      <integer>724</integer>
+      <integer>678</integer>
       <key>column</key>
       <integer>9</integer>
       <key>message</key>
@@ -1705,7 +1817,7 @@
       <key>filename</key>
       <string>/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp</string>
       <key>line</key>
-      <integer>749</integer>
+      <integer>703</integer>
       <key>column</key>
       <integer>9</integer>
       <key>message</key>
@@ -1721,7 +1833,7 @@
       <key>filename</key>
       <string>/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp</string>
       <key>line</key>
-      <integer>750</integer>
+      <integer>704</integer>
       <key>column</key>
       <integer>9</integer>
       <key>message</key>
@@ -1737,7 +1849,7 @@
       <key>filename</key>
       <string>/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp</string>
       <key>line</key>
-      <integer>767</integer>
+      <integer>721</integer>
       <key>column</key>
       <integer>9</integer>
       <key>message</key>
@@ -1753,11 +1865,11 @@
       <key>filename</key>
       <string>/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp</string>
       <key>line</key>
-      <integer>768</integer>
+      <integer>722</integer>
       <key>column</key>
       <integer>9</integer>
       <key>message</key>
-      <string>HLS pragma dump _XLX_SEP_ PragmaIsValid=1_XLX_SEP_ PragmaType=loop_tripcount_XLX_SEP_ PragmaContext=_XLX_SEP_ PragmaFunction=sha256Digest_XLX_SEP_ PragmaOptions=min = 16 max = 16_XLX_SEP_</string>
+      <string>HLS pragma dump _XLX_SEP_ PragmaIsValid=1_XLX_SEP_ PragmaType=loop_tripcount_XLX_SEP_ PragmaContext=_XLX_SEP_ PragmaFunction=sha256Digest_XLX_SEP_ PragmaOptions=min = 64 max = 64_XLX_SEP_</string>
       <key>ID</key>
       <integer>5471</integer>
       <key>WarningOption</key>
@@ -1769,23 +1881,7 @@
       <key>filename</key>
       <string>/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp</string>
       <key>line</key>
-      <integer>797</integer>
-      <key>column</key>
-      <integer>9</integer>
-      <key>message</key>
-      <string>HLS pragma dump _XLX_SEP_ PragmaIsValid=1_XLX_SEP_ PragmaType=unroll_XLX_SEP_ PragmaContext=_XLX_SEP_ PragmaFunction=sha256Digest_XLX_SEP_ PragmaOptions=_XLX_SEP_</string>
-      <key>ID</key>
-      <integer>5471</integer>
-      <key>WarningOption</key>
-      <string>dump-hls-pragmas</string>
-    </dict>
-    <dict>
-      <key>level</key>
-      <string>warning</string>
-      <key>filename</key>
-      <string>/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp</string>
-      <key>line</key>
-      <integer>813</integer>
+      <integer>744</integer>
       <key>column</key>
       <integer>9</integer>
       <key>message</key>
@@ -1801,7 +1897,23 @@
       <key>filename</key>
       <string>/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp</string>
       <key>line</key>
-      <integer>846</integer>
+      <integer>760</integer>
+      <key>column</key>
+      <integer>9</integer>
+      <key>message</key>
+      <string>HLS pragma dump _XLX_SEP_ PragmaIsValid=1_XLX_SEP_ PragmaType=unroll_XLX_SEP_ PragmaContext=_XLX_SEP_ PragmaFunction=sha256Digest_XLX_SEP_ PragmaOptions=_XLX_SEP_</string>
+      <key>ID</key>
+      <integer>5471</integer>
+      <key>WarningOption</key>
+      <string>dump-hls-pragmas</string>
+    </dict>
+    <dict>
+      <key>level</key>
+      <string>warning</string>
+      <key>filename</key>
+      <string>/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp</string>
+      <key>line</key>
+      <integer>793</integer>
       <key>column</key>
       <integer>9</integer>
       <key>message</key>
@@ -1817,7 +1929,7 @@
       <key>filename</key>
       <string>/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp</string>
       <key>line</key>
-      <integer>849</integer>
+      <integer>796</integer>
       <key>column</key>
       <integer>9</integer>
       <key>message</key>
@@ -1833,7 +1945,7 @@
       <key>filename</key>
       <string>/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp</string>
       <key>line</key>
-      <integer>850</integer>
+      <integer>797</integer>
       <key>column</key>
       <integer>9</integer>
       <key>message</key>
@@ -1849,7 +1961,7 @@
       <key>filename</key>
       <string>/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp</string>
       <key>line</key>
-      <integer>850</integer>
+      <integer>797</integer>
       <key>column</key>
       <integer>9</integer>
       <key>message</key>
@@ -1865,7 +1977,7 @@
       <key>filename</key>
       <string>/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp</string>
       <key>line</key>
-      <integer>854</integer>
+      <integer>801</integer>
       <key>column</key>
       <integer>9</integer>
       <key>message</key>
@@ -1881,7 +1993,7 @@
       <key>filename</key>
       <string>/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp</string>
       <key>line</key>
-      <integer>855</integer>
+      <integer>802</integer>
       <key>column</key>
       <integer>9</integer>
       <key>message</key>
@@ -1897,7 +2009,7 @@
       <key>filename</key>
       <string>/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp</string>
       <key>line</key>
-      <integer>855</integer>
+      <integer>802</integer>
       <key>column</key>
       <integer>9</integer>
       <key>message</key>
@@ -1913,7 +2025,7 @@
       <key>filename</key>
       <string>/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp</string>
       <key>line</key>
-      <integer>857</integer>
+      <integer>804</integer>
       <key>column</key>
       <integer>9</integer>
       <key>message</key>
@@ -1929,7 +2041,7 @@
       <key>filename</key>
       <string>/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp</string>
       <key>line</key>
-      <integer>858</integer>
+      <integer>805</integer>
       <key>column</key>
       <integer>9</integer>
       <key>message</key>
@@ -1945,7 +2057,7 @@
       <key>filename</key>
       <string>/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp</string>
       <key>line</key>
-      <integer>858</integer>
+      <integer>805</integer>
       <key>column</key>
       <integer>9</integer>
       <key>message</key>
@@ -1961,7 +2073,7 @@
       <key>filename</key>
       <string>/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp</string>
       <key>line</key>
-      <integer>860</integer>
+      <integer>807</integer>
       <key>column</key>
       <integer>9</integer>
       <key>message</key>
@@ -1977,7 +2089,7 @@
       <key>filename</key>
       <string>/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp</string>
       <key>line</key>
-      <integer>861</integer>
+      <integer>808</integer>
       <key>column</key>
       <integer>9</integer>
       <key>message</key>
@@ -1993,7 +2105,7 @@
       <key>filename</key>
       <string>/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp</string>
       <key>line</key>
-      <integer>861</integer>
+      <integer>808</integer>
       <key>column</key>
       <integer>9</integer>
       <key>message</key>
@@ -2009,7 +2121,7 @@
       <key>filename</key>
       <string>/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp</string>
       <key>line</key>
-      <integer>865</integer>
+      <integer>812</integer>
       <key>column</key>
       <integer>9</integer>
       <key>message</key>
@@ -2025,7 +2137,7 @@
       <key>filename</key>
       <string>/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp</string>
       <key>line</key>
-      <integer>866</integer>
+      <integer>813</integer>
       <key>column</key>
       <integer>9</integer>
       <key>message</key>
@@ -2041,7 +2153,7 @@
       <key>filename</key>
       <string>/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp</string>
       <key>line</key>
-      <integer>866</integer>
+      <integer>813</integer>
       <key>column</key>
       <integer>9</integer>
       <key>message</key>
@@ -2057,7 +2169,7 @@
       <key>filename</key>
       <string>/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp</string>
       <key>line</key>
-      <integer>868</integer>
+      <integer>815</integer>
       <key>column</key>
       <integer>9</integer>
       <key>message</key>
@@ -2073,7 +2185,7 @@
       <key>filename</key>
       <string>/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp</string>
       <key>line</key>
-      <integer>869</integer>
+      <integer>816</integer>
       <key>column</key>
       <integer>9</integer>
       <key>message</key>
@@ -2089,7 +2201,7 @@
       <key>filename</key>
       <string>/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp</string>
       <key>line</key>
-      <integer>869</integer>
+      <integer>816</integer>
       <key>column</key>
       <integer>9</integer>
       <key>message</key>
@@ -2105,7 +2217,7 @@
       <key>filename</key>
       <string>/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp</string>
       <key>line</key>
-      <integer>871</integer>
+      <integer>818</integer>
       <key>column</key>
       <integer>9</integer>
       <key>message</key>
@@ -2121,7 +2233,7 @@
       <key>filename</key>
       <string>/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp</string>
       <key>line</key>
-      <integer>872</integer>
+      <integer>819</integer>
       <key>column</key>
       <integer>9</integer>
       <key>message</key>
@@ -2137,7 +2249,7 @@
       <key>filename</key>
       <string>/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp</string>
       <key>line</key>
-      <integer>872</integer>
+      <integer>819</integer>
       <key>column</key>
       <integer>9</integer>
       <key>message</key>
@@ -2153,11 +2265,11 @@
       <key>filename</key>
       <string>/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp</string>
       <key>line</key>
-      <integer>876</integer>
+      <integer>823</integer>
       <key>column</key>
       <integer>9</integer>
       <key>message</key>
-      <string>HLS pragma dump _XLX_SEP_ PragmaIsValid=1_XLX_SEP_ PragmaType=stream_XLX_SEP_ PragmaContext=_XLX_SEP_ PragmaFunction=sha256_top_XLX_SEP_ PragmaOptions=variable = w_quad_strm depth = 64_XLX_SEP_</string>
+      <string>HLS pragma dump _XLX_SEP_ PragmaIsValid=1_XLX_SEP_ PragmaType=stream_XLX_SEP_ PragmaContext=_XLX_SEP_ PragmaFunction=sha256_top_XLX_SEP_ PragmaOptions=variable = w_strm depth = 128_XLX_SEP_</string>
       <key>ID</key>
       <integer>5471</integer>
       <key>WarningOption</key>
@@ -2169,7 +2281,7 @@
       <key>filename</key>
       <string>/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp</string>
       <key>line</key>
-      <integer>877</integer>
+      <integer>824</integer>
       <key>column</key>
       <integer>9</integer>
       <key>message</key>
@@ -2185,11 +2297,11 @@
       <key>filename</key>
       <string>/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp</string>
       <key>line</key>
-      <integer>877</integer>
+      <integer>824</integer>
       <key>column</key>
       <integer>9</integer>
       <key>message</key>
-      <string>HLS pragma dump _XLX_SEP_ PragmaIsValid=1_XLX_SEP_ PragmaType=resource_XLX_SEP_ PragmaContext=_XLX_SEP_ PragmaFunction=sha256_top_XLX_SEP_ PragmaOptions=variable = w_quad_strm core = FIFO_LUTRAM_XLX_SEP_</string>
+      <string>HLS pragma dump _XLX_SEP_ PragmaIsValid=1_XLX_SEP_ PragmaType=resource_XLX_SEP_ PragmaContext=_XLX_SEP_ PragmaFunction=sha256_top_XLX_SEP_ PragmaOptions=variable = w_strm core = FIFO_LUTRAM_XLX_SEP_</string>
       <key>ID</key>
       <integer>5471</integer>
       <key>WarningOption</key>

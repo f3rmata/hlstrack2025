@@ -341,7 +341,7 @@
               <isStorage>1</isStorage>
               <storageDepth>128</storageDepth>
               <coreId>79</coreId>
-              <rtlModuleName>test_hmac_sha256_fifo_w32_d128_D</rtlModuleName>
+              <rtlModuleName>test_hmac_sha256_fifo_w32_d128_D_x</rtlModuleName>
             </Obj>
             <bitwidth>32</bitwidth>
           </Value>
@@ -1555,15 +1555,15 @@
             <item_version>0</item_version>
             <item class_id="48" tracking_level="0" version="0">
               <first>DSP</first>
-              <second>34</second>
+              <second>1</second>
             </item>
             <item>
               <first>FF</first>
-              <second>13104</second>
+              <second>13025</second>
             </item>
             <item>
               <first>LUT</first>
-              <second>9821</second>
+              <second>8094</second>
             </item>
           </second>
         </item>

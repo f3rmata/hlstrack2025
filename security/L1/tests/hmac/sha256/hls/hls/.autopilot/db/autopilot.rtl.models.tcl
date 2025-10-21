@@ -43,11 +43,7 @@ set SynModuleInfo {
   }
   {SRCNAME dup_strm_Pipeline_VITIS_LOOP_513_1 MODELNAME dup_strm_Pipeline_VITIS_LOOP_513_1 RTLNAME test_hmac_sha256_dup_strm_Pipeline_VITIS_LOOP_513_1}
   {SRCNAME dup_strm MODELNAME dup_strm RTLNAME test_hmac_sha256_dup_strm}
-  {SRCNAME generateMsgSchedule_Pipeline_LOOP_SHA256_EMIT_INIT_QUADS MODELNAME generateMsgSchedule_Pipeline_LOOP_SHA256_EMIT_INIT_QUADS RTLNAME test_hmac_sha256_generateMsgSchedule_Pipeline_LOOP_SHA256_EMIT_INIT_QUADS
-    SUBMODULES {
-      {MODELNAME test_hmac_sha256_sparsemux_9_4_32_1_1 RTLNAME test_hmac_sha256_sparsemux_9_4_32_1_1 BINDTYPE op TYPE sparsemux IMPL compactencoding_dontcare}
-    }
-  }
+  {SRCNAME generateMsgSchedule_Pipeline_LOOP_SHA256_EMIT_INIT_WORDS MODELNAME generateMsgSchedule_Pipeline_LOOP_SHA256_EMIT_INIT_WORDS RTLNAME test_hmac_sha256_generateMsgSchedule_Pipeline_LOOP_SHA256_EMIT_INIT_WORDS}
   {SRCNAME generateMsgSchedule_Pipeline_LOOP_SHA256_PREPARE_WT64 MODELNAME generateMsgSchedule_Pipeline_LOOP_SHA256_PREPARE_WT64 RTLNAME test_hmac_sha256_generateMsgSchedule_Pipeline_LOOP_SHA256_PREPARE_WT64
     SUBMODULES {
       {MODELNAME test_hmac_sha256_add_32ns_32ns_32_1_1 RTLNAME test_hmac_sha256_add_32ns_32ns_32_1_1 BINDTYPE op TYPE add IMPL dsp LATENCY 0}
@@ -61,7 +57,7 @@ set SynModuleInfo {
   }
   {SRCNAME sha256Digest<256>_Pipeline_LOOP_SHA256_UPDATE_64_ROUNDS MODELNAME sha256Digest_256_Pipeline_LOOP_SHA256_UPDATE_64_ROUNDS RTLNAME test_hmac_sha256_sha256Digest_256_Pipeline_LOOP_SHA256_UPDATE_64_ROUNDS
     SUBMODULES {
-      {MODELNAME test_hmac_sha256_sparsemux_33_6_32_1_1 RTLNAME test_hmac_sha256_sparsemux_33_6_32_1_1 BINDTYPE op TYPE sparsemux IMPL compactencoding_dontcare}
+      {MODELNAME test_hmac_sha256_sparsemux_129_6_32_1_1 RTLNAME test_hmac_sha256_sparsemux_129_6_32_1_1 BINDTYPE op TYPE sparsemux IMPL compactencoding_dontcare}
     }
   }
   {SRCNAME sha256Digest<256> MODELNAME sha256Digest_256_s RTLNAME test_hmac_sha256_sha256Digest_256_s}
@@ -74,7 +70,7 @@ set SynModuleInfo {
       {MODELNAME test_hmac_sha256_fifo_w1_d32_D RTLNAME test_hmac_sha256_fifo_w1_d32_D BINDTYPE storage TYPE fifo IMPL lutram ALLOW_PRAGMA 1 INSTNAME end_nblk_strm_schedule_U}
       {MODELNAME test_hmac_sha256_fifo_w64_d32_D RTLNAME test_hmac_sha256_fifo_w64_d32_D BINDTYPE storage TYPE fifo IMPL lutram ALLOW_PRAGMA 1 INSTNAME nblk_strm_digest_U}
       {MODELNAME test_hmac_sha256_fifo_w1_d32_D RTLNAME test_hmac_sha256_fifo_w1_d32_D BINDTYPE storage TYPE fifo IMPL lutram ALLOW_PRAGMA 1 INSTNAME end_nblk_strm_digest_U}
-      {MODELNAME test_hmac_sha256_fifo_w128_d64_D RTLNAME test_hmac_sha256_fifo_w128_d64_D BINDTYPE storage TYPE fifo IMPL lutram ALLOW_PRAGMA 1 INSTNAME w_quad_strm_U}
+      {MODELNAME test_hmac_sha256_fifo_w32_d128_D RTLNAME test_hmac_sha256_fifo_w32_d128_D BINDTYPE storage TYPE fifo IMPL lutram ALLOW_PRAGMA 1 INSTNAME w_strm_U}
       {MODELNAME test_hmac_sha256_start_for_dup_strm_U0 RTLNAME test_hmac_sha256_start_for_dup_strm_U0 BINDTYPE storage TYPE fifo IMPL srl ALLOW_PRAGMA 1 INSTNAME start_for_dup_strm_U0_U}
       {MODELNAME test_hmac_sha256_start_for_generateMsgSchedule_U0 RTLNAME test_hmac_sha256_start_for_generateMsgSchedule_U0 BINDTYPE storage TYPE fifo IMPL srl ALLOW_PRAGMA 1 INSTNAME start_for_generateMsgSchedule_U0_U}
       {MODELNAME test_hmac_sha256_start_for_sha256Digest_256_U0 RTLNAME test_hmac_sha256_start_for_sha256Digest_256_U0 BINDTYPE storage TYPE fifo IMPL srl ALLOW_PRAGMA 1 INSTNAME start_for_sha256Digest_256_U0_U}
@@ -83,7 +79,7 @@ set SynModuleInfo {
   {SRCNAME hash MODELNAME hash RTLNAME test_hmac_sha256_hash}
   {SRCNAME {msgHash<32, 64, 256, 32, 64, sha256_wrapper>} MODELNAME msgHash_32_64_256_32_64_sha256_wrapper_s RTLNAME test_hmac_sha256_msgHash_32_64_256_32_64_sha256_wrapper_s
     SUBMODULES {
-      {MODELNAME test_hmac_sha256_fifo_w32_d128_D RTLNAME test_hmac_sha256_fifo_w32_d128_D BINDTYPE storage TYPE fifo IMPL lutram ALLOW_PRAGMA 1 INSTNAME mergeKipadStrm_U}
+      {MODELNAME test_hmac_sha256_fifo_w32_d128_D_x RTLNAME test_hmac_sha256_fifo_w32_d128_D_x BINDTYPE storage TYPE fifo IMPL lutram ALLOW_PRAGMA 1 INSTNAME mergeKipadStrm_U}
       {MODELNAME test_hmac_sha256_fifo_w64_d4_D RTLNAME test_hmac_sha256_fifo_w64_d4_D BINDTYPE storage TYPE fifo IMPL lutram ALLOW_PRAGMA 1 INSTNAME mergeKipadLenStrm_U}
       {MODELNAME test_hmac_sha256_fifo_w1_d4_D RTLNAME test_hmac_sha256_fifo_w1_d4_D BINDTYPE storage TYPE fifo IMPL lutram ALLOW_PRAGMA 1 INSTNAME eMergeKipadLenStrm_U}
       {MODELNAME test_hmac_sha256_start_for_hash_U0 RTLNAME test_hmac_sha256_start_for_hash_U0 BINDTYPE storage TYPE fifo IMPL srl ALLOW_PRAGMA 1 INSTNAME start_for_hash_U0_U}

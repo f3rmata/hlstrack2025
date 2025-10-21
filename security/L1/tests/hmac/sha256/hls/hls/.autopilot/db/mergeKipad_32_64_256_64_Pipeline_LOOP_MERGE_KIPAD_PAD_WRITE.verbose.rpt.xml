@@ -1,7 +1,7 @@
 <profile>
 
 <section name = "Vitis HLS Report for 'mergeKipad_32_64_256_64_Pipeline_LOOP_MERGE_KIPAD_PAD_WRITE'" level="0">
-<item name = "Date">Mon Oct 20 17:57:18 2025
+<item name = "Date">Tue Oct 21 00:04:34 2025
 </item>
 <item name = "Version">2024.2 (Build 5238294 on Nov  8 2024)</item>
 <item name = "Project">hls</item>

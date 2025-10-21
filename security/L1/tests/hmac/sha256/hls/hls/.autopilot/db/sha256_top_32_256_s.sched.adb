@@ -245,7 +245,7 @@
 						<name>nblk_strm</name>
 						<fileName>/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp</fileName>
 						<fileDirectory>/home/fermata/Development/FPGA/hlstrack2025/security/L1/tests/hmac/sha256</fileDirectory>
-						<lineNumber>853</lineNumber>
+						<lineNumber>800</lineNumber>
 						<contextFuncName>sha256_top&amp;lt;32, 256&amp;gt;</contextFuncName>
 						<contextNormFuncName>sha256_top_32_256_s</contextNormFuncName>
 						<inlineStackInfo>
@@ -261,7 +261,7 @@
 											<first>/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp</first>
 											<second>sha256_top&amp;lt;32, 256&amp;gt;</second>
 										</first>
-										<second>853</second>
+										<second>800</second>
 									</item>
 								</second>
 							</item>
@@ -301,7 +301,7 @@
 						<name>nblk_strm_schedule</name>
 						<fileName>/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp</fileName>
 						<fileDirectory>/home/fermata/Development/FPGA/hlstrack2025/security/L1/tests/hmac/sha256</fileDirectory>
-						<lineNumber>856</lineNumber>
+						<lineNumber>803</lineNumber>
 						<contextFuncName>sha256_top&amp;lt;32, 256&amp;gt;</contextFuncName>
 						<contextNormFuncName>sha256_top_32_256_s</contextNormFuncName>
 						<inlineStackInfo>
@@ -317,7 +317,7 @@
 											<first>/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp</first>
 											<second>sha256_top&amp;lt;32, 256&amp;gt;</second>
 										</first>
-										<second>856</second>
+										<second>803</second>
 									</item>
 								</second>
 							</item>
@@ -357,7 +357,7 @@
 						<name>nblk_strm_digest</name>
 						<fileName>/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp</fileName>
 						<fileDirectory>/home/fermata/Development/FPGA/hlstrack2025/security/L1/tests/hmac/sha256</fileDirectory>
-						<lineNumber>859</lineNumber>
+						<lineNumber>806</lineNumber>
 						<contextFuncName>sha256_top&amp;lt;32, 256&amp;gt;</contextFuncName>
 						<contextNormFuncName>sha256_top_32_256_s</contextNormFuncName>
 						<inlineStackInfo>
@@ -373,7 +373,7 @@
 											<first>/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp</first>
 											<second>sha256_top&amp;lt;32, 256&amp;gt;</second>
 										</first>
-										<second>859</second>
+										<second>806</second>
 									</item>
 								</second>
 							</item>
@@ -413,7 +413,7 @@
 						<name>end_nblk_strm</name>
 						<fileName>/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp</fileName>
 						<fileDirectory>/home/fermata/Development/FPGA/hlstrack2025/security/L1/tests/hmac/sha256</fileDirectory>
-						<lineNumber>864</lineNumber>
+						<lineNumber>811</lineNumber>
 						<contextFuncName>sha256_top&amp;lt;32, 256&amp;gt;</contextFuncName>
 						<contextNormFuncName>sha256_top_32_256_s</contextNormFuncName>
 						<inlineStackInfo>
@@ -429,7 +429,7 @@
 											<first>/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp</first>
 											<second>sha256_top&amp;lt;32, 256&amp;gt;</second>
 										</first>
-										<second>864</second>
+										<second>811</second>
 									</item>
 								</second>
 							</item>
@@ -469,7 +469,7 @@
 						<name>end_nblk_strm_schedule</name>
 						<fileName>/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp</fileName>
 						<fileDirectory>/home/fermata/Development/FPGA/hlstrack2025/security/L1/tests/hmac/sha256</fileDirectory>
-						<lineNumber>867</lineNumber>
+						<lineNumber>814</lineNumber>
 						<contextFuncName>sha256_top&amp;lt;32, 256&amp;gt;</contextFuncName>
 						<contextNormFuncName>sha256_top_32_256_s</contextNormFuncName>
 						<inlineStackInfo>
@@ -485,7 +485,7 @@
 											<first>/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp</first>
 											<second>sha256_top&amp;lt;32, 256&amp;gt;</second>
 										</first>
-										<second>867</second>
+										<second>814</second>
 									</item>
 								</second>
 							</item>
@@ -525,7 +525,7 @@
 						<name>end_nblk_strm_digest</name>
 						<fileName>/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp</fileName>
 						<fileDirectory>/home/fermata/Development/FPGA/hlstrack2025/security/L1/tests/hmac/sha256</fileDirectory>
-						<lineNumber>870</lineNumber>
+						<lineNumber>817</lineNumber>
 						<contextFuncName>sha256_top&amp;lt;32, 256&amp;gt;</contextFuncName>
 						<contextNormFuncName>sha256_top_32_256_s</contextNormFuncName>
 						<inlineStackInfo>
@@ -541,7 +541,7 @@
 											<first>/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp</first>
 											<second>sha256_top&amp;lt;32, 256&amp;gt;</second>
 										</first>
-										<second>870</second>
+										<second>817</second>
 									</item>
 								</second>
 							</item>
@@ -578,10 +578,10 @@
 					<Obj>
 						<type>0</type>
 						<id>38</id>
-						<name>w_quad_strm</name>
+						<name>w_strm</name>
 						<fileName>/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp</fileName>
 						<fileDirectory>/home/fermata/Development/FPGA/hlstrack2025/security/L1/tests/hmac/sha256</fileDirectory>
-						<lineNumber>875</lineNumber>
+						<lineNumber>822</lineNumber>
 						<contextFuncName>sha256_top&amp;lt;32, 256&amp;gt;</contextFuncName>
 						<contextNormFuncName>sha256_top_32_256_s</contextNormFuncName>
 						<inlineStackInfo>
@@ -597,12 +597,12 @@
 											<first>/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp</first>
 											<second>sha256_top&amp;lt;32, 256&amp;gt;</second>
 										</first>
-										<second>875</second>
+										<second>822</second>
 									</item>
 								</second>
 							</item>
 						</inlineStackInfo>
-						<originalName>w_quad_strm</originalName>
+						<originalName>w_strm</originalName>
 						<rtlName></rtlName>
 						<control></control>
 						<opType></opType>
@@ -613,7 +613,7 @@
 						<coreId>4294967295</coreId>
 						<rtlModuleName></rtlModuleName>
 					</Obj>
-					<bitwidth>128</bitwidth>
+					<bitwidth>32</bitwidth>
 				</Value>
 				<oprand_edges>
 					<count>1</count>
@@ -634,10 +634,10 @@
 					<Obj>
 						<type>0</type>
 						<id>49</id>
-						<name>_ln880</name>
+						<name>_ln827</name>
 						<fileName>/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp</fileName>
 						<fileDirectory>/home/fermata/Development/FPGA/hlstrack2025/security/L1/tests/hmac/sha256</fileDirectory>
-						<lineNumber>880</lineNumber>
+						<lineNumber>827</lineNumber>
 						<contextFuncName>sha256_top&amp;lt;32, 256&amp;gt;</contextFuncName>
 						<contextNormFuncName>sha256_top_32_256_s</contextNormFuncName>
 						<inlineStackInfo>
@@ -653,7 +653,7 @@
 											<first>/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp</first>
 											<second>sha256_top&amp;lt;32, 256&amp;gt;</second>
 										</first>
-										<second>880</second>
+										<second>827</second>
 									</item>
 								</second>
 							</item>
@@ -696,10 +696,10 @@
 					<Obj>
 						<type>0</type>
 						<id>50</id>
-						<name>_ln884</name>
+						<name>_ln831</name>
 						<fileName>/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp</fileName>
 						<fileDirectory>/home/fermata/Development/FPGA/hlstrack2025/security/L1/tests/hmac/sha256</fileDirectory>
-						<lineNumber>884</lineNumber>
+						<lineNumber>831</lineNumber>
 						<contextFuncName>sha256_top&amp;lt;32, 256&amp;gt;</contextFuncName>
 						<contextNormFuncName>sha256_top_32_256_s</contextNormFuncName>
 						<inlineStackInfo>
@@ -715,7 +715,7 @@
 											<first>/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp</first>
 											<second>sha256_top&amp;lt;32, 256&amp;gt;</second>
 										</first>
-										<second>884</second>
+										<second>831</second>
 									</item>
 								</second>
 							</item>
@@ -760,10 +760,10 @@
 					<Obj>
 						<type>0</type>
 						<id>51</id>
-						<name>_ln888</name>
+						<name>_ln835</name>
 						<fileName>/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp</fileName>
 						<fileDirectory>/home/fermata/Development/FPGA/hlstrack2025/security/L1/tests/hmac/sha256</fileDirectory>
-						<lineNumber>888</lineNumber>
+						<lineNumber>835</lineNumber>
 						<contextFuncName>sha256_top&amp;lt;32, 256&amp;gt;</contextFuncName>
 						<contextNormFuncName>sha256_top_32_256_s</contextNormFuncName>
 						<inlineStackInfo>
@@ -779,7 +779,7 @@
 											<first>/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp</first>
 											<second>sha256_top&amp;lt;32, 256&amp;gt;</second>
 										</first>
-										<second>888</second>
+										<second>835</second>
 									</item>
 								</second>
 							</item>
@@ -822,10 +822,10 @@
 					<Obj>
 						<type>0</type>
 						<id>52</id>
-						<name>_ln892</name>
+						<name>_ln839</name>
 						<fileName>/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp</fileName>
 						<fileDirectory>/home/fermata/Development/FPGA/hlstrack2025/security/L1/tests/hmac/sha256</fileDirectory>
-						<lineNumber>892</lineNumber>
+						<lineNumber>839</lineNumber>
 						<contextFuncName>sha256_top&amp;lt;32, 256&amp;gt;</contextFuncName>
 						<contextNormFuncName>sha256_top_32_256_s</contextNormFuncName>
 						<inlineStackInfo>
@@ -841,7 +841,7 @@
 											<first>/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp</first>
 											<second>sha256_top&amp;lt;32, 256&amp;gt;</second>
 										</first>
-										<second>892</second>
+										<second>839</second>
 									</item>
 								</second>
 							</item>
@@ -885,10 +885,10 @@
 					<Obj>
 						<type>0</type>
 						<id>53</id>
-						<name>_ln894</name>
+						<name>_ln841</name>
 						<fileName>/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp</fileName>
 						<fileDirectory>/home/fermata/Development/FPGA/hlstrack2025/security/L1/tests/hmac/sha256</fileDirectory>
-						<lineNumber>894</lineNumber>
+						<lineNumber>841</lineNumber>
 						<contextFuncName>sha256_top&amp;lt;32, 256&amp;gt;</contextFuncName>
 						<contextNormFuncName>sha256_top_32_256_s</contextNormFuncName>
 						<inlineStackInfo>
@@ -904,7 +904,7 @@
 											<first>/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp</first>
 											<second>sha256_top&amp;lt;32, 256&amp;gt;</second>
 										</first>
-										<second>894</second>
+										<second>841</second>
 									</item>
 								</second>
 							</item>
@@ -1918,13 +1918,13 @@
 					</item>
 					<item class_id_reference="26" object_id="_124">
 						<type>1</type>
-						<name>w_quad_strm</name>
+						<name>w_strm</name>
 						<ssdmobj_id>38</ssdmobj_id>
 						<ctype>0</ctype>
-						<depth>64</depth>
-						<bitwidth>128</bitwidth>
+						<depth>128</depth>
+						<bitwidth>32</bitwidth>
 						<suggested_type>0</suggested_type>
-						<suggested_depth>64</suggested_depth>
+						<suggested_depth>128</suggested_depth>
 						<source_list>
 							<count>1</count>
 							<item_version>0</item_version>
@@ -1957,7 +1957,7 @@
 						</sink_list>
 						<bram_cost>0</bram_cost>
 						<uram_cost>0</uram_cost>
-						<storage_size>128 64 1</storage_size>
+						<storage_size>32 128 1</storage_size>
 					</item>
 				</channel_list>
 				<net_list class_id="33" tracking_level="0" version="0">

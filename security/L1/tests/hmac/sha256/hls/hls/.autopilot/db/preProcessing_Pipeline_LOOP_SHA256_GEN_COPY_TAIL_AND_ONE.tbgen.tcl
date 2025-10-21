@@ -33,9 +33,6 @@ set C_modelArgList {
 	{ full_words_11_reload int 32 regular  }
 	{ full_words_12_reload int 32 regular  }
 	{ pad_word_4 int 32 regular  }
-	{ b_19_out int 32 regular {pointer 1}  }
-	{ b_18_out int 32 regular {pointer 1}  }
-	{ b_17_out int 32 regular {pointer 1}  }
 	{ b_16_out int 32 regular {pointer 1}  }
 	{ b_15_out int 32 regular {pointer 1}  }
 	{ b_14_out int 32 regular {pointer 1}  }
@@ -46,6 +43,9 @@ set C_modelArgList {
 	{ b_9_out int 32 regular {pointer 1}  }
 	{ b_8_out int 32 regular {pointer 1}  }
 	{ b_7_out int 32 regular {pointer 1}  }
+	{ b_6_out int 32 regular {pointer 1}  }
+	{ b_5_out int 32 regular {pointer 1}  }
+	{ b_4_out int 32 regular {pointer 1}  }
 	{ b_out int 32 regular {pointer 1}  }
 }
 set hasAXIMCache 0
@@ -67,9 +67,6 @@ set C_modelArgMapList {[
  	{ "Name" : "full_words_11_reload", "interface" : "wire", "bitwidth" : 32, "direction" : "READONLY"} , 
  	{ "Name" : "full_words_12_reload", "interface" : "wire", "bitwidth" : 32, "direction" : "READONLY"} , 
  	{ "Name" : "pad_word_4", "interface" : "wire", "bitwidth" : 32, "direction" : "READONLY"} , 
- 	{ "Name" : "b_19_out", "interface" : "wire", "bitwidth" : 32, "direction" : "WRITEONLY"} , 
- 	{ "Name" : "b_18_out", "interface" : "wire", "bitwidth" : 32, "direction" : "WRITEONLY"} , 
- 	{ "Name" : "b_17_out", "interface" : "wire", "bitwidth" : 32, "direction" : "WRITEONLY"} , 
  	{ "Name" : "b_16_out", "interface" : "wire", "bitwidth" : 32, "direction" : "WRITEONLY"} , 
  	{ "Name" : "b_15_out", "interface" : "wire", "bitwidth" : 32, "direction" : "WRITEONLY"} , 
  	{ "Name" : "b_14_out", "interface" : "wire", "bitwidth" : 32, "direction" : "WRITEONLY"} , 
@@ -80,6 +77,9 @@ set C_modelArgMapList {[
  	{ "Name" : "b_9_out", "interface" : "wire", "bitwidth" : 32, "direction" : "WRITEONLY"} , 
  	{ "Name" : "b_8_out", "interface" : "wire", "bitwidth" : 32, "direction" : "WRITEONLY"} , 
  	{ "Name" : "b_7_out", "interface" : "wire", "bitwidth" : 32, "direction" : "WRITEONLY"} , 
+ 	{ "Name" : "b_6_out", "interface" : "wire", "bitwidth" : 32, "direction" : "WRITEONLY"} , 
+ 	{ "Name" : "b_5_out", "interface" : "wire", "bitwidth" : 32, "direction" : "WRITEONLY"} , 
+ 	{ "Name" : "b_4_out", "interface" : "wire", "bitwidth" : 32, "direction" : "WRITEONLY"} , 
  	{ "Name" : "b_out", "interface" : "wire", "bitwidth" : 32, "direction" : "WRITEONLY"} ]}
 # RTL Port declarations: 
 set portNum 49
@@ -105,32 +105,32 @@ set portList {
 	{ full_words_11_reload sc_in sc_lv 32 signal 12 } 
 	{ full_words_12_reload sc_in sc_lv 32 signal 13 } 
 	{ pad_word_4 sc_in sc_lv 32 signal 14 } 
-	{ b_19_out sc_out sc_lv 32 signal 15 } 
-	{ b_19_out_ap_vld sc_out sc_logic 1 outvld 15 } 
-	{ b_18_out sc_out sc_lv 32 signal 16 } 
-	{ b_18_out_ap_vld sc_out sc_logic 1 outvld 16 } 
-	{ b_17_out sc_out sc_lv 32 signal 17 } 
-	{ b_17_out_ap_vld sc_out sc_logic 1 outvld 17 } 
-	{ b_16_out sc_out sc_lv 32 signal 18 } 
-	{ b_16_out_ap_vld sc_out sc_logic 1 outvld 18 } 
-	{ b_15_out sc_out sc_lv 32 signal 19 } 
-	{ b_15_out_ap_vld sc_out sc_logic 1 outvld 19 } 
-	{ b_14_out sc_out sc_lv 32 signal 20 } 
-	{ b_14_out_ap_vld sc_out sc_logic 1 outvld 20 } 
-	{ b_13_out sc_out sc_lv 32 signal 21 } 
-	{ b_13_out_ap_vld sc_out sc_logic 1 outvld 21 } 
-	{ b_12_out sc_out sc_lv 32 signal 22 } 
-	{ b_12_out_ap_vld sc_out sc_logic 1 outvld 22 } 
-	{ b_11_out sc_out sc_lv 32 signal 23 } 
-	{ b_11_out_ap_vld sc_out sc_logic 1 outvld 23 } 
-	{ b_10_out sc_out sc_lv 32 signal 24 } 
-	{ b_10_out_ap_vld sc_out sc_logic 1 outvld 24 } 
-	{ b_9_out sc_out sc_lv 32 signal 25 } 
-	{ b_9_out_ap_vld sc_out sc_logic 1 outvld 25 } 
-	{ b_8_out sc_out sc_lv 32 signal 26 } 
-	{ b_8_out_ap_vld sc_out sc_logic 1 outvld 26 } 
-	{ b_7_out sc_out sc_lv 32 signal 27 } 
-	{ b_7_out_ap_vld sc_out sc_logic 1 outvld 27 } 
+	{ b_16_out sc_out sc_lv 32 signal 15 } 
+	{ b_16_out_ap_vld sc_out sc_logic 1 outvld 15 } 
+	{ b_15_out sc_out sc_lv 32 signal 16 } 
+	{ b_15_out_ap_vld sc_out sc_logic 1 outvld 16 } 
+	{ b_14_out sc_out sc_lv 32 signal 17 } 
+	{ b_14_out_ap_vld sc_out sc_logic 1 outvld 17 } 
+	{ b_13_out sc_out sc_lv 32 signal 18 } 
+	{ b_13_out_ap_vld sc_out sc_logic 1 outvld 18 } 
+	{ b_12_out sc_out sc_lv 32 signal 19 } 
+	{ b_12_out_ap_vld sc_out sc_logic 1 outvld 19 } 
+	{ b_11_out sc_out sc_lv 32 signal 20 } 
+	{ b_11_out_ap_vld sc_out sc_logic 1 outvld 20 } 
+	{ b_10_out sc_out sc_lv 32 signal 21 } 
+	{ b_10_out_ap_vld sc_out sc_logic 1 outvld 21 } 
+	{ b_9_out sc_out sc_lv 32 signal 22 } 
+	{ b_9_out_ap_vld sc_out sc_logic 1 outvld 22 } 
+	{ b_8_out sc_out sc_lv 32 signal 23 } 
+	{ b_8_out_ap_vld sc_out sc_logic 1 outvld 23 } 
+	{ b_7_out sc_out sc_lv 32 signal 24 } 
+	{ b_7_out_ap_vld sc_out sc_logic 1 outvld 24 } 
+	{ b_6_out sc_out sc_lv 32 signal 25 } 
+	{ b_6_out_ap_vld sc_out sc_logic 1 outvld 25 } 
+	{ b_5_out sc_out sc_lv 32 signal 26 } 
+	{ b_5_out_ap_vld sc_out sc_logic 1 outvld 26 } 
+	{ b_4_out sc_out sc_lv 32 signal 27 } 
+	{ b_4_out_ap_vld sc_out sc_logic 1 outvld 27 } 
 	{ b_out sc_out sc_lv 32 signal 28 } 
 	{ b_out_ap_vld sc_out sc_logic 1 outvld 28 } 
 }
@@ -156,12 +156,6 @@ set NewPortList {[
  	{ "name": "full_words_11_reload", "direction": "in", "datatype": "sc_lv", "bitwidth":32, "type": "signal", "bundle":{"name": "full_words_11_reload", "role": "default" }} , 
  	{ "name": "full_words_12_reload", "direction": "in", "datatype": "sc_lv", "bitwidth":32, "type": "signal", "bundle":{"name": "full_words_12_reload", "role": "default" }} , 
  	{ "name": "pad_word_4", "direction": "in", "datatype": "sc_lv", "bitwidth":32, "type": "signal", "bundle":{"name": "pad_word_4", "role": "default" }} , 
- 	{ "name": "b_19_out", "direction": "out", "datatype": "sc_lv", "bitwidth":32, "type": "signal", "bundle":{"name": "b_19_out", "role": "default" }} , 
- 	{ "name": "b_19_out_ap_vld", "direction": "out", "datatype": "sc_logic", "bitwidth":1, "type": "outvld", "bundle":{"name": "b_19_out", "role": "ap_vld" }} , 
- 	{ "name": "b_18_out", "direction": "out", "datatype": "sc_lv", "bitwidth":32, "type": "signal", "bundle":{"name": "b_18_out", "role": "default" }} , 
- 	{ "name": "b_18_out_ap_vld", "direction": "out", "datatype": "sc_logic", "bitwidth":1, "type": "outvld", "bundle":{"name": "b_18_out", "role": "ap_vld" }} , 
- 	{ "name": "b_17_out", "direction": "out", "datatype": "sc_lv", "bitwidth":32, "type": "signal", "bundle":{"name": "b_17_out", "role": "default" }} , 
- 	{ "name": "b_17_out_ap_vld", "direction": "out", "datatype": "sc_logic", "bitwidth":1, "type": "outvld", "bundle":{"name": "b_17_out", "role": "ap_vld" }} , 
  	{ "name": "b_16_out", "direction": "out", "datatype": "sc_lv", "bitwidth":32, "type": "signal", "bundle":{"name": "b_16_out", "role": "default" }} , 
  	{ "name": "b_16_out_ap_vld", "direction": "out", "datatype": "sc_logic", "bitwidth":1, "type": "outvld", "bundle":{"name": "b_16_out", "role": "ap_vld" }} , 
  	{ "name": "b_15_out", "direction": "out", "datatype": "sc_lv", "bitwidth":32, "type": "signal", "bundle":{"name": "b_15_out", "role": "default" }} , 
@@ -182,6 +176,12 @@ set NewPortList {[
  	{ "name": "b_8_out_ap_vld", "direction": "out", "datatype": "sc_logic", "bitwidth":1, "type": "outvld", "bundle":{"name": "b_8_out", "role": "ap_vld" }} , 
  	{ "name": "b_7_out", "direction": "out", "datatype": "sc_lv", "bitwidth":32, "type": "signal", "bundle":{"name": "b_7_out", "role": "default" }} , 
  	{ "name": "b_7_out_ap_vld", "direction": "out", "datatype": "sc_logic", "bitwidth":1, "type": "outvld", "bundle":{"name": "b_7_out", "role": "ap_vld" }} , 
+ 	{ "name": "b_6_out", "direction": "out", "datatype": "sc_lv", "bitwidth":32, "type": "signal", "bundle":{"name": "b_6_out", "role": "default" }} , 
+ 	{ "name": "b_6_out_ap_vld", "direction": "out", "datatype": "sc_logic", "bitwidth":1, "type": "outvld", "bundle":{"name": "b_6_out", "role": "ap_vld" }} , 
+ 	{ "name": "b_5_out", "direction": "out", "datatype": "sc_lv", "bitwidth":32, "type": "signal", "bundle":{"name": "b_5_out", "role": "default" }} , 
+ 	{ "name": "b_5_out_ap_vld", "direction": "out", "datatype": "sc_logic", "bitwidth":1, "type": "outvld", "bundle":{"name": "b_5_out", "role": "ap_vld" }} , 
+ 	{ "name": "b_4_out", "direction": "out", "datatype": "sc_lv", "bitwidth":32, "type": "signal", "bundle":{"name": "b_4_out", "role": "default" }} , 
+ 	{ "name": "b_4_out_ap_vld", "direction": "out", "datatype": "sc_logic", "bitwidth":1, "type": "outvld", "bundle":{"name": "b_4_out", "role": "ap_vld" }} , 
  	{ "name": "b_out", "direction": "out", "datatype": "sc_lv", "bitwidth":32, "type": "signal", "bundle":{"name": "b_out", "role": "default" }} , 
  	{ "name": "b_out_ap_vld", "direction": "out", "datatype": "sc_logic", "bitwidth":1, "type": "outvld", "bundle":{"name": "b_out", "role": "ap_vld" }}  ]}
 
@@ -216,9 +216,6 @@ set RtlHierarchyInfo {[
 			{"Name" : "full_words_11_reload", "Type" : "None", "Direction" : "I"},
 			{"Name" : "full_words_12_reload", "Type" : "None", "Direction" : "I"},
 			{"Name" : "pad_word_4", "Type" : "None", "Direction" : "I"},
-			{"Name" : "b_19_out", "Type" : "Vld", "Direction" : "O"},
-			{"Name" : "b_18_out", "Type" : "Vld", "Direction" : "O"},
-			{"Name" : "b_17_out", "Type" : "Vld", "Direction" : "O"},
 			{"Name" : "b_16_out", "Type" : "Vld", "Direction" : "O"},
 			{"Name" : "b_15_out", "Type" : "Vld", "Direction" : "O"},
 			{"Name" : "b_14_out", "Type" : "Vld", "Direction" : "O"},
@@ -229,6 +226,9 @@ set RtlHierarchyInfo {[
 			{"Name" : "b_9_out", "Type" : "Vld", "Direction" : "O"},
 			{"Name" : "b_8_out", "Type" : "Vld", "Direction" : "O"},
 			{"Name" : "b_7_out", "Type" : "Vld", "Direction" : "O"},
+			{"Name" : "b_6_out", "Type" : "Vld", "Direction" : "O"},
+			{"Name" : "b_5_out", "Type" : "Vld", "Direction" : "O"},
+			{"Name" : "b_4_out", "Type" : "Vld", "Direction" : "O"},
 			{"Name" : "b_out", "Type" : "Vld", "Direction" : "O"}],
 		"Loop" : [
 			{"Name" : "LOOP_SHA256_GEN_COPY_TAIL_AND_ONE", "PipelineType" : "UPC",
@@ -254,9 +254,6 @@ set ArgLastReadFirstWriteLatency {
 		full_words_11_reload {Type I LastRead 0 FirstWrite -1}
 		full_words_12_reload {Type I LastRead 0 FirstWrite -1}
 		pad_word_4 {Type I LastRead 0 FirstWrite -1}
-		b_19_out {Type O LastRead -1 FirstWrite 0}
-		b_18_out {Type O LastRead -1 FirstWrite 0}
-		b_17_out {Type O LastRead -1 FirstWrite 0}
 		b_16_out {Type O LastRead -1 FirstWrite 0}
 		b_15_out {Type O LastRead -1 FirstWrite 0}
 		b_14_out {Type O LastRead -1 FirstWrite 0}
@@ -267,6 +264,9 @@ set ArgLastReadFirstWriteLatency {
 		b_9_out {Type O LastRead -1 FirstWrite 0}
 		b_8_out {Type O LastRead -1 FirstWrite 0}
 		b_7_out {Type O LastRead -1 FirstWrite 0}
+		b_6_out {Type O LastRead -1 FirstWrite 0}
+		b_5_out {Type O LastRead -1 FirstWrite 0}
+		b_4_out {Type O LastRead -1 FirstWrite 0}
 		b_out {Type O LastRead -1 FirstWrite 0}}}
 
 set hasDtUnsupportedChannel 0
@@ -295,9 +295,6 @@ set Spec2ImplPortList {
 	full_words_11_reload { ap_none {  { full_words_11_reload in_data 0 32 } } }
 	full_words_12_reload { ap_none {  { full_words_12_reload in_data 0 32 } } }
 	pad_word_4 { ap_none {  { pad_word_4 in_data 0 32 } } }
-	b_19_out { ap_vld {  { b_19_out out_data 1 32 }  { b_19_out_ap_vld out_vld 1 1 } } }
-	b_18_out { ap_vld {  { b_18_out out_data 1 32 }  { b_18_out_ap_vld out_vld 1 1 } } }
-	b_17_out { ap_vld {  { b_17_out out_data 1 32 }  { b_17_out_ap_vld out_vld 1 1 } } }
 	b_16_out { ap_vld {  { b_16_out out_data 1 32 }  { b_16_out_ap_vld out_vld 1 1 } } }
 	b_15_out { ap_vld {  { b_15_out out_data 1 32 }  { b_15_out_ap_vld out_vld 1 1 } } }
 	b_14_out { ap_vld {  { b_14_out out_data 1 32 }  { b_14_out_ap_vld out_vld 1 1 } } }
@@ -308,5 +305,8 @@ set Spec2ImplPortList {
 	b_9_out { ap_vld {  { b_9_out out_data 1 32 }  { b_9_out_ap_vld out_vld 1 1 } } }
 	b_8_out { ap_vld {  { b_8_out out_data 1 32 }  { b_8_out_ap_vld out_vld 1 1 } } }
 	b_7_out { ap_vld {  { b_7_out out_data 1 32 }  { b_7_out_ap_vld out_vld 1 1 } } }
+	b_6_out { ap_vld {  { b_6_out out_data 1 32 }  { b_6_out_ap_vld out_vld 1 1 } } }
+	b_5_out { ap_vld {  { b_5_out out_data 1 32 }  { b_5_out_ap_vld out_vld 1 1 } } }
+	b_4_out { ap_vld {  { b_4_out out_data 1 32 }  { b_4_out_ap_vld out_vld 1 1 } } }
 	b_out { ap_vld {  { b_out out_data 1 32 }  { b_out_ap_vld out_vld 1 1 } } }
 }

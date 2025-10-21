@@ -105,10 +105,10 @@ wire    generateMsgSchedule_U0_ap_ready;
 wire    generateMsgSchedule_U0_blk_strm_read;
 wire    generateMsgSchedule_U0_nblk_strm_schedule_read;
 wire    generateMsgSchedule_U0_end_nblk_strm_schedule_read;
-wire   [127:0] generateMsgSchedule_U0_w_quad_strm_din;
-wire    generateMsgSchedule_U0_w_quad_strm_write;
-wire   [31:0] generateMsgSchedule_U0_w_quad_strm_num_data_valid;
-wire   [31:0] generateMsgSchedule_U0_w_quad_strm_fifo_cap;
+wire   [31:0] generateMsgSchedule_U0_w_strm_din;
+wire    generateMsgSchedule_U0_w_strm_write;
+wire   [31:0] generateMsgSchedule_U0_w_strm_num_data_valid;
+wire   [31:0] generateMsgSchedule_U0_w_strm_fifo_cap;
 wire    sha256Digest_256_U0_ap_start;
 wire    sha256Digest_256_U0_ap_done;
 wire    sha256Digest_256_U0_ap_continue;
@@ -116,7 +116,7 @@ wire    sha256Digest_256_U0_ap_idle;
 wire    sha256Digest_256_U0_ap_ready;
 wire    sha256Digest_256_U0_nblk_strm_digest_read;
 wire    sha256Digest_256_U0_end_nblk_strm_digest_read;
-wire    sha256Digest_256_U0_w_quad_strm_read;
+wire    sha256Digest_256_U0_w_strm_read;
 wire   [255:0] sha256Digest_256_U0_msgHashStrm_din;
 wire    sha256Digest_256_U0_msgHashStrm_write;
 wire   [0:0] sha256Digest_256_U0_eMsgHashStrm_din;
@@ -156,11 +156,11 @@ wire   [0:0] end_nblk_strm_digest_dout;
 wire    end_nblk_strm_digest_empty_n;
 wire   [5:0] end_nblk_strm_digest_num_data_valid;
 wire   [5:0] end_nblk_strm_digest_fifo_cap;
-wire    w_quad_strm_full_n;
-wire   [127:0] w_quad_strm_dout;
-wire    w_quad_strm_empty_n;
-wire   [6:0] w_quad_strm_num_data_valid;
-wire   [6:0] w_quad_strm_fifo_cap;
+wire    w_strm_full_n;
+wire   [31:0] w_strm_dout;
+wire    w_strm_empty_n;
+wire   [7:0] w_strm_num_data_valid;
+wire   [7:0] w_strm_fifo_cap;
 wire   [0:0] start_for_dup_strm_U0_din;
 wire    start_for_dup_strm_U0_full_n;
 wire   [0:0] start_for_dup_strm_U0_dout;
@@ -283,11 +283,11 @@ test_hmac_sha256_generateMsgSchedule generateMsgSchedule_U0(
     .end_nblk_strm_schedule_read(generateMsgSchedule_U0_end_nblk_strm_schedule_read),
     .end_nblk_strm_schedule_num_data_valid(end_nblk_strm_schedule_num_data_valid),
     .end_nblk_strm_schedule_fifo_cap(end_nblk_strm_schedule_fifo_cap),
-    .w_quad_strm_din(generateMsgSchedule_U0_w_quad_strm_din),
-    .w_quad_strm_full_n(w_quad_strm_full_n),
-    .w_quad_strm_write(generateMsgSchedule_U0_w_quad_strm_write),
-    .w_quad_strm_num_data_valid(generateMsgSchedule_U0_w_quad_strm_num_data_valid),
-    .w_quad_strm_fifo_cap(generateMsgSchedule_U0_w_quad_strm_fifo_cap)
+    .w_strm_din(generateMsgSchedule_U0_w_strm_din),
+    .w_strm_full_n(w_strm_full_n),
+    .w_strm_write(generateMsgSchedule_U0_w_strm_write),
+    .w_strm_num_data_valid(generateMsgSchedule_U0_w_strm_num_data_valid),
+    .w_strm_fifo_cap(generateMsgSchedule_U0_w_strm_fifo_cap)
 );
 
 test_hmac_sha256_sha256Digest_256_s sha256Digest_256_U0(
@@ -308,11 +308,11 @@ test_hmac_sha256_sha256Digest_256_s sha256Digest_256_U0(
     .end_nblk_strm_digest_read(sha256Digest_256_U0_end_nblk_strm_digest_read),
     .end_nblk_strm_digest_num_data_valid(end_nblk_strm_digest_num_data_valid),
     .end_nblk_strm_digest_fifo_cap(end_nblk_strm_digest_fifo_cap),
-    .w_quad_strm_dout(w_quad_strm_dout),
-    .w_quad_strm_empty_n(w_quad_strm_empty_n),
-    .w_quad_strm_read(sha256Digest_256_U0_w_quad_strm_read),
-    .w_quad_strm_num_data_valid(w_quad_strm_num_data_valid),
-    .w_quad_strm_fifo_cap(w_quad_strm_fifo_cap),
+    .w_strm_dout(w_strm_dout),
+    .w_strm_empty_n(w_strm_empty_n),
+    .w_strm_read(sha256Digest_256_U0_w_strm_read),
+    .w_strm_num_data_valid(w_strm_num_data_valid),
+    .w_strm_fifo_cap(w_strm_fifo_cap),
     .msgHashStrm_din(sha256Digest_256_U0_msgHashStrm_din),
     .msgHashStrm_full_n(hshStrm_full_n),
     .msgHashStrm_write(sha256Digest_256_U0_msgHashStrm_write),
@@ -430,19 +430,19 @@ test_hmac_sha256_fifo_w1_d32_D end_nblk_strm_digest_U(
     .if_fifo_cap(end_nblk_strm_digest_fifo_cap)
 );
 
-test_hmac_sha256_fifo_w128_d64_D w_quad_strm_U(
+test_hmac_sha256_fifo_w32_d128_D w_strm_U(
     .clk(ap_clk),
     .reset(ap_rst),
     .if_read_ce(1'b1),
     .if_write_ce(1'b1),
-    .if_din(generateMsgSchedule_U0_w_quad_strm_din),
-    .if_full_n(w_quad_strm_full_n),
-    .if_write(generateMsgSchedule_U0_w_quad_strm_write),
-    .if_dout(w_quad_strm_dout),
-    .if_empty_n(w_quad_strm_empty_n),
-    .if_read(sha256Digest_256_U0_w_quad_strm_read),
-    .if_num_data_valid(w_quad_strm_num_data_valid),
-    .if_fifo_cap(w_quad_strm_fifo_cap)
+    .if_din(generateMsgSchedule_U0_w_strm_din),
+    .if_full_n(w_strm_full_n),
+    .if_write(generateMsgSchedule_U0_w_strm_write),
+    .if_dout(w_strm_dout),
+    .if_empty_n(w_strm_empty_n),
+    .if_read(sha256Digest_256_U0_w_strm_read),
+    .if_num_data_valid(w_strm_num_data_valid),
+    .if_fifo_cap(w_strm_fifo_cap)
 );
 
 test_hmac_sha256_start_for_dup_strm_U0 start_for_dup_strm_U0_U(
@@ -520,9 +520,9 @@ assign generateMsgSchedule_U0_ap_continue = 1'b1;
 
 assign generateMsgSchedule_U0_ap_start = start_for_generateMsgSchedule_U0_empty_n;
 
-assign generateMsgSchedule_U0_w_quad_strm_fifo_cap = w_quad_strm_fifo_cap;
+assign generateMsgSchedule_U0_w_strm_fifo_cap = w_strm_fifo_cap;
 
-assign generateMsgSchedule_U0_w_quad_strm_num_data_valid = w_quad_strm_num_data_valid;
+assign generateMsgSchedule_U0_w_strm_num_data_valid = w_strm_num_data_valid;
 
 assign hshStrm_din = sha256Digest_256_U0_msgHashStrm_din;
 

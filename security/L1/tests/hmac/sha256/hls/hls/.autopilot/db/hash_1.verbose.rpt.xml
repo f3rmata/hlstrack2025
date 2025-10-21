@@ -1,7 +1,7 @@
 <profile>
 
 <section name = "Vitis HLS Report for 'hash_1'" level="0">
-<item name = "Date">Mon Oct 20 17:57:20 2025
+<item name = "Date">Tue Oct 21 00:04:37 2025
 </item>
 <item name = "Version">2024.2 (Build 5238294 on Nov  8 2024)</item>
 <item name = "Project">hls</item>
@@ -15,7 +15,7 @@
 <section name = "" level="1">
 <item name = "Summary"><table name="" hasTotal="0">
 <keys size="4">Clock, Target, Estimated, Uncertainty</keys>
-<column name="ap_clk">3.33 ns, 63.601 ns, 1.05 ns</column>
+<column name="ap_clk">3.33 ns, 8.840 ns, 1.05 ns</column>
 </table>
 </item>
 </section>
@@ -50,19 +50,19 @@
 <column name="DSP">-, -, -, -, -</column>
 <column name="Expression">-, -, 0, 4, -</column>
 <column name="FIFO">-, -, -, -, -</column>
-<column name="Instance">-, 34, 13098, 9794, -</column>
+<column name="Instance">-, 1, 13019, 8067, -</column>
 <column name="Memory">-, -, -, -, -</column>
 <column name="Multiplexer">-, -, 0, 23, -</column>
 <column name="Register">-, -, 6, -, -</column>
 <specialColumn name="Available">280, 220, 106400, 53200, 0</specialColumn>
-<specialColumn name="Utilization (%)">0, 15, 12, 18, 0</specialColumn>
+<specialColumn name="Utilization (%)">0, ~0, 12, 15, 0</specialColumn>
 </table>
 </item>
 <item name = "Detail">
 <section name = "" level="1">
 <item name = "Instance"><table name="" hasTotal="1">
 <keys size="7">Instance, Module, BRAM_18K, DSP, FF, LUT, URAM</keys>
-<column name="grp_sha256_top_32_256_s_fu_30">sha256_top_32_256_s, 0, 34, 13098, 9794, 0</column>
+<column name="grp_sha256_top_32_256_s_fu_30">sha256_top_32_256_s, 0, 1, 13019, 8067, 0</column>
 </table>
 </item>
 <item name = "DSP"><table name="" hasTotal="0">

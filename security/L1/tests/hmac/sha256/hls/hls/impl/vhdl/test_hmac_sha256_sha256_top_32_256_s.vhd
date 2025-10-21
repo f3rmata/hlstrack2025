@@ -92,10 +92,10 @@ attribute shreg_extract : string;
     signal generateMsgSchedule_U0_blk_strm_read : STD_LOGIC;
     signal generateMsgSchedule_U0_nblk_strm_schedule_read : STD_LOGIC;
     signal generateMsgSchedule_U0_end_nblk_strm_schedule_read : STD_LOGIC;
-    signal generateMsgSchedule_U0_w_quad_strm_din : STD_LOGIC_VECTOR (127 downto 0);
-    signal generateMsgSchedule_U0_w_quad_strm_write : STD_LOGIC;
-    signal generateMsgSchedule_U0_w_quad_strm_num_data_valid : STD_LOGIC_VECTOR (31 downto 0);
-    signal generateMsgSchedule_U0_w_quad_strm_fifo_cap : STD_LOGIC_VECTOR (31 downto 0);
+    signal generateMsgSchedule_U0_w_strm_din : STD_LOGIC_VECTOR (31 downto 0);
+    signal generateMsgSchedule_U0_w_strm_write : STD_LOGIC;
+    signal generateMsgSchedule_U0_w_strm_num_data_valid : STD_LOGIC_VECTOR (31 downto 0);
+    signal generateMsgSchedule_U0_w_strm_fifo_cap : STD_LOGIC_VECTOR (31 downto 0);
     signal sha256Digest_256_U0_ap_start : STD_LOGIC;
     signal sha256Digest_256_U0_ap_done : STD_LOGIC;
     signal sha256Digest_256_U0_ap_continue : STD_LOGIC;
@@ -103,7 +103,7 @@ attribute shreg_extract : string;
     signal sha256Digest_256_U0_ap_ready : STD_LOGIC;
     signal sha256Digest_256_U0_nblk_strm_digest_read : STD_LOGIC;
     signal sha256Digest_256_U0_end_nblk_strm_digest_read : STD_LOGIC;
-    signal sha256Digest_256_U0_w_quad_strm_read : STD_LOGIC;
+    signal sha256Digest_256_U0_w_strm_read : STD_LOGIC;
     signal sha256Digest_256_U0_msgHashStrm_din : STD_LOGIC_VECTOR (255 downto 0);
     signal sha256Digest_256_U0_msgHashStrm_write : STD_LOGIC;
     signal sha256Digest_256_U0_eMsgHashStrm_din : STD_LOGIC_VECTOR (0 downto 0);
@@ -143,11 +143,11 @@ attribute shreg_extract : string;
     signal end_nblk_strm_digest_empty_n : STD_LOGIC;
     signal end_nblk_strm_digest_num_data_valid : STD_LOGIC_VECTOR (5 downto 0);
     signal end_nblk_strm_digest_fifo_cap : STD_LOGIC_VECTOR (5 downto 0);
-    signal w_quad_strm_full_n : STD_LOGIC;
-    signal w_quad_strm_dout : STD_LOGIC_VECTOR (127 downto 0);
-    signal w_quad_strm_empty_n : STD_LOGIC;
-    signal w_quad_strm_num_data_valid : STD_LOGIC_VECTOR (6 downto 0);
-    signal w_quad_strm_fifo_cap : STD_LOGIC_VECTOR (6 downto 0);
+    signal w_strm_full_n : STD_LOGIC;
+    signal w_strm_dout : STD_LOGIC_VECTOR (31 downto 0);
+    signal w_strm_empty_n : STD_LOGIC;
+    signal w_strm_num_data_valid : STD_LOGIC_VECTOR (7 downto 0);
+    signal w_strm_fifo_cap : STD_LOGIC_VECTOR (7 downto 0);
     signal start_for_dup_strm_U0_din : STD_LOGIC_VECTOR (0 downto 0);
     signal start_for_dup_strm_U0_full_n : STD_LOGIC;
     signal start_for_dup_strm_U0_dout : STD_LOGIC_VECTOR (0 downto 0);
@@ -275,11 +275,11 @@ attribute shreg_extract : string;
         end_nblk_strm_schedule_read : OUT STD_LOGIC;
         end_nblk_strm_schedule_num_data_valid : IN STD_LOGIC_VECTOR (5 downto 0);
         end_nblk_strm_schedule_fifo_cap : IN STD_LOGIC_VECTOR (5 downto 0);
-        w_quad_strm_din : OUT STD_LOGIC_VECTOR (127 downto 0);
-        w_quad_strm_full_n : IN STD_LOGIC;
-        w_quad_strm_write : OUT STD_LOGIC;
-        w_quad_strm_num_data_valid : IN STD_LOGIC_VECTOR (31 downto 0);
-        w_quad_strm_fifo_cap : IN STD_LOGIC_VECTOR (31 downto 0) );
+        w_strm_din : OUT STD_LOGIC_VECTOR (31 downto 0);
+        w_strm_full_n : IN STD_LOGIC;
+        w_strm_write : OUT STD_LOGIC;
+        w_strm_num_data_valid : IN STD_LOGIC_VECTOR (31 downto 0);
+        w_strm_fifo_cap : IN STD_LOGIC_VECTOR (31 downto 0) );
     end component;
 
 
@@ -302,11 +302,11 @@ attribute shreg_extract : string;
         end_nblk_strm_digest_read : OUT STD_LOGIC;
         end_nblk_strm_digest_num_data_valid : IN STD_LOGIC_VECTOR (5 downto 0);
         end_nblk_strm_digest_fifo_cap : IN STD_LOGIC_VECTOR (5 downto 0);
-        w_quad_strm_dout : IN STD_LOGIC_VECTOR (127 downto 0);
-        w_quad_strm_empty_n : IN STD_LOGIC;
-        w_quad_strm_read : OUT STD_LOGIC;
-        w_quad_strm_num_data_valid : IN STD_LOGIC_VECTOR (6 downto 0);
-        w_quad_strm_fifo_cap : IN STD_LOGIC_VECTOR (6 downto 0);
+        w_strm_dout : IN STD_LOGIC_VECTOR (31 downto 0);
+        w_strm_empty_n : IN STD_LOGIC;
+        w_strm_read : OUT STD_LOGIC;
+        w_strm_num_data_valid : IN STD_LOGIC_VECTOR (7 downto 0);
+        w_strm_fifo_cap : IN STD_LOGIC_VECTOR (7 downto 0);
         msgHashStrm_din : OUT STD_LOGIC_VECTOR (255 downto 0);
         msgHashStrm_full_n : IN STD_LOGIC;
         msgHashStrm_write : OUT STD_LOGIC;
@@ -371,20 +371,20 @@ attribute shreg_extract : string;
     end component;
 
 
-    component test_hmac_sha256_fifo_w128_d64_D IS
+    component test_hmac_sha256_fifo_w32_d128_D IS
     port (
         clk : IN STD_LOGIC;
         reset : IN STD_LOGIC;
         if_read_ce : IN STD_LOGIC;
         if_write_ce : IN STD_LOGIC;
-        if_din : IN STD_LOGIC_VECTOR (127 downto 0);
+        if_din : IN STD_LOGIC_VECTOR (31 downto 0);
         if_full_n : OUT STD_LOGIC;
         if_write : IN STD_LOGIC;
-        if_dout : OUT STD_LOGIC_VECTOR (127 downto 0);
+        if_dout : OUT STD_LOGIC_VECTOR (31 downto 0);
         if_empty_n : OUT STD_LOGIC;
         if_read : IN STD_LOGIC;
-        if_num_data_valid : OUT STD_LOGIC_VECTOR (6 downto 0);
-        if_fifo_cap : OUT STD_LOGIC_VECTOR (6 downto 0) );
+        if_num_data_valid : OUT STD_LOGIC_VECTOR (7 downto 0);
+        if_fifo_cap : OUT STD_LOGIC_VECTOR (7 downto 0) );
     end component;
 
 
@@ -545,11 +545,11 @@ begin
         end_nblk_strm_schedule_read => generateMsgSchedule_U0_end_nblk_strm_schedule_read,
         end_nblk_strm_schedule_num_data_valid => end_nblk_strm_schedule_num_data_valid,
         end_nblk_strm_schedule_fifo_cap => end_nblk_strm_schedule_fifo_cap,
-        w_quad_strm_din => generateMsgSchedule_U0_w_quad_strm_din,
-        w_quad_strm_full_n => w_quad_strm_full_n,
-        w_quad_strm_write => generateMsgSchedule_U0_w_quad_strm_write,
-        w_quad_strm_num_data_valid => generateMsgSchedule_U0_w_quad_strm_num_data_valid,
-        w_quad_strm_fifo_cap => generateMsgSchedule_U0_w_quad_strm_fifo_cap);
+        w_strm_din => generateMsgSchedule_U0_w_strm_din,
+        w_strm_full_n => w_strm_full_n,
+        w_strm_write => generateMsgSchedule_U0_w_strm_write,
+        w_strm_num_data_valid => generateMsgSchedule_U0_w_strm_num_data_valid,
+        w_strm_fifo_cap => generateMsgSchedule_U0_w_strm_fifo_cap);
 
     sha256Digest_256_U0 : component test_hmac_sha256_sha256Digest_256_s
     port map (
@@ -570,11 +570,11 @@ begin
         end_nblk_strm_digest_read => sha256Digest_256_U0_end_nblk_strm_digest_read,
         end_nblk_strm_digest_num_data_valid => end_nblk_strm_digest_num_data_valid,
         end_nblk_strm_digest_fifo_cap => end_nblk_strm_digest_fifo_cap,
-        w_quad_strm_dout => w_quad_strm_dout,
-        w_quad_strm_empty_n => w_quad_strm_empty_n,
-        w_quad_strm_read => sha256Digest_256_U0_w_quad_strm_read,
-        w_quad_strm_num_data_valid => w_quad_strm_num_data_valid,
-        w_quad_strm_fifo_cap => w_quad_strm_fifo_cap,
+        w_strm_dout => w_strm_dout,
+        w_strm_empty_n => w_strm_empty_n,
+        w_strm_read => sha256Digest_256_U0_w_strm_read,
+        w_strm_num_data_valid => w_strm_num_data_valid,
+        w_strm_fifo_cap => w_strm_fifo_cap,
         msgHashStrm_din => sha256Digest_256_U0_msgHashStrm_din,
         msgHashStrm_full_n => hshStrm_full_n,
         msgHashStrm_write => sha256Digest_256_U0_msgHashStrm_write,
@@ -691,20 +691,20 @@ begin
         if_num_data_valid => end_nblk_strm_digest_num_data_valid,
         if_fifo_cap => end_nblk_strm_digest_fifo_cap);
 
-    w_quad_strm_U : component test_hmac_sha256_fifo_w128_d64_D
+    w_strm_U : component test_hmac_sha256_fifo_w32_d128_D
     port map (
         clk => ap_clk,
         reset => ap_rst,
         if_read_ce => ap_const_logic_1,
         if_write_ce => ap_const_logic_1,
-        if_din => generateMsgSchedule_U0_w_quad_strm_din,
-        if_full_n => w_quad_strm_full_n,
-        if_write => generateMsgSchedule_U0_w_quad_strm_write,
-        if_dout => w_quad_strm_dout,
-        if_empty_n => w_quad_strm_empty_n,
-        if_read => sha256Digest_256_U0_w_quad_strm_read,
-        if_num_data_valid => w_quad_strm_num_data_valid,
-        if_fifo_cap => w_quad_strm_fifo_cap);
+        if_din => generateMsgSchedule_U0_w_strm_din,
+        if_full_n => w_strm_full_n,
+        if_write => generateMsgSchedule_U0_w_strm_write,
+        if_dout => w_strm_dout,
+        if_empty_n => w_strm_empty_n,
+        if_read => sha256Digest_256_U0_w_strm_read,
+        if_num_data_valid => w_strm_num_data_valid,
+        if_fifo_cap => w_strm_fifo_cap);
 
     start_for_dup_strm_U0_U : component test_hmac_sha256_start_for_dup_strm_U0
     port map (
@@ -766,8 +766,8 @@ begin
     eMergeKopadLenStrm_read <= preProcessing_U0_eMergeKipadLenStrm_read;
     generateMsgSchedule_U0_ap_continue <= ap_const_logic_1;
     generateMsgSchedule_U0_ap_start <= start_for_generateMsgSchedule_U0_empty_n;
-    generateMsgSchedule_U0_w_quad_strm_fifo_cap <= std_logic_vector(IEEE.numeric_std.resize(unsigned(std_logic_vector(IEEE.numeric_std.resize(unsigned(w_quad_strm_fifo_cap),7))),32));
-    generateMsgSchedule_U0_w_quad_strm_num_data_valid <= std_logic_vector(IEEE.numeric_std.resize(unsigned(std_logic_vector(IEEE.numeric_std.resize(unsigned(w_quad_strm_num_data_valid),7))),32));
+    generateMsgSchedule_U0_w_strm_fifo_cap <= std_logic_vector(IEEE.numeric_std.resize(unsigned(std_logic_vector(IEEE.numeric_std.resize(unsigned(w_strm_fifo_cap),8))),32));
+    generateMsgSchedule_U0_w_strm_num_data_valid <= std_logic_vector(IEEE.numeric_std.resize(unsigned(std_logic_vector(IEEE.numeric_std.resize(unsigned(w_strm_num_data_valid),8))),32));
     hshStrm_din <= sha256Digest_256_U0_msgHashStrm_din;
     hshStrm_write <= sha256Digest_256_U0_msgHashStrm_write;
     mergeKopadLenStrm_read <= preProcessing_U0_mergeKipadLenStrm_read;

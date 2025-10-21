@@ -530,7 +530,7 @@ inline void dup_strm(hls::stream<uint64_t>& in_strm,
 inline void generateMsgSchedule(hls::stream<SHA256Block>& blk_strm,
                                 hls::stream<uint64_t>& nblk_strm,
                                 hls::stream<bool>& end_nblk_strm,
-                                hls::stream<ap_uint<128> >& w_quad_strm) {
+                                hls::stream<uint32_t>& w_strm) {
     bool e = end_nblk_strm.read();
     while (!e) {
         uint64_t n = nblk_strm.read();
@@ -558,86 +558,32 @@ inline void generateMsgSchedule(hls::stream<SHA256Block>& blk_strm,
 
             unsigned char head = 0; // circular index for 16-word schedule window
 
-        LOOP_SHA256_EMIT_INIT_QUADS:
-            for (short t = 0; t < 16; t += 4) {
+        LOOP_SHA256_EMIT_INIT_WORDS:
+            for (short t = 0; t < 16; ++t) {
 #pragma HLS pipeline II = 1
-                ap_uint<128> packed_word = 0;
-                packed_word.range(31, 0) = W[t];
-                packed_word.range(63, 32) = W[t + 1];
-                packed_word.range(95, 64) = W[t + 2];
-                packed_word.range(127, 96) = W[t + 3];
-                w_quad_strm.write(packed_word);
+                w_strm.write(W[t]);
             }
 
         LOOP_SHA256_PREPARE_WT64:
-            for (short t = 16; t < 64; t += 4) {
+            for (short t = 16; t < 64; ++t) {
 #pragma HLS pipeline II = 1
-#pragma HLS loop_tripcount min = 12 max = 12
-                uint32_t W_vals[4];
-#pragma HLS array_partition variable = W_vals complete
+#pragma HLS loop_tripcount min = 48 max = 48
+                unsigned char idx = head;
+                unsigned char idx_p1 = (unsigned char)((idx + 1) & 0xF);
+                unsigned char idx_p9 = (unsigned char)((idx + 9) & 0xF);
+                unsigned char idx_p14 = (unsigned char)((idx + 14) & 0xF);
 
-                unsigned char idx0 = head;
-                unsigned char idx0_p1 = (unsigned char)((idx0 + 1) & 0xF);
-                unsigned char idx0_p9 = (unsigned char)((idx0 + 9) & 0xF);
-                unsigned char idx0_p14 = (unsigned char)((idx0 + 14) & 0xF);
-                ap_uint<33> sum0 = (ap_uint<33>)sig1_cache[idx0_p14] + (ap_uint<33>)W[idx0_p9];
-                ap_uint<33> sum1 = (ap_uint<33>)sig0_cache[idx0_p1] + (ap_uint<33>)W[idx0];
-                ap_uint<33> Wt0_ext = sum0 + sum1;
-                uint32_t Wt0 = (uint32_t)Wt0_ext;
-                W[idx0] = Wt0;
-                sig0_cache[idx0] = SSIG0(Wt0);
-                sig1_cache[idx0] = SSIG1(Wt0);
+                ap_uint<33> sum0 = (ap_uint<33>)sig1_cache[idx_p14] + (ap_uint<33>)W[idx_p9];
+                ap_uint<33> sum1 = (ap_uint<33>)sig0_cache[idx_p1] + (ap_uint<33>)W[idx];
+                ap_uint<33> W_next_ext = sum0 + sum1;
+                uint32_t W_next = (uint32_t)W_next_ext;
+
+                W[idx] = W_next;
+                sig0_cache[idx] = SSIG0(W_next);
+                sig1_cache[idx] = SSIG1(W_next);
                 head = (unsigned char)((head + 1) & 0xF);
-                W_vals[0] = Wt0;
 
-                unsigned char idx1 = head;
-                unsigned char idx1_p1 = (unsigned char)((idx1 + 1) & 0xF);
-                unsigned char idx1_p9 = (unsigned char)((idx1 + 9) & 0xF);
-                unsigned char idx1_p14 = (unsigned char)((idx1 + 14) & 0xF);
-                ap_uint<33> sum2 = (ap_uint<33>)sig1_cache[idx1_p14] + (ap_uint<33>)W[idx1_p9];
-                ap_uint<33> sum3 = (ap_uint<33>)sig0_cache[idx1_p1] + (ap_uint<33>)W[idx1];
-                ap_uint<33> Wt1_ext = sum2 + sum3;
-                uint32_t Wt1 = (uint32_t)Wt1_ext;
-                W[idx1] = Wt1;
-                sig0_cache[idx1] = SSIG0(Wt1);
-                sig1_cache[idx1] = SSIG1(Wt1);
-                head = (unsigned char)((head + 1) & 0xF);
-                W_vals[1] = Wt1;
-
-                unsigned char idx2 = head;
-                unsigned char idx2_p1 = (unsigned char)((idx2 + 1) & 0xF);
-                unsigned char idx2_p9 = (unsigned char)((idx2 + 9) & 0xF);
-                unsigned char idx2_p14 = (unsigned char)((idx2 + 14) & 0xF);
-                ap_uint<33> sum4 = (ap_uint<33>)sig1_cache[idx2_p14] + (ap_uint<33>)W[idx2_p9];
-                ap_uint<33> sum5 = (ap_uint<33>)sig0_cache[idx2_p1] + (ap_uint<33>)W[idx2];
-                ap_uint<33> Wt2_ext = sum4 + sum5;
-                uint32_t Wt2 = (uint32_t)Wt2_ext;
-                W[idx2] = Wt2;
-                sig0_cache[idx2] = SSIG0(Wt2);
-                sig1_cache[idx2] = SSIG1(Wt2);
-                head = (unsigned char)((head + 1) & 0xF);
-                W_vals[2] = Wt2;
-
-                unsigned char idx3 = head;
-                unsigned char idx3_p1 = (unsigned char)((idx3 + 1) & 0xF);
-                unsigned char idx3_p9 = (unsigned char)((idx3 + 9) & 0xF);
-                unsigned char idx3_p14 = (unsigned char)((idx3 + 14) & 0xF);
-                ap_uint<33> sum6 = (ap_uint<33>)sig1_cache[idx3_p14] + (ap_uint<33>)W[idx3_p9];
-                ap_uint<33> sum7 = (ap_uint<33>)sig0_cache[idx3_p1] + (ap_uint<33>)W[idx3];
-                ap_uint<33> Wt3_ext = sum6 + sum7;
-                uint32_t Wt3 = (uint32_t)Wt3_ext;
-                W[idx3] = Wt3;
-                sig0_cache[idx3] = SSIG0(Wt3);
-                sig1_cache[idx3] = SSIG1(Wt3);
-                head = (unsigned char)((head + 1) & 0xF);
-                W_vals[3] = Wt3;
-
-                ap_uint<128> packed_word = 0;
-                packed_word.range(31, 0) = W_vals[0];
-                packed_word.range(63, 32) = W_vals[1];
-                packed_word.range(95, 64) = W_vals[2];
-                packed_word.range(127, 96) = W_vals[3];
-                w_quad_strm.write(packed_word);
+                w_strm.write(W_next);
             }
         }
         e = end_nblk_strm.read();
@@ -654,26 +600,34 @@ inline void sha256_round(uint32_t& a,
                          uint32_t& h,
                          uint32_t Wt,
                          uint32_t Kt) {
-#pragma HLS inline
-    ap_uint<33> t1_sum0 = (ap_uint<33>)h + (ap_uint<33>)Wt;
-    ap_uint<33> t1_sum1 = (ap_uint<33>)Kt + (ap_uint<33>)BSIG1(e);
-    ap_uint<33> t1_mid = t1_sum0 + t1_sum1;
-    ap_uint<33> T1_ext = t1_mid + (ap_uint<33>)CH(e, f, g);
-    uint32_t T1 = (uint32_t)T1_ext;
+    // keep this function inline so HLS can optimize across round calls
+#pragma HLS bind_op op = add impl = fabric
+    uint32_t sig1_e = BSIG1(e);
+    uint32_t sig0_a = BSIG0(a);
+    uint32_t ch_efg = CH(e, f, g);
+    uint32_t maj_abc = MAJ(a, b, c);
+    uint32_t t1_sum0 = h + Wt;
+#pragma HLS bind_op variable = t1_sum0 op = add impl = fabric
+    uint32_t t1_sum1 = sig1_e + Kt;
+#pragma HLS bind_op variable = t1_sum1 op = add impl = fabric
+    uint32_t t1_base = t1_sum0 + t1_sum1;
+#pragma HLS bind_op variable = t1_base op = add impl = fabric
+    uint32_t T1 = t1_base + ch_efg;
+#pragma HLS bind_op variable = T1 op = add impl = fabric
 
-    ap_uint<33> T2_ext = (ap_uint<33>)BSIG0(a) + (ap_uint<33>)MAJ(a, b, c);
-    uint32_t T2 = (uint32_t)T2_ext;
+    uint32_t T2 = sig0_a + maj_abc;
+#pragma HLS bind_op variable = T2 op = add impl = fabric
 
     uint32_t new_h = g;
     uint32_t new_g = f;
     uint32_t new_f = e;
-    ap_uint<33> new_e_ext = (ap_uint<33>)d + (ap_uint<33>)T1;
-    uint32_t new_e = (uint32_t)new_e_ext;
+    uint32_t new_e = d + T1;
+#pragma HLS bind_op variable = new_e op = add impl = fabric
     uint32_t new_d = c;
     uint32_t new_c = b;
     uint32_t new_b = a;
-    ap_uint<33> new_a_ext = (ap_uint<33>)T1 + (ap_uint<33>)T2;
-    uint32_t new_a = (uint32_t)new_a_ext;
+    uint32_t new_a = T1 + T2;
+#pragma HLS bind_op variable = new_a op = add impl = fabric
 
     h = new_h;
     g = new_g;
@@ -694,7 +648,7 @@ inline void sha256_round(uint32_t& a,
 template <int h_width>
 void sha256Digest(hls::stream<uint64_t>& nblk_strm,
                   hls::stream<bool>& end_nblk_strm,
-                  hls::stream<ap_uint<128> >& w_quad_strm,
+                  hls::stream<uint32_t>& w_strm,
                   hls::stream<ap_uint<h_width> >& hash_strm,
                   hls::stream<bool>& end_hash_strm) {
     // h_width determine the hash type.
@@ -763,20 +717,13 @@ LOOP_SHA256_DIGEST_MAIN:
             h = H[7];
 
         LOOP_SHA256_UPDATE_64_ROUNDS:
-            for (short t = 0; t < 64; t += 4) {
+            for (short t = 0; t < 64; ++t) {
 #pragma HLS pipeline II = 1
-#pragma HLS loop_tripcount min = 16 max = 16
-                ap_uint<128> packed_w = w_quad_strm.read();
-                uint32_t Wt0 = packed_w.range(31, 0);
-                uint32_t Wt1 = packed_w.range(63, 32);
-                uint32_t Wt2 = packed_w.range(95, 64);
-                uint32_t Wt3 = packed_w.range(127, 96);
+#pragma HLS loop_tripcount min = 64 max = 64
+                uint32_t Wt = w_strm.read();
 
-                sha256_round(a, b, c, d, e, f, g, h, Wt0, K[t]);
-                sha256_round(a, b, c, d, e, f, g, h, Wt1, K[t + 1]);
-                sha256_round(a, b, c, d, e, f, g, h, Wt2, K[t + 2]);
-                sha256_round(a, b, c, d, e, f, g, h, Wt3, K[t + 3]);
-            } // 64 round loop (four rounds per iteration)
+                sha256_round(a, b, c, d, e, f, g, h, Wt, K[t]);
+            } // 64 round loop (one round per iteration)
 
             // store working variables to internal states.
             H[0] = a + H[0];
@@ -871,10 +818,10 @@ inline void sha256_top(hls::stream<ap_uint<m_width> >& msg_strm,
 #pragma HLS STREAM variable = end_nblk_strm_digest depth = 32
 #pragma HLS RESOURCE variable = end_nblk_strm_digest core = FIFO_LUTRAM
 
-    /// W values per block (packed quads for four rounds)
-    hls::stream<ap_uint<128> > w_quad_strm("w_quad_strm");
-#pragma HLS STREAM variable = w_quad_strm depth = 64
-#pragma HLS RESOURCE variable = w_quad_strm core = FIFO_LUTRAM
+    /// W values per block (one scheduled word per round)
+    hls::stream<uint32_t> w_strm("w_strm");
+#pragma HLS STREAM variable = w_strm depth = 128
+#pragma HLS RESOURCE variable = w_strm core = FIFO_LUTRAM
 
     // Generate block stream
     preProcessing(msg_strm, len_strm, end_len_strm, //
@@ -885,11 +832,11 @@ inline void sha256_top(hls::stream<ap_uint<m_width> >& msg_strm,
              end_nblk_strm_digest);
 
     // Generate the message schedule in stream
-    generateMsgSchedule(blk_strm, nblk_strm_schedule, end_nblk_strm_schedule, w_quad_strm);
+    generateMsgSchedule(blk_strm, nblk_strm_schedule, end_nblk_strm_schedule, w_strm);
 
     // Digest block stream, and write hash stream.
     // fully pipelined version will calculate SHA-224 if hash_strm width is 224.
-    sha256Digest(nblk_strm_digest, end_nblk_strm_digest, w_quad_strm, //
+    sha256Digest(nblk_strm_digest, end_nblk_strm_digest, w_strm, //
                  hash_strm, end_hash_strm);
 } // sha256_top
 } // namespace internal

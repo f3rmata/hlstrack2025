@@ -1,7 +1,7 @@
 <profile>
 
 <section name = "Vitis HLS Report for 'generateMsgSchedule'" level="0">
-<item name = "Date">Mon Oct 20 17:57:17 2025
+<item name = "Date">Tue Oct 21 00:04:32 2025
 </item>
 <item name = "Version">2024.2 (Build 5238294 on Nov  8 2024)</item>
 <item name = "Project">hls</item>
@@ -15,7 +15,7 @@
 <section name = "" level="1">
 <item name = "Summary"><table name="" hasTotal="0">
 <keys size="4">Clock, Target, Estimated, Uncertainty</keys>
-<column name="ap_clk">3.33 ns, 23.214 ns, 1.05 ns</column>
+<column name="ap_clk">3.33 ns, 8.840 ns, 1.05 ns</column>
 </table>
 </item>
 </section>
@@ -31,14 +31,14 @@
 <section name = "" level="1">
 <item name = "Instance"><table name="" hasTotal="0">
 <keys size="9">Instance, Module, min, max, min, max, min, max, Type</keys>
-<column name="grp_generateMsgSchedule_Pipeline_LOOP_SHA256_EMIT_INIT_QUADS_fu_441">generateMsgSchedule_Pipeline_LOOP_SHA256_EMIT_INIT_QUADS, 6, 6, 29.736 ns, 29.736 ns, 5, 5, loop auto-rewind stp (delay=0 clock cycles(s))</column>
-<column name="grp_generateMsgSchedule_Pipeline_LOOP_SHA256_PREPARE_WT64_fu_463">generateMsgSchedule_Pipeline_LOOP_SHA256_PREPARE_WT64, 15, 15, 0.348 us, 0.348 us, 13, 13, loop auto-rewind stp (delay=0 clock cycles(s))</column>
+<column name="grp_generateMsgSchedule_Pipeline_LOOP_SHA256_EMIT_INIT_WORDS_fu_441">generateMsgSchedule_Pipeline_LOOP_SHA256_EMIT_INIT_WORDS, 18, 18, 89.208 ns, 89.208 ns, 17, 17, loop auto-rewind stp (delay=0 clock cycles(s))</column>
+<column name="grp_generateMsgSchedule_Pipeline_LOOP_SHA256_PREPARE_WT64_fu_463">generateMsgSchedule_Pipeline_LOOP_SHA256_PREPARE_WT64, 50, 50, 0.442 us, 0.442 us, 49, 49, loop auto-rewind stp (delay=0 clock cycles(s))</column>
 </table>
 </item>
 <item name = "Loop"><table name="" hasTotal="0">
 <keys size="8">Loop Name, min, max, Latency, achieved, target, Count, Pipelined</keys>
 <column name="- VITIS_LOOP_535_1">?, ?, ?, -, -, ?, no</column>
-<column name=" + VITIS_LOOP_537_2">?, ?, 29, -, -, ?, no</column>
+<column name=" + VITIS_LOOP_537_2">?, ?, 76, -, -, ?, no</column>
 </table>
 </item>
 </section>

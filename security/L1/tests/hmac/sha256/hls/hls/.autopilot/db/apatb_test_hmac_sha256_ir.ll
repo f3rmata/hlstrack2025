@@ -457,19 +457,19 @@ declare i1 @fpga_fifo_not_empty_1(i8*)
 
 declare i1 @fpga_fifo_not_empty_32(i8*)
 
+declare void @fpga_fifo_pop_4(i8*, i8*)
+
 declare void @fpga_fifo_pop_8(i8*, i8*)
 
 declare void @fpga_fifo_pop_1(i8*, i8*)
-
-declare void @fpga_fifo_pop_4(i8*, i8*)
 
 declare void @fpga_fifo_pop_32(i8*, i8*)
 
 declare void @fpga_fifo_push_1(i8*, i8*)
 
-declare void @fpga_fifo_push_8(i8*, i8*)
-
 declare void @fpga_fifo_push_4(i8*, i8*)
+
+declare void @fpga_fifo_push_8(i8*, i8*)
 
 declare void @fpga_fifo_push_32(i8*, i8*)
 

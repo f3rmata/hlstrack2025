@@ -982,7 +982,7 @@ end
     assign proc_6_input_sync_blk[1] = 1'b0;
     assign proc_6_output_sync_blk[1] = 1'b0;
     assign proc_dep_vld_vec_6[1] = dl_detect_out ? proc_dep_vld_vec_6_reg[1] : (proc_6_data_FIFO_blk[1] | proc_6_data_PIPO_blk[1] | proc_6_start_FIFO_blk[1] | proc_6_TLF_FIFO_blk[1] | proc_6_input_sync_blk[1] | proc_6_output_sync_blk[1]);
-    assign proc_6_data_FIFO_blk[2] = 1'b0 | (~grp_hmacDataflow_32_64_256_32_64_sha256_wrapper_s_fu_38.msgHash_32_64_256_32_64_sha256_wrapper_U0.hash_U0.grp_sha256_top_32_256_s_fu_30.generateMsgSchedule_U0.grp_generateMsgSchedule_Pipeline_LOOP_SHA256_EMIT_INIT_QUADS_fu_441.w_quad_strm_blk_n);
+    assign proc_6_data_FIFO_blk[2] = 1'b0 | (~grp_hmacDataflow_32_64_256_32_64_sha256_wrapper_s_fu_38.msgHash_32_64_256_32_64_sha256_wrapper_U0.hash_U0.grp_sha256_top_32_256_s_fu_30.generateMsgSchedule_U0.grp_generateMsgSchedule_Pipeline_LOOP_SHA256_EMIT_INIT_WORDS_fu_441.w_strm_blk_n);
     assign proc_6_data_PIPO_blk[2] = 1'b0;
     assign proc_6_start_FIFO_blk[2] = 1'b0;
     assign proc_6_TLF_FIFO_blk[2] = 1'b0;
@@ -1039,7 +1039,7 @@ end
     assign proc_7_input_sync_blk[0] = 1'b0;
     assign proc_7_output_sync_blk[0] = 1'b0;
     assign proc_dep_vld_vec_7[0] = dl_detect_out ? proc_dep_vld_vec_7_reg[0] : (proc_7_data_FIFO_blk[0] | proc_7_data_PIPO_blk[0] | proc_7_start_FIFO_blk[0] | proc_7_TLF_FIFO_blk[0] | proc_7_input_sync_blk[0] | proc_7_output_sync_blk[0]);
-    assign proc_7_data_FIFO_blk[1] = 1'b0 | (~grp_hmacDataflow_32_64_256_32_64_sha256_wrapper_s_fu_38.msgHash_32_64_256_32_64_sha256_wrapper_U0.hash_U0.grp_sha256_top_32_256_s_fu_30.sha256Digest_256_U0.grp_sha256Digest_256_Pipeline_LOOP_SHA256_UPDATE_64_ROUNDS_fu_273.w_quad_strm_blk_n);
+    assign proc_7_data_FIFO_blk[1] = 1'b0 | (~grp_hmacDataflow_32_64_256_32_64_sha256_wrapper_s_fu_38.msgHash_32_64_256_32_64_sha256_wrapper_U0.hash_U0.grp_sha256_top_32_256_s_fu_30.sha256Digest_256_U0.grp_sha256Digest_256_Pipeline_LOOP_SHA256_UPDATE_64_ROUNDS_fu_273.w_strm_blk_n);
     assign proc_7_data_PIPO_blk[1] = 1'b0;
     assign proc_7_start_FIFO_blk[1] = 1'b0;
     assign proc_7_TLF_FIFO_blk[1] = 1'b0;
@@ -1391,7 +1391,7 @@ end
     assign proc_13_input_sync_blk[1] = 1'b0;
     assign proc_13_output_sync_blk[1] = 1'b0;
     assign proc_dep_vld_vec_13[1] = dl_detect_out ? proc_dep_vld_vec_13_reg[1] : (proc_13_data_FIFO_blk[1] | proc_13_data_PIPO_blk[1] | proc_13_start_FIFO_blk[1] | proc_13_TLF_FIFO_blk[1] | proc_13_input_sync_blk[1] | proc_13_output_sync_blk[1]);
-    assign proc_13_data_FIFO_blk[2] = 1'b0 | (~grp_hmacDataflow_32_64_256_32_64_sha256_wrapper_s_fu_38.resHash_32_64_256_32_64_sha256_wrapper_U0.hash_1_U0.grp_sha256_top_32_256_s_fu_30.generateMsgSchedule_U0.grp_generateMsgSchedule_Pipeline_LOOP_SHA256_EMIT_INIT_QUADS_fu_441.w_quad_strm_blk_n);
+    assign proc_13_data_FIFO_blk[2] = 1'b0 | (~grp_hmacDataflow_32_64_256_32_64_sha256_wrapper_s_fu_38.resHash_32_64_256_32_64_sha256_wrapper_U0.hash_1_U0.grp_sha256_top_32_256_s_fu_30.generateMsgSchedule_U0.grp_generateMsgSchedule_Pipeline_LOOP_SHA256_EMIT_INIT_WORDS_fu_441.w_strm_blk_n);
     assign proc_13_data_PIPO_blk[2] = 1'b0;
     assign proc_13_start_FIFO_blk[2] = 1'b0;
     assign proc_13_TLF_FIFO_blk[2] = 1'b0;
@@ -1448,7 +1448,7 @@ end
     assign proc_14_input_sync_blk[0] = 1'b0;
     assign proc_14_output_sync_blk[0] = 1'b0;
     assign proc_dep_vld_vec_14[0] = dl_detect_out ? proc_dep_vld_vec_14_reg[0] : (proc_14_data_FIFO_blk[0] | proc_14_data_PIPO_blk[0] | proc_14_start_FIFO_blk[0] | proc_14_TLF_FIFO_blk[0] | proc_14_input_sync_blk[0] | proc_14_output_sync_blk[0]);
-    assign proc_14_data_FIFO_blk[1] = 1'b0 | (~grp_hmacDataflow_32_64_256_32_64_sha256_wrapper_s_fu_38.resHash_32_64_256_32_64_sha256_wrapper_U0.hash_1_U0.grp_sha256_top_32_256_s_fu_30.sha256Digest_256_U0.grp_sha256Digest_256_Pipeline_LOOP_SHA256_UPDATE_64_ROUNDS_fu_273.w_quad_strm_blk_n);
+    assign proc_14_data_FIFO_blk[1] = 1'b0 | (~grp_hmacDataflow_32_64_256_32_64_sha256_wrapper_s_fu_38.resHash_32_64_256_32_64_sha256_wrapper_U0.hash_1_U0.grp_sha256_top_32_256_s_fu_30.sha256Digest_256_U0.grp_sha256Digest_256_Pipeline_LOOP_SHA256_UPDATE_64_ROUNDS_fu_273.w_strm_blk_n);
     assign proc_14_data_PIPO_blk[1] = 1'b0;
     assign proc_14_start_FIFO_blk[1] = 1'b0;
     assign proc_14_TLF_FIFO_blk[1] = 1'b0;

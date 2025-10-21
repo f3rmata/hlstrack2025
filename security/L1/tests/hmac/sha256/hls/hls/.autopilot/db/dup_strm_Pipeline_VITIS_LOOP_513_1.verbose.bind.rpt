@@ -3,7 +3,7 @@
 ================================================================
 == Vitis HLS Report for 'dup_strm_Pipeline_VITIS_LOOP_513_1'
 ================================================================
-* Date:           Mon Oct 20 17:57:16 2025
+* Date:           Tue Oct 21 00:04:32 2025
 
 * Version:        2024.2 (Build 5238294 on Nov  8 2024)
 * Project:        hls
@@ -91,29 +91,29 @@ ST_1 : Operation 7 [1/1] (0.00ns)   --->   "%specmemcore_ln0 = specmemcore void 
 ST_1 : Operation 8 [1/1] (0.00ns)   --->   "%specmemcore_ln0 = specmemcore void @_ssdm_op_SpecMemCore, i1 %end_nblk_strm, i64 666, i64 9, i64 18446744073709551615"   --->   Operation 8 'specmemcore' 'specmemcore_ln0' <Predicate = true> <Delay = 0.00>
 ST_1 : Operation 9 [1/1] (0.00ns)   --->   "%specmemcore_ln0 = specmemcore void @_ssdm_op_SpecMemCore, i1 %end_nblk_strm_schedule, i64 666, i64 9, i64 18446744073709551615"   --->   Operation 9 'specmemcore' 'specmemcore_ln0' <Predicate = true> <Delay = 0.00>
 ST_1 : Operation 10 [1/1] (0.00ns)   --->   "%specmemcore_ln0 = specmemcore void @_ssdm_op_SpecMemCore, i1 %end_nblk_strm_digest, i64 666, i64 9, i64 18446744073709551615"   --->   Operation 10 'specmemcore' 'specmemcore_ln0' <Predicate = true> <Delay = 0.00>
-ST_1 : Operation 11 [1/1] (0.00ns)   --->   "%specinterface_ln0 = specinterface void @_ssdm_op_SpecInterface, i64 %nblk_strm, void @empty_15, i32 0, i32 0, void @empty_17, i32 0, i32 0, void @empty_17, void @empty_17, void @empty_17, i32 0, i32 0, i32 0, i32 0, void @empty_17, void @empty_17, i32 4294967295, i32 0, i32 0"   --->   Operation 11 'specinterface' 'specinterface_ln0' <Predicate = true> <Delay = 0.00>
-ST_1 : Operation 12 [1/1] (0.00ns)   --->   "%specinterface_ln0 = specinterface void @_ssdm_op_SpecInterface, i64 %nblk_strm_schedule, void @empty_15, i32 0, i32 0, void @empty_17, i32 0, i32 0, void @empty_17, void @empty_17, void @empty_17, i32 0, i32 0, i32 0, i32 0, void @empty_17, void @empty_17, i32 4294967295, i32 0, i32 0"   --->   Operation 12 'specinterface' 'specinterface_ln0' <Predicate = true> <Delay = 0.00>
-ST_1 : Operation 13 [1/1] (0.00ns)   --->   "%specinterface_ln0 = specinterface void @_ssdm_op_SpecInterface, i64 %nblk_strm_digest, void @empty_15, i32 0, i32 0, void @empty_17, i32 0, i32 0, void @empty_17, void @empty_17, void @empty_17, i32 0, i32 0, i32 0, i32 0, void @empty_17, void @empty_17, i32 4294967295, i32 0, i32 0"   --->   Operation 13 'specinterface' 'specinterface_ln0' <Predicate = true> <Delay = 0.00>
-ST_1 : Operation 14 [1/1] (0.00ns)   --->   "%specinterface_ln0 = specinterface void @_ssdm_op_SpecInterface, i1 %end_nblk_strm, void @empty_15, i32 0, i32 0, void @empty_17, i32 0, i32 0, void @empty_17, void @empty_17, void @empty_17, i32 0, i32 0, i32 0, i32 0, void @empty_17, void @empty_17, i32 4294967295, i32 0, i32 0"   --->   Operation 14 'specinterface' 'specinterface_ln0' <Predicate = true> <Delay = 0.00>
-ST_1 : Operation 15 [1/1] (0.00ns)   --->   "%specinterface_ln0 = specinterface void @_ssdm_op_SpecInterface, i1 %end_nblk_strm_schedule, void @empty_15, i32 0, i32 0, void @empty_17, i32 0, i32 0, void @empty_17, void @empty_17, void @empty_17, i32 0, i32 0, i32 0, i32 0, void @empty_17, void @empty_17, i32 4294967295, i32 0, i32 0"   --->   Operation 15 'specinterface' 'specinterface_ln0' <Predicate = true> <Delay = 0.00>
-ST_1 : Operation 16 [1/1] (0.00ns)   --->   "%specinterface_ln0 = specinterface void @_ssdm_op_SpecInterface, i1 %end_nblk_strm_digest, void @empty_15, i32 0, i32 0, void @empty_17, i32 0, i32 0, void @empty_17, void @empty_17, void @empty_17, i32 0, i32 0, i32 0, i32 0, void @empty_17, void @empty_17, i32 4294967295, i32 0, i32 0"   --->   Operation 16 'specinterface' 'specinterface_ln0' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 11 [1/1] (0.00ns)   --->   "%specinterface_ln0 = specinterface void @_ssdm_op_SpecInterface, i64 %nblk_strm, void @empty_24, i32 0, i32 0, void @empty_2, i32 0, i32 0, void @empty_2, void @empty_2, void @empty_2, i32 0, i32 0, i32 0, i32 0, void @empty_2, void @empty_2, i32 4294967295, i32 0, i32 0"   --->   Operation 11 'specinterface' 'specinterface_ln0' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 12 [1/1] (0.00ns)   --->   "%specinterface_ln0 = specinterface void @_ssdm_op_SpecInterface, i64 %nblk_strm_schedule, void @empty_24, i32 0, i32 0, void @empty_2, i32 0, i32 0, void @empty_2, void @empty_2, void @empty_2, i32 0, i32 0, i32 0, i32 0, void @empty_2, void @empty_2, i32 4294967295, i32 0, i32 0"   --->   Operation 12 'specinterface' 'specinterface_ln0' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 13 [1/1] (0.00ns)   --->   "%specinterface_ln0 = specinterface void @_ssdm_op_SpecInterface, i64 %nblk_strm_digest, void @empty_24, i32 0, i32 0, void @empty_2, i32 0, i32 0, void @empty_2, void @empty_2, void @empty_2, i32 0, i32 0, i32 0, i32 0, void @empty_2, void @empty_2, i32 4294967295, i32 0, i32 0"   --->   Operation 13 'specinterface' 'specinterface_ln0' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 14 [1/1] (0.00ns)   --->   "%specinterface_ln0 = specinterface void @_ssdm_op_SpecInterface, i1 %end_nblk_strm, void @empty_24, i32 0, i32 0, void @empty_2, i32 0, i32 0, void @empty_2, void @empty_2, void @empty_2, i32 0, i32 0, i32 0, i32 0, void @empty_2, void @empty_2, i32 4294967295, i32 0, i32 0"   --->   Operation 14 'specinterface' 'specinterface_ln0' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 15 [1/1] (0.00ns)   --->   "%specinterface_ln0 = specinterface void @_ssdm_op_SpecInterface, i1 %end_nblk_strm_schedule, void @empty_24, i32 0, i32 0, void @empty_2, i32 0, i32 0, void @empty_2, void @empty_2, void @empty_2, i32 0, i32 0, i32 0, i32 0, void @empty_2, void @empty_2, i32 4294967295, i32 0, i32 0"   --->   Operation 15 'specinterface' 'specinterface_ln0' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 16 [1/1] (0.00ns)   --->   "%specinterface_ln0 = specinterface void @_ssdm_op_SpecInterface, i1 %end_nblk_strm_digest, void @empty_24, i32 0, i32 0, void @empty_2, i32 0, i32 0, void @empty_2, void @empty_2, void @empty_2, i32 0, i32 0, i32 0, i32 0, void @empty_2, void @empty_2, i32 4294967295, i32 0, i32 0"   --->   Operation 16 'specinterface' 'specinterface_ln0' <Predicate = true> <Delay = 0.00>
 ST_1 : Operation 17 [1/1] (0.00ns)   --->   "%e_read = read i1 @_ssdm_op_Read.ap_auto.i1, i1 %e" [/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp:505]   --->   Operation 17 'read' 'e_read' <Predicate = true> <Delay = 0.00>
 ST_1 : Operation 18 [1/1] (1.58ns)   --->   "%br_ln513 = br void %while.cond" [/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp:513]   --->   Operation 18 'br' 'br_ln513' <Predicate = true> <Delay = 1.58>
-ST_1 : Operation 19 [1/1] (0.00ns)   --->   "%e_7 = phi i1 %e_read, void %newFuncRoot, i1 %e_8, void %while.body"   --->   Operation 19 'phi' 'e_7' <Predicate = true> <Delay = 0.00>
-ST_1 : Operation 20 [1/1] (0.00ns)   --->   "%br_ln513 = br i1 %e_7, void %while.body, void %while.end.exitStub" [/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp:513]   --->   Operation 20 'br' 'br_ln513' <Predicate = true> <Delay = 0.00>
-ST_1 : Operation 31 [1/1] (1.58ns)   --->   "%ret_ln0 = ret"   --->   Operation 31 'ret' 'ret_ln0' <Predicate = (e_7)> <Delay = 1.58>
+ST_1 : Operation 19 [1/1] (0.00ns)   --->   "%e_6 = phi i1 %e_read, void %newFuncRoot, i1 %e_7, void %while.body"   --->   Operation 19 'phi' 'e_6' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 20 [1/1] (0.00ns)   --->   "%br_ln513 = br i1 %e_6, void %while.body, void %while.end.exitStub" [/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp:513]   --->   Operation 20 'br' 'br_ln513' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 31 [1/1] (1.58ns)   --->   "%ret_ln0 = ret"   --->   Operation 31 'ret' 'ret_ln0' <Predicate = (e_6)> <Delay = 1.58>
 
 State 2 <SV = 1> <Delay = 2.72>
-ST_2 : Operation 21 [1/1] (0.00ns)   --->   "%specpipeline_ln515 = specpipeline void @_ssdm_op_SpecPipeline, i32 1, i32 0, i32 0, i32 0, void @empty_17" [/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp:515]   --->   Operation 21 'specpipeline' 'specpipeline_ln515' <Predicate = (!e_7)> <Delay = 0.00>
-ST_2 : Operation 22 [1/1] (0.00ns)   --->   "%speclooptripcount_ln514 = speclooptripcount void @_ssdm_op_SpecLoopTripCount, i64 1, i64 1, i64 1" [/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp:514]   --->   Operation 22 'speclooptripcount' 'speclooptripcount_ln514' <Predicate = (!e_7)> <Delay = 0.00>
-ST_2 : Operation 23 [1/1] (0.00ns)   --->   "%specloopname_ln513 = specloopname void @_ssdm_op_SpecLoopName, void @empty_20" [/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp:513]   --->   Operation 23 'specloopname' 'specloopname_ln513' <Predicate = (!e_7)> <Delay = 0.00>
-ST_2 : Operation 24 [1/1] ( I:1.14ns O:1.14ns )   --->   "%in_r = read i64 @_ssdm_op_Read.ap_fifo.volatile.i64P0A, i64 %nblk_strm" [/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp:516]   --->   Operation 24 'read' 'in_r' <Predicate = (!e_7)> <Delay = 1.14> <CoreInst = "FIFO_LUTRAM">   --->   Core 79 'FIFO_LUTRAM' <Latency = 0> <II = 1> <Delay = 3.72> <Storage> <Opcode : 'read' 'write' 'nbread' 'nbwrite'> <Ports = 0> <Width = 64> <Depth = 32> <FIFO>
-ST_2 : Operation 25 [1/1] ( I:1.14ns O:1.14ns )   --->   "%write_ln518 = write void @_ssdm_op_Write.ap_fifo.volatile.i64P0A, i64 %nblk_strm_schedule, i64 %in_r" [/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp:518]   --->   Operation 25 'write' 'write_ln518' <Predicate = (!e_7)> <Delay = 1.14> <CoreInst = "FIFO_LUTRAM">   --->   Core 79 'FIFO_LUTRAM' <Latency = 0> <II = 1> <Delay = 3.72> <Storage> <Opcode : 'read' 'write' 'nbread' 'nbwrite'> <Ports = 0> <Width = 64> <Depth = 32> <FIFO>
-ST_2 : Operation 26 [1/1] ( I:1.14ns O:1.14ns )   --->   "%write_ln519 = write void @_ssdm_op_Write.ap_fifo.volatile.i1P0A, i1 %end_nblk_strm_schedule, i1 0" [/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp:519]   --->   Operation 26 'write' 'write_ln519' <Predicate = (!e_7)> <Delay = 1.14> <CoreInst = "FIFO_LUTRAM">   --->   Core 79 'FIFO_LUTRAM' <Latency = 0> <II = 1> <Delay = 3.72> <Storage> <Opcode : 'read' 'write' 'nbread' 'nbwrite'> <Ports = 0> <Width = 1> <Depth = 32> <FIFO>
-ST_2 : Operation 27 [1/1] ( I:1.14ns O:1.14ns )   --->   "%write_ln520 = write void @_ssdm_op_Write.ap_fifo.volatile.i64P0A, i64 %nblk_strm_digest, i64 %in_r" [/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp:520]   --->   Operation 27 'write' 'write_ln520' <Predicate = (!e_7)> <Delay = 1.14> <CoreInst = "FIFO_LUTRAM">   --->   Core 79 'FIFO_LUTRAM' <Latency = 0> <II = 1> <Delay = 3.72> <Storage> <Opcode : 'read' 'write' 'nbread' 'nbwrite'> <Ports = 0> <Width = 64> <Depth = 32> <FIFO>
-ST_2 : Operation 28 [1/1] ( I:1.14ns O:1.14ns )   --->   "%write_ln521 = write void @_ssdm_op_Write.ap_fifo.volatile.i1P0A, i1 %end_nblk_strm_digest, i1 0" [/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp:521]   --->   Operation 28 'write' 'write_ln521' <Predicate = (!e_7)> <Delay = 1.14> <CoreInst = "FIFO_LUTRAM">   --->   Core 79 'FIFO_LUTRAM' <Latency = 0> <II = 1> <Delay = 3.72> <Storage> <Opcode : 'read' 'write' 'nbread' 'nbwrite'> <Ports = 0> <Width = 1> <Depth = 32> <FIFO>
-ST_2 : Operation 29 [1/1] ( I:1.14ns O:1.14ns )   --->   "%e_8 = read i1 @_ssdm_op_Read.ap_fifo.volatile.i1P0A, i1 %end_nblk_strm" [/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp:523]   --->   Operation 29 'read' 'e_8' <Predicate = (!e_7)> <Delay = 1.14> <CoreInst = "FIFO_LUTRAM">   --->   Core 79 'FIFO_LUTRAM' <Latency = 0> <II = 1> <Delay = 3.72> <Storage> <Opcode : 'read' 'write' 'nbread' 'nbwrite'> <Ports = 0> <Width = 1> <Depth = 32> <FIFO>
-ST_2 : Operation 30 [1/1] (0.00ns)   --->   "%br_ln513 = br void %while.cond" [/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp:513]   --->   Operation 30 'br' 'br_ln513' <Predicate = (!e_7)> <Delay = 0.00>
+ST_2 : Operation 21 [1/1] (0.00ns)   --->   "%specpipeline_ln515 = specpipeline void @_ssdm_op_SpecPipeline, i32 1, i32 0, i32 0, i32 0, void @empty_2" [/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp:515]   --->   Operation 21 'specpipeline' 'specpipeline_ln515' <Predicate = (!e_6)> <Delay = 0.00>
+ST_2 : Operation 22 [1/1] (0.00ns)   --->   "%speclooptripcount_ln514 = speclooptripcount void @_ssdm_op_SpecLoopTripCount, i64 1, i64 1, i64 1" [/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp:514]   --->   Operation 22 'speclooptripcount' 'speclooptripcount_ln514' <Predicate = (!e_6)> <Delay = 0.00>
+ST_2 : Operation 23 [1/1] (0.00ns)   --->   "%specloopname_ln513 = specloopname void @_ssdm_op_SpecLoopName, void @empty_8" [/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp:513]   --->   Operation 23 'specloopname' 'specloopname_ln513' <Predicate = (!e_6)> <Delay = 0.00>
+ST_2 : Operation 24 [1/1] ( I:1.14ns O:1.14ns )   --->   "%in_r = read i64 @_ssdm_op_Read.ap_fifo.volatile.i64P0A, i64 %nblk_strm" [/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp:516]   --->   Operation 24 'read' 'in_r' <Predicate = (!e_6)> <Delay = 1.14> <CoreInst = "FIFO_LUTRAM">   --->   Core 79 'FIFO_LUTRAM' <Latency = 0> <II = 1> <Delay = 3.72> <Storage> <Opcode : 'read' 'write' 'nbread' 'nbwrite'> <Ports = 0> <Width = 64> <Depth = 32> <FIFO>
+ST_2 : Operation 25 [1/1] ( I:1.14ns O:1.14ns )   --->   "%write_ln518 = write void @_ssdm_op_Write.ap_fifo.volatile.i64P0A, i64 %nblk_strm_schedule, i64 %in_r" [/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp:518]   --->   Operation 25 'write' 'write_ln518' <Predicate = (!e_6)> <Delay = 1.14> <CoreInst = "FIFO_LUTRAM">   --->   Core 79 'FIFO_LUTRAM' <Latency = 0> <II = 1> <Delay = 3.72> <Storage> <Opcode : 'read' 'write' 'nbread' 'nbwrite'> <Ports = 0> <Width = 64> <Depth = 32> <FIFO>
+ST_2 : Operation 26 [1/1] ( I:1.14ns O:1.14ns )   --->   "%write_ln519 = write void @_ssdm_op_Write.ap_fifo.volatile.i1P0A, i1 %end_nblk_strm_schedule, i1 0" [/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp:519]   --->   Operation 26 'write' 'write_ln519' <Predicate = (!e_6)> <Delay = 1.14> <CoreInst = "FIFO_LUTRAM">   --->   Core 79 'FIFO_LUTRAM' <Latency = 0> <II = 1> <Delay = 3.72> <Storage> <Opcode : 'read' 'write' 'nbread' 'nbwrite'> <Ports = 0> <Width = 1> <Depth = 32> <FIFO>
+ST_2 : Operation 27 [1/1] ( I:1.14ns O:1.14ns )   --->   "%write_ln520 = write void @_ssdm_op_Write.ap_fifo.volatile.i64P0A, i64 %nblk_strm_digest, i64 %in_r" [/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp:520]   --->   Operation 27 'write' 'write_ln520' <Predicate = (!e_6)> <Delay = 1.14> <CoreInst = "FIFO_LUTRAM">   --->   Core 79 'FIFO_LUTRAM' <Latency = 0> <II = 1> <Delay = 3.72> <Storage> <Opcode : 'read' 'write' 'nbread' 'nbwrite'> <Ports = 0> <Width = 64> <Depth = 32> <FIFO>
+ST_2 : Operation 28 [1/1] ( I:1.14ns O:1.14ns )   --->   "%write_ln521 = write void @_ssdm_op_Write.ap_fifo.volatile.i1P0A, i1 %end_nblk_strm_digest, i1 0" [/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp:521]   --->   Operation 28 'write' 'write_ln521' <Predicate = (!e_6)> <Delay = 1.14> <CoreInst = "FIFO_LUTRAM">   --->   Core 79 'FIFO_LUTRAM' <Latency = 0> <II = 1> <Delay = 3.72> <Storage> <Opcode : 'read' 'write' 'nbread' 'nbwrite'> <Ports = 0> <Width = 1> <Depth = 32> <FIFO>
+ST_2 : Operation 29 [1/1] ( I:1.14ns O:1.14ns )   --->   "%e_7 = read i1 @_ssdm_op_Read.ap_fifo.volatile.i1P0A, i1 %end_nblk_strm" [/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp:523]   --->   Operation 29 'read' 'e_7' <Predicate = (!e_6)> <Delay = 1.14> <CoreInst = "FIFO_LUTRAM">   --->   Core 79 'FIFO_LUTRAM' <Latency = 0> <II = 1> <Delay = 3.72> <Storage> <Opcode : 'read' 'write' 'nbread' 'nbwrite'> <Ports = 0> <Width = 1> <Depth = 32> <FIFO>
+ST_2 : Operation 30 [1/1] (0.00ns)   --->   "%br_ln513 = br void %while.cond" [/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp:513]   --->   Operation 30 'br' 'br_ln513' <Predicate = (!e_6)> <Delay = 0.00>
 
 
 ============================================================
@@ -154,7 +154,7 @@ specinterface_ln0       (specinterface    ) [ 000]
 specinterface_ln0       (specinterface    ) [ 000]
 e_read                  (read             ) [ 000]
 br_ln513                (br               ) [ 000]
-e_7                     (phi              ) [ 011]
+e_6                     (phi              ) [ 011]
 br_ln513                (br               ) [ 000]
 specpipeline_ln515      (specpipeline     ) [ 000]
 speclooptripcount_ln514 (speclooptripcount) [ 000]
@@ -164,7 +164,7 @@ write_ln518             (write            ) [ 000]
 write_ln519             (write            ) [ 000]
 write_ln520             (write            ) [ 000]
 write_ln521             (write            ) [ 000]
-e_8                     (read             ) [ 011]
+e_7                     (read             ) [ 011]
 br_ln513                (br               ) [ 011]
 ret_ln0                 (ret              ) [ 000]
 </LifeTime>
@@ -285,7 +285,7 @@ ret_ln0                 (ret              ) [ 000]
 <pin id="25" dir="1" index="0" bw="1" slack="2147483647"/>
 </pin_list>
 <bind>
-<StgValue><ssdm name="empty_15"/></StgValue>
+<StgValue><ssdm name="empty_24"/></StgValue>
 </bind>
 </comp>
 
@@ -303,7 +303,7 @@ ret_ln0                 (ret              ) [ 000]
 <pin id="29" dir="1" index="0" bw="1" slack="2147483647"/>
 </pin_list>
 <bind>
-<StgValue><ssdm name="empty_17"/></StgValue>
+<StgValue><ssdm name="empty_2"/></StgValue>
 </bind>
 </comp>
 
@@ -375,7 +375,7 @@ ret_ln0                 (ret              ) [ 000]
 <pin id="45" dir="1" index="0" bw="1" slack="2147483647"/>
 </pin_list>
 <bind>
-<StgValue><ssdm name="empty_20"/></StgValue>
+<StgValue><ssdm name="empty_8"/></StgValue>
 </bind>
 </comp>
 
@@ -500,7 +500,7 @@ ret_ln0                 (ret              ) [ 000]
 </bind>
 </comp>
 
-<comp id="100" class="1004" name="e_8_read_fu_100">
+<comp id="100" class="1004" name="e_7_read_fu_100">
 <pin_list>
 <pin id="101" dir="0" index="0" bw="1" slack="0"/>
 <pin id="102" dir="0" index="1" bw="1" slack="0"/>
@@ -508,21 +508,21 @@ ret_ln0                 (ret              ) [ 000]
 </pin_list>
 <bind>
 <opcode="read(1150) " fcode="read"/>
-<opset="e_8/2 "/>
+<opset="e_7/2 "/>
 </bind>
 </comp>
 
-<comp id="106" class="1005" name="e_7_reg_106">
+<comp id="106" class="1005" name="e_6_reg_106">
 <pin_list>
 <pin id="107" dir="0" index="0" bw="1" slack="1"/>
 <pin id="108" dir="1" index="1" bw="1" slack="2147483647"/>
 </pin_list>
 <bind>
-<opset="e_7 (phireg) "/>
+<opset="e_6 (phireg) "/>
 </bind>
 </comp>
 
-<comp id="109" class="1004" name="e_7_phi_fu_109">
+<comp id="109" class="1004" name="e_6_phi_fu_109">
 <pin_list>
 <pin id="110" dir="0" index="0" bw="1" slack="0"/>
 <pin id="111" dir="0" index="1" bw="0" slack="2147483647"/>
@@ -532,17 +532,17 @@ ret_ln0                 (ret              ) [ 000]
 </pin_list>
 <bind>
 <opcode="phi(47) " fcode="phi"/>
-<opset="e_7/1 "/>
+<opset="e_6/1 "/>
 </bind>
 </comp>
 
-<comp id="117" class="1005" name="e_8_reg_117">
+<comp id="117" class="1005" name="e_7_reg_117">
 <pin_list>
 <pin id="118" dir="0" index="0" bw="1" slack="1"/>
 <pin id="119" dir="1" index="1" bw="1" slack="1"/>
 </pin_list>
 <bind>
-<opset="e_8 "/>
+<opset="e_7 "/>
 </bind>
 </comp>
 
@@ -610,7 +610,7 @@ ret_ln0                 (ret              ) [ 000]
 	Port: dup_strm_Pipeline_VITIS_LOOP_513_1 : end_nblk_strm | {2 }
   - Chain level:
 	State 1
-		e_7 : 1
+		e_6 : 1
 		br_ln513 : 2
 	State 2
 
@@ -625,7 +625,7 @@ ret_ln0                 (ret              ) [ 000]
 |----------|-------------------------|
 |          |    e_read_read_fu_56    |
 |   read   |     in_r_read_fu_62     |
-|          |     e_8_read_fu_100     |
+|          |     e_7_read_fu_100     |
 |----------|-------------------------|
 |          | write_ln518_write_fu_68 |
 |   write  | write_ln519_write_fu_76 |
@@ -642,8 +642,8 @@ N/A
 +-----------+--------+
 |           |   FF   |
 +-----------+--------+
-|e_7_reg_106|    1   |
-|e_8_reg_117|    1   |
+|e_6_reg_106|    1   |
+|e_7_reg_117|    1   |
 +-----------+--------+
 |   Total   |    2   |
 +-----------+--------+

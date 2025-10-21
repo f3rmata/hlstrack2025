@@ -265,7 +265,23 @@
       <key>filename</key>
       <string>/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp</string>
       <key>line</key>
-      <integer>850</integer>
+      <integer>604</integer>
+      <key>column</key>
+      <integer>9</integer>
+      <key>message</key>
+      <string>missing argument for &apos;variable&apos;</string>
+      <key>ID</key>
+      <integer>5561</integer>
+      <key>WarningOption</key>
+      <string>invalid-hls-pragmas</string>
+    </dict>
+    <dict>
+      <key>level</key>
+      <string>warning</string>
+      <key>filename</key>
+      <string>/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp</string>
+      <key>line</key>
+      <integer>797</integer>
       <key>column</key>
       <integer>9</integer>
       <key>message</key>
@@ -281,7 +297,7 @@
       <key>filename</key>
       <string>/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp</string>
       <key>line</key>
-      <integer>855</integer>
+      <integer>802</integer>
       <key>column</key>
       <integer>9</integer>
       <key>message</key>
@@ -297,7 +313,7 @@
       <key>filename</key>
       <string>/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp</string>
       <key>line</key>
-      <integer>858</integer>
+      <integer>805</integer>
       <key>column</key>
       <integer>9</integer>
       <key>message</key>
@@ -313,7 +329,7 @@
       <key>filename</key>
       <string>/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp</string>
       <key>line</key>
-      <integer>861</integer>
+      <integer>808</integer>
       <key>column</key>
       <integer>9</integer>
       <key>message</key>
@@ -329,7 +345,7 @@
       <key>filename</key>
       <string>/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp</string>
       <key>line</key>
-      <integer>866</integer>
+      <integer>813</integer>
       <key>column</key>
       <integer>9</integer>
       <key>message</key>
@@ -345,7 +361,7 @@
       <key>filename</key>
       <string>/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp</string>
       <key>line</key>
-      <integer>869</integer>
+      <integer>816</integer>
       <key>column</key>
       <integer>9</integer>
       <key>message</key>
@@ -361,7 +377,7 @@
       <key>filename</key>
       <string>/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp</string>
       <key>line</key>
-      <integer>872</integer>
+      <integer>819</integer>
       <key>column</key>
       <integer>9</integer>
       <key>message</key>
@@ -377,7 +393,7 @@
       <key>filename</key>
       <string>/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp</string>
       <key>line</key>
-      <integer>877</integer>
+      <integer>824</integer>
       <key>column</key>
       <integer>9</integer>
       <key>message</key>

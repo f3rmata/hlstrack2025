@@ -200,10 +200,10 @@
             <Obj>
               <type>0</type>
               <id>16</id>
-              <name>_ln927</name>
+              <name>_ln874</name>
               <fileName>/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp</fileName>
               <fileDirectory>../.</fileDirectory>
-              <lineNumber>927</lineNumber>
+              <lineNumber>874</lineNumber>
               <contextFuncName>sha256&amp;lt;32&amp;gt;</contextFuncName>
               <contextNormFuncName>sha256_32_s</contextNormFuncName>
               <inlineStackInfo>
@@ -219,7 +219,7 @@
                         <first>/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp</first>
                         <second>sha256&amp;lt;32&amp;gt;</second>
                       </first>
-                      <second>927</second>
+                      <second>874</second>
                     </item>
                     <item>
                       <first>
@@ -579,15 +579,15 @@
             <item_version>0</item_version>
             <item class_id="38" tracking_level="0" version="0">
               <first>DSP</first>
-              <second>34</second>
+              <second>1</second>
             </item>
             <item>
               <first>FF</first>
-              <second>13098</second>
+              <second>13019</second>
             </item>
             <item>
               <first>LUT</first>
-              <second>9794</second>
+              <second>8067</second>
             </item>
           </second>
         </item>

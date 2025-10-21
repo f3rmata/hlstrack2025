@@ -1,22 +1,7 @@
 # This script segment is generated automatically by AutoPilot
 
 if {${::AESL::PGuard_rtl_comp_handler}} {
-	::AP::rtl_comp_handler test_hmac_sha256_sparsemux_33_6_32_1_1 BINDTYPE {op} TYPE {sparsemux} IMPL {compactencoding_dontcare}
-}
-
-
-if {${::AESL::PGuard_rtl_comp_handler}} {
-	::AP::rtl_comp_handler test_hmac_sha256_sparsemux_33_6_32_1_1 BINDTYPE {op} TYPE {sparsemux} IMPL {compactencoding_dontcare}
-}
-
-
-if {${::AESL::PGuard_rtl_comp_handler}} {
-	::AP::rtl_comp_handler test_hmac_sha256_sparsemux_33_6_32_1_1 BINDTYPE {op} TYPE {sparsemux} IMPL {compactencoding_dontcare}
-}
-
-
-if {${::AESL::PGuard_rtl_comp_handler}} {
-	::AP::rtl_comp_handler test_hmac_sha256_sparsemux_33_6_32_1_1 BINDTYPE {op} TYPE {sparsemux} IMPL {compactencoding_dontcare}
+	::AP::rtl_comp_handler test_hmac_sha256_sparsemux_129_6_32_1_1 BINDTYPE {op} TYPE {sparsemux} IMPL {compactencoding_dontcare}
 }
 
 
@@ -30,7 +15,7 @@ if {${::AESL::PGuard_autoexp_gen}} {
 # Direct connection:
 if {${::AESL::PGuard_autoexp_gen}} {
 eval "cg_default_interface_gen_dc { \
-    id 272 \
+    id 220 \
     name h \
     type other \
     dir I \
@@ -45,7 +30,7 @@ eval "cg_default_interface_gen_dc { \
 # Direct connection:
 if {${::AESL::PGuard_autoexp_gen}} {
 eval "cg_default_interface_gen_dc { \
-    id 273 \
+    id 221 \
     name g \
     type other \
     dir I \
@@ -60,7 +45,7 @@ eval "cg_default_interface_gen_dc { \
 # Direct connection:
 if {${::AESL::PGuard_autoexp_gen}} {
 eval "cg_default_interface_gen_dc { \
-    id 274 \
+    id 222 \
     name f \
     type other \
     dir I \
@@ -75,67 +60,7 @@ eval "cg_default_interface_gen_dc { \
 # Direct connection:
 if {${::AESL::PGuard_autoexp_gen}} {
 eval "cg_default_interface_gen_dc { \
-    id 275 \
-    name a \
-    type other \
-    dir I \
-    reset_level 1 \
-    sync_rst true \
-    corename dc_a \
-    op interface \
-    ports { a { I 32 vector } } \
-} "
-}
-
-# Direct connection:
-if {${::AESL::PGuard_autoexp_gen}} {
-eval "cg_default_interface_gen_dc { \
-    id 276 \
-    name b \
-    type other \
-    dir I \
-    reset_level 1 \
-    sync_rst true \
-    corename dc_b \
-    op interface \
-    ports { b { I 32 vector } } \
-} "
-}
-
-# Direct connection:
-if {${::AESL::PGuard_autoexp_gen}} {
-eval "cg_default_interface_gen_dc { \
-    id 277 \
-    name c \
-    type other \
-    dir I \
-    reset_level 1 \
-    sync_rst true \
-    corename dc_c \
-    op interface \
-    ports { c { I 32 vector } } \
-} "
-}
-
-# Direct connection:
-if {${::AESL::PGuard_autoexp_gen}} {
-eval "cg_default_interface_gen_dc { \
-    id 278 \
-    name d \
-    type other \
-    dir I \
-    reset_level 1 \
-    sync_rst true \
-    corename dc_d \
-    op interface \
-    ports { d { I 32 vector } } \
-} "
-}
-
-# Direct connection:
-if {${::AESL::PGuard_autoexp_gen}} {
-eval "cg_default_interface_gen_dc { \
-    id 279 \
+    id 223 \
     name e \
     type other \
     dir I \
@@ -150,135 +75,195 @@ eval "cg_default_interface_gen_dc { \
 # Direct connection:
 if {${::AESL::PGuard_autoexp_gen}} {
 eval "cg_default_interface_gen_dc { \
-    id 280 \
-    name w_quad_strm \
+    id 224 \
+    name d \
+    type other \
+    dir I \
+    reset_level 1 \
+    sync_rst true \
+    corename dc_d \
+    op interface \
+    ports { d { I 32 vector } } \
+} "
+}
+
+# Direct connection:
+if {${::AESL::PGuard_autoexp_gen}} {
+eval "cg_default_interface_gen_dc { \
+    id 225 \
+    name c \
+    type other \
+    dir I \
+    reset_level 1 \
+    sync_rst true \
+    corename dc_c \
+    op interface \
+    ports { c { I 32 vector } } \
+} "
+}
+
+# Direct connection:
+if {${::AESL::PGuard_autoexp_gen}} {
+eval "cg_default_interface_gen_dc { \
+    id 226 \
+    name b \
+    type other \
+    dir I \
+    reset_level 1 \
+    sync_rst true \
+    corename dc_b \
+    op interface \
+    ports { b { I 32 vector } } \
+} "
+}
+
+# Direct connection:
+if {${::AESL::PGuard_autoexp_gen}} {
+eval "cg_default_interface_gen_dc { \
+    id 227 \
+    name a \
+    type other \
+    dir I \
+    reset_level 1 \
+    sync_rst true \
+    corename dc_a \
+    op interface \
+    ports { a { I 32 vector } } \
+} "
+}
+
+# Direct connection:
+if {${::AESL::PGuard_autoexp_gen}} {
+eval "cg_default_interface_gen_dc { \
+    id 228 \
+    name w_strm \
     type fifo \
     dir I \
     reset_level 1 \
     sync_rst true \
-    corename dc_w_quad_strm \
+    corename dc_w_strm \
     op interface \
-    ports { w_quad_strm_dout { I 128 vector } w_quad_strm_empty_n { I 1 bit } w_quad_strm_read { O 1 bit } w_quad_strm_num_data_valid { I 7 vector } w_quad_strm_fifo_cap { I 7 vector } } \
+    ports { w_strm_dout { I 32 vector } w_strm_empty_n { I 1 bit } w_strm_read { O 1 bit } w_strm_num_data_valid { I 8 vector } w_strm_fifo_cap { I 8 vector } } \
 } "
 }
 
 # Direct connection:
 if {${::AESL::PGuard_autoexp_gen}} {
 eval "cg_default_interface_gen_dc { \
-    id 281 \
-    name add_ln7828_out \
+    id 229 \
+    name add_ln7298_out \
     type other \
     dir O \
     reset_level 1 \
     sync_rst true \
-    corename dc_add_ln7828_out \
+    corename dc_add_ln7298_out \
     op interface \
-    ports { add_ln7828_out { O 32 vector } add_ln7828_out_ap_vld { O 1 bit } } \
+    ports { add_ln7298_out { O 32 vector } add_ln7298_out_ap_vld { O 1 bit } } \
 } "
 }
 
 # Direct connection:
 if {${::AESL::PGuard_autoexp_gen}} {
 eval "cg_default_interface_gen_dc { \
-    id 282 \
-    name add_ln7837_out \
+    id 230 \
+    name add_ln7307_out \
     type other \
     dir O \
     reset_level 1 \
     sync_rst true \
-    corename dc_add_ln7837_out \
+    corename dc_add_ln7307_out \
     op interface \
-    ports { add_ln7837_out { O 32 vector } add_ln7837_out_ap_vld { O 1 bit } } \
+    ports { add_ln7307_out { O 32 vector } add_ln7307_out_ap_vld { O 1 bit } } \
 } "
 }
 
 # Direct connection:
 if {${::AESL::PGuard_autoexp_gen}} {
 eval "cg_default_interface_gen_dc { \
-    id 283 \
-    name add_ln7846_out \
+    id 231 \
+    name add_ln7316_out \
     type other \
     dir O \
     reset_level 1 \
     sync_rst true \
-    corename dc_add_ln7846_out \
+    corename dc_add_ln7316_out \
     op interface \
-    ports { add_ln7846_out { O 32 vector } add_ln7846_out_ap_vld { O 1 bit } } \
+    ports { add_ln7316_out { O 32 vector } add_ln7316_out_ap_vld { O 1 bit } } \
 } "
 }
 
 # Direct connection:
 if {${::AESL::PGuard_autoexp_gen}} {
 eval "cg_default_interface_gen_dc { \
-    id 284 \
-    name add_ln7855_out \
+    id 232 \
+    name add_ln7325_out \
     type other \
     dir O \
     reset_level 1 \
     sync_rst true \
-    corename dc_add_ln7855_out \
+    corename dc_add_ln7325_out \
     op interface \
-    ports { add_ln7855_out { O 32 vector } add_ln7855_out_ap_vld { O 1 bit } } \
+    ports { add_ln7325_out { O 32 vector } add_ln7325_out_ap_vld { O 1 bit } } \
 } "
 }
 
 # Direct connection:
 if {${::AESL::PGuard_autoexp_gen}} {
 eval "cg_default_interface_gen_dc { \
-    id 285 \
-    name add_ln7864_out \
+    id 233 \
+    name add_ln7334_out \
     type other \
     dir O \
     reset_level 1 \
     sync_rst true \
-    corename dc_add_ln7864_out \
+    corename dc_add_ln7334_out \
     op interface \
-    ports { add_ln7864_out { O 32 vector } add_ln7864_out_ap_vld { O 1 bit } } \
+    ports { add_ln7334_out { O 32 vector } add_ln7334_out_ap_vld { O 1 bit } } \
 } "
 }
 
 # Direct connection:
 if {${::AESL::PGuard_autoexp_gen}} {
 eval "cg_default_interface_gen_dc { \
-    id 286 \
-    name add_ln7873_out \
+    id 234 \
+    name add_ln7343_out \
     type other \
     dir O \
     reset_level 1 \
     sync_rst true \
-    corename dc_add_ln7873_out \
+    corename dc_add_ln7343_out \
     op interface \
-    ports { add_ln7873_out { O 32 vector } add_ln7873_out_ap_vld { O 1 bit } } \
+    ports { add_ln7343_out { O 32 vector } add_ln7343_out_ap_vld { O 1 bit } } \
 } "
 }
 
 # Direct connection:
 if {${::AESL::PGuard_autoexp_gen}} {
 eval "cg_default_interface_gen_dc { \
-    id 287 \
-    name add_ln7882_out \
+    id 235 \
+    name add_ln7352_out \
     type other \
     dir O \
     reset_level 1 \
     sync_rst true \
-    corename dc_add_ln7882_out \
+    corename dc_add_ln7352_out \
     op interface \
-    ports { add_ln7882_out { O 32 vector } add_ln7882_out_ap_vld { O 1 bit } } \
+    ports { add_ln7352_out { O 32 vector } add_ln7352_out_ap_vld { O 1 bit } } \
 } "
 }
 
 # Direct connection:
 if {${::AESL::PGuard_autoexp_gen}} {
 eval "cg_default_interface_gen_dc { \
-    id 288 \
-    name add_ln7891_out \
+    id 236 \
+    name add_ln7361_out \
     type other \
     dir O \
     reset_level 1 \
     sync_rst true \
-    corename dc_add_ln7891_out \
+    corename dc_add_ln7361_out \
     op interface \
-    ports { add_ln7891_out { O 32 vector } add_ln7891_out_ap_vld { O 1 bit } } \
+    ports { add_ln7361_out { O 32 vector } add_ln7361_out_ap_vld { O 1 bit } } \
 } "
 }
 

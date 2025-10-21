@@ -20,7 +20,7 @@ if {${::AESL::PGuard_autoexp_gen}} {
 # Direct connection:
 if {${::AESL::PGuard_autoexp_gen}} {
 eval "cg_default_interface_gen_dc { \
-    id 224 \
+    id 199 \
     name blk_strm \
     type fifo \
     dir I \
@@ -35,7 +35,7 @@ eval "cg_default_interface_gen_dc { \
 # Direct connection:
 if {${::AESL::PGuard_autoexp_gen}} {
 eval "cg_default_interface_gen_dc { \
-    id 225 \
+    id 200 \
     name nblk_strm_schedule \
     type fifo \
     dir I \
@@ -50,7 +50,7 @@ eval "cg_default_interface_gen_dc { \
 # Direct connection:
 if {${::AESL::PGuard_autoexp_gen}} {
 eval "cg_default_interface_gen_dc { \
-    id 226 \
+    id 201 \
     name end_nblk_strm_schedule \
     type fifo \
     dir I \
@@ -65,15 +65,15 @@ eval "cg_default_interface_gen_dc { \
 # Direct connection:
 if {${::AESL::PGuard_autoexp_gen}} {
 eval "cg_default_interface_gen_dc { \
-    id 227 \
-    name w_quad_strm \
+    id 202 \
+    name w_strm \
     type fifo \
     dir O \
     reset_level 1 \
     sync_rst true \
-    corename dc_w_quad_strm \
+    corename dc_w_strm \
     op interface \
-    ports { w_quad_strm_din { O 128 vector } w_quad_strm_full_n { I 1 bit } w_quad_strm_write { O 1 bit } w_quad_strm_num_data_valid { I 32 vector } w_quad_strm_fifo_cap { I 32 vector } } \
+    ports { w_strm_din { O 32 vector } w_strm_full_n { I 1 bit } w_strm_write { O 1 bit } w_strm_num_data_valid { I 32 vector } w_strm_fifo_cap { I 32 vector } } \
 } "
 }
 

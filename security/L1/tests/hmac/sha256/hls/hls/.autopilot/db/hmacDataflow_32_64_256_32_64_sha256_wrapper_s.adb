@@ -2024,15 +2024,15 @@
             <item_version>0</item_version>
             <item>
               <first>DSP</first>
-              <second>34</second>
+              <second>1</second>
             </item>
             <item>
               <first>FF</first>
-              <second>15015</second>
+              <second>14936</second>
             </item>
             <item>
               <first>LUT</first>
-              <second>10748</second>
+              <second>9021</second>
             </item>
           </second>
         </item>
@@ -2043,15 +2043,15 @@
             <item_version>0</item_version>
             <item>
               <first>DSP</first>
-              <second>34</second>
+              <second>1</second>
             </item>
             <item>
               <first>FF</first>
-              <second>14201</second>
+              <second>14122</second>
             </item>
             <item>
               <first>LUT</first>
-              <second>10426</second>
+              <second>8699</second>
             </item>
           </second>
         </item>

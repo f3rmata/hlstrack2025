@@ -236,7 +236,7 @@ test_hmac_sha256_hash hash_U0(
     .eMsgHashStrm_fifo_cap(3'd0)
 );
 
-test_hmac_sha256_fifo_w32_d128_D mergeKipadStrm_U(
+test_hmac_sha256_fifo_w32_d128_D_x mergeKipadStrm_U(
     .clk(ap_clk),
     .reset(ap_rst),
     .if_read_ce(1'b1),

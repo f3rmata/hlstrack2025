@@ -50,9 +50,9 @@ set ModuleHierarchy {[{
 						"SubLoops" : [
 						{"Name" : "VITIS_LOOP_537_2","ID" : "28","Type" : "no",
 							"SubInsts" : [
-							{"Name" : "grp_generateMsgSchedule_Pipeline_LOOP_SHA256_EMIT_INIT_QUADS_fu_441","ID" : "29","Type" : "sequential",
+							{"Name" : "grp_generateMsgSchedule_Pipeline_LOOP_SHA256_EMIT_INIT_WORDS_fu_441","ID" : "29","Type" : "sequential",
 									"SubLoops" : [
-									{"Name" : "LOOP_SHA256_EMIT_INIT_QUADS","ID" : "30","Type" : "pipeline"},]},
+									{"Name" : "LOOP_SHA256_EMIT_INIT_WORDS","ID" : "30","Type" : "pipeline"},]},
 							{"Name" : "grp_generateMsgSchedule_Pipeline_LOOP_SHA256_PREPARE_WT64_fu_463","ID" : "31","Type" : "sequential",
 									"SubLoops" : [
 									{"Name" : "LOOP_SHA256_PREPARE_WT64","ID" : "32","Type" : "pipeline"},]},]},]},]},
@@ -105,9 +105,9 @@ set ModuleHierarchy {[{
 						"SubLoops" : [
 						{"Name" : "VITIS_LOOP_537_2","ID" : "60","Type" : "no",
 							"SubInsts" : [
-							{"Name" : "grp_generateMsgSchedule_Pipeline_LOOP_SHA256_EMIT_INIT_QUADS_fu_441","ID" : "61","Type" : "sequential",
+							{"Name" : "grp_generateMsgSchedule_Pipeline_LOOP_SHA256_EMIT_INIT_WORDS_fu_441","ID" : "61","Type" : "sequential",
 									"SubLoops" : [
-									{"Name" : "LOOP_SHA256_EMIT_INIT_QUADS","ID" : "62","Type" : "pipeline"},]},
+									{"Name" : "LOOP_SHA256_EMIT_INIT_WORDS","ID" : "62","Type" : "pipeline"},]},
 							{"Name" : "grp_generateMsgSchedule_Pipeline_LOOP_SHA256_PREPARE_WT64_fu_463","ID" : "63","Type" : "sequential",
 									"SubLoops" : [
 									{"Name" : "LOOP_SHA256_PREPARE_WT64","ID" : "64","Type" : "pipeline"},]},]},]},]},

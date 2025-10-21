@@ -99,7 +99,7 @@ wire    ap_CS_fsm_pp0_stage0;
 wire    ap_enable_reg_pp0_iter0;
 reg    ap_enable_reg_pp0_iter1;
 reg    ap_idle_pp0;
-reg   [0:0] e_7_reg_106;
+reg   [0:0] e_6_reg_106;
 reg    ap_block_state2_pp0_stage0_iter1_grp1;
 reg    ap_block_pp0_stage0_subdone_grp1_done_reg;
 reg    ap_block_pp0_stage0_subdone_grp1;
@@ -110,7 +110,7 @@ reg    ap_block_pp0_stage0_subdone_grp2;
 reg    ap_block_state2_pp0_stage0_iter1_grp3;
 reg    ap_block_pp0_stage0_subdone_grp3_done_reg;
 reg    ap_block_pp0_stage0_subdone_grp3;
-reg   [0:0] ap_phi_mux_e_7_phi_fu_109_p4;
+reg   [0:0] ap_phi_mux_e_6_phi_fu_109_p4;
 reg    ap_condition_exit_pp0_iter0_stage0;
 wire    ap_loop_exit_ready;
 reg    ap_ready_int;
@@ -240,15 +240,15 @@ end
 always @ (posedge ap_clk) begin
     if ((1'b1 == ap_CS_fsm_pp0_stage0)) begin
         if ((1'b1 == ap_condition_260)) begin
-            e_7_reg_106 <= end_nblk_strm_dout;
+            e_6_reg_106 <= end_nblk_strm_dout;
         end else if (((1'b0 == ap_block_pp0_stage0_subdone) & (ap_loop_init == 1'b1))) begin
-            e_7_reg_106 <= e;
+            e_6_reg_106 <= e;
         end
     end
 end
 
 always @ (*) begin
-    if (((1'b0 == ap_block_pp0_stage0_subdone) & (ap_enable_reg_pp0_iter0 == 1'b1) & (1'b1 == ap_CS_fsm_pp0_stage0) & (ap_phi_mux_e_7_phi_fu_109_p4 == 1'd1))) begin
+    if (((1'b0 == ap_block_pp0_stage0_subdone) & (ap_enable_reg_pp0_iter0 == 1'b1) & (1'b1 == ap_CS_fsm_pp0_stage0) & (ap_phi_mux_e_6_phi_fu_109_p4 == 1'd1))) begin
         ap_condition_exit_pp0_iter0_stage0 = 1'b1;
     end else begin
         ap_condition_exit_pp0_iter0_stage0 = 1'b0;
@@ -282,14 +282,14 @@ end
 always @ (*) begin
     if ((1'b1 == ap_CS_fsm_pp0_stage0)) begin
         if ((1'b1 == ap_condition_255)) begin
-            ap_phi_mux_e_7_phi_fu_109_p4 = end_nblk_strm_dout;
+            ap_phi_mux_e_6_phi_fu_109_p4 = end_nblk_strm_dout;
         end else if ((ap_loop_init == 1'b1)) begin
-            ap_phi_mux_e_7_phi_fu_109_p4 = e;
+            ap_phi_mux_e_6_phi_fu_109_p4 = e;
         end else begin
-            ap_phi_mux_e_7_phi_fu_109_p4 = e_7_reg_106;
+            ap_phi_mux_e_6_phi_fu_109_p4 = e_6_reg_106;
         end
     end else begin
-        ap_phi_mux_e_7_phi_fu_109_p4 = e_7_reg_106;
+        ap_phi_mux_e_6_phi_fu_109_p4 = e_6_reg_106;
     end
 end
 
@@ -302,7 +302,7 @@ always @ (*) begin
 end
 
 always @ (*) begin
-    if (((1'b0 == ap_block_pp0_stage0) & (e_7_reg_106 == 1'd0) & (ap_enable_reg_pp0_iter1 == 1'b1) & (1'b1 == ap_CS_fsm_pp0_stage0))) begin
+    if (((1'b0 == ap_block_pp0_stage0) & (e_6_reg_106 == 1'd0) & (ap_enable_reg_pp0_iter1 == 1'b1) & (1'b1 == ap_CS_fsm_pp0_stage0))) begin
         end_nblk_strm_blk_n = end_nblk_strm_empty_n;
     end else begin
         end_nblk_strm_blk_n = 1'b1;
@@ -310,7 +310,7 @@ always @ (*) begin
 end
 
 always @ (*) begin
-    if (((1'b0 == ap_block_pp0_stage0_grp3) & (1'b0 == ap_block_pp0_stage0_subdone_grp3_done_reg) & (e_7_reg_106 == 1'd0) & (ap_enable_reg_pp0_iter1 == 1'b1) & (1'b1 == ap_CS_fsm_pp0_stage0))) begin
+    if (((1'b0 == ap_block_pp0_stage0_grp3) & (1'b0 == ap_block_pp0_stage0_subdone_grp3_done_reg) & (e_6_reg_106 == 1'd0) & (ap_enable_reg_pp0_iter1 == 1'b1) & (1'b1 == ap_CS_fsm_pp0_stage0))) begin
         end_nblk_strm_digest_blk_n = end_nblk_strm_digest_full_n;
     end else begin
         end_nblk_strm_digest_blk_n = 1'b1;
@@ -318,7 +318,7 @@ always @ (*) begin
 end
 
 always @ (*) begin
-    if (((1'b0 == ap_block_pp0_stage0_11001_grp3) & (1'b0 == ap_block_pp0_stage0_subdone_grp3_done_reg) & (e_7_reg_106 == 1'd0) & (ap_enable_reg_pp0_iter1 == 1'b1) & (1'b1 == ap_CS_fsm_pp0_stage0))) begin
+    if (((1'b0 == ap_block_pp0_stage0_11001_grp3) & (1'b0 == ap_block_pp0_stage0_subdone_grp3_done_reg) & (e_6_reg_106 == 1'd0) & (ap_enable_reg_pp0_iter1 == 1'b1) & (1'b1 == ap_CS_fsm_pp0_stage0))) begin
         end_nblk_strm_digest_write = 1'b1;
     end else begin
         end_nblk_strm_digest_write = 1'b0;
@@ -326,7 +326,7 @@ always @ (*) begin
 end
 
 always @ (*) begin
-    if (((1'b0 == ap_block_pp0_stage0_11001) & (e_7_reg_106 == 1'd0) & (ap_enable_reg_pp0_iter1 == 1'b1) & (1'b1 == ap_CS_fsm_pp0_stage0))) begin
+    if (((1'b0 == ap_block_pp0_stage0_11001) & (e_6_reg_106 == 1'd0) & (ap_enable_reg_pp0_iter1 == 1'b1) & (1'b1 == ap_CS_fsm_pp0_stage0))) begin
         end_nblk_strm_read = 1'b1;
     end else begin
         end_nblk_strm_read = 1'b0;
@@ -334,7 +334,7 @@ always @ (*) begin
 end
 
 always @ (*) begin
-    if (((1'b0 == ap_block_pp0_stage0_subdone_grp2_done_reg) & (1'b0 == ap_block_pp0_stage0_grp2) & (e_7_reg_106 == 1'd0) & (ap_enable_reg_pp0_iter1 == 1'b1) & (1'b1 == ap_CS_fsm_pp0_stage0))) begin
+    if (((1'b0 == ap_block_pp0_stage0_subdone_grp2_done_reg) & (1'b0 == ap_block_pp0_stage0_grp2) & (e_6_reg_106 == 1'd0) & (ap_enable_reg_pp0_iter1 == 1'b1) & (1'b1 == ap_CS_fsm_pp0_stage0))) begin
         end_nblk_strm_schedule_blk_n = end_nblk_strm_schedule_full_n;
     end else begin
         end_nblk_strm_schedule_blk_n = 1'b1;
@@ -342,7 +342,7 @@ always @ (*) begin
 end
 
 always @ (*) begin
-    if (((1'b0 == ap_block_pp0_stage0_subdone_grp2_done_reg) & (1'b0 == ap_block_pp0_stage0_11001_grp2) & (e_7_reg_106 == 1'd0) & (ap_enable_reg_pp0_iter1 == 1'b1) & (1'b1 == ap_CS_fsm_pp0_stage0))) begin
+    if (((1'b0 == ap_block_pp0_stage0_subdone_grp2_done_reg) & (1'b0 == ap_block_pp0_stage0_11001_grp2) & (e_6_reg_106 == 1'd0) & (ap_enable_reg_pp0_iter1 == 1'b1) & (1'b1 == ap_CS_fsm_pp0_stage0))) begin
         end_nblk_strm_schedule_write = 1'b1;
     end else begin
         end_nblk_strm_schedule_write = 1'b0;
@@ -350,7 +350,7 @@ always @ (*) begin
 end
 
 always @ (*) begin
-    if (((1'b0 == ap_block_pp0_stage0_subdone_grp1_done_reg) & (1'b0 == ap_block_pp0_stage0_grp1) & (e_7_reg_106 == 1'd0) & (ap_enable_reg_pp0_iter1 == 1'b1) & (1'b1 == ap_CS_fsm_pp0_stage0))) begin
+    if (((1'b0 == ap_block_pp0_stage0_subdone_grp1_done_reg) & (1'b0 == ap_block_pp0_stage0_grp1) & (e_6_reg_106 == 1'd0) & (ap_enable_reg_pp0_iter1 == 1'b1) & (1'b1 == ap_CS_fsm_pp0_stage0))) begin
         nblk_strm_blk_n = nblk_strm_empty_n;
     end else begin
         nblk_strm_blk_n = 1'b1;
@@ -358,7 +358,7 @@ always @ (*) begin
 end
 
 always @ (*) begin
-    if (((1'b0 == ap_block_pp0_stage0_subdone_grp1_done_reg) & (1'b0 == ap_block_pp0_stage0_grp1) & (e_7_reg_106 == 1'd0) & (ap_enable_reg_pp0_iter1 == 1'b1) & (1'b1 == ap_CS_fsm_pp0_stage0))) begin
+    if (((1'b0 == ap_block_pp0_stage0_subdone_grp1_done_reg) & (1'b0 == ap_block_pp0_stage0_grp1) & (e_6_reg_106 == 1'd0) & (ap_enable_reg_pp0_iter1 == 1'b1) & (1'b1 == ap_CS_fsm_pp0_stage0))) begin
         nblk_strm_digest_blk_n = nblk_strm_digest_full_n;
     end else begin
         nblk_strm_digest_blk_n = 1'b1;
@@ -366,7 +366,7 @@ always @ (*) begin
 end
 
 always @ (*) begin
-    if (((1'b0 == ap_block_pp0_stage0_subdone_grp1_done_reg) & (1'b0 == ap_block_pp0_stage0_11001_grp1) & (e_7_reg_106 == 1'd0) & (ap_enable_reg_pp0_iter1 == 1'b1) & (1'b1 == ap_CS_fsm_pp0_stage0))) begin
+    if (((1'b0 == ap_block_pp0_stage0_subdone_grp1_done_reg) & (1'b0 == ap_block_pp0_stage0_11001_grp1) & (e_6_reg_106 == 1'd0) & (ap_enable_reg_pp0_iter1 == 1'b1) & (1'b1 == ap_CS_fsm_pp0_stage0))) begin
         nblk_strm_digest_write = 1'b1;
     end else begin
         nblk_strm_digest_write = 1'b0;
@@ -374,7 +374,7 @@ always @ (*) begin
 end
 
 always @ (*) begin
-    if (((1'b0 == ap_block_pp0_stage0_subdone_grp1_done_reg) & (1'b0 == ap_block_pp0_stage0_11001_grp1) & (e_7_reg_106 == 1'd0) & (ap_enable_reg_pp0_iter1 == 1'b1) & (1'b1 == ap_CS_fsm_pp0_stage0))) begin
+    if (((1'b0 == ap_block_pp0_stage0_subdone_grp1_done_reg) & (1'b0 == ap_block_pp0_stage0_11001_grp1) & (e_6_reg_106 == 1'd0) & (ap_enable_reg_pp0_iter1 == 1'b1) & (1'b1 == ap_CS_fsm_pp0_stage0))) begin
         nblk_strm_read = 1'b1;
     end else begin
         nblk_strm_read = 1'b0;
@@ -382,7 +382,7 @@ always @ (*) begin
 end
 
 always @ (*) begin
-    if (((1'b0 == ap_block_pp0_stage0_subdone_grp1_done_reg) & (1'b0 == ap_block_pp0_stage0_grp1) & (e_7_reg_106 == 1'd0) & (ap_enable_reg_pp0_iter1 == 1'b1) & (1'b1 == ap_CS_fsm_pp0_stage0))) begin
+    if (((1'b0 == ap_block_pp0_stage0_subdone_grp1_done_reg) & (1'b0 == ap_block_pp0_stage0_grp1) & (e_6_reg_106 == 1'd0) & (ap_enable_reg_pp0_iter1 == 1'b1) & (1'b1 == ap_CS_fsm_pp0_stage0))) begin
         nblk_strm_schedule_blk_n = nblk_strm_schedule_full_n;
     end else begin
         nblk_strm_schedule_blk_n = 1'b1;
@@ -390,7 +390,7 @@ always @ (*) begin
 end
 
 always @ (*) begin
-    if (((1'b0 == ap_block_pp0_stage0_subdone_grp1_done_reg) & (1'b0 == ap_block_pp0_stage0_11001_grp1) & (e_7_reg_106 == 1'd0) & (ap_enable_reg_pp0_iter1 == 1'b1) & (1'b1 == ap_CS_fsm_pp0_stage0))) begin
+    if (((1'b0 == ap_block_pp0_stage0_subdone_grp1_done_reg) & (1'b0 == ap_block_pp0_stage0_11001_grp1) & (e_6_reg_106 == 1'd0) & (ap_enable_reg_pp0_iter1 == 1'b1) & (1'b1 == ap_CS_fsm_pp0_stage0))) begin
         nblk_strm_schedule_write = 1'b1;
     end else begin
         nblk_strm_schedule_write = 1'b0;
@@ -425,7 +425,7 @@ always @ (*) begin
 end
 
 always @ (*) begin
-    ap_block_pp0_stage0_11001 = ((ap_enable_reg_pp0_iter1 == 1'b1) & (((1'b0 == ap_block_pp0_stage0_subdone_grp2_done_reg) & (1'b1 == ap_block_state2_pp0_stage0_iter1_grp2)) | ((1'b0 == ap_block_pp0_stage0_subdone_grp1_done_reg) & (1'b1 == ap_block_state2_pp0_stage0_iter1_grp1)) | ((e_7_reg_106 == 1'd0) & (end_nblk_strm_empty_n == 1'b0)) | ((1'b0 == ap_block_pp0_stage0_subdone_grp3_done_reg) & (1'b1 == ap_block_state2_pp0_stage0_iter1_grp3))));
+    ap_block_pp0_stage0_11001 = ((ap_enable_reg_pp0_iter1 == 1'b1) & (((1'b0 == ap_block_pp0_stage0_subdone_grp2_done_reg) & (1'b1 == ap_block_state2_pp0_stage0_iter1_grp2)) | ((1'b0 == ap_block_pp0_stage0_subdone_grp1_done_reg) & (1'b1 == ap_block_state2_pp0_stage0_iter1_grp1)) | ((e_6_reg_106 == 1'd0) & (end_nblk_strm_empty_n == 1'b0)) | ((1'b0 == ap_block_pp0_stage0_subdone_grp3_done_reg) & (1'b1 == ap_block_state2_pp0_stage0_iter1_grp3))));
 end
 
 always @ (*) begin
@@ -447,7 +447,7 @@ assign ap_block_pp0_stage0_grp2 = ~(1'b1 == 1'b1);
 assign ap_block_pp0_stage0_grp3 = ~(1'b1 == 1'b1);
 
 always @ (*) begin
-    ap_block_pp0_stage0_subdone = ((ap_enable_reg_pp0_iter1 == 1'b1) & (((1'b0 == ap_block_pp0_stage0_subdone_grp2_done_reg) & (1'b1 == ap_block_state2_pp0_stage0_iter1_grp2)) | ((1'b0 == ap_block_pp0_stage0_subdone_grp1_done_reg) & (1'b1 == ap_block_state2_pp0_stage0_iter1_grp1)) | ((e_7_reg_106 == 1'd0) & (end_nblk_strm_empty_n == 1'b0)) | ((1'b0 == ap_block_pp0_stage0_subdone_grp3_done_reg) & (1'b1 == ap_block_state2_pp0_stage0_iter1_grp3))));
+    ap_block_pp0_stage0_subdone = ((ap_enable_reg_pp0_iter1 == 1'b1) & (((1'b0 == ap_block_pp0_stage0_subdone_grp2_done_reg) & (1'b1 == ap_block_state2_pp0_stage0_iter1_grp2)) | ((1'b0 == ap_block_pp0_stage0_subdone_grp1_done_reg) & (1'b1 == ap_block_state2_pp0_stage0_iter1_grp1)) | ((e_6_reg_106 == 1'd0) & (end_nblk_strm_empty_n == 1'b0)) | ((1'b0 == ap_block_pp0_stage0_subdone_grp3_done_reg) & (1'b1 == ap_block_state2_pp0_stage0_iter1_grp3))));
 end
 
 always @ (*) begin
@@ -463,23 +463,23 @@ always @ (*) begin
 end
 
 always @ (*) begin
-    ap_block_state2_pp0_stage0_iter1_grp1 = (((e_7_reg_106 == 1'd0) & (nblk_strm_digest_full_n == 1'b0)) | ((e_7_reg_106 == 1'd0) & (nblk_strm_schedule_full_n == 1'b0)) | ((e_7_reg_106 == 1'd0) & (nblk_strm_empty_n == 1'b0)));
+    ap_block_state2_pp0_stage0_iter1_grp1 = (((e_6_reg_106 == 1'd0) & (nblk_strm_digest_full_n == 1'b0)) | ((e_6_reg_106 == 1'd0) & (nblk_strm_schedule_full_n == 1'b0)) | ((e_6_reg_106 == 1'd0) & (nblk_strm_empty_n == 1'b0)));
 end
 
 always @ (*) begin
-    ap_block_state2_pp0_stage0_iter1_grp2 = ((e_7_reg_106 == 1'd0) & (end_nblk_strm_schedule_full_n == 1'b0));
+    ap_block_state2_pp0_stage0_iter1_grp2 = ((e_6_reg_106 == 1'd0) & (end_nblk_strm_schedule_full_n == 1'b0));
 end
 
 always @ (*) begin
-    ap_block_state2_pp0_stage0_iter1_grp3 = ((e_7_reg_106 == 1'd0) & (end_nblk_strm_digest_full_n == 1'b0));
+    ap_block_state2_pp0_stage0_iter1_grp3 = ((e_6_reg_106 == 1'd0) & (end_nblk_strm_digest_full_n == 1'b0));
 end
 
 always @ (*) begin
-    ap_condition_255 = ((1'b0 == ap_block_pp0_stage0) & (e_7_reg_106 == 1'd0) & (ap_enable_reg_pp0_iter1 == 1'b1));
+    ap_condition_255 = ((1'b0 == ap_block_pp0_stage0) & (e_6_reg_106 == 1'd0) & (ap_enable_reg_pp0_iter1 == 1'b1));
 end
 
 always @ (*) begin
-    ap_condition_260 = ((1'b0 == ap_block_pp0_stage0_11001) & (e_7_reg_106 == 1'd0) & (ap_enable_reg_pp0_iter1 == 1'b1));
+    ap_condition_260 = ((1'b0 == ap_block_pp0_stage0_11001) & (e_6_reg_106 == 1'd0) & (ap_enable_reg_pp0_iter1 == 1'b1));
 end
 
 assign ap_done = ap_done_sig;

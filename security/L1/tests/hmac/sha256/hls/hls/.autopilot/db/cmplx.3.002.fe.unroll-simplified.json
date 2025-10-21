@@ -1,122 +1,32 @@
 {
   "0": {
     "basicblocks": 1,
-    "calls": "13",
+    "calls": "1",
     "file": "test.cpp",
     "fileloc": 65,
     "instructions": 2,
     "name": "test_hmac_sha256",
-    "total_instructions": 4842
+    "total_instructions": 4428
   },
   "1": {
-    "basicblocks": 8,
-    "calls": "",
-    "file": "hmac.hpp",
-    "fileloc": 225,
-    "instructions": 111,
-    "loads": {
-      "L": 2
-    },
-    "name": "mergeKopad<32, 64, 256, 32, 64>",
-    "stores": {
-      "L": 24
-    },
-    "total_instructions": 111
-  },
-  "10": {
-    "basicblocks": 11,
-    "calls": "",
-    "file": "sha224_256.hpp",
-    "fileloc": 530,
-    "instructions": 670,
-    "loads": {
-      "L": 20
-    },
-    "name": "generateMsgSchedule",
-    "stores": {
-      "L": 76
-    },
-    "total_instructions": 670
-  },
-  "11": {
-    "basicblocks": 1,
-    "calls": "5 9 3",
-    "file": "hmac.hpp",
-    "fileloc": 303,
-    "instructions": 28,
-    "name": "hmacDataflow<32, 64, 256, 32, 64, sha256_wrapper>",
-    "total_instructions": 4838
-  },
-  "12": {
     "basicblocks": 1,
     "calls": "7",
-    "file": "sha224_256.hpp",
-    "fileloc": 922,
-    "instructions": 2,
-    "name": "sha256<32>",
-    "total_instructions": 2119
-  },
-  "13": {
-    "basicblocks": 1,
-    "calls": "11",
     "file": "hmac.hpp",
     "fileloc": 383,
     "instructions": 2,
     "name": "hmac<32, 64, 256, 32, 64, sha256_wrapper>",
-    "total_instructions": 4840
+    "total_instructions": 4426
   },
-  "14": {
-    "basicblocks": 9,
-    "calls": "",
-    "file": "hmac.hpp",
-    "fileloc": 143,
-    "instructions": 88,
-    "loads": {
-      "L": 1
-    },
-    "name": "mergeKipad<32, 64, 256, 64>",
-    "stores": {
-      "L": 16
-    },
-    "total_instructions": 88
-  },
-  "2": {
+  "10": {
     "basicblocks": 1,
-    "calls": "12",
-    "file": "test.cpp",
-    "fileloc": 56,
-    "instructions": 2,
-    "name": "hash",
-    "total_instructions": 2121
-  },
-  "3": {
-    "basicblocks": 1,
-    "calls": "1 2",
-    "file": "hmac.hpp",
-    "fileloc": 279,
-    "instructions": 15,
-    "name": "resHash<32, 64, 256, 32, 64, sha256_wrapper>",
-    "total_instructions": 2247
-  },
-  "4": {
-    "basicblocks": 4,
-    "calls": "",
+    "calls": "14",
     "file": "sha224_256.hpp",
-    "fileloc": 505,
-    "instructions": 15,
-    "name": "dup_strm",
-    "total_instructions": 15
+    "fileloc": 869,
+    "instructions": 2,
+    "name": "sha256<32>",
+    "total_instructions": 1912
   },
-  "5": {
-    "basicblocks": 6,
-    "calls": "",
-    "file": "hmac.hpp",
-    "fileloc": 110,
-    "instructions": 339,
-    "name": "kpad<32, 64, 256, 32, 64, sha256_wrapper>",
-    "total_instructions": 339
-  },
-  "6": {
+  "11": {
     "basicblocks": 260,
     "calls": "",
     "file": "sha224_256.hpp",
@@ -131,38 +41,143 @@
     },
     "total_instructions": 964
   },
-  "7": {
-    "basicblocks": 1,
-    "calls": "6 4 10 8",
-    "file": "sha224_256.hpp",
-    "fileloc": 841,
-    "instructions": 37,
-    "name": "sha256_top<32, 256>",
-    "total_instructions": 2117
-  },
-  "8": {
-    "basicblocks": 10,
+  "12": {
+    "basicblocks": 4,
     "calls": "",
     "file": "sha224_256.hpp",
-    "fileloc": 695,
-    "instructions": 431,
+    "fileloc": 505,
+    "instructions": 15,
+    "name": "dup_strm",
+    "total_instructions": 15
+  },
+  "13": {
+    "basicblocks": 1,
+    "calls": "3 9",
+    "file": "hmac.hpp",
+    "fileloc": 279,
+    "instructions": 15,
+    "name": "resHash<32, 64, 256, 32, 64, sha256_wrapper>",
+    "total_instructions": 2040
+  },
+  "14": {
+    "basicblocks": 1,
+    "calls": "11 12 5 15",
+    "file": "sha224_256.hpp",
+    "fileloc": 788,
+    "instructions": 37,
+    "name": "sha256_top<32, 256>",
+    "total_instructions": 1910
+  },
+  "15": {
+    "basicblocks": 10,
+    "calls": "8",
+    "file": "sha224_256.hpp",
+    "fileloc": 649,
+    "instructions": 286,
     "loads": {
-      "G": 4,
-      "L": 8
+      "G": 1,
+      "L": 16
     },
     "name": "sha256Digest<256>",
     "stores": {
-      "L": 16
+      "L": 24
     },
-    "total_instructions": 431
+    "total_instructions": 362
   },
-  "9": {
+  "2": {
+    "basicblocks": 6,
+    "calls": "",
+    "file": "hmac.hpp",
+    "fileloc": 110,
+    "instructions": 339,
+    "name": "kpad<32, 64, 256, 32, 64, sha256_wrapper>",
+    "total_instructions": 339
+  },
+  "3": {
+    "basicblocks": 8,
+    "calls": "",
+    "file": "hmac.hpp",
+    "fileloc": 225,
+    "instructions": 111,
+    "loads": {
+      "L": 2
+    },
+    "name": "mergeKopad<32, 64, 256, 32, 64>",
+    "stores": {
+      "L": 24
+    },
+    "total_instructions": 111
+  },
+  "4": {
     "basicblocks": 1,
-    "calls": "14 2",
+    "calls": "6 9",
     "file": "hmac.hpp",
     "fileloc": 198,
     "instructions": 15,
     "name": "msgHash<32, 64, 256, 32, 64, sha256_wrapper>",
-    "total_instructions": 2224
+    "total_instructions": 2017
+  },
+  "5": {
+    "basicblocks": 11,
+    "calls": "",
+    "file": "sha224_256.hpp",
+    "fileloc": 530,
+    "instructions": 532,
+    "loads": {
+      "L": 5
+    },
+    "name": "generateMsgSchedule",
+    "stores": {
+      "L": 67
+    },
+    "total_instructions": 532
+  },
+  "6": {
+    "basicblocks": 9,
+    "calls": "",
+    "file": "hmac.hpp",
+    "fileloc": 143,
+    "instructions": 88,
+    "loads": {
+      "L": 1
+    },
+    "name": "mergeKipad<32, 64, 256, 64>",
+    "stores": {
+      "L": 16
+    },
+    "total_instructions": 88
+  },
+  "7": {
+    "basicblocks": 1,
+    "calls": "2 4 13",
+    "file": "hmac.hpp",
+    "fileloc": 303,
+    "instructions": 28,
+    "name": "hmacDataflow<32, 64, 256, 32, 64, sha256_wrapper>",
+    "total_instructions": 4424
+  },
+  "8": {
+    "basicblocks": 1,
+    "calls": "",
+    "file": "sha224_256.hpp",
+    "fileloc": 593,
+    "instructions": 76,
+    "loads": {
+      "L": 8
+    },
+    "name": "sha256_round",
+    "stores": {
+      "L": 8
+    },
+    "total_instructions": 76
+  },
+  "9": {
+    "basicblocks": 1,
+    "calls": "10",
+    "file": "test.cpp",
+    "fileloc": 56,
+    "instructions": 2,
+    "name": "hash",
+    "total_instructions": 1914
   }
 }

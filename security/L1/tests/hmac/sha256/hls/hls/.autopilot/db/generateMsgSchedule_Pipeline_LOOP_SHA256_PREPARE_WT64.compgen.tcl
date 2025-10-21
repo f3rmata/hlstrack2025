@@ -15,97 +15,7 @@ if {${::AESL::PGuard_autoexp_gen}} {
 # Direct connection:
 if {${::AESL::PGuard_autoexp_gen}} {
 eval "cg_default_interface_gen_dc { \
-    id 172 \
-    name sig1_cache_70 \
-    type other \
-    dir I \
-    reset_level 1 \
-    sync_rst true \
-    corename dc_sig1_cache_70 \
-    op interface \
-    ports { sig1_cache_70 { I 32 vector } } \
-} "
-}
-
-# Direct connection:
-if {${::AESL::PGuard_autoexp_gen}} {
-eval "cg_default_interface_gen_dc { \
-    id 173 \
-    name sig1_cache_69 \
-    type other \
-    dir I \
-    reset_level 1 \
-    sync_rst true \
-    corename dc_sig1_cache_69 \
-    op interface \
-    ports { sig1_cache_69 { I 32 vector } } \
-} "
-}
-
-# Direct connection:
-if {${::AESL::PGuard_autoexp_gen}} {
-eval "cg_default_interface_gen_dc { \
-    id 174 \
-    name sig1_cache_68 \
-    type other \
-    dir I \
-    reset_level 1 \
-    sync_rst true \
-    corename dc_sig1_cache_68 \
-    op interface \
-    ports { sig1_cache_68 { I 32 vector } } \
-} "
-}
-
-# Direct connection:
-if {${::AESL::PGuard_autoexp_gen}} {
-eval "cg_default_interface_gen_dc { \
-    id 175 \
-    name sig1_cache_67 \
-    type other \
-    dir I \
-    reset_level 1 \
-    sync_rst true \
-    corename dc_sig1_cache_67 \
-    op interface \
-    ports { sig1_cache_67 { I 32 vector } } \
-} "
-}
-
-# Direct connection:
-if {${::AESL::PGuard_autoexp_gen}} {
-eval "cg_default_interface_gen_dc { \
-    id 176 \
-    name sig1_cache_66 \
-    type other \
-    dir I \
-    reset_level 1 \
-    sync_rst true \
-    corename dc_sig1_cache_66 \
-    op interface \
-    ports { sig1_cache_66 { I 32 vector } } \
-} "
-}
-
-# Direct connection:
-if {${::AESL::PGuard_autoexp_gen}} {
-eval "cg_default_interface_gen_dc { \
-    id 177 \
-    name sig1_cache_65 \
-    type other \
-    dir I \
-    reset_level 1 \
-    sync_rst true \
-    corename dc_sig1_cache_65 \
-    op interface \
-    ports { sig1_cache_65 { I 32 vector } } \
-} "
-}
-
-# Direct connection:
-if {${::AESL::PGuard_autoexp_gen}} {
-eval "cg_default_interface_gen_dc { \
-    id 178 \
+    id 147 \
     name sig1_cache_64 \
     type other \
     dir I \
@@ -120,7 +30,7 @@ eval "cg_default_interface_gen_dc { \
 # Direct connection:
 if {${::AESL::PGuard_autoexp_gen}} {
 eval "cg_default_interface_gen_dc { \
-    id 179 \
+    id 148 \
     name sig1_cache_63 \
     type other \
     dir I \
@@ -135,7 +45,7 @@ eval "cg_default_interface_gen_dc { \
 # Direct connection:
 if {${::AESL::PGuard_autoexp_gen}} {
 eval "cg_default_interface_gen_dc { \
-    id 180 \
+    id 149 \
     name sig1_cache_62 \
     type other \
     dir I \
@@ -150,7 +60,7 @@ eval "cg_default_interface_gen_dc { \
 # Direct connection:
 if {${::AESL::PGuard_autoexp_gen}} {
 eval "cg_default_interface_gen_dc { \
-    id 181 \
+    id 150 \
     name sig1_cache_61 \
     type other \
     dir I \
@@ -165,7 +75,7 @@ eval "cg_default_interface_gen_dc { \
 # Direct connection:
 if {${::AESL::PGuard_autoexp_gen}} {
 eval "cg_default_interface_gen_dc { \
-    id 182 \
+    id 151 \
     name sig1_cache_60 \
     type other \
     dir I \
@@ -180,7 +90,7 @@ eval "cg_default_interface_gen_dc { \
 # Direct connection:
 if {${::AESL::PGuard_autoexp_gen}} {
 eval "cg_default_interface_gen_dc { \
-    id 183 \
+    id 152 \
     name sig1_cache_59 \
     type other \
     dir I \
@@ -195,7 +105,7 @@ eval "cg_default_interface_gen_dc { \
 # Direct connection:
 if {${::AESL::PGuard_autoexp_gen}} {
 eval "cg_default_interface_gen_dc { \
-    id 184 \
+    id 153 \
     name sig1_cache_58 \
     type other \
     dir I \
@@ -210,7 +120,7 @@ eval "cg_default_interface_gen_dc { \
 # Direct connection:
 if {${::AESL::PGuard_autoexp_gen}} {
 eval "cg_default_interface_gen_dc { \
-    id 185 \
+    id 154 \
     name sig1_cache_57 \
     type other \
     dir I \
@@ -225,7 +135,7 @@ eval "cg_default_interface_gen_dc { \
 # Direct connection:
 if {${::AESL::PGuard_autoexp_gen}} {
 eval "cg_default_interface_gen_dc { \
-    id 186 \
+    id 155 \
     name sig1_cache_56 \
     type other \
     dir I \
@@ -240,7 +150,7 @@ eval "cg_default_interface_gen_dc { \
 # Direct connection:
 if {${::AESL::PGuard_autoexp_gen}} {
 eval "cg_default_interface_gen_dc { \
-    id 187 \
+    id 156 \
     name sig1_cache_55 \
     type other \
     dir I \
@@ -255,187 +165,97 @@ eval "cg_default_interface_gen_dc { \
 # Direct connection:
 if {${::AESL::PGuard_autoexp_gen}} {
 eval "cg_default_interface_gen_dc { \
-    id 188 \
-    name sig0_cache_62 \
+    id 157 \
+    name sig1_cache_54 \
     type other \
     dir I \
     reset_level 1 \
     sync_rst true \
-    corename dc_sig0_cache_62 \
+    corename dc_sig1_cache_54 \
     op interface \
-    ports { sig0_cache_62 { I 32 vector } } \
+    ports { sig1_cache_54 { I 32 vector } } \
 } "
 }
 
 # Direct connection:
 if {${::AESL::PGuard_autoexp_gen}} {
 eval "cg_default_interface_gen_dc { \
-    id 189 \
-    name sig0_cache_14 \
+    id 158 \
+    name sig1_cache_53 \
     type other \
     dir I \
     reset_level 1 \
     sync_rst true \
-    corename dc_sig0_cache_14 \
+    corename dc_sig1_cache_53 \
     op interface \
-    ports { sig0_cache_14 { I 32 vector } } \
+    ports { sig1_cache_53 { I 32 vector } } \
 } "
 }
 
 # Direct connection:
 if {${::AESL::PGuard_autoexp_gen}} {
 eval "cg_default_interface_gen_dc { \
-    id 190 \
-    name sig0_cache_61 \
+    id 159 \
+    name sig1_cache_52 \
     type other \
     dir I \
     reset_level 1 \
     sync_rst true \
-    corename dc_sig0_cache_61 \
+    corename dc_sig1_cache_52 \
     op interface \
-    ports { sig0_cache_61 { I 32 vector } } \
+    ports { sig1_cache_52 { I 32 vector } } \
 } "
 }
 
 # Direct connection:
 if {${::AESL::PGuard_autoexp_gen}} {
 eval "cg_default_interface_gen_dc { \
-    id 191 \
-    name sig0_cache_12 \
+    id 160 \
+    name sig1_cache_51 \
     type other \
     dir I \
     reset_level 1 \
     sync_rst true \
-    corename dc_sig0_cache_12 \
+    corename dc_sig1_cache_51 \
     op interface \
-    ports { sig0_cache_12 { I 32 vector } } \
+    ports { sig1_cache_51 { I 32 vector } } \
 } "
 }
 
 # Direct connection:
 if {${::AESL::PGuard_autoexp_gen}} {
 eval "cg_default_interface_gen_dc { \
-    id 192 \
-    name sig0_cache_60 \
+    id 161 \
+    name sig1_cache_50 \
     type other \
     dir I \
     reset_level 1 \
     sync_rst true \
-    corename dc_sig0_cache_60 \
+    corename dc_sig1_cache_50 \
     op interface \
-    ports { sig0_cache_60 { I 32 vector } } \
+    ports { sig1_cache_50 { I 32 vector } } \
 } "
 }
 
 # Direct connection:
 if {${::AESL::PGuard_autoexp_gen}} {
 eval "cg_default_interface_gen_dc { \
-    id 193 \
-    name sig0_cache_10 \
+    id 162 \
+    name sig1_cache_49 \
     type other \
     dir I \
     reset_level 1 \
     sync_rst true \
-    corename dc_sig0_cache_10 \
+    corename dc_sig1_cache_49 \
     op interface \
-    ports { sig0_cache_10 { I 32 vector } } \
+    ports { sig1_cache_49 { I 32 vector } } \
 } "
 }
 
 # Direct connection:
 if {${::AESL::PGuard_autoexp_gen}} {
 eval "cg_default_interface_gen_dc { \
-    id 194 \
-    name sig0_cache_59 \
-    type other \
-    dir I \
-    reset_level 1 \
-    sync_rst true \
-    corename dc_sig0_cache_59 \
-    op interface \
-    ports { sig0_cache_59 { I 32 vector } } \
-} "
-}
-
-# Direct connection:
-if {${::AESL::PGuard_autoexp_gen}} {
-eval "cg_default_interface_gen_dc { \
-    id 195 \
-    name sig0_cache_8 \
-    type other \
-    dir I \
-    reset_level 1 \
-    sync_rst true \
-    corename dc_sig0_cache_8 \
-    op interface \
-    ports { sig0_cache_8 { I 32 vector } } \
-} "
-}
-
-# Direct connection:
-if {${::AESL::PGuard_autoexp_gen}} {
-eval "cg_default_interface_gen_dc { \
-    id 196 \
-    name sig0_cache_58 \
-    type other \
-    dir I \
-    reset_level 1 \
-    sync_rst true \
-    corename dc_sig0_cache_58 \
-    op interface \
-    ports { sig0_cache_58 { I 32 vector } } \
-} "
-}
-
-# Direct connection:
-if {${::AESL::PGuard_autoexp_gen}} {
-eval "cg_default_interface_gen_dc { \
-    id 197 \
-    name sig0_cache_6 \
-    type other \
-    dir I \
-    reset_level 1 \
-    sync_rst true \
-    corename dc_sig0_cache_6 \
-    op interface \
-    ports { sig0_cache_6 { I 32 vector } } \
-} "
-}
-
-# Direct connection:
-if {${::AESL::PGuard_autoexp_gen}} {
-eval "cg_default_interface_gen_dc { \
-    id 198 \
-    name sig0_cache_57 \
-    type other \
-    dir I \
-    reset_level 1 \
-    sync_rst true \
-    corename dc_sig0_cache_57 \
-    op interface \
-    ports { sig0_cache_57 { I 32 vector } } \
-} "
-}
-
-# Direct connection:
-if {${::AESL::PGuard_autoexp_gen}} {
-eval "cg_default_interface_gen_dc { \
-    id 199 \
-    name sig0_cache_4 \
-    type other \
-    dir I \
-    reset_level 1 \
-    sync_rst true \
-    corename dc_sig0_cache_4 \
-    op interface \
-    ports { sig0_cache_4 { I 32 vector } } \
-} "
-}
-
-# Direct connection:
-if {${::AESL::PGuard_autoexp_gen}} {
-eval "cg_default_interface_gen_dc { \
-    id 200 \
+    id 163 \
     name sig0_cache_56 \
     type other \
     dir I \
@@ -450,22 +270,22 @@ eval "cg_default_interface_gen_dc { \
 # Direct connection:
 if {${::AESL::PGuard_autoexp_gen}} {
 eval "cg_default_interface_gen_dc { \
-    id 201 \
-    name sig0_cache_2 \
+    id 164 \
+    name sig0_cache_14 \
     type other \
     dir I \
     reset_level 1 \
     sync_rst true \
-    corename dc_sig0_cache_2 \
+    corename dc_sig0_cache_14 \
     op interface \
-    ports { sig0_cache_2 { I 32 vector } } \
+    ports { sig0_cache_14 { I 32 vector } } \
 } "
 }
 
 # Direct connection:
 if {${::AESL::PGuard_autoexp_gen}} {
 eval "cg_default_interface_gen_dc { \
-    id 202 \
+    id 165 \
     name sig0_cache_55 \
     type other \
     dir I \
@@ -480,7 +300,187 @@ eval "cg_default_interface_gen_dc { \
 # Direct connection:
 if {${::AESL::PGuard_autoexp_gen}} {
 eval "cg_default_interface_gen_dc { \
-    id 203 \
+    id 166 \
+    name sig0_cache_12 \
+    type other \
+    dir I \
+    reset_level 1 \
+    sync_rst true \
+    corename dc_sig0_cache_12 \
+    op interface \
+    ports { sig0_cache_12 { I 32 vector } } \
+} "
+}
+
+# Direct connection:
+if {${::AESL::PGuard_autoexp_gen}} {
+eval "cg_default_interface_gen_dc { \
+    id 167 \
+    name sig0_cache_54 \
+    type other \
+    dir I \
+    reset_level 1 \
+    sync_rst true \
+    corename dc_sig0_cache_54 \
+    op interface \
+    ports { sig0_cache_54 { I 32 vector } } \
+} "
+}
+
+# Direct connection:
+if {${::AESL::PGuard_autoexp_gen}} {
+eval "cg_default_interface_gen_dc { \
+    id 168 \
+    name sig0_cache_10 \
+    type other \
+    dir I \
+    reset_level 1 \
+    sync_rst true \
+    corename dc_sig0_cache_10 \
+    op interface \
+    ports { sig0_cache_10 { I 32 vector } } \
+} "
+}
+
+# Direct connection:
+if {${::AESL::PGuard_autoexp_gen}} {
+eval "cg_default_interface_gen_dc { \
+    id 169 \
+    name sig0_cache_53 \
+    type other \
+    dir I \
+    reset_level 1 \
+    sync_rst true \
+    corename dc_sig0_cache_53 \
+    op interface \
+    ports { sig0_cache_53 { I 32 vector } } \
+} "
+}
+
+# Direct connection:
+if {${::AESL::PGuard_autoexp_gen}} {
+eval "cg_default_interface_gen_dc { \
+    id 170 \
+    name sig0_cache_8 \
+    type other \
+    dir I \
+    reset_level 1 \
+    sync_rst true \
+    corename dc_sig0_cache_8 \
+    op interface \
+    ports { sig0_cache_8 { I 32 vector } } \
+} "
+}
+
+# Direct connection:
+if {${::AESL::PGuard_autoexp_gen}} {
+eval "cg_default_interface_gen_dc { \
+    id 171 \
+    name sig0_cache_52 \
+    type other \
+    dir I \
+    reset_level 1 \
+    sync_rst true \
+    corename dc_sig0_cache_52 \
+    op interface \
+    ports { sig0_cache_52 { I 32 vector } } \
+} "
+}
+
+# Direct connection:
+if {${::AESL::PGuard_autoexp_gen}} {
+eval "cg_default_interface_gen_dc { \
+    id 172 \
+    name sig0_cache_6 \
+    type other \
+    dir I \
+    reset_level 1 \
+    sync_rst true \
+    corename dc_sig0_cache_6 \
+    op interface \
+    ports { sig0_cache_6 { I 32 vector } } \
+} "
+}
+
+# Direct connection:
+if {${::AESL::PGuard_autoexp_gen}} {
+eval "cg_default_interface_gen_dc { \
+    id 173 \
+    name sig0_cache_51 \
+    type other \
+    dir I \
+    reset_level 1 \
+    sync_rst true \
+    corename dc_sig0_cache_51 \
+    op interface \
+    ports { sig0_cache_51 { I 32 vector } } \
+} "
+}
+
+# Direct connection:
+if {${::AESL::PGuard_autoexp_gen}} {
+eval "cg_default_interface_gen_dc { \
+    id 174 \
+    name sig0_cache_4 \
+    type other \
+    dir I \
+    reset_level 1 \
+    sync_rst true \
+    corename dc_sig0_cache_4 \
+    op interface \
+    ports { sig0_cache_4 { I 32 vector } } \
+} "
+}
+
+# Direct connection:
+if {${::AESL::PGuard_autoexp_gen}} {
+eval "cg_default_interface_gen_dc { \
+    id 175 \
+    name sig0_cache_50 \
+    type other \
+    dir I \
+    reset_level 1 \
+    sync_rst true \
+    corename dc_sig0_cache_50 \
+    op interface \
+    ports { sig0_cache_50 { I 32 vector } } \
+} "
+}
+
+# Direct connection:
+if {${::AESL::PGuard_autoexp_gen}} {
+eval "cg_default_interface_gen_dc { \
+    id 176 \
+    name sig0_cache_2 \
+    type other \
+    dir I \
+    reset_level 1 \
+    sync_rst true \
+    corename dc_sig0_cache_2 \
+    op interface \
+    ports { sig0_cache_2 { I 32 vector } } \
+} "
+}
+
+# Direct connection:
+if {${::AESL::PGuard_autoexp_gen}} {
+eval "cg_default_interface_gen_dc { \
+    id 177 \
+    name sig0_cache_49 \
+    type other \
+    dir I \
+    reset_level 1 \
+    sync_rst true \
+    corename dc_sig0_cache_49 \
+    op interface \
+    ports { sig0_cache_49 { I 32 vector } } \
+} "
+}
+
+# Direct connection:
+if {${::AESL::PGuard_autoexp_gen}} {
+eval "cg_default_interface_gen_dc { \
+    id 178 \
     name sig0_cache \
     type other \
     dir I \
@@ -495,7 +495,7 @@ eval "cg_default_interface_gen_dc { \
 # Direct connection:
 if {${::AESL::PGuard_autoexp_gen}} {
 eval "cg_default_interface_gen_dc { \
-    id 204 \
+    id 179 \
     name W_14 \
     type other \
     dir I \
@@ -510,7 +510,7 @@ eval "cg_default_interface_gen_dc { \
 # Direct connection:
 if {${::AESL::PGuard_autoexp_gen}} {
 eval "cg_default_interface_gen_dc { \
-    id 205 \
+    id 180 \
     name W_13 \
     type other \
     dir I \
@@ -525,7 +525,7 @@ eval "cg_default_interface_gen_dc { \
 # Direct connection:
 if {${::AESL::PGuard_autoexp_gen}} {
 eval "cg_default_interface_gen_dc { \
-    id 206 \
+    id 181 \
     name W_12 \
     type other \
     dir I \
@@ -540,7 +540,7 @@ eval "cg_default_interface_gen_dc { \
 # Direct connection:
 if {${::AESL::PGuard_autoexp_gen}} {
 eval "cg_default_interface_gen_dc { \
-    id 207 \
+    id 182 \
     name W_11 \
     type other \
     dir I \
@@ -555,7 +555,7 @@ eval "cg_default_interface_gen_dc { \
 # Direct connection:
 if {${::AESL::PGuard_autoexp_gen}} {
 eval "cg_default_interface_gen_dc { \
-    id 208 \
+    id 183 \
     name W_10 \
     type other \
     dir I \
@@ -570,7 +570,7 @@ eval "cg_default_interface_gen_dc { \
 # Direct connection:
 if {${::AESL::PGuard_autoexp_gen}} {
 eval "cg_default_interface_gen_dc { \
-    id 209 \
+    id 184 \
     name W_15 \
     type other \
     dir I \
@@ -585,7 +585,7 @@ eval "cg_default_interface_gen_dc { \
 # Direct connection:
 if {${::AESL::PGuard_autoexp_gen}} {
 eval "cg_default_interface_gen_dc { \
-    id 210 \
+    id 185 \
     name W_9 \
     type other \
     dir I \
@@ -600,7 +600,7 @@ eval "cg_default_interface_gen_dc { \
 # Direct connection:
 if {${::AESL::PGuard_autoexp_gen}} {
 eval "cg_default_interface_gen_dc { \
-    id 211 \
+    id 186 \
     name W_8 \
     type other \
     dir I \
@@ -615,7 +615,7 @@ eval "cg_default_interface_gen_dc { \
 # Direct connection:
 if {${::AESL::PGuard_autoexp_gen}} {
 eval "cg_default_interface_gen_dc { \
-    id 212 \
+    id 187 \
     name W_7 \
     type other \
     dir I \
@@ -630,7 +630,7 @@ eval "cg_default_interface_gen_dc { \
 # Direct connection:
 if {${::AESL::PGuard_autoexp_gen}} {
 eval "cg_default_interface_gen_dc { \
-    id 213 \
+    id 188 \
     name W_6 \
     type other \
     dir I \
@@ -645,7 +645,7 @@ eval "cg_default_interface_gen_dc { \
 # Direct connection:
 if {${::AESL::PGuard_autoexp_gen}} {
 eval "cg_default_interface_gen_dc { \
-    id 214 \
+    id 189 \
     name W_5 \
     type other \
     dir I \
@@ -660,7 +660,7 @@ eval "cg_default_interface_gen_dc { \
 # Direct connection:
 if {${::AESL::PGuard_autoexp_gen}} {
 eval "cg_default_interface_gen_dc { \
-    id 215 \
+    id 190 \
     name W_4 \
     type other \
     dir I \
@@ -675,7 +675,7 @@ eval "cg_default_interface_gen_dc { \
 # Direct connection:
 if {${::AESL::PGuard_autoexp_gen}} {
 eval "cg_default_interface_gen_dc { \
-    id 216 \
+    id 191 \
     name W_3 \
     type other \
     dir I \
@@ -690,7 +690,7 @@ eval "cg_default_interface_gen_dc { \
 # Direct connection:
 if {${::AESL::PGuard_autoexp_gen}} {
 eval "cg_default_interface_gen_dc { \
-    id 217 \
+    id 192 \
     name W_2 \
     type other \
     dir I \
@@ -705,7 +705,7 @@ eval "cg_default_interface_gen_dc { \
 # Direct connection:
 if {${::AESL::PGuard_autoexp_gen}} {
 eval "cg_default_interface_gen_dc { \
-    id 218 \
+    id 193 \
     name W_1 \
     type other \
     dir I \
@@ -720,7 +720,7 @@ eval "cg_default_interface_gen_dc { \
 # Direct connection:
 if {${::AESL::PGuard_autoexp_gen}} {
 eval "cg_default_interface_gen_dc { \
-    id 219 \
+    id 194 \
     name empty \
     type other \
     dir I \
@@ -735,15 +735,15 @@ eval "cg_default_interface_gen_dc { \
 # Direct connection:
 if {${::AESL::PGuard_autoexp_gen}} {
 eval "cg_default_interface_gen_dc { \
-    id 220 \
-    name w_quad_strm \
+    id 195 \
+    name w_strm \
     type fifo \
     dir O \
     reset_level 1 \
     sync_rst true \
-    corename dc_w_quad_strm \
+    corename dc_w_strm \
     op interface \
-    ports { w_quad_strm_din { O 128 vector } w_quad_strm_full_n { I 1 bit } w_quad_strm_write { O 1 bit } w_quad_strm_num_data_valid { I 32 vector } w_quad_strm_fifo_cap { I 32 vector } } \
+    ports { w_strm_din { O 32 vector } w_strm_full_n { I 1 bit } w_strm_write { O 1 bit } w_strm_num_data_valid { I 32 vector } w_strm_fifo_cap { I 32 vector } } \
 } "
 }
 

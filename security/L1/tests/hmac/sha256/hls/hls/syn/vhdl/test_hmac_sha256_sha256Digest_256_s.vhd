@@ -27,11 +27,11 @@ port (
     end_nblk_strm_digest_read : OUT STD_LOGIC;
     end_nblk_strm_digest_num_data_valid : IN STD_LOGIC_VECTOR (5 downto 0);
     end_nblk_strm_digest_fifo_cap : IN STD_LOGIC_VECTOR (5 downto 0);
-    w_quad_strm_dout : IN STD_LOGIC_VECTOR (127 downto 0);
-    w_quad_strm_empty_n : IN STD_LOGIC;
-    w_quad_strm_read : OUT STD_LOGIC;
-    w_quad_strm_num_data_valid : IN STD_LOGIC_VECTOR (6 downto 0);
-    w_quad_strm_fifo_cap : IN STD_LOGIC_VECTOR (6 downto 0);
+    w_strm_dout : IN STD_LOGIC_VECTOR (31 downto 0);
+    w_strm_empty_n : IN STD_LOGIC;
+    w_strm_read : OUT STD_LOGIC;
+    w_strm_num_data_valid : IN STD_LOGIC_VECTOR (7 downto 0);
+    w_strm_fifo_cap : IN STD_LOGIC_VECTOR (7 downto 0);
     msgHashStrm_din : OUT STD_LOGIC_VECTOR (255 downto 0);
     msgHashStrm_full_n : IN STD_LOGIC;
     msgHashStrm_write : OUT STD_LOGIC;
@@ -84,7 +84,7 @@ architecture behav of test_hmac_sha256_sha256Digest_256_s is
     constant ap_const_lv32_10 : STD_LOGIC_VECTOR (31 downto 0) := "00000000000000000000000000010000";
     constant ap_const_lv32_17 : STD_LOGIC_VECTOR (31 downto 0) := "00000000000000000000000000010111";
     constant ap_const_lv32_F : STD_LOGIC_VECTOR (31 downto 0) := "00000000000000000000000000001111";
-    constant ap_const_lv7_0 : STD_LOGIC_VECTOR (6 downto 0) := "0000000";
+    constant ap_const_lv8_0 : STD_LOGIC_VECTOR (7 downto 0) := "00000000";
 
 attribute shreg_extract : string;
     signal ap_done_reg : STD_LOGIC := '0';
@@ -99,7 +99,7 @@ attribute shreg_extract : string;
     signal end_nblk_strm_digest_blk_n : STD_LOGIC;
     signal ap_CS_fsm_state7 : STD_LOGIC;
     attribute fsm_encoding of ap_CS_fsm_state7 : signal is "none";
-    signal icmp_ln748_reg_737 : STD_LOGIC_VECTOR (0 downto 0);
+    signal icmp_ln702_reg_737 : STD_LOGIC_VECTOR (0 downto 0);
     signal msgHashStrm_blk_n : STD_LOGIC;
     signal eMsgHashStrm_blk_n : STD_LOGIC;
     signal end_flag_reg_727 : STD_LOGIC_VECTOR (0 downto 0);
@@ -116,23 +116,23 @@ attribute shreg_extract : string;
     signal grp_sha256Digest_256_Pipeline_LOOP_SHA256_UPDATE_64_ROUNDS_fu_273_ap_done : STD_LOGIC;
     signal grp_sha256Digest_256_Pipeline_LOOP_SHA256_UPDATE_64_ROUNDS_fu_273_ap_idle : STD_LOGIC;
     signal grp_sha256Digest_256_Pipeline_LOOP_SHA256_UPDATE_64_ROUNDS_fu_273_ap_ready : STD_LOGIC;
-    signal grp_sha256Digest_256_Pipeline_LOOP_SHA256_UPDATE_64_ROUNDS_fu_273_w_quad_strm_read : STD_LOGIC;
-    signal grp_sha256Digest_256_Pipeline_LOOP_SHA256_UPDATE_64_ROUNDS_fu_273_add_ln7828_out : STD_LOGIC_VECTOR (31 downto 0);
-    signal grp_sha256Digest_256_Pipeline_LOOP_SHA256_UPDATE_64_ROUNDS_fu_273_add_ln7828_out_ap_vld : STD_LOGIC;
-    signal grp_sha256Digest_256_Pipeline_LOOP_SHA256_UPDATE_64_ROUNDS_fu_273_add_ln7837_out : STD_LOGIC_VECTOR (31 downto 0);
-    signal grp_sha256Digest_256_Pipeline_LOOP_SHA256_UPDATE_64_ROUNDS_fu_273_add_ln7837_out_ap_vld : STD_LOGIC;
-    signal grp_sha256Digest_256_Pipeline_LOOP_SHA256_UPDATE_64_ROUNDS_fu_273_add_ln7846_out : STD_LOGIC_VECTOR (31 downto 0);
-    signal grp_sha256Digest_256_Pipeline_LOOP_SHA256_UPDATE_64_ROUNDS_fu_273_add_ln7846_out_ap_vld : STD_LOGIC;
-    signal grp_sha256Digest_256_Pipeline_LOOP_SHA256_UPDATE_64_ROUNDS_fu_273_add_ln7855_out : STD_LOGIC_VECTOR (31 downto 0);
-    signal grp_sha256Digest_256_Pipeline_LOOP_SHA256_UPDATE_64_ROUNDS_fu_273_add_ln7855_out_ap_vld : STD_LOGIC;
-    signal grp_sha256Digest_256_Pipeline_LOOP_SHA256_UPDATE_64_ROUNDS_fu_273_add_ln7864_out : STD_LOGIC_VECTOR (31 downto 0);
-    signal grp_sha256Digest_256_Pipeline_LOOP_SHA256_UPDATE_64_ROUNDS_fu_273_add_ln7864_out_ap_vld : STD_LOGIC;
-    signal grp_sha256Digest_256_Pipeline_LOOP_SHA256_UPDATE_64_ROUNDS_fu_273_add_ln7873_out : STD_LOGIC_VECTOR (31 downto 0);
-    signal grp_sha256Digest_256_Pipeline_LOOP_SHA256_UPDATE_64_ROUNDS_fu_273_add_ln7873_out_ap_vld : STD_LOGIC;
-    signal grp_sha256Digest_256_Pipeline_LOOP_SHA256_UPDATE_64_ROUNDS_fu_273_add_ln7882_out : STD_LOGIC_VECTOR (31 downto 0);
-    signal grp_sha256Digest_256_Pipeline_LOOP_SHA256_UPDATE_64_ROUNDS_fu_273_add_ln7882_out_ap_vld : STD_LOGIC;
-    signal grp_sha256Digest_256_Pipeline_LOOP_SHA256_UPDATE_64_ROUNDS_fu_273_add_ln7891_out : STD_LOGIC_VECTOR (31 downto 0);
-    signal grp_sha256Digest_256_Pipeline_LOOP_SHA256_UPDATE_64_ROUNDS_fu_273_add_ln7891_out_ap_vld : STD_LOGIC;
+    signal grp_sha256Digest_256_Pipeline_LOOP_SHA256_UPDATE_64_ROUNDS_fu_273_w_strm_read : STD_LOGIC;
+    signal grp_sha256Digest_256_Pipeline_LOOP_SHA256_UPDATE_64_ROUNDS_fu_273_add_ln7298_out : STD_LOGIC_VECTOR (31 downto 0);
+    signal grp_sha256Digest_256_Pipeline_LOOP_SHA256_UPDATE_64_ROUNDS_fu_273_add_ln7298_out_ap_vld : STD_LOGIC;
+    signal grp_sha256Digest_256_Pipeline_LOOP_SHA256_UPDATE_64_ROUNDS_fu_273_add_ln7307_out : STD_LOGIC_VECTOR (31 downto 0);
+    signal grp_sha256Digest_256_Pipeline_LOOP_SHA256_UPDATE_64_ROUNDS_fu_273_add_ln7307_out_ap_vld : STD_LOGIC;
+    signal grp_sha256Digest_256_Pipeline_LOOP_SHA256_UPDATE_64_ROUNDS_fu_273_add_ln7316_out : STD_LOGIC_VECTOR (31 downto 0);
+    signal grp_sha256Digest_256_Pipeline_LOOP_SHA256_UPDATE_64_ROUNDS_fu_273_add_ln7316_out_ap_vld : STD_LOGIC;
+    signal grp_sha256Digest_256_Pipeline_LOOP_SHA256_UPDATE_64_ROUNDS_fu_273_add_ln7325_out : STD_LOGIC_VECTOR (31 downto 0);
+    signal grp_sha256Digest_256_Pipeline_LOOP_SHA256_UPDATE_64_ROUNDS_fu_273_add_ln7325_out_ap_vld : STD_LOGIC;
+    signal grp_sha256Digest_256_Pipeline_LOOP_SHA256_UPDATE_64_ROUNDS_fu_273_add_ln7334_out : STD_LOGIC_VECTOR (31 downto 0);
+    signal grp_sha256Digest_256_Pipeline_LOOP_SHA256_UPDATE_64_ROUNDS_fu_273_add_ln7334_out_ap_vld : STD_LOGIC;
+    signal grp_sha256Digest_256_Pipeline_LOOP_SHA256_UPDATE_64_ROUNDS_fu_273_add_ln7343_out : STD_LOGIC_VECTOR (31 downto 0);
+    signal grp_sha256Digest_256_Pipeline_LOOP_SHA256_UPDATE_64_ROUNDS_fu_273_add_ln7343_out_ap_vld : STD_LOGIC;
+    signal grp_sha256Digest_256_Pipeline_LOOP_SHA256_UPDATE_64_ROUNDS_fu_273_add_ln7352_out : STD_LOGIC_VECTOR (31 downto 0);
+    signal grp_sha256Digest_256_Pipeline_LOOP_SHA256_UPDATE_64_ROUNDS_fu_273_add_ln7352_out_ap_vld : STD_LOGIC;
+    signal grp_sha256Digest_256_Pipeline_LOOP_SHA256_UPDATE_64_ROUNDS_fu_273_add_ln7361_out : STD_LOGIC_VECTOR (31 downto 0);
+    signal grp_sha256Digest_256_Pipeline_LOOP_SHA256_UPDATE_64_ROUNDS_fu_273_add_ln7361_out_ap_vld : STD_LOGIC;
     signal end_flag_1_reg_156 : STD_LOGIC_VECTOR (0 downto 0);
     signal ap_CS_fsm_state2 : STD_LOGIC;
     attribute fsm_encoding of ap_CS_fsm_state2 : signal is "none";
@@ -154,35 +154,35 @@ attribute shreg_extract : string;
     signal ap_CS_fsm_state4 : STD_LOGIC;
     attribute fsm_encoding of ap_CS_fsm_state4 : signal is "none";
     signal t3_7_fu_562_p1 : STD_LOGIC_VECTOR (7 downto 0);
-    signal trunc_ln821_5_fu_576_p4 : STD_LOGIC_VECTOR (7 downto 0);
+    signal trunc_ln768_5_fu_576_p4 : STD_LOGIC_VECTOR (7 downto 0);
     signal tmp_7_fu_566_p4 : STD_LOGIC_VECTOR (7 downto 0);
     signal t0_7_fu_552_p4 : STD_LOGIC_VECTOR (7 downto 0);
     signal t3_6_fu_528_p1 : STD_LOGIC_VECTOR (7 downto 0);
-    signal trunc_ln821_4_fu_542_p4 : STD_LOGIC_VECTOR (7 downto 0);
+    signal trunc_ln768_4_fu_542_p4 : STD_LOGIC_VECTOR (7 downto 0);
     signal tmp_6_fu_532_p4 : STD_LOGIC_VECTOR (7 downto 0);
     signal t0_6_fu_518_p4 : STD_LOGIC_VECTOR (7 downto 0);
     signal t3_5_fu_494_p1 : STD_LOGIC_VECTOR (7 downto 0);
-    signal trunc_ln821_3_fu_508_p4 : STD_LOGIC_VECTOR (7 downto 0);
+    signal trunc_ln768_3_fu_508_p4 : STD_LOGIC_VECTOR (7 downto 0);
     signal tmp_5_fu_498_p4 : STD_LOGIC_VECTOR (7 downto 0);
     signal t0_5_fu_484_p4 : STD_LOGIC_VECTOR (7 downto 0);
     signal t3_4_fu_460_p1 : STD_LOGIC_VECTOR (7 downto 0);
-    signal trunc_ln821_2_fu_474_p4 : STD_LOGIC_VECTOR (7 downto 0);
+    signal trunc_ln768_2_fu_474_p4 : STD_LOGIC_VECTOR (7 downto 0);
     signal tmp_4_fu_464_p4 : STD_LOGIC_VECTOR (7 downto 0);
     signal t0_4_fu_450_p4 : STD_LOGIC_VECTOR (7 downto 0);
     signal t3_3_fu_426_p1 : STD_LOGIC_VECTOR (7 downto 0);
-    signal trunc_ln821_1_fu_440_p4 : STD_LOGIC_VECTOR (7 downto 0);
+    signal trunc_ln768_1_fu_440_p4 : STD_LOGIC_VECTOR (7 downto 0);
     signal tmp_3_fu_430_p4 : STD_LOGIC_VECTOR (7 downto 0);
     signal t0_3_fu_416_p4 : STD_LOGIC_VECTOR (7 downto 0);
     signal t3_2_fu_392_p1 : STD_LOGIC_VECTOR (7 downto 0);
-    signal trunc_ln821_s_fu_406_p4 : STD_LOGIC_VECTOR (7 downto 0);
+    signal trunc_ln768_s_fu_406_p4 : STD_LOGIC_VECTOR (7 downto 0);
     signal tmp_2_fu_396_p4 : STD_LOGIC_VECTOR (7 downto 0);
     signal t0_2_fu_382_p4 : STD_LOGIC_VECTOR (7 downto 0);
     signal t3_1_fu_358_p1 : STD_LOGIC_VECTOR (7 downto 0);
-    signal trunc_ln821_9_fu_372_p4 : STD_LOGIC_VECTOR (7 downto 0);
+    signal trunc_ln768_9_fu_372_p4 : STD_LOGIC_VECTOR (7 downto 0);
     signal tmp_1_fu_362_p4 : STD_LOGIC_VECTOR (7 downto 0);
     signal t0_1_fu_348_p4 : STD_LOGIC_VECTOR (7 downto 0);
     signal t3_fu_324_p1 : STD_LOGIC_VECTOR (7 downto 0);
-    signal trunc_ln821_8_fu_338_p4 : STD_LOGIC_VECTOR (7 downto 0);
+    signal trunc_ln768_8_fu_338_p4 : STD_LOGIC_VECTOR (7 downto 0);
     signal tmp_fu_328_p4 : STD_LOGIC_VECTOR (7 downto 0);
     signal t0_fu_314_p4 : STD_LOGIC_VECTOR (7 downto 0);
     signal ap_NS_fsm : STD_LOGIC_VECTOR (8 downto 0);
@@ -205,35 +205,35 @@ attribute shreg_extract : string;
         ap_done : OUT STD_LOGIC;
         ap_idle : OUT STD_LOGIC;
         ap_ready : OUT STD_LOGIC;
-        w_quad_strm_dout : IN STD_LOGIC_VECTOR (127 downto 0);
-        w_quad_strm_empty_n : IN STD_LOGIC;
-        w_quad_strm_read : OUT STD_LOGIC;
-        w_quad_strm_num_data_valid : IN STD_LOGIC_VECTOR (6 downto 0);
-        w_quad_strm_fifo_cap : IN STD_LOGIC_VECTOR (6 downto 0);
         h : IN STD_LOGIC_VECTOR (31 downto 0);
         g : IN STD_LOGIC_VECTOR (31 downto 0);
         f : IN STD_LOGIC_VECTOR (31 downto 0);
-        a : IN STD_LOGIC_VECTOR (31 downto 0);
-        b : IN STD_LOGIC_VECTOR (31 downto 0);
-        c : IN STD_LOGIC_VECTOR (31 downto 0);
-        d : IN STD_LOGIC_VECTOR (31 downto 0);
         e : IN STD_LOGIC_VECTOR (31 downto 0);
-        add_ln7828_out : OUT STD_LOGIC_VECTOR (31 downto 0);
-        add_ln7828_out_ap_vld : OUT STD_LOGIC;
-        add_ln7837_out : OUT STD_LOGIC_VECTOR (31 downto 0);
-        add_ln7837_out_ap_vld : OUT STD_LOGIC;
-        add_ln7846_out : OUT STD_LOGIC_VECTOR (31 downto 0);
-        add_ln7846_out_ap_vld : OUT STD_LOGIC;
-        add_ln7855_out : OUT STD_LOGIC_VECTOR (31 downto 0);
-        add_ln7855_out_ap_vld : OUT STD_LOGIC;
-        add_ln7864_out : OUT STD_LOGIC_VECTOR (31 downto 0);
-        add_ln7864_out_ap_vld : OUT STD_LOGIC;
-        add_ln7873_out : OUT STD_LOGIC_VECTOR (31 downto 0);
-        add_ln7873_out_ap_vld : OUT STD_LOGIC;
-        add_ln7882_out : OUT STD_LOGIC_VECTOR (31 downto 0);
-        add_ln7882_out_ap_vld : OUT STD_LOGIC;
-        add_ln7891_out : OUT STD_LOGIC_VECTOR (31 downto 0);
-        add_ln7891_out_ap_vld : OUT STD_LOGIC );
+        d : IN STD_LOGIC_VECTOR (31 downto 0);
+        c : IN STD_LOGIC_VECTOR (31 downto 0);
+        b : IN STD_LOGIC_VECTOR (31 downto 0);
+        a : IN STD_LOGIC_VECTOR (31 downto 0);
+        w_strm_dout : IN STD_LOGIC_VECTOR (31 downto 0);
+        w_strm_empty_n : IN STD_LOGIC;
+        w_strm_read : OUT STD_LOGIC;
+        w_strm_num_data_valid : IN STD_LOGIC_VECTOR (7 downto 0);
+        w_strm_fifo_cap : IN STD_LOGIC_VECTOR (7 downto 0);
+        add_ln7298_out : OUT STD_LOGIC_VECTOR (31 downto 0);
+        add_ln7298_out_ap_vld : OUT STD_LOGIC;
+        add_ln7307_out : OUT STD_LOGIC_VECTOR (31 downto 0);
+        add_ln7307_out_ap_vld : OUT STD_LOGIC;
+        add_ln7316_out : OUT STD_LOGIC_VECTOR (31 downto 0);
+        add_ln7316_out_ap_vld : OUT STD_LOGIC;
+        add_ln7325_out : OUT STD_LOGIC_VECTOR (31 downto 0);
+        add_ln7325_out_ap_vld : OUT STD_LOGIC;
+        add_ln7334_out : OUT STD_LOGIC_VECTOR (31 downto 0);
+        add_ln7334_out_ap_vld : OUT STD_LOGIC;
+        add_ln7343_out : OUT STD_LOGIC_VECTOR (31 downto 0);
+        add_ln7343_out_ap_vld : OUT STD_LOGIC;
+        add_ln7352_out : OUT STD_LOGIC_VECTOR (31 downto 0);
+        add_ln7352_out_ap_vld : OUT STD_LOGIC;
+        add_ln7361_out : OUT STD_LOGIC_VECTOR (31 downto 0);
+        add_ln7361_out_ap_vld : OUT STD_LOGIC );
     end component;
 
 
@@ -282,37 +282,37 @@ begin
         ap_done => grp_sha256Digest_256_Pipeline_LOOP_SHA256_UPDATE_64_ROUNDS_fu_273_ap_done,
         ap_idle => grp_sha256Digest_256_Pipeline_LOOP_SHA256_UPDATE_64_ROUNDS_fu_273_ap_idle,
         ap_ready => grp_sha256Digest_256_Pipeline_LOOP_SHA256_UPDATE_64_ROUNDS_fu_273_ap_ready,
-        w_quad_strm_dout => w_quad_strm_dout,
-        w_quad_strm_empty_n => w_quad_strm_empty_n,
-        w_quad_strm_read => grp_sha256Digest_256_Pipeline_LOOP_SHA256_UPDATE_64_ROUNDS_fu_273_w_quad_strm_read,
-        w_quad_strm_num_data_valid => ap_const_lv7_0,
-        w_quad_strm_fifo_cap => ap_const_lv7_0,
         h => h_reg_177,
         g => g_reg_189,
         f => f_reg_201,
-        a => a_reg_261,
-        b => b_reg_249,
-        c => c_reg_237,
-        d => d_reg_225,
         e => e_reg_213,
-        add_ln7828_out => grp_sha256Digest_256_Pipeline_LOOP_SHA256_UPDATE_64_ROUNDS_fu_273_add_ln7828_out,
-        add_ln7828_out_ap_vld => grp_sha256Digest_256_Pipeline_LOOP_SHA256_UPDATE_64_ROUNDS_fu_273_add_ln7828_out_ap_vld,
-        add_ln7837_out => grp_sha256Digest_256_Pipeline_LOOP_SHA256_UPDATE_64_ROUNDS_fu_273_add_ln7837_out,
-        add_ln7837_out_ap_vld => grp_sha256Digest_256_Pipeline_LOOP_SHA256_UPDATE_64_ROUNDS_fu_273_add_ln7837_out_ap_vld,
-        add_ln7846_out => grp_sha256Digest_256_Pipeline_LOOP_SHA256_UPDATE_64_ROUNDS_fu_273_add_ln7846_out,
-        add_ln7846_out_ap_vld => grp_sha256Digest_256_Pipeline_LOOP_SHA256_UPDATE_64_ROUNDS_fu_273_add_ln7846_out_ap_vld,
-        add_ln7855_out => grp_sha256Digest_256_Pipeline_LOOP_SHA256_UPDATE_64_ROUNDS_fu_273_add_ln7855_out,
-        add_ln7855_out_ap_vld => grp_sha256Digest_256_Pipeline_LOOP_SHA256_UPDATE_64_ROUNDS_fu_273_add_ln7855_out_ap_vld,
-        add_ln7864_out => grp_sha256Digest_256_Pipeline_LOOP_SHA256_UPDATE_64_ROUNDS_fu_273_add_ln7864_out,
-        add_ln7864_out_ap_vld => grp_sha256Digest_256_Pipeline_LOOP_SHA256_UPDATE_64_ROUNDS_fu_273_add_ln7864_out_ap_vld,
-        add_ln7873_out => grp_sha256Digest_256_Pipeline_LOOP_SHA256_UPDATE_64_ROUNDS_fu_273_add_ln7873_out,
-        add_ln7873_out_ap_vld => grp_sha256Digest_256_Pipeline_LOOP_SHA256_UPDATE_64_ROUNDS_fu_273_add_ln7873_out_ap_vld,
-        add_ln7882_out => grp_sha256Digest_256_Pipeline_LOOP_SHA256_UPDATE_64_ROUNDS_fu_273_add_ln7882_out,
-        add_ln7882_out_ap_vld => grp_sha256Digest_256_Pipeline_LOOP_SHA256_UPDATE_64_ROUNDS_fu_273_add_ln7882_out_ap_vld,
-        add_ln7891_out => grp_sha256Digest_256_Pipeline_LOOP_SHA256_UPDATE_64_ROUNDS_fu_273_add_ln7891_out,
-        add_ln7891_out_ap_vld => grp_sha256Digest_256_Pipeline_LOOP_SHA256_UPDATE_64_ROUNDS_fu_273_add_ln7891_out_ap_vld);
+        d => d_reg_225,
+        c => c_reg_237,
+        b => b_reg_249,
+        a => a_reg_261,
+        w_strm_dout => w_strm_dout,
+        w_strm_empty_n => w_strm_empty_n,
+        w_strm_read => grp_sha256Digest_256_Pipeline_LOOP_SHA256_UPDATE_64_ROUNDS_fu_273_w_strm_read,
+        w_strm_num_data_valid => ap_const_lv8_0,
+        w_strm_fifo_cap => ap_const_lv8_0,
+        add_ln7298_out => grp_sha256Digest_256_Pipeline_LOOP_SHA256_UPDATE_64_ROUNDS_fu_273_add_ln7298_out,
+        add_ln7298_out_ap_vld => grp_sha256Digest_256_Pipeline_LOOP_SHA256_UPDATE_64_ROUNDS_fu_273_add_ln7298_out_ap_vld,
+        add_ln7307_out => grp_sha256Digest_256_Pipeline_LOOP_SHA256_UPDATE_64_ROUNDS_fu_273_add_ln7307_out,
+        add_ln7307_out_ap_vld => grp_sha256Digest_256_Pipeline_LOOP_SHA256_UPDATE_64_ROUNDS_fu_273_add_ln7307_out_ap_vld,
+        add_ln7316_out => grp_sha256Digest_256_Pipeline_LOOP_SHA256_UPDATE_64_ROUNDS_fu_273_add_ln7316_out,
+        add_ln7316_out_ap_vld => grp_sha256Digest_256_Pipeline_LOOP_SHA256_UPDATE_64_ROUNDS_fu_273_add_ln7316_out_ap_vld,
+        add_ln7325_out => grp_sha256Digest_256_Pipeline_LOOP_SHA256_UPDATE_64_ROUNDS_fu_273_add_ln7325_out,
+        add_ln7325_out_ap_vld => grp_sha256Digest_256_Pipeline_LOOP_SHA256_UPDATE_64_ROUNDS_fu_273_add_ln7325_out_ap_vld,
+        add_ln7334_out => grp_sha256Digest_256_Pipeline_LOOP_SHA256_UPDATE_64_ROUNDS_fu_273_add_ln7334_out,
+        add_ln7334_out_ap_vld => grp_sha256Digest_256_Pipeline_LOOP_SHA256_UPDATE_64_ROUNDS_fu_273_add_ln7334_out_ap_vld,
+        add_ln7343_out => grp_sha256Digest_256_Pipeline_LOOP_SHA256_UPDATE_64_ROUNDS_fu_273_add_ln7343_out,
+        add_ln7343_out_ap_vld => grp_sha256Digest_256_Pipeline_LOOP_SHA256_UPDATE_64_ROUNDS_fu_273_add_ln7343_out_ap_vld,
+        add_ln7352_out => grp_sha256Digest_256_Pipeline_LOOP_SHA256_UPDATE_64_ROUNDS_fu_273_add_ln7352_out,
+        add_ln7352_out_ap_vld => grp_sha256Digest_256_Pipeline_LOOP_SHA256_UPDATE_64_ROUNDS_fu_273_add_ln7352_out_ap_vld,
+        add_ln7361_out => grp_sha256Digest_256_Pipeline_LOOP_SHA256_UPDATE_64_ROUNDS_fu_273_add_ln7361_out,
+        add_ln7361_out_ap_vld => grp_sha256Digest_256_Pipeline_LOOP_SHA256_UPDATE_64_ROUNDS_fu_273_add_ln7361_out_ap_vld);
 
-    icmp_64ns_64ns_1_3_1_U289 : component test_hmac_sha256_icmp_64ns_64ns_1_3_1
+    icmp_64ns_64ns_1_3_1_U237 : component test_hmac_sha256_icmp_64ns_64ns_1_3_1
     generic map (
         ID => 1,
         NUM_STAGE => 3,
@@ -328,7 +328,7 @@ begin
         ce => ap_const_logic_1,
         dout => grp_fu_303_p2);
 
-    add_64ns_64ns_64_3_1_U290 : component test_hmac_sha256_add_64ns_64ns_64_3_1
+    add_64ns_64ns_64_3_1_U238 : component test_hmac_sha256_add_64ns_64ns_64_3_1
     generic map (
         ID => 1,
         NUM_STAGE => 3,
@@ -381,7 +381,7 @@ begin
             if (ap_rst = '1') then
                 grp_sha256Digest_256_Pipeline_LOOP_SHA256_UPDATE_64_ROUNDS_fu_273_ap_start_reg <= ap_const_logic_0;
             else
-                if (((ap_const_boolean_0 = ap_block_state7_ignore_call3) and (icmp_ln748_reg_737 = ap_const_lv1_0) and (ap_const_logic_1 = ap_CS_fsm_state7))) then 
+                if (((ap_const_boolean_0 = ap_block_state7_ignore_call3) and (icmp_ln702_reg_737 = ap_const_lv1_0) and (ap_const_logic_1 = ap_CS_fsm_state7))) then 
                     grp_sha256Digest_256_Pipeline_LOOP_SHA256_UPDATE_64_ROUNDS_fu_273_ap_start_reg <= ap_const_logic_1;
                 elsif ((grp_sha256Digest_256_Pipeline_LOOP_SHA256_UPDATE_64_ROUNDS_fu_273_ap_ready = ap_const_logic_1)) then 
                     grp_sha256Digest_256_Pipeline_LOOP_SHA256_UPDATE_64_ROUNDS_fu_273_ap_start_reg <= ap_const_logic_0;
@@ -395,7 +395,7 @@ begin
     begin
         if (ap_clk'event and ap_clk = '1') then
             if ((ap_const_logic_1 = ap_CS_fsm_state9)) then 
-                a_reg_261 <= grp_sha256Digest_256_Pipeline_LOOP_SHA256_UPDATE_64_ROUNDS_fu_273_add_ln7828_out;
+                a_reg_261 <= grp_sha256Digest_256_Pipeline_LOOP_SHA256_UPDATE_64_ROUNDS_fu_273_add_ln7298_out;
             elsif (((ap_const_boolean_0 = ap_block_state3) and (end_flag_1_reg_156 = ap_const_lv1_0) and (ap_const_logic_1 = ap_CS_fsm_state3))) then 
                 a_reg_261 <= ap_const_lv32_6A09E667;
             end if; 
@@ -406,7 +406,7 @@ begin
     begin
         if (ap_clk'event and ap_clk = '1') then
             if ((ap_const_logic_1 = ap_CS_fsm_state9)) then 
-                b_reg_249 <= grp_sha256Digest_256_Pipeline_LOOP_SHA256_UPDATE_64_ROUNDS_fu_273_add_ln7837_out;
+                b_reg_249 <= grp_sha256Digest_256_Pipeline_LOOP_SHA256_UPDATE_64_ROUNDS_fu_273_add_ln7307_out;
             elsif (((ap_const_boolean_0 = ap_block_state3) and (end_flag_1_reg_156 = ap_const_lv1_0) and (ap_const_logic_1 = ap_CS_fsm_state3))) then 
                 b_reg_249 <= ap_const_lv32_BB67AE85;
             end if; 
@@ -417,7 +417,7 @@ begin
     begin
         if (ap_clk'event and ap_clk = '1') then
             if ((ap_const_logic_1 = ap_CS_fsm_state9)) then 
-                c_reg_237 <= grp_sha256Digest_256_Pipeline_LOOP_SHA256_UPDATE_64_ROUNDS_fu_273_add_ln7846_out;
+                c_reg_237 <= grp_sha256Digest_256_Pipeline_LOOP_SHA256_UPDATE_64_ROUNDS_fu_273_add_ln7316_out;
             elsif (((ap_const_boolean_0 = ap_block_state3) and (end_flag_1_reg_156 = ap_const_lv1_0) and (ap_const_logic_1 = ap_CS_fsm_state3))) then 
                 c_reg_237 <= ap_const_lv32_3C6EF372;
             end if; 
@@ -428,7 +428,7 @@ begin
     begin
         if (ap_clk'event and ap_clk = '1') then
             if ((ap_const_logic_1 = ap_CS_fsm_state9)) then 
-                d_reg_225 <= grp_sha256Digest_256_Pipeline_LOOP_SHA256_UPDATE_64_ROUNDS_fu_273_add_ln7855_out;
+                d_reg_225 <= grp_sha256Digest_256_Pipeline_LOOP_SHA256_UPDATE_64_ROUNDS_fu_273_add_ln7325_out;
             elsif (((ap_const_boolean_0 = ap_block_state3) and (end_flag_1_reg_156 = ap_const_lv1_0) and (ap_const_logic_1 = ap_CS_fsm_state3))) then 
                 d_reg_225 <= ap_const_lv32_A54FF53A;
             end if; 
@@ -439,7 +439,7 @@ begin
     begin
         if (ap_clk'event and ap_clk = '1') then
             if ((ap_const_logic_1 = ap_CS_fsm_state9)) then 
-                e_reg_213 <= grp_sha256Digest_256_Pipeline_LOOP_SHA256_UPDATE_64_ROUNDS_fu_273_add_ln7864_out;
+                e_reg_213 <= grp_sha256Digest_256_Pipeline_LOOP_SHA256_UPDATE_64_ROUNDS_fu_273_add_ln7334_out;
             elsif (((ap_const_boolean_0 = ap_block_state3) and (end_flag_1_reg_156 = ap_const_lv1_0) and (ap_const_logic_1 = ap_CS_fsm_state3))) then 
                 e_reg_213 <= ap_const_lv32_510E527F;
             end if; 
@@ -449,7 +449,7 @@ begin
     end_flag_1_reg_156_assign_proc : process (ap_clk)
     begin
         if (ap_clk'event and ap_clk = '1') then
-            if (((ap_const_boolean_0 = ap_block_state7) and (icmp_ln748_reg_737 = ap_const_lv1_1) and (ap_const_logic_1 = ap_CS_fsm_state7))) then 
+            if (((ap_const_boolean_0 = ap_block_state7) and (icmp_ln702_reg_737 = ap_const_lv1_1) and (ap_const_logic_1 = ap_CS_fsm_state7))) then 
                 end_flag_1_reg_156 <= end_nblk_strm_digest_dout;
             elsif ((ap_const_logic_1 = ap_CS_fsm_state2)) then 
                 end_flag_1_reg_156 <= end_flag_reg_727;
@@ -461,7 +461,7 @@ begin
     begin
         if (ap_clk'event and ap_clk = '1') then
             if ((ap_const_logic_1 = ap_CS_fsm_state9)) then 
-                f_reg_201 <= grp_sha256Digest_256_Pipeline_LOOP_SHA256_UPDATE_64_ROUNDS_fu_273_add_ln7873_out;
+                f_reg_201 <= grp_sha256Digest_256_Pipeline_LOOP_SHA256_UPDATE_64_ROUNDS_fu_273_add_ln7343_out;
             elsif (((ap_const_boolean_0 = ap_block_state3) and (end_flag_1_reg_156 = ap_const_lv1_0) and (ap_const_logic_1 = ap_CS_fsm_state3))) then 
                 f_reg_201 <= ap_const_lv32_9B05688C;
             end if; 
@@ -472,7 +472,7 @@ begin
     begin
         if (ap_clk'event and ap_clk = '1') then
             if ((ap_const_logic_1 = ap_CS_fsm_state9)) then 
-                g_reg_189 <= grp_sha256Digest_256_Pipeline_LOOP_SHA256_UPDATE_64_ROUNDS_fu_273_add_ln7882_out;
+                g_reg_189 <= grp_sha256Digest_256_Pipeline_LOOP_SHA256_UPDATE_64_ROUNDS_fu_273_add_ln7352_out;
             elsif (((ap_const_boolean_0 = ap_block_state3) and (end_flag_1_reg_156 = ap_const_lv1_0) and (ap_const_logic_1 = ap_CS_fsm_state3))) then 
                 g_reg_189 <= ap_const_lv32_1F83D9AB;
             end if; 
@@ -483,7 +483,7 @@ begin
     begin
         if (ap_clk'event and ap_clk = '1') then
             if ((ap_const_logic_1 = ap_CS_fsm_state9)) then 
-                h_reg_177 <= grp_sha256Digest_256_Pipeline_LOOP_SHA256_UPDATE_64_ROUNDS_fu_273_add_ln7891_out;
+                h_reg_177 <= grp_sha256Digest_256_Pipeline_LOOP_SHA256_UPDATE_64_ROUNDS_fu_273_add_ln7361_out;
             elsif (((ap_const_boolean_0 = ap_block_state3) and (end_flag_1_reg_156 = ap_const_lv1_0) and (ap_const_logic_1 = ap_CS_fsm_state3))) then 
                 h_reg_177 <= ap_const_lv32_5BE0CD19;
             end if; 
@@ -520,13 +520,13 @@ begin
     begin
         if (ap_clk'event and ap_clk = '1') then
             if ((ap_const_logic_1 = ap_CS_fsm_state6)) then
-                icmp_ln748_reg_737 <= grp_fu_303_p2;
+                icmp_ln702_reg_737 <= grp_fu_303_p2;
                 n_1_reg_741 <= grp_fu_308_p2;
             end if;
         end if;
     end process;
 
-    ap_NS_fsm_assign_proc : process (ap_CS_fsm, ap_CS_fsm_state1, ap_CS_fsm_state3, ap_CS_fsm_state7, icmp_ln748_reg_737, ap_block_state1, ap_block_state3, ap_block_state7, grp_sha256Digest_256_Pipeline_LOOP_SHA256_UPDATE_64_ROUNDS_fu_273_ap_done, end_flag_1_reg_156, ap_CS_fsm_state8)
+    ap_NS_fsm_assign_proc : process (ap_CS_fsm, ap_CS_fsm_state1, ap_CS_fsm_state3, ap_CS_fsm_state7, icmp_ln702_reg_737, ap_block_state1, ap_block_state3, ap_block_state7, grp_sha256Digest_256_Pipeline_LOOP_SHA256_UPDATE_64_ROUNDS_fu_273_ap_done, end_flag_1_reg_156, ap_CS_fsm_state8)
     begin
         case ap_CS_fsm is
             when ap_ST_fsm_state1 => 
@@ -552,9 +552,9 @@ begin
             when ap_ST_fsm_state6 => 
                 ap_NS_fsm <= ap_ST_fsm_state7;
             when ap_ST_fsm_state7 => 
-                if (((ap_const_boolean_0 = ap_block_state7) and (icmp_ln748_reg_737 = ap_const_lv1_1) and (ap_const_logic_1 = ap_CS_fsm_state7))) then
+                if (((ap_const_boolean_0 = ap_block_state7) and (icmp_ln702_reg_737 = ap_const_lv1_1) and (ap_const_logic_1 = ap_CS_fsm_state7))) then
                     ap_NS_fsm <= ap_ST_fsm_state3;
-                elsif (((ap_const_boolean_0 = ap_block_state7) and (icmp_ln748_reg_737 = ap_const_lv1_0) and (ap_const_logic_1 = ap_CS_fsm_state7))) then
+                elsif (((ap_const_boolean_0 = ap_block_state7) and (icmp_ln702_reg_737 = ap_const_lv1_0) and (ap_const_logic_1 = ap_CS_fsm_state7))) then
                     ap_NS_fsm <= ap_ST_fsm_state8;
                 else
                     ap_NS_fsm <= ap_ST_fsm_state7;
@@ -637,15 +637,15 @@ begin
     end process;
 
 
-    ap_block_state7_assign_proc : process(end_nblk_strm_digest_empty_n, msgHashStrm_full_n, eMsgHashStrm_full_n, icmp_ln748_reg_737)
+    ap_block_state7_assign_proc : process(end_nblk_strm_digest_empty_n, msgHashStrm_full_n, eMsgHashStrm_full_n, icmp_ln702_reg_737)
     begin
-                ap_block_state7 <= (((icmp_ln748_reg_737 = ap_const_lv1_1) and (end_nblk_strm_digest_empty_n = ap_const_logic_0)) or ((icmp_ln748_reg_737 = ap_const_lv1_1) and (msgHashStrm_full_n = ap_const_logic_0)) or ((icmp_ln748_reg_737 = ap_const_lv1_1) and (eMsgHashStrm_full_n = ap_const_logic_0)));
+                ap_block_state7 <= (((icmp_ln702_reg_737 = ap_const_lv1_1) and (end_nblk_strm_digest_empty_n = ap_const_logic_0)) or ((icmp_ln702_reg_737 = ap_const_lv1_1) and (msgHashStrm_full_n = ap_const_logic_0)) or ((icmp_ln702_reg_737 = ap_const_lv1_1) and (eMsgHashStrm_full_n = ap_const_logic_0)));
     end process;
 
 
-    ap_block_state7_ignore_call3_assign_proc : process(end_nblk_strm_digest_empty_n, msgHashStrm_full_n, eMsgHashStrm_full_n, icmp_ln748_reg_737)
+    ap_block_state7_ignore_call3_assign_proc : process(end_nblk_strm_digest_empty_n, msgHashStrm_full_n, eMsgHashStrm_full_n, icmp_ln702_reg_737)
     begin
-                ap_block_state7_ignore_call3 <= (((icmp_ln748_reg_737 = ap_const_lv1_1) and (end_nblk_strm_digest_empty_n = ap_const_logic_0)) or ((icmp_ln748_reg_737 = ap_const_lv1_1) and (msgHashStrm_full_n = ap_const_logic_0)) or ((icmp_ln748_reg_737 = ap_const_lv1_1) and (eMsgHashStrm_full_n = ap_const_logic_0)));
+                ap_block_state7_ignore_call3 <= (((icmp_ln702_reg_737 = ap_const_lv1_1) and (end_nblk_strm_digest_empty_n = ap_const_logic_0)) or ((icmp_ln702_reg_737 = ap_const_lv1_1) and (msgHashStrm_full_n = ap_const_logic_0)) or ((icmp_ln702_reg_737 = ap_const_lv1_1) and (eMsgHashStrm_full_n = ap_const_logic_0)));
     end process;
 
 
@@ -679,9 +679,9 @@ begin
     end process;
 
 
-    eMsgHashStrm_blk_n_assign_proc : process(eMsgHashStrm_full_n, ap_CS_fsm_state3, ap_CS_fsm_state7, icmp_ln748_reg_737, end_flag_1_reg_156)
+    eMsgHashStrm_blk_n_assign_proc : process(eMsgHashStrm_full_n, ap_CS_fsm_state3, ap_CS_fsm_state7, icmp_ln702_reg_737, end_flag_1_reg_156)
     begin
-        if ((((end_flag_1_reg_156 = ap_const_lv1_1) and (ap_const_logic_1 = ap_CS_fsm_state3)) or ((icmp_ln748_reg_737 = ap_const_lv1_1) and (ap_const_logic_1 = ap_CS_fsm_state7)))) then 
+        if ((((end_flag_1_reg_156 = ap_const_lv1_1) and (ap_const_logic_1 = ap_CS_fsm_state3)) or ((icmp_ln702_reg_737 = ap_const_lv1_1) and (ap_const_logic_1 = ap_CS_fsm_state7)))) then 
             eMsgHashStrm_blk_n <= eMsgHashStrm_full_n;
         else 
             eMsgHashStrm_blk_n <= ap_const_logic_1;
@@ -689,9 +689,9 @@ begin
     end process;
 
 
-    eMsgHashStrm_din_assign_proc : process(ap_CS_fsm_state3, ap_CS_fsm_state7, icmp_ln748_reg_737, ap_block_state3, ap_block_state7, end_flag_1_reg_156)
+    eMsgHashStrm_din_assign_proc : process(ap_CS_fsm_state3, ap_CS_fsm_state7, icmp_ln702_reg_737, ap_block_state3, ap_block_state7, end_flag_1_reg_156)
     begin
-        if (((ap_const_boolean_0 = ap_block_state7) and (icmp_ln748_reg_737 = ap_const_lv1_1) and (ap_const_logic_1 = ap_CS_fsm_state7))) then 
+        if (((ap_const_boolean_0 = ap_block_state7) and (icmp_ln702_reg_737 = ap_const_lv1_1) and (ap_const_logic_1 = ap_CS_fsm_state7))) then 
             eMsgHashStrm_din <= ap_const_lv1_0;
         elsif (((ap_const_boolean_0 = ap_block_state3) and (end_flag_1_reg_156 = ap_const_lv1_1) and (ap_const_logic_1 = ap_CS_fsm_state3))) then 
             eMsgHashStrm_din <= ap_const_lv1_1;
@@ -701,9 +701,9 @@ begin
     end process;
 
 
-    eMsgHashStrm_write_assign_proc : process(ap_CS_fsm_state3, ap_CS_fsm_state7, icmp_ln748_reg_737, ap_block_state3, ap_block_state7, end_flag_1_reg_156)
+    eMsgHashStrm_write_assign_proc : process(ap_CS_fsm_state3, ap_CS_fsm_state7, icmp_ln702_reg_737, ap_block_state3, ap_block_state7, end_flag_1_reg_156)
     begin
-        if ((((ap_const_boolean_0 = ap_block_state7) and (icmp_ln748_reg_737 = ap_const_lv1_1) and (ap_const_logic_1 = ap_CS_fsm_state7)) or ((ap_const_boolean_0 = ap_block_state3) and (end_flag_1_reg_156 = ap_const_lv1_1) and (ap_const_logic_1 = ap_CS_fsm_state3)))) then 
+        if ((((ap_const_boolean_0 = ap_block_state7) and (icmp_ln702_reg_737 = ap_const_lv1_1) and (ap_const_logic_1 = ap_CS_fsm_state7)) or ((ap_const_boolean_0 = ap_block_state3) and (end_flag_1_reg_156 = ap_const_lv1_1) and (ap_const_logic_1 = ap_CS_fsm_state3)))) then 
             eMsgHashStrm_write <= ap_const_logic_1;
         else 
             eMsgHashStrm_write <= ap_const_logic_0;
@@ -711,9 +711,9 @@ begin
     end process;
 
 
-    end_nblk_strm_digest_blk_n_assign_proc : process(ap_start, ap_done_reg, ap_CS_fsm_state1, end_nblk_strm_digest_empty_n, ap_CS_fsm_state7, icmp_ln748_reg_737)
+    end_nblk_strm_digest_blk_n_assign_proc : process(ap_start, ap_done_reg, ap_CS_fsm_state1, end_nblk_strm_digest_empty_n, ap_CS_fsm_state7, icmp_ln702_reg_737)
     begin
-        if ((((icmp_ln748_reg_737 = ap_const_lv1_1) and (ap_const_logic_1 = ap_CS_fsm_state7)) or (not(((ap_done_reg = ap_const_logic_1) or (ap_start = ap_const_logic_0))) and (ap_const_logic_1 = ap_CS_fsm_state1)))) then 
+        if ((((icmp_ln702_reg_737 = ap_const_lv1_1) and (ap_const_logic_1 = ap_CS_fsm_state7)) or (not(((ap_done_reg = ap_const_logic_1) or (ap_start = ap_const_logic_0))) and (ap_const_logic_1 = ap_CS_fsm_state1)))) then 
             end_nblk_strm_digest_blk_n <= end_nblk_strm_digest_empty_n;
         else 
             end_nblk_strm_digest_blk_n <= ap_const_logic_1;
@@ -721,9 +721,9 @@ begin
     end process;
 
 
-    end_nblk_strm_digest_read_assign_proc : process(ap_CS_fsm_state1, ap_CS_fsm_state7, icmp_ln748_reg_737, ap_block_state1, ap_block_state7)
+    end_nblk_strm_digest_read_assign_proc : process(ap_CS_fsm_state1, ap_CS_fsm_state7, icmp_ln702_reg_737, ap_block_state1, ap_block_state7)
     begin
-        if ((((ap_const_boolean_0 = ap_block_state1) and (ap_const_logic_1 = ap_CS_fsm_state1)) or ((ap_const_boolean_0 = ap_block_state7) and (icmp_ln748_reg_737 = ap_const_lv1_1) and (ap_const_logic_1 = ap_CS_fsm_state7)))) then 
+        if ((((ap_const_boolean_0 = ap_block_state1) and (ap_const_logic_1 = ap_CS_fsm_state1)) or ((ap_const_boolean_0 = ap_block_state7) and (icmp_ln702_reg_737 = ap_const_lv1_1) and (ap_const_logic_1 = ap_CS_fsm_state7)))) then 
             end_nblk_strm_digest_read <= ap_const_logic_1;
         else 
             end_nblk_strm_digest_read <= ap_const_logic_0;
@@ -732,20 +732,20 @@ begin
 
     grp_sha256Digest_256_Pipeline_LOOP_SHA256_UPDATE_64_ROUNDS_fu_273_ap_start <= grp_sha256Digest_256_Pipeline_LOOP_SHA256_UPDATE_64_ROUNDS_fu_273_ap_start_reg;
 
-    msgHashStrm_blk_n_assign_proc : process(msgHashStrm_full_n, ap_CS_fsm_state7, icmp_ln748_reg_737)
+    msgHashStrm_blk_n_assign_proc : process(msgHashStrm_full_n, ap_CS_fsm_state7, icmp_ln702_reg_737)
     begin
-        if (((icmp_ln748_reg_737 = ap_const_lv1_1) and (ap_const_logic_1 = ap_CS_fsm_state7))) then 
+        if (((icmp_ln702_reg_737 = ap_const_lv1_1) and (ap_const_logic_1 = ap_CS_fsm_state7))) then 
             msgHashStrm_blk_n <= msgHashStrm_full_n;
         else 
             msgHashStrm_blk_n <= ap_const_logic_1;
         end if; 
     end process;
 
-    msgHashStrm_din <= (((((((((((((((((((((((((((((((t3_7_fu_562_p1 & trunc_ln821_5_fu_576_p4) & tmp_7_fu_566_p4) & t0_7_fu_552_p4) & t3_6_fu_528_p1) & trunc_ln821_4_fu_542_p4) & tmp_6_fu_532_p4) & t0_6_fu_518_p4) & t3_5_fu_494_p1) & trunc_ln821_3_fu_508_p4) & tmp_5_fu_498_p4) & t0_5_fu_484_p4) & t3_4_fu_460_p1) & trunc_ln821_2_fu_474_p4) & tmp_4_fu_464_p4) & t0_4_fu_450_p4) & t3_3_fu_426_p1) & trunc_ln821_1_fu_440_p4) & tmp_3_fu_430_p4) & t0_3_fu_416_p4) & t3_2_fu_392_p1) & trunc_ln821_s_fu_406_p4) & tmp_2_fu_396_p4) & t0_2_fu_382_p4) & t3_1_fu_358_p1) & trunc_ln821_9_fu_372_p4) & tmp_1_fu_362_p4) & t0_1_fu_348_p4) & t3_fu_324_p1) & trunc_ln821_8_fu_338_p4) & tmp_fu_328_p4) & t0_fu_314_p4);
+    msgHashStrm_din <= (((((((((((((((((((((((((((((((t3_7_fu_562_p1 & trunc_ln768_5_fu_576_p4) & tmp_7_fu_566_p4) & t0_7_fu_552_p4) & t3_6_fu_528_p1) & trunc_ln768_4_fu_542_p4) & tmp_6_fu_532_p4) & t0_6_fu_518_p4) & t3_5_fu_494_p1) & trunc_ln768_3_fu_508_p4) & tmp_5_fu_498_p4) & t0_5_fu_484_p4) & t3_4_fu_460_p1) & trunc_ln768_2_fu_474_p4) & tmp_4_fu_464_p4) & t0_4_fu_450_p4) & t3_3_fu_426_p1) & trunc_ln768_1_fu_440_p4) & tmp_3_fu_430_p4) & t0_3_fu_416_p4) & t3_2_fu_392_p1) & trunc_ln768_s_fu_406_p4) & tmp_2_fu_396_p4) & t0_2_fu_382_p4) & t3_1_fu_358_p1) & trunc_ln768_9_fu_372_p4) & tmp_1_fu_362_p4) & t0_1_fu_348_p4) & t3_fu_324_p1) & trunc_ln768_8_fu_338_p4) & tmp_fu_328_p4) & t0_fu_314_p4);
 
-    msgHashStrm_write_assign_proc : process(ap_CS_fsm_state7, icmp_ln748_reg_737, ap_block_state7)
+    msgHashStrm_write_assign_proc : process(ap_CS_fsm_state7, icmp_ln702_reg_737, ap_block_state7)
     begin
-        if (((ap_const_boolean_0 = ap_block_state7) and (icmp_ln748_reg_737 = ap_const_lv1_1) and (ap_const_logic_1 = ap_CS_fsm_state7))) then 
+        if (((ap_const_boolean_0 = ap_block_state7) and (icmp_ln702_reg_737 = ap_const_lv1_1) and (ap_const_logic_1 = ap_CS_fsm_state7))) then 
             msgHashStrm_write <= ap_const_logic_1;
         else 
             msgHashStrm_write <= ap_const_logic_0;
@@ -796,13 +796,13 @@ begin
     tmp_6_fu_532_p4 <= g_reg_189(23 downto 16);
     tmp_7_fu_566_p4 <= h_reg_177(23 downto 16);
     tmp_fu_328_p4 <= a_reg_261(23 downto 16);
-    trunc_ln821_1_fu_440_p4 <= d_reg_225(15 downto 8);
-    trunc_ln821_2_fu_474_p4 <= e_reg_213(15 downto 8);
-    trunc_ln821_3_fu_508_p4 <= f_reg_201(15 downto 8);
-    trunc_ln821_4_fu_542_p4 <= g_reg_189(15 downto 8);
-    trunc_ln821_5_fu_576_p4 <= h_reg_177(15 downto 8);
-    trunc_ln821_8_fu_338_p4 <= a_reg_261(15 downto 8);
-    trunc_ln821_9_fu_372_p4 <= b_reg_249(15 downto 8);
-    trunc_ln821_s_fu_406_p4 <= c_reg_237(15 downto 8);
-    w_quad_strm_read <= grp_sha256Digest_256_Pipeline_LOOP_SHA256_UPDATE_64_ROUNDS_fu_273_w_quad_strm_read;
+    trunc_ln768_1_fu_440_p4 <= d_reg_225(15 downto 8);
+    trunc_ln768_2_fu_474_p4 <= e_reg_213(15 downto 8);
+    trunc_ln768_3_fu_508_p4 <= f_reg_201(15 downto 8);
+    trunc_ln768_4_fu_542_p4 <= g_reg_189(15 downto 8);
+    trunc_ln768_5_fu_576_p4 <= h_reg_177(15 downto 8);
+    trunc_ln768_8_fu_338_p4 <= a_reg_261(15 downto 8);
+    trunc_ln768_9_fu_372_p4 <= b_reg_249(15 downto 8);
+    trunc_ln768_s_fu_406_p4 <= c_reg_237(15 downto 8);
+    w_strm_read <= grp_sha256Digest_256_Pipeline_LOOP_SHA256_UPDATE_64_ROUNDS_fu_273_w_strm_read;
 end behav;
