@@ -528,8 +528,6 @@ inline void generateMsgSchedule(hls::stream<SHA256Block>& blk_strm,
     while (!e) {
         uint64_t n = nblk_strm.read();
         for (uint64_t i = 0; i < n; ++i) {
-#pragma HLS latency max = 65
-
             SHA256Block blk = blk_strm.read();
 #pragma HLS array_partition variable = blk.M complete
 
