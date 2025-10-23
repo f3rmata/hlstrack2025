@@ -1,2 +1,3 @@
 .clangd
 __pycache__
+security/L1/tests/hmac/_ide
