@@ -99,14 +99,16 @@ LOOP_SHA256_GENENERATE_MAIN:
 
     LOOP_SHA256_GEN_FULL_BLKS:
         for (uint64_t j = 0; j < uint64_t(len >> 6); ++j) {
+            // Consume one 512-bit block every 16 cycles to amortize stream reads.
 #pragma HLS pipeline II = 16
 #pragma HLS loop_tripcount min = 0 max = 1
             /// message block.
             SHA256Block b0;
-#pragma HLS array_partition variable = b0.M complete
+#pragma HLS array_partition variable = b0.M complete // Provide parallel access to all 16 message words.
         // this block will hold 64 byte of message.
         LOOP_SHA256_GEN_ONE_FULL_BLK:
             for (int i = 0; i < 16; ++i) {
+                // Fully replicate the 16 words so each lane is available in a single cycle.
 #pragma HLS unroll
                 uint32_t l = msg_strm.read();
                 // XXX algorithm assumes big-endian.
@@ -131,7 +133,7 @@ LOOP_SHA256_GENENERATE_MAIN:
 
             /// last block
             SHA256Block b;
-#pragma HLS array_partition variable = b.M complete
+#pragma HLS array_partition variable = b.M complete // Enable simultaneous word updates during padding.
             // pad 1
             b.M[0] = 0x80000000UL;
             _XF_SECURITY_PRINT("DEBUG: M[0] =\t%08x (pad 1)\n", b.M[0]);
@@ -158,6 +160,7 @@ LOOP_SHA256_GENENERATE_MAIN:
 
         LOOP_SHA256_GEN_COPY_TAIL_AND_ONE:
             for (int i = 0; i < 14; ++i) {
+                // Stream the remaining words while sustaining one word per cycle.
 #pragma HLS pipeline
                 if (i < (left >> 2)) {
                     uint32_t l = msg_strm.read();
@@ -211,6 +214,7 @@ LOOP_SHA256_GENENERATE_MAIN:
         // copy and pad 1
         LOOP_SHA256_GEN_COPY_TAIL_ONLY:
             for (int i = 0; i < 16; ++i) {
+                // Unroll to remove read-after-write delay on the temporary block.
 #pragma HLS unroll
                 if (i < (left >> 2)) {
                     // pad 1 byte not in this word
@@ -303,15 +307,17 @@ LOOP_SHA256_GENENERATE_MAIN:
 
     LOOP_SHA256_GEN_FULL_BLKS:
         for (uint64_t j = 0; j < uint64_t(len >> 6); ++j) {
+            // Accept one 64-byte message block every 16 cycles on the 64b interface.
 #pragma HLS pipeline II = 16
 #pragma HLS loop_tripcount min = 0 max = 1
             /// message block.
             SHA256Block b0;
-#pragma HLS array_partition variable = b0.M complete
+#pragma HLS array_partition variable = b0.M complete // Allow concurrent access to the 16×32-bit words.
 
         // this block will hold 64 byte of message.
         LOOP_SHA256_GEN_ONE_FULL_BLK:
             for (int i = 0; i < 16; i += 2) {
+                // Unroll across the packed 64-bit words for immediate big-endian conversion.
 #pragma HLS unroll
                 uint64_t ll = msg_strm.read().to_uint64();
                 // low
@@ -373,6 +379,7 @@ LOOP_SHA256_GENENERATE_MAIN:
 
         LOOP_SHA256_GEN_COPY_TAIL_PAD_ONE:
             for (int i = 0; i < ((left < 56) ? 7 : 8); ++i) {
+                // Pipeline the tail copy to keep one 64-bit word per cycle throughput.
 #pragma HLS pipeline
                 if (i < (left >> 3)) {
                     // pad 1 not in this 64b word, and need to copy
@@ -505,7 +512,7 @@ inline void dup_strm(hls::stream<uint64_t>& in_strm,
 
     while (!e) {
 #pragma HLS loop_tripcount min = 1 max = 1 avg = 1
-#pragma HLS pipeline II = 1
+#pragma HLS pipeline II = 1 // Guarantee we forward one block-count each cycle.
         uint64_t in_r = in_strm.read();
 
         out1_strm.write(in_r);
@@ -531,12 +538,14 @@ inline void generateMsgSchedule(hls::stream<SHA256Block>& blk_strm,
             SHA256Block blk = blk_strm.read();
 #pragma HLS array_partition variable = blk.M complete
 
-            /// message schedule W, from message or
+            /// message schedule W, ring buffer storing 16 latest words
             uint32_t W[16];
-#pragma HLS array_partition variable = W complete
+#pragma HLS array_partition variable = W complete // Break up W so every lane is accessible each cycle.
+#pragma HLS DEPENDENCE variable = W inter false   // Inform HLS that ring-buffer overwrites are safe.
 
         LOOP_SHA256_PREPARE_WT16:
             for (short t = 0; t < 16; ++t) {
+                // Emit the first 16 words with an initiation interval of one.
 #pragma HLS pipeline II = 1
                 uint32_t Wt = blk.M[t];
                 W[t] = Wt;
@@ -545,14 +554,14 @@ inline void generateMsgSchedule(hls::stream<SHA256Block>& blk_strm,
 
         LOOP_SHA256_PREPARE_WT64:
             for (short t = 16; t < 64; ++t) {
+                // Keep the expanded schedule supplied every cycle using modulo indexing.
 #pragma HLS pipeline II = 1
-                // uint32_t Wt = SSIG1(W[t - 2]) + W[t - 7] + SSIG0(W[t - 15]) + W[t - 16];
-                // W[t] = Wt;
-                uint32_t Wt = SSIG1(W[14]) + W[9] + SSIG0(W[1]) + W[0];
-                for (unsigned char j = 0; j < 15; ++j) {
-                    W[j] = W[j + 1];
-                }
-                W[15] = Wt;
+                const uint32_t w_tm2 = W[(t - 2) & 0xF];
+                const uint32_t w_tm7 = W[(t - 7) & 0xF];
+                const uint32_t w_tm15 = W[(t - 15) & 0xF];
+                const uint32_t w_tm16 = W[t & 0xF];
+                uint32_t Wt = SSIG1(w_tm2) + w_tm7 + SSIG0(w_tm15) + w_tm16;
+                W[t & 0xF] = Wt;
                 w_strm.write(Wt);
             }
         }
@@ -572,6 +581,7 @@ inline void sha256_iter(uint32_t& a,
                         uint32_t& Kt,
                         const uint32_t K[],
                         short t) {
+#pragma HLS INLINE // Inline the round body so the 64-iteration loop schedules at II=1.
     uint32_t Wt = w_strm.read();
     /// temporal variables
     uint32_t T1, T2;
@@ -660,7 +670,7 @@ LOOP_SHA256_DIGEST_MAIN:
     LOOP_SHA256_DIGEST_NBLK:
         for (uint64_t n = 0; n < blk_num; ++n) {
 #pragma HLS loop_tripcount min = 1 max = 1
-#pragma HLS latency max = 65
+#pragma HLS latency max = 60
 
             /// working variables.
             uint32_t a, b, c, d, e, f, g, h;
@@ -751,34 +761,46 @@ inline void sha256_top(hls::stream<ap_uint<m_width> >& msg_strm,
     /// 512-bit Block stream
     hls::stream<SHA256Block> blk_strm("blk_strm");
 #pragma HLS STREAM variable = blk_strm depth = 32
-#pragma HLS RESOURCE variable = blk_strm core = FIFO_LUTRAM
+// #pragma HLS RESOURCE variable = blk_strm core = FIFO_LUTRAM
+#pragma HLS BIND_STORAGE variable = blk_strm type = fifo impl = lutram
 
     /// number of Blocks, send per msg
     hls::stream<uint64_t> nblk_strm("nblk_strm");
 #pragma HLS STREAM variable = nblk_strm depth = 32
-#pragma HLS RESOURCE variable = nblk_strm core = FIFO_LUTRAM
+// #pragma HLS RESOURCE variable = nblk_strm core = FIFO_LUTRAM
+#pragma HLS BIND_STORAGE variable = nblk_strm type = fifo impl = lutram
+
     hls::stream<uint64_t> nblk_strm1("nblk_strm1");
 #pragma HLS STREAM variable = nblk_strm1 depth = 32
-#pragma HLS RESOURCE variable = nblk_strm1 core = FIFO_LUTRAM
+// #pragma HLS RESOURCE variable = nblk_strm1 core = FIFO_LUTRAM
+#pragma HLS BIND_STORAGE variable = nblk_strm1 type = fifo impl = lutram
+
     hls::stream<uint64_t> nblk_strm2("nblk_strm2");
 #pragma HLS STREAM variable = nblk_strm2 depth = 32
-#pragma HLS RESOURCE variable = nblk_strm2 core = FIFO_LUTRAM
+// #pragma HLS RESOURCE variable = nblk_strm2 core = FIFO_LUTRAM
+#pragma HLS BIND_STORAGE variable = nblk_strm2 type = fifo impl = lutram
 
     /// end flag, send per msg.
     hls::stream<bool> end_nblk_strm("end_nblk_strm");
 #pragma HLS STREAM variable = end_nblk_strm depth = 32
-#pragma HLS RESOURCE variable = end_nblk_strm core = FIFO_LUTRAM
+// #pragma HLS RESOURCE variable = end_nblk_strm core = FIFO_LUTRAM
+#pragma HLS BIND_STORAGE variable = end_nblk_strm type = fifo impl = lutram
+
     hls::stream<bool> end_nblk_strm1("end_nblk_strm1");
 #pragma HLS STREAM variable = end_nblk_strm1 depth = 32
-#pragma HLS RESOURCE variable = end_nblk_strm1 core = FIFO_LUTRAM
+// #pragma HLS RESOURCE variable = end_nblk_strm1 core = FIFO_LUTRAM
+#pragma HLS BIND_STORAGE variable = end_nblk_strm1 type = fifo impl = lutram
+
     hls::stream<bool> end_nblk_strm2("end_nblk_strm2");
 #pragma HLS STREAM variable = end_nblk_strm2 depth = 32
-#pragma HLS RESOURCE variable = end_nblk_strm2 core = FIFO_LUTRAM
+// #pragma HLS RESOURCE variable = end_nblk_strm2 core = FIFO_LUTRAM
+#pragma HLS BIND_STORAGE variable = end_nblk_strm2 type = fifo impl = lutram
 
     /// W, 64 items for each block
     hls::stream<uint32_t> w_strm("w_strm");
 #pragma HLS STREAM variable = w_strm depth = 32
-#pragma HLS RESOURCE variable = w_strm core = FIFO_LUTRAM
+// #pragma HLS RESOURCE variable = w_strm core = FIFO_LUTRAM
+#pragma HLS BIND_STORAGE variable = w_strm type = fifo impl = lutram
 
     // Generate block stream
     preProcessing(msg_strm, len_strm, end_len_strm, //

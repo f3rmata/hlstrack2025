@@ -16,14 +16,23 @@ from pathlib import Path
 from typing import Optional, Dict, List
 
 # 添加prompts目录到路径
-sys.path.insert(0, str(Path(__file__).parent.parent / "prompts"))
+PROMPTS_DIR = Path(__file__).parent.parent / "prompts"
+sys.path.insert(0, str(PROMPTS_DIR))
 
-try:
-    from hls_optimization_prompts import HLSPromptBuilder
-except ImportError:
-    print("Error: Cannot import hls_optimization_prompts.py")
-    print("Make sure the file exists in .github/prompts/")
-    sys.exit(1)
+
+# 动态加载HLSPromptBuilder，避免静态分析器的导入错误并兼容缺失路径
+def _load_prompt_builder():
+    import importlib.util
+
+    module_name = "hls_optimization_prompts"
+    module_path = PROMPTS_DIR / f"{module_name}.py"
+    if module_path.exists():
+        spec = importlib.util.spec_from_file_location(module_name, str(module_path))
+        if spec and spec.loader:
+            module = importlib.util.module_from_spec(spec)
+            spec.loader.exec_module(module)  # type: ignore[attr-defined]
+            return getattr(module, "HLSPromptBuilder", None)
+    return None
 
 
 class HLSOptimizer:
@@ -33,7 +42,7 @@ class HLSOptimizer:
         "sha256": {
             "name": "SHA-256",
             "description": "cryptographic hash function",
-            "test_path": "security/L1/tests/sha224_256/sha256",
+            "test_path": "security/L1/tests/hmac/sha256",
             "header_path": "security/L1/include/xf_security/sha224_256.hpp",
             "key_functions": ["sha256Digest", "generateMsgSchedule", "preProcessing"],
         },
@@ -73,15 +82,24 @@ class HLSOptimizer:
         if workspace_root:
             self.root = Path(workspace_root)
         else:
-            self.root = self._find_workspace_root()
-
-        if not self.root:
-            raise RuntimeError(
-                "Cannot find workspace root (no .github directory found)"
-            )
+            found = self._find_workspace_root()
+            if found is None:
+                print(
+                    "Error: Cannot determine workspace root (no .github directory found)"
+                )
+                sys.exit(1)
+            self.root = found
 
         # 初始化提示词构建器
-        self.builder = HLSPromptBuilder(
+        PromptBuilderCls = _load_prompt_builder()
+        if PromptBuilderCls is None:
+            print("Error: Cannot import hls_optimization_prompts.py")
+            print(
+                f"Make sure the file exists in {PROMPTS_DIR}/ and defines HLSPromptBuilder"
+            )
+            sys.exit(1)
+
+        self.builder = PromptBuilderCls(
             algo_name=self.config["name"],
             func_description=self.config["description"],
             problem_type=self.config["name"],
@@ -196,6 +214,7 @@ class HLSOptimizer:
                 test_path / "hls" / "reports" / "hls_compile.rpt",
             ]
 
+            print(possible_paths)
             for path in possible_paths:
                 if path.exists():
                     report_file = path
@@ -276,7 +295,7 @@ class HLSOptimizer:
                     self.root
                     / ".github"
                     / "prompts"
-                    / f"{self.problem}_pipeline_prompt.md"
+                    / f"{self.problem}_pipeline.prompt.md"
                 )
                 self.save_prompt(prompt, output_path)
 
@@ -334,7 +353,7 @@ class HLSOptimizer:
                     self.root
                     / ".github"
                     / "prompts"
-                    / f"{self.problem}_pragma{func_suffix}_prompt.md"
+                    / f"{self.problem}_pragma{func_suffix}.prompt.md"
                 )
                 self.save_prompt(prompt, output_path)
 
@@ -369,7 +388,7 @@ class HLSOptimizer:
                     self.root
                     / ".github"
                     / "prompts"
-                    / f"{self.problem}_analysis_prompt.md"
+                    / f"{self.problem}_analysis.prompt.md"
                 )
                 self.save_prompt(prompt, output_path)
 

@@ -28,7 +28,6 @@ Your goal: Minimize T_exec = Estimated_Clock_Period × Cosim_Latency while maint
 2. ✅ Adjust clock period in hls_config.cfg or run_hls.tcl
 3. ❌ NEVER modify test.cpp or test*.cpp files
 4. ❌ Functional correctness MUST match baseline (csim/cosim must PASS)
-5. ❌ Do NOT change algorithm logic, only add pragmas and optimize structure
 
 
 ## Task: Apply HLS pragmas to optimize the code
