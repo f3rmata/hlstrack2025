@@ -48,6 +48,7 @@ Target: {ALGO_NAME} - {FUNCTION_DESCRIPTION}
 Device: Zynq-7000 (xc7z020-clg484-1), Vitis HLS 2024.2
 
 Your goal: Minimize T_exec = Estimated_Clock_Period × Cosim_Latency while maintaining functional correctness.
+You can use `make run TARGET=cosim XPART=xc7z020-clg484-1` to test preformance
 """
 
     # Pragma知识库 (精简版，包含最关键的优化指令)

@@ -4,6 +4,7 @@ Target: SHA-256 - cryptographic hash function
 Device: Zynq-7000 (xc7z020-clg484-1), Vitis HLS 2024.2
 
 Your goal: Minimize T_exec = Estimated_Clock_Period × Cosim_Latency while maintaining functional correctness.
+You can use `make run TARGET=cosim XPART=xc7z020-clg484-1` to test preformance
 
 
 ## Competition Constraints (Vitis HLS 2024.2, xc7z020-clg484-1)
@@ -276,7 +277,7 @@ LOOP_SHA256_GENENERATE_MAIN:
 #pragma HLS loop_tripcount min = 0 max = 1
             /// message block.
             SHA256Block b0;
-#pragma HLS array_partition variable = b0.M complete
+#pragma HLS array_partition variable = b0.M complete // Provide parallel access to all 16 message words.
         // this block will hold 64 byte of message.
         LOOP_SHA256_GEN_ONE_FULL_BLK:
             for (int i = 0; i < 16; ++i) {
@@ -305,7 +306,7 @@ LOOP_SHA256_GENENERATE_MAIN:
 
             /// last block
             SHA256Block b;
-#pragma HLS array_partition variable = b.M complete
+#pragma HLS array_partition variable = b.M complete // Enable simultaneous word updates during padding.
             // pad 1
             b.M[0] = 0x80000000UL;
             _XF_SECURITY_PRINT("DEBUG: M[0] =\t%08x (pad 1)\n", b.M[0]);
@@ -484,7 +485,7 @@ LOOP_SHA256_GENENERATE_MAIN:
 #pragma HLS loop_tripcount min = 0 max = 1
             /// message block.
             SHA256Block b0;
-#pragma HLS array_partition variable = b0.M complete
+#pragma HLS array_partition variable = b0.M complete // Allow concurrent access to the 16×32-bit words.
 
         // this block will hold 64 byte of message.
         LOOP_SHA256_GEN_ONE_FULL_BLK:
@@ -756,13 +757,9 @@ inline void sha256_iter(uint32_t& a,
 #pragma HLS INLINE // Inline the round body so the 64-iteration loop schedules at II=1.
     uint32_t Wt = w_strm.read();
     /// temporal variables
-    ap_uint<33> t1_stage0 = (ap_uint<33>)h + (ap_uint<33>)BSIG1(e);
-    ap_uint<33> t1_stage1 = t1_stage0 + (ap_uint<33>)CH(e, f, g);
-    ap_uint<33> t1_stage2 = t1_stage1 + (ap_uint<33>)Kt;
-    ap_uint<33> t1_stage3 = t1_stage2 + (ap_uint<33>)Wt;
-    uint32_t T1 = (uint32_t)t1_stage3;
-    ap_uint<33> T2_ext = (ap_uint<33>)BSIG0(a) + (ap_uint<33>)MAJ(a, b, c);
-    uint32_t T2 = (uint32_t)T2_ext;
+    uint32_t T1, T2;
+    T1 = h + BSIG1(e) + CH(e, f, g) + Kt + Wt;
+    T2 = BSIG0(a) + MAJ(a, b, c);
 
     // update working variables.
     h = g;
@@ -846,6 +843,7 @@ LOOP_SHA256_DIGEST_MAIN:
     LOOP_SHA256_DIGEST_NBLK:
         for (uint64_t n = 0; n < blk_num; ++n) {
 #pragma HLS loop_tripcount min = 1 max = 1
+#pragma HLS latency max = 60
 
             /// working variables.
             uint32_t a, b, c, d, e, f, g, h;
@@ -863,7 +861,7 @@ LOOP_SHA256_DIGEST_MAIN:
             uint32_t Kt = K[0];
         LOOP_SHA256_UPDATE_64_ROUNDS:
             for (short t = 0; t < 64; ++t) {
-#pragma HLS pipeline II = 1 // Sustain one SHA-256 round per clock cycle.
+#pragma HLS pipeline II = 1
                 sha256_iter(a, b, c, d, e, f, g, h, w_strm, Kt, K, t);
             } // 64 round loop
 
@@ -932,38 +930,50 @@ inline void sha256_top(hls::stream<ap_uint<m_width> >& msg_strm,
                        hls::stream<bool>& end_len_strm,
                        hls::stream<ap_uint<h_width> >& hash_strm,
                        hls::stream<bool>& end_hash_strm) {
-#pragma HLS DATAFLOW // Build a streaming pipeline across pre-processing, schedule and digest stages.
+#pragma HLS DATAFLOW
     /// 512-bit Block stream
     hls::stream<SHA256Block> blk_strm("blk_strm");
-#pragma HLS STREAM variable = blk_strm depth = 32 // Buffer multiple blocks to decouple producer/consumer rates.
-#pragma HLS RESOURCE variable = blk_strm core = FIFO_LUTRAM // Use LUTRAM to keep BRAM usage low for shallow FIFOs.
+#pragma HLS STREAM variable = blk_strm depth = 32
+// #pragma HLS RESOURCE variable = blk_strm core = FIFO_LUTRAM
+#pragma HLS BIND_STORAGE variable = blk_strm type = fifo impl = lutram
 
     /// number of Blocks, send per msg
     hls::stream<uint64_t> nblk_strm("nblk_strm");
-#pragma HLS STREAM variable = nblk_strm depth = 32 // Provide elasticity for block counts between stages.
-#pragma HLS RESOURCE variable = nblk_strm core = FIFO_LUTRAM
+#pragma HLS STREAM variable = nblk_strm depth = 32
+// #pragma HLS RESOURCE variable = nblk_strm core = FIFO_LUTRAM
+#pragma HLS BIND_STORAGE variable = nblk_strm type = fifo impl = lutram
+
     hls::stream<uint64_t> nblk_strm1("nblk_strm1");
 #pragma HLS STREAM variable = nblk_strm1 depth = 32
-#pragma HLS RESOURCE variable = nblk_strm1 core = FIFO_LUTRAM
+// #pragma HLS RESOURCE variable = nblk_strm1 core = FIFO_LUTRAM
+#pragma HLS BIND_STORAGE variable = nblk_strm1 type = fifo impl = lutram
+
     hls::stream<uint64_t> nblk_strm2("nblk_strm2");
 #pragma HLS STREAM variable = nblk_strm2 depth = 32
-#pragma HLS RESOURCE variable = nblk_strm2 core = FIFO_LUTRAM
+// #pragma HLS RESOURCE variable = nblk_strm2 core = FIFO_LUTRAM
+#pragma HLS BIND_STORAGE variable = nblk_strm2 type = fifo impl = lutram
 
     /// end flag, send per msg.
     hls::stream<bool> end_nblk_strm("end_nblk_strm");
 #pragma HLS STREAM variable = end_nblk_strm depth = 32
-#pragma HLS RESOURCE variable = end_nblk_strm core = FIFO_LUTRAM
+// #pragma HLS RESOURCE variable = end_nblk_strm core = FIFO_LUTRAM
+#pragma HLS BIND_STORAGE variable = end_nblk_strm type = fifo impl = lutram
+
     hls::stream<bool> end_nblk_strm1("end_nblk_strm1");
 #pragma HLS STREAM variable = end_nblk_strm1 depth = 32
-#pragma HLS RESOURCE variable = end_nblk_strm1 core = FIFO_LUTRAM
+// #pragma HLS RESOURCE variable = end_nblk_strm1 core = FIFO_LUTRAM
+#pragma HLS BIND_STORAGE variable = end_nblk_strm1 type = fifo impl = lutram
+
     hls::stream<bool> end_nblk_strm2("end_nblk_strm2");
 #pragma HLS STREAM variable = end_nblk_strm2 depth = 32
-#pragma HLS RESOURCE variable = end_nblk_strm2 core = FIFO_LUTRAM
+// #pragma HLS RESOURCE variable = end_nblk_strm2 core = FIFO_LUTRAM
+#pragma HLS BIND_STORAGE variable = end_nblk_strm2 type = fifo impl = lutram
 
     /// W, 64 items for each block
     hls::stream<uint32_t> w_strm("w_strm");
-#pragma HLS STREAM variable = w_strm depth = 32 // Allow message schedule to pre-compute ahead of digest rounds.
-#pragma HLS RESOURCE variable = w_strm core = FIFO_LUTRAM
+#pragma HLS STREAM variable = w_strm depth = 32
+// #pragma HLS RESOURCE variable = w_strm core = FIFO_LUTRAM
+#pragma HLS BIND_STORAGE variable = w_strm type = fifo impl = lutram
 
     // Generate block stream
     preProcessing(msg_strm, len_strm, end_len_strm, //
