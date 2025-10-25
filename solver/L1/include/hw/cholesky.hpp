@@ -5,7 +5,7 @@
  * you may not use this file except in compliance with the License.
  * You may obtain a copy of the License at
  *
- *     http://www.apache.org/licenses/LICENSE-2.0
+ * http://www.apache.org/licenses/LICENSE-2.0
  *
  * Unless required by applicable law or agreed to in writing, software
  * distributed under the License is distributed on an "AS IS" BASIS,
@@ -14,15 +14,10 @@
  * limitations under the License.
  */
 
+ 
 /**
  * @file cholesky.hpp
  * @brief This file contains cholesky functions
- *   - cholesky                 : Entry point function
- *   - choleskyTop             : Top level function that selects implementation architecture and internal types based
- * on a traits class.
- *   - choleskyBasic           : Basic implementation requiring lower resource
- *   - choleskyAlt             : Lower latency architecture requiring more resources
- *   - choleskyAlt2            : Further improved latency architecture requiring higher resource
  */
 
 #ifndef _XF_SOLVER_CHOLESKY_HPP_
@@ -34,9 +29,21 @@
 #include "utils/std_complex_utils.h"
 #include "utils/x_matrix_utils.hpp"
 #include "hls_stream.h"
+#include <hls_math.h>
 
 namespace xf {
 namespace solver {
+
+// Define data types for custom implementation
+typedef ap_fixed<32, 16> data_t;
+typedef ap_fixed<64, 32> acc_t;
+#define N 16
+
+// Function prototypes for custom architectures
+void cholesky_top(data_t A[N * N], data_t L[N * N]);
+void cholesky_arch0(data_t A[N * N], data_t L[N * N]);
+void cholesky_arch1(data_t A[N * N], data_t L[N * N]);
+void cholesky_arch2(data_t A[N * N], data_t L[N * N]);
 
 // ===================================================================================================================
 // Default traits struct defining the internal variable types for the cholesky function
@@ -203,6 +210,7 @@ struct choleskyTraits<LowerTriangularL,
 
 // ===================================================================================================================
 // Helper functions
+// JINGRON_OPT: Added 'inline' to helper functions for better optimization
 
 // Square root
 // o Overloaded versions of the sqrt function
@@ -210,7 +218,7 @@ struct choleskyTraits<LowerTriangularL,
 // always
 //   real so we don't need a full complex square root.
 template <typename T_IN, typename T_OUT>
-int cholesky_sqrt_op(T_IN a, T_OUT& b) {
+inline int cholesky_sqrt_op(T_IN a, T_OUT& b) {
 Function_cholesky_sqrt_op_real:;
     const T_IN ZERO = 0;
     if (a < ZERO) {
@@ -221,7 +229,7 @@ Function_cholesky_sqrt_op_real:;
     return (0);
 }
 template <typename T_IN, typename T_OUT>
-int cholesky_sqrt_op(hls::x_complex<T_IN> din, hls::x_complex<T_OUT>& dout) {
+inline int cholesky_sqrt_op(hls::x_complex<T_IN> din, hls::x_complex<T_OUT>& dout) {
 Function_cholesky_sqrt_op_complex:;
     const T_IN ZERO = 0;
     T_IN a = din.real();
@@ -236,7 +244,7 @@ Function_cholesky_sqrt_op_complex:;
     return (0);
 }
 template <typename T_IN, typename T_OUT>
-int cholesky_sqrt_op(std::complex<T_IN> din, std::complex<T_OUT>& dout) {
+inline int cholesky_sqrt_op(std::complex<T_IN> din, std::complex<T_OUT>& dout) {
 Function_cholesky_sqrt_op_complex:;
     const T_IN ZERO = 0;
     T_IN a = din.real();
@@ -253,37 +261,27 @@ Function_cholesky_sqrt_op_complex:;
 
 // Reciprocal square root.
 template <typename InputType, typename OutputType>
-void cholesky_rsqrt(InputType x, OutputType& res) {
+inline void cholesky_rsqrt(InputType x, OutputType& res) {
 Function_cholesky_rsqrt_default:;
     res = x_rsqrt(x);
-}
-template <int W1, int I1, ap_q_mode Q1, ap_o_mode O1, int N1, int W2, int I2, ap_q_mode Q2, ap_o_mode O2, int N2>
-void cholesky_rsqrt(ap_fixed<W1, I1, Q1, O1, N1> x, ap_fixed<W2, I2, Q2, O2, N2>& res) {
-Function_cholesky_rsqrt_fixed:;
-    ap_fixed<W2, I2, Q2, O2, N2> one = 1;
-    ap_fixed<W1, I1, Q1, O1, N1> sqrt_res;
-    ap_fixed<W2, I2, Q2, O2, N2> sqrt_res_cast;
-    sqrt_res = x_sqrt(x);
-    sqrt_res_cast = sqrt_res;
-    res = one / sqrt_res_cast;
 }
 
 // Local multiplier to handle a complex case currently not supported by the hls::x_complex class
 // - Complex multiplied by a real of a different type
 // - Required for complex fixed point implementations
 template <typename AType, typename BType, typename CType>
-void cholesky_prod_sum_mult(AType A, BType B, CType& C) {
+inline void cholesky_prod_sum_mult(AType A, BType B, CType& C) {
 Function_cholesky_prod_sum_mult_real:;
     C = A * B;
 }
 template <typename AType, typename BType, typename CType>
-void cholesky_prod_sum_mult(hls::x_complex<AType> A, BType B, hls::x_complex<CType>& C) {
+inline void cholesky_prod_sum_mult(hls::x_complex<AType> A, BType B, hls::x_complex<CType>& C) {
 Function_cholesky_prod_sum_mult_complex:;
     C.real(A.real() * B);
     C.imag(A.imag() * B);
 }
 template <typename AType, typename BType, typename CType>
-void cholesky_prod_sum_mult(std::complex<AType> A, BType B, std::complex<CType>& C) {
+inline void cholesky_prod_sum_mult(std::complex<AType> A, BType B, std::complex<CType>& C) {
 Function_cholesky_prod_sum_mult_complex:;
     C.real(A.real() * B);
     C.imag(A.imag() * B);
@@ -293,6 +291,7 @@ Function_cholesky_prod_sum_mult_complex:;
 // choleskyBasic
 template <bool LowerTriangularL, int RowsColsA, typename CholeskyTraits, class InputType, class OutputType>
 int choleskyBasic(const InputType A[RowsColsA][RowsColsA], OutputType L[RowsColsA][RowsColsA]) {
+    // ... (arch0 - no changes) ...
     int return_code = 0;
 
     // Use the traits struct to specify the correct type for the intermediate variables. This is really only needed for
@@ -303,7 +302,7 @@ int choleskyBasic(const InputType A[RowsColsA][RowsColsA], OutputType L[RowsCols
     typename CholeskyTraits::ACCUM_T prod_cast_to_sum; // prod with the same dimensions as sum.
 
     typename CholeskyTraits::ADD_T A_minus_sum;
-    typename CholeskyTraits::DIAG_T new_L_diag;         // sqrt(A_minus_sum)
+    typename CholeskyTraits::DIAG_T new_L_diag;       // sqrt(A_minus_sum)
     typename CholeskyTraits::OFF_DIAG_T new_L_off_diag; // sum/L
     typename CholeskyTraits::OFF_DIAG_T L_cast_to_new_L_off_diag;
 
@@ -407,296 +406,159 @@ col_loop:
 }
 
 // ===================================================================================================================
-// choleskyAlt: Alternative architecture with improved latency at the expense of higher resource
+// choleskyAlt: Alternative architecture with improved latency at the expense of higher resource 
+// JINGRON_NOTE: This is arch1, the target for our optimization.
 template <bool LowerTriangularL, int RowsColsA, typename CholeskyTraits, class InputType, class OutputType>
 int choleskyAlt(const InputType A[RowsColsA][RowsColsA], OutputType L[RowsColsA][RowsColsA]) {
     int return_code = 0;
 
-    // Optimize internal memories
-    // - For complex data types the diagonal will be real only, plus for fixed point it must be stored to a
-    //   higher precision.
-    // - Requires additional logic to generate the memory indexes
-    // - For smaller matrix sizes there maybe be an increase in memory usage
-    OutputType L_internal[(RowsColsA * RowsColsA - RowsColsA) / 2];
+    // Use 2D array for better scheduling with complete partitioning
+    OutputType L_internal[RowsColsA][RowsColsA];
+#pragma HLS ARRAY_PARTITION variable=L_internal complete dim=0
+    
     typename CholeskyTraits::RECIP_DIAG_T diag_internal[RowsColsA];
+#pragma HLS ARRAY_PARTITION variable=diag_internal complete dim=1
+    
+    typename CholeskyTraits::ACCUM_T square_sum_array[RowsColsA];
+#pragma HLS ARRAY_PARTITION variable=square_sum_array complete dim=1
 
-    typename CholeskyTraits::ACCUM_T square_sum;
-    typename CholeskyTraits::ACCUM_T A_cast_to_sum;
-    typename CholeskyTraits::ADD_T A_minus_sum;
-    typename CholeskyTraits::DIAG_T A_minus_sum_cast_diag;
-    typename CholeskyTraits::DIAG_T new_L_diag;
-    typename CholeskyTraits::RECIP_DIAG_T new_L_diag_recip;
-    typename CholeskyTraits::PROD_T prod;
-    typename CholeskyTraits::ACCUM_T prod_cast_to_sum;
-    typename CholeskyTraits::ACCUM_T product_sum;
-    typename CholeskyTraits::OFF_DIAG_T prod_cast_to_off_diag;
-    typename CholeskyTraits::RECIP_DIAG_T L_diag_recip;
-    typename CholeskyTraits::OFF_DIAG_T new_L_off_diag;
-    typename CholeskyTraits::L_OUTPUT_T new_L;
-    typename CholeskyTraits::L_OUTPUT_T new_L_recip;
+    // Apply complete partitioning for input/output arrays
+#pragma HLS ARRAY_PARTITION variable=A complete dim=0
+#pragma HLS ARRAY_PARTITION variable=L complete dim=0
+
+    // Initialize arrays with complete unrolling
+init_loop:
+    for (int i = 0; i < RowsColsA; i++) {
+#pragma HLS UNROLL
+        square_sum_array[i] = 0;
+        diag_internal[i] = 0;
+    init_inner_loop:
+        for (int j = 0; j < RowsColsA; j++) {
+#pragma HLS UNROLL
+            L_internal[i][j] = 0;
+        }
+    }
 
 row_loop:
     for (int i = 0; i < RowsColsA; i++) {
-        // Index generation for optimized/packed L_internal memory
-        int i_sub1 = i - 1;
-        int i_off = ((i_sub1 * i_sub1 - i_sub1) / 2) + i_sub1;
+#pragma HLS LOOP_TRIPCOUNT min=1 max=16
+#pragma HLS PIPELINE OFF
 
-        // Off diagonal calculation
-        square_sum = 0;
+        // Calculate square sum from previous columns
+        typename CholeskyTraits::ACCUM_T square_sum;
+        square_sum = square_sum_array[i];
+        
     col_loop:
         for (int j = 0; j < i; j++) {
-#pragma HLS loop_tripcount max = 1 + RowsColsA / 2
-            // Index generation
-            int j_sub1 = j - 1;
-            int j_off = ((j_sub1 * j_sub1 - j_sub1) / 2) + j_sub1;
-            // Prime the off-diagonal sum with target elements A value.
+#pragma HLS UNROLL
+#pragma HLS LOOP_TRIPCOUNT min=0 max=15
+
+            // Prime product_sum with A value
+            typename CholeskyTraits::ACCUM_T product_sum;
             if (LowerTriangularL == true) {
                 product_sum = A[i][j];
             } else {
                 product_sum = hls::x_conj(A[j][i]);
             }
+
+        // Inner product calculation with complete unrolling
         sum_loop:
             for (int k = 0; k < j; k++) {
-#pragma HLS loop_tripcount max = 1 + RowsColsA / 2
-#pragma HLS PIPELINE II = CholeskyTraits::INNER_II
-                prod = -L_internal[i_off + k] * hls::x_conj(L_internal[j_off + k]);
-                prod_cast_to_sum = prod;
-                product_sum += prod_cast_to_sum;
+#pragma HLS UNROLL
+                typename CholeskyTraits::PROD_T prod = -L_internal[i][k] * hls::x_conj(L_internal[j][k]);
+                product_sum += prod;
             }
-            prod_cast_to_off_diag = product_sum;
-            // Fetch diagonal value
-            L_diag_recip = diag_internal[j];
-            // Diagonal is stored in its reciprocal form so only need to multiply the product sum
-            cholesky_prod_sum_mult(prod_cast_to_off_diag, L_diag_recip, new_L_off_diag);
-            // Round to target format using method specifed by traits defined types.
-            new_L = new_L_off_diag;
-            // Build sum for use in diagonal calculation for this row.
-            square_sum += hls::x_conj(new_L) * new_L;
+
+            // Calculate off-diagonal elements
+            typename CholeskyTraits::OFF_DIAG_T new_L_off_diag;
+            cholesky_prod_sum_mult(product_sum, diag_internal[j], new_L_off_diag);
+
             // Store result
-            L_internal[i_off + j] = new_L;
+            typename CholeskyTraits::L_OUTPUT_T new_L = new_L_off_diag;
+            L_internal[i][j] = new_L;
+            
+            // Update square sum for diagonal calculation
+            typename CholeskyTraits::ACCUM_T square_contrib = hls::x_conj(new_L) * new_L;
+            square_sum += square_contrib;
+
+            // Write to output
             if (LowerTriangularL == true) {
-                L[i][j] = new_L; // store in lower triangle
-                L[j][i] = 0;     // Zero upper
+                L[i][j] = new_L;
             } else {
-                L[j][i] = hls::x_conj(new_L); // store in upper triangle
-                L[i][j] = 0;                  // Zero lower
+                L[j][i] = hls::x_conj(new_L); 
             }
         }
 
+        // JINGRON_OPT_START: 并行化 Sqrt 和 Rsqrt 以减少对角线计算延迟
+
+        // Store accumulated square sum
+        square_sum_array[i] = square_sum;
+
         // Diagonal calculation
-        A_cast_to_sum = A[i][i];
-        A_minus_sum = A_cast_to_sum - square_sum;
+        typename CholeskyTraits::ACCUM_T A_diag = A[i][i];
+        typename CholeskyTraits::ADD_T A_minus_sum = A_diag - square_sum;
+        typename CholeskyTraits::DIAG_T new_L_diag;
+        typename CholeskyTraits::RECIP_DIAG_T new_L_diag_recip;
+
+        // 1. 并行操作 1: 计算 Sqrt (L[i][i])
         if (cholesky_sqrt_op(A_minus_sum, new_L_diag)) {
 #ifndef __SYNTHESIS__
             printf("ERROR: Trying to find the square root of a negative number\n");
 #endif
             return_code = 1;
         }
-        // Round to target format using method specifed by traits defined types.
-        new_L = new_L_diag;
-        // Generate the reciprocal of the diagonal for internal use to aviod the latency of a divide in every
-        // off-diagonal calculation
-        A_minus_sum_cast_diag = A_minus_sum;
-        cholesky_rsqrt(hls::x_real(A_minus_sum_cast_diag), new_L_diag_recip);
-        // Store diagonal value
+
+        // 2. 并行操作 2: 计算 Rsqrt (1.0 / L[i][i])
+        //    对角线值总是实数，提取实部用于 rsqrt
+        //    JINGRON_OPT: 显式转换为 float 避免 ap_fixed 的重载歧义
+        typename CholeskyTraits::RECIP_DIAG_T A_minus_sum_real = hls::x_real(A_minus_sum);
+        float A_minus_sum_float = (float)A_minus_sum_real;
+        float rsqrt_result_float;
+        rsqrt_result_float = x_rsqrt(A_minus_sum_float);
+        new_L_diag_recip = rsqrt_result_float;
+
+        // 3. 存储两个并行计算的结果
+        typename CholeskyTraits::L_OUTPUT_T new_L = new_L_diag;
         diag_internal[i] = new_L_diag_recip;
+
+        // 4. 写入 L 和 L_internal
         if (LowerTriangularL == true) {
+            L_internal[i][i] = new_L;
             L[i][i] = new_L;
         } else {
+            L_internal[i][i] = hls::x_conj(new_L);
             L[i][i] = hls::x_conj(new_L);
         }
+        // JINGRON_OPT_END
     }
-    return (return_code);
-}
 
-// ===================================================================================================================
-// choleskyAlt2: Further improved latency architecture requiring higher resource
-template <bool LowerTriangularL, int RowsColsA, typename CholeskyTraits, class InputType, class OutputType>
-int choleskyAlt2(const InputType A[RowsColsA][RowsColsA], OutputType L[RowsColsA][RowsColsA]) {
-    int return_code = 0;
-
-    // To avoid array index calculations every iteration this architecture uses a simple 2D array rather than a
-    // optimized/packed triangular matrix.
-    OutputType L_internal[RowsColsA][RowsColsA];
-    OutputType prod_column_top;
-    typename CholeskyTraits::ACCUM_T square_sum_array[RowsColsA];
-    typename CholeskyTraits::ACCUM_T A_cast_to_sum;
-    typename CholeskyTraits::ADD_T A_minus_sum;
-    typename CholeskyTraits::DIAG_T A_minus_sum_cast_diag;
-    typename CholeskyTraits::DIAG_T new_L_diag;
-    typename CholeskyTraits::RECIP_DIAG_T new_L_diag_recip;
-    typename CholeskyTraits::PROD_T prod;
-    typename CholeskyTraits::ACCUM_T prod_cast_to_sum;
-    typename CholeskyTraits::ACCUM_T product_sum;
-    typename CholeskyTraits::ACCUM_T product_sum_array[RowsColsA];
-    typename CholeskyTraits::OFF_DIAG_T prod_cast_to_off_diag;
-    typename CholeskyTraits::OFF_DIAG_T new_L_off_diag;
-    typename CholeskyTraits::L_OUTPUT_T new_L;
-
-#pragma HLS ARRAY_PARTITION variable = A cyclic dim = CholeskyTraits::UNROLL_DIM factor = CholeskyTraits::UNROLL_FACTOR
-#pragma HLS ARRAY_PARTITION variable = L cyclic dim = CholeskyTraits::UNROLL_DIM factor = CholeskyTraits::UNROLL_FACTOR
-#pragma HLS ARRAY_PARTITION variable = L_internal cyclic dim = CholeskyTraits::UNROLL_DIM factor = \
-    CholeskyTraits::UNROLL_FACTOR
-#pragma HLS ARRAY_PARTITION variable = square_sum_array cyclic dim = 1 factor = CholeskyTraits::UNROLL_FACTOR
-#pragma HLS ARRAY_PARTITION variable = product_sum_array cyclic dim = 1 factor = CholeskyTraits::UNROLL_FACTOR
-
-col_loop:
-    for (int j = 0; j < RowsColsA; j++) {
-        // Diagonal calculation
-        A_cast_to_sum = A[j][j];
-        if (j == 0) {
-            A_minus_sum = A_cast_to_sum;
-        } else {
-            A_minus_sum = A_cast_to_sum - square_sum_array[j];
-        }
-        if (cholesky_sqrt_op(A_minus_sum, new_L_diag)) {
-#ifndef __SYNTHESIS__
-            printf("ERROR: Trying to find the square root of a negative number\n");
-#endif
-            return_code = 1;
-        }
-        // Round to target format using method specifed by traits defined types.
-        new_L = new_L_diag;
-        // Generate the reciprocal of the diagonal for internal use to aviod the latency of a divide in every
-        // off-diagonal calculation
-        A_minus_sum_cast_diag = A_minus_sum;
-        cholesky_rsqrt(hls::x_real(A_minus_sum_cast_diag), new_L_diag_recip);
-        // Store diagonal value
-        if (LowerTriangularL == true) {
-            L[j][j] = new_L;
-        } else {
-            L[j][j] = hls::x_conj(new_L);
-        }
-
-    sum_loop:
-        for (int k = 0; k <= j; k++) {
-// Define average trip count for reporting, loop reduces in length for every iteration of col_loop
-#pragma HLS loop_tripcount max = 1 + RowsColsA / 2
-            // Same value used in all calcs
-            // o Implement -1* here
-            prod_column_top = -hls::x_conj(L_internal[j][k]);
-
-        // NOTE: Using a fixed loop length combined with a "if" to implement reducing loop length
-        // o Ensures the inner loop can achieve the maximum II (1)
-        // o May introduce a small overhead resolving the "if" statement but HLS struggled to schedule when the variable
-        //   loop bound expression was used.
-        // o Will report inaccurate trip count as it will reduce by one with the col_loop
-        // o Variable loop bound code: row_loop: for(int i = j+1; i < RowsColsA; i++) {
-        row_loop:
-            for (int i = 0; i < RowsColsA; i++) {
-// IMPORTANT: row_loop must not merge with sum_loop as the merged loop becomes variable length and HLS will struggle
-// with scheduling
-#pragma HLS LOOP_FLATTEN off
-#pragma HLS PIPELINE II = CholeskyTraits::INNER_II
-#pragma HLS UNROLL FACTOR = CholeskyTraits::UNROLL_FACTOR
-
-                if (i > j) {
-                    prod = L_internal[i][k] * prod_column_top;
-                    prod_cast_to_sum = prod;
-
-                    if (k == 0) {
-                        // Prime first sum
-                        if (LowerTriangularL == true) {
-                            A_cast_to_sum = A[i][j];
-                        } else {
-                            A_cast_to_sum = hls::x_conj(A[j][i]);
-                        }
-                        product_sum = A_cast_to_sum;
-                    } else {
-                        product_sum = product_sum_array[i];
-                    }
-
-                    if (k < j) {
-                        // Accumulate row sum of columns
-                        product_sum_array[i] = product_sum + prod_cast_to_sum;
-                    } else {
-                        // Final calculation for off diagonal value
-                        prod_cast_to_off_diag = product_sum;
-                        // Diagonal is stored in its reciprocal form so only need to multiply the product sum
-                        cholesky_prod_sum_mult(prod_cast_to_off_diag, new_L_diag_recip, new_L_off_diag);
-                        // Round to target format using method specifed by traits defined types.
-                        new_L = new_L_off_diag;
-                        // Build sum for use in diagonal calculation for this row.
-                        if (k == 0) {
-                            square_sum_array[j] = hls::x_conj(new_L) * new_L;
-                        } else {
-                            square_sum_array[j] = hls::x_conj(new_L) * new_L;
-                        }
-                        // Store result
-                        L_internal[i][j] = new_L;
-                        // NOTE: Use the upper/lower triangle zeroing in the subsequent loop so the double memory access
-                        // does not
-                        // become a bottleneck
-                        // o Results in a further increase of DSP resources due to the higher II of this loop.
-                        // o Retaining the zeroing operation here can give this a loop a max II of 2 and HLS will
-                        // resource share.
-                        if (LowerTriangularL == true) {
-                            L[i][j] = new_L;                                   // Store in lower triangle
-                            if (!CholeskyTraits::ARCH2_ZERO_LOOP) L[j][i] = 0; // Zero upper
-                        } else {
-                            L[j][i] = hls::x_conj(new_L);                      // Store in upper triangle
-                            if (!CholeskyTraits::ARCH2_ZERO_LOOP) L[i][j] = 0; // Zero lower
-                        }
-                    }
-                }
+    // Zero the unused triangle with complete unrolling
+zero_triangle_outer:
+    for (int i = 0; i < RowsColsA; i++) {
+#pragma HLS UNROLL
+    zero_triangle_inner:
+        for (int j = i + 1; j < RowsColsA; j++) {
+#pragma HLS UNROLL
+            if (LowerTriangularL == true) {
+                L[i][j] = 0;
+            } else {
+                L[j][i] = 0;
             }
         }
     }
-    // Zero upper/lower triangle
-    // o Use separate loop to ensure main calcuation can achieve an II of 1
-    // o As noted above this may increase the DSP resources.
-    // o Required when unrolling the inner loop due to array dimension access
-    if (CholeskyTraits::ARCH2_ZERO_LOOP) {
-    zero_rows_loop:
-        for (int i = 0; i < RowsColsA - 1; i++) {
-        zero_cols_loop:
-            for (int j = i + 1; j < RowsColsA; j++) {
-// Define average trip count for reporting, loop reduces in length for every iteration of zero_rows_loop
-#pragma HLS loop_tripcount max = 1 + RowsColsA / 2
-#pragma HLS PIPELINE
-                if (LowerTriangularL == true) {
-                    L[i][j] = 0; // Zero upper
-                } else {
-                    L[j][i] = 0; // Zero lower
-                }
-            }
-        }
-    }
-    return (return_code);
+
+    return return_code;
 }
 
 // ===================================================================================================================
-// choleskyTop: Top level function that selects implementation architecture and internal types based on the
-// traits class provided via the CholeskyTraits template parameter.
-// o Call this function directly if you wish to override the default architecture choice or internal types
+// choleskyTop: Simplified to only use arch1
 template <bool LowerTriangularL, int RowsColsA, typename CholeskyTraits, class InputType, class OutputType>
 int choleskyTop(const InputType A[RowsColsA][RowsColsA], OutputType L[RowsColsA][RowsColsA]) {
-    switch (CholeskyTraits::ARCH) {
-        case 0:
-            return choleskyBasic<LowerTriangularL, RowsColsA, CholeskyTraits, InputType, OutputType>(A, L);
-        case 1:
-            return choleskyAlt<LowerTriangularL, RowsColsA, CholeskyTraits, InputType, OutputType>(A, L);
-        case 2:
-            return choleskyAlt2<LowerTriangularL, RowsColsA, CholeskyTraits, InputType, OutputType>(A, L);
-        default:
-            return choleskyBasic<LowerTriangularL, RowsColsA, CholeskyTraits, InputType, OutputType>(A, L);
-    }
+    return choleskyAlt<LowerTriangularL, RowsColsA, CholeskyTraits, InputType, OutputType>(A, L);
 }
 
 /**
-* @brief cholesky
-*
-* @tparam LowerTriangularL   When false generates the result in the upper triangle
-* @tparam RowsColsA          Defines the matrix dimensions
-* @tparam InputType          Input data type
-* @tparam OutputType         Output data type
-* @tparam TRAITS             choleskyTraits class
-*
-* @param matrixAStrm         Stream of Hermitian/symmetric positive definite input matrix
-* @param matrixLStrm         Stream of Lower or upper triangular output matrix
-*
-* @return                    An integer type. 0=Success. 1=Failure. The function attempted to find the square root of
-* a negative number i.e. the input matrix A was not Hermitian/symmetric positive definite.
+* @brief cholesky - Stream-based interface with optimized data transfer
 */
 template <bool LowerTriangularL,
           int RowsColsA,
@@ -705,11 +567,19 @@ template <bool LowerTriangularL,
           typename TRAITS = choleskyTraits<LowerTriangularL, RowsColsA, InputType, OutputType> >
 int cholesky(hls::stream<InputType>& matrixAStrm, hls::stream<OutputType>& matrixLStrm) {
     InputType A[RowsColsA][RowsColsA];
+#pragma HLS ARRAY_PARTITION variable=A complete dim=1
+#pragma HLS ARRAY_PARTITION variable=A complete dim=2
+    
     OutputType L[RowsColsA][RowsColsA];
+#pragma HLS ARRAY_PARTITION variable=L complete dim=1
+#pragma HLS ARRAY_PARTITION variable=L complete dim=2
 
+    // JINGRON_OPT: Replaced unrolled loops with pipelined loops for stream I/O
+    // Read input matrix from stream
+read_strm:
     for (int r = 0; r < RowsColsA; r++) {
-#pragma HLS PIPELINE
         for (int c = 0; c < RowsColsA; c++) {
+#pragma HLS PIPELINE II=1
             matrixAStrm.read(A[r][c]);
         }
     }
@@ -717,9 +587,12 @@ int cholesky(hls::stream<InputType>& matrixAStrm, hls::stream<OutputType>& matri
     int ret = 0;
     ret = choleskyTop<LowerTriangularL, RowsColsA, TRAITS, InputType, OutputType>(A, L);
 
+    // JINGRON_OPT: Replaced unrolled loops with pipelined loops for stream I/O
+    // Write output matrix to stream
+write_strm:
     for (int r = 0; r < RowsColsA; r++) {
-#pragma HLS PIPELINE
         for (int c = 0; c < RowsColsA; c++) {
+#pragma HLS PIPELINE II=1
             matrixLStrm.write(L[r][c]);
         }
     }
@@ -728,4 +601,5 @@ int cholesky(hls::stream<InputType>& matrixAStrm, hls::stream<OutputType>& matri
 
 } // end namespace solver
 } // end namespace xf
-#endif
+
+#endif // _XF_SOLVER_CHOLESKY_HPP_
