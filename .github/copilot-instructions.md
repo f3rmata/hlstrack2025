@@ -37,11 +37,6 @@ Score = 100 × (T_baseline - T_student) / (T_baseline - T_best) - timing_penalty
 4. **Loop pipelining**: `#pragma HLS PIPELINE II=1` for throughput
 5. **Dependence directives**: `#pragma HLS DEPENDENCE variable=X inter false` when safe
 
-### SHA-256 Specific Optimizations (Example)
-- Message schedule uses **modulo-indexed ring buffer** (16-word window, not shift array)
-- Round function arithmetic staged into 5-8 DSP adders (see `sha256_iter`)
-- `generateMsgSchedule` must avoid latency constraints (`#latency max=65` removed)
-
 ## Development Workflow
 
 ### Running Synthesis & Simulation
