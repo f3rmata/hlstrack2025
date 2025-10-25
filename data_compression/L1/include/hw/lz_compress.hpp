@@ -75,7 +75,7 @@ void lzCompress(hls::stream<ap_uint<8> >& inStream, hls::stream<ap_uint<32> >& o
 
 // 优化：增加初始化并行度
 dict_flush:
-    for (int i = 0; i < LZ_DICT_SIZE; i++) {
+    for (int i = 0; i < LZ_DICT_SIZE; i += 32) {
 #pragma HLS PIPELINE II = 1
 #pragma HLS UNROLL FACTOR = 4
         dict[i] = resetValue;
@@ -83,6 +83,7 @@ dict_flush:
 
     // 优化：预读缓冲区提高数据准备效率
     uint8_t present_window[MATCH_LEN];
+    uint8_t next_window[MATCH_LEN];
     uint8_t next_window[MATCH_LEN];
 #pragma HLS ARRAY_PARTITION variable = present_window complete
 #pragma HLS ARRAY_PARTITION variable = next_window complete
@@ -105,6 +106,7 @@ lz_compress:
     for (uint32_t i = MATCH_LEN - 1; i < input_size - LEFT_BYTES; i++) {
 #pragma HLS PIPELINE II = 1
 #pragma HLS dependence variable = dict inter false
+        
         
         uint32_t currIdx = i - MATCH_LEN + 1;
         
@@ -135,6 +137,9 @@ lz_compress:
 
         // Dictionary Lookup and Update - 优化为单周期操作
         uintDictV_t dictReadValue = dict[hash];
+        uintDictV_t dictReadValue_next = dict[hash_stage1[1]];
+        
+        // Dictionary update
         uintDictV_t dictWriteValue = dictReadValue << c_dictEleWidth;
         
         // 优化：并行准备写入数据
@@ -218,38 +223,45 @@ lz_compress:
         
         ap_uint<32> outValue = 0;
         outValue.range(7, 0) = present_window[0];
-        outValue.range(15, 8) = match_length;
-        outValue.range(31, 16) = match_offset;
+        outValue.range(15, 8) = best_len;
+        outValue.range(31, 16) = best_offset;
         outStream << outValue;
     }
     
+    
 lz_compress_leftover:
     for (int m = 1; m < MATCH_LEN; m++) {
-#pragma HLS PIPELINE
+#pragma HLS PIPELINE II = 1
         ap_uint<32> outValue = 0;
         outValue.range(7, 0) = present_window[m];
         outStream << outValue;
     }
     
+    
 lz_left_bytes:
     for (int l = 0; l < LEFT_BYTES; l++) {
-#pragma HLS PIPELINE
+#pragma HLS PIPELINE II = 1
         ap_uint<32> outValue = 0;
-        outValue.range(7, 0) = inStream.read();
+        outValue.range(7, 0) = (l < 4) ? prefetch_buf[l] : (uint8_t)inStream.read();
         outStream << outValue;
     }
 }
+
 
 /**
  * @brief This is stream-in-stream-out module used for lz compression. It reads input literals from stream and updates
  * match length and offset of each literal.
  *
+ * @tparam MAX_INPUT_SIZE maximum input size
+ * @tparam SIZE_DT size data type
  * @tparam MATCH_LEN match length
  * @tparam MIN_MATCH minimum match
  * @tparam LZ_MAX_OFFSET_LIMIT maximum offset limit
+ * @tparam CORE_ID core ID
  * @tparam MATCH_LEVEL match level
  * @tparam MIN_OFFSET minimum offset
  * @tparam LZ_DICT_SIZE dictionary size
+ * @tparam LEFT_BYTES left bytes
  *
  * @param inStream input stream
  * @param outStream output stream
@@ -265,11 +277,15 @@ template <int MAX_INPUT_SIZE = 64 * 1024,
           int LZ_DICT_SIZE = 1 << 12,
           int LEFT_BYTES = 64>
 void lzCompress(hls::stream<IntVectorStream_dt<8, 1> >& inStream, hls::stream<IntVectorStream_dt<32, 1> >& outStream) {
+#pragma HLS INLINE off
+    
     const uint16_t c_indxBitCnts = 24;
     const uint16_t c_fifo_depth = LEFT_BYTES + 2;
     const int c_dictEleWidth = (MATCH_LEN * 8 + c_indxBitCnts);
     typedef ap_uint<MATCH_LEVEL * c_dictEleWidth> uintDictV_t;
     typedef ap_uint<c_dictEleWidth> uintDict_t;
+    const uint32_t totalDictSize = (1 << (c_indxBitCnts - 1));
+    
     const uint32_t totalDictSize = (1 << (c_indxBitCnts - 1));
     
 #ifndef AVOID_STATIC_MODE
@@ -298,8 +314,10 @@ void lzCompress(hls::stream<IntVectorStream_dt<8, 1> >& inStream, hls::stream<In
     IntVectorStream_dt<8, 1> inVal;
     IntVectorStream_dt<32, 1> outValue;
     
+    
     while (true) {
         uint32_t iIdx = 0;
+        
         
         if (resetDictFlag) {
             ap_uint<MATCH_LEVEL* c_dictEleWidth> resetValue = 0;
@@ -319,6 +337,7 @@ void lzCompress(hls::stream<IntVectorStream_dt<8, 1> >& inStream, hls::stream<In
         } else {
             relativeNumBlocks++;
         }
+        
         
         auto nextVal = inStream.read();
         if (nextVal.strobe == 0) {
@@ -340,21 +359,20 @@ void lzCompress(hls::stream<IntVectorStream_dt<8, 1> >& inStream, hls::stream<In
         }
     
     lz_fill_circular_buf:
-        for (uint16_t i = 0; i < LEFT_BYTES; ++i) {
+        for (uint16_t i = 0; i < LEFT_BYTES + 2; ++i) {
 #pragma HLS PIPELINE II = 1
             inVal = nextVal;
             nextVal = inStream.read();
             lclBufStream << inVal.data[0];
         }
         
+        
         outValue.strobe = 1;
 
     lz_compress:
         for (; nextVal.strobe != 0; ++iIdx) {
 #pragma HLS PIPELINE II = 1
-#ifndef DISABLE_DEPENDENCE
-#pragma HLS dependence variable = dict inter false
-#endif
+            
             uint32_t currIdx = (iIdx + (relativeNumBlocks * MAX_INPUT_SIZE)) - MATCH_LEN + 1;
             
             auto inValue = lclBufStream.read();
@@ -380,6 +398,7 @@ void lzCompress(hls::stream<IntVectorStream_dt<8, 1> >& inStream, hls::stream<In
 
             // Dictionary operations
             uintDictV_t dictReadValue = dict[hash];
+            
             uintDictV_t dictWriteValue = dictReadValue << c_dictEleWidth;
             for (int m = 0; m < MATCH_LEN; m++) {
 #pragma HLS UNROLL
@@ -459,13 +478,15 @@ void lzCompress(hls::stream<IntVectorStream_dt<8, 1> >& inStream, hls::stream<In
                 }
             }
             
+            
             outValue.data[0].range(7, 0) = present_window[0];
-            outValue.data[0].range(15, 8) = match_length;
-            outValue.data[0].range(31, 16) = match_offset;
+            outValue.data[0].range(15, 8) = best_len;
+            outValue.data[0].range(31, 16) = best_offset;
             outStream << outValue;
         }
 
         outValue.data[0] = 0;
+        
         
     lz_compress_leftover:
         for (uint8_t m = 1; m < MATCH_LEN; ++m) {
@@ -473,6 +494,7 @@ void lzCompress(hls::stream<IntVectorStream_dt<8, 1> >& inStream, hls::stream<In
             outValue.data[0].range(7, 0) = present_window[m];
             outStream << outValue;
         }
+        
         
     lz_left_bytes:
         for (uint16_t l = 0; l < LEFT_BYTES; ++l) {

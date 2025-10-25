@@ -315,19 +315,18 @@ void lzBestMatchFilter(hls::stream<compressd_dt>& inStream, hls::stream<compress
     if (input_size == 0) return;
 
     compressd_dt compare_window[MATCH_LEN];
-#pragma HLS array_partition variable = compare_window
+#pragma HLS array_partition variable = compare_window complete
 
-    // Initializing shift registers
     for (uint32_t i = 0; i < c_max_match_length; i++) {
-#pragma HLS UNROLL
+#pragma HLS PIPELINE II = 1
         compare_window[i] = inStream.read();
     }
 
 lz_bestMatchFilter:
     for (uint32_t i = c_max_match_length; i < input_size; i++) {
 #pragma HLS PIPELINE II = 1
-        // shift register logic
         compressd_dt outValue = compare_window[0];
+        
         for (uint32_t j = 0; j < c_max_match_length - 1; j++) {
 #pragma HLS UNROLL
             compare_window[j] = compare_window[j + 1];
@@ -336,14 +335,16 @@ lz_bestMatchFilter:
 
         uint8_t match_length = outValue.range(15, 8);
         bool best_match = 1;
-        // Find Best match
+        
         for (uint32_t j = 0; j < c_max_match_length; j++) {
+#pragma HLS UNROLL
             compressd_dt compareValue = compare_window[j];
             uint8_t compareLen = compareValue.range(15, 8);
             if (match_length + j < compareLen) {
                 best_match = 0;
             }
         }
+        
         if (best_match == 0) {
             outValue.range(15, 8) = 0;
             outValue.range(31, 16) = 0;
@@ -353,7 +354,7 @@ lz_bestMatchFilter:
 
 lz_bestMatchFilter_left_over:
     for (uint32_t i = 0; i < c_max_match_length; i++) {
-#pragma HLS PIPELINE off
+#pragma HLS PIPELINE II = 1
         outStream << compare_window[i];
     }
 }
@@ -373,26 +374,26 @@ void lzBestMatchFilter(hls::stream<IntVectorStream_dt<32, 1> >& inStream,
             outStream << outStreamValue;
             break;
         }
-        // assuming that, at least bytes more than LEFT_BYTES will be present at the input
+        
         compare_window = nextVal;
         nextVal = inStream.read();
 
     lz_bestMatchFilter:
         for (; nextVal.strobe != 0;) {
 #pragma HLS PIPELINE II = 1
-            // shift register logic
             IntVectorStream_dt<32, 1> outValue = compare_window;
             compare_window = nextVal;
             nextVal = inStream.read();
 
             uint8_t match_length = outValue.data[0].range(15, 8);
             bool best_match = 1;
-            // Find Best match
+            
             compressd_dt compareValue = compare_window.data[0];
             uint8_t compareLen = compareValue.range(15, 8);
             if (match_length < compareLen) {
                 best_match = 0;
             }
+            
             if (best_match == 0) {
                 outValue.data[0].range(15, 8) = 0;
                 outValue.data[0].range(31, 16) = 0;
@@ -433,14 +434,16 @@ void lzBooster(hls::stream<IntVectorStream_dt<32, 1> >& inStream, hls::stream<In
 
     while (true) {
         uint8_t local_mem[c_boosterOffsetWindow];
+#pragma HLS BIND_STORAGE variable = local_mem type = RAM_2P impl = BRAM
+#pragma HLS ARRAY_PARTITION variable = local_mem cyclic factor = 4 dim = 1
+        
         hls::stream<ap_uint<32> > lclBufStream("lclBufStream");
 #pragma HLS STREAM variable = lclBufStream depth = c_fifo_depth
 #pragma HLS BIND_STORAGE variable = lclBufStream type = fifo impl = srl
+        
         uint32_t iIdx = 0;
-
         uint32_t match_loc = 0;
         uint32_t match_len = 0;
-
         outStreamValue.strobe = 1;
 
         bool matchFlag = false;
@@ -449,14 +452,13 @@ void lzBooster(hls::stream<IntVectorStream_dt<32, 1> >& inStream, hls::stream<In
         uint16_t skip_len = 0;
         uint8_t nextMatchCh = local_mem[match_loc % c_boosterOffsetWindow];
 
-        // check and exit if end of data
         auto nextVal = inStream.read();
         if (nextVal.strobe == 0) {
             outStreamValue.strobe = 0;
             outStream << outStreamValue;
             break;
         }
-    // assuming that, at least bytes more than LEFT_BYTES will be present at the input
+        
     lz_booster_init_buf:
         for (uint16_t i = 0; i < LEFT_BYTES; ++i) {
 #pragma HLS PIPELINE II = 1
@@ -466,29 +468,20 @@ void lzBooster(hls::stream<IntVectorStream_dt<32, 1> >& inStream, hls::stream<In
         }
 
     lz_booster:
-        for (; nextVal.strobe != 0; ++iIdx) { // iterate through block data
+        for (; nextVal.strobe != 0; ++iIdx) {
 #pragma HLS PIPELINE II = 1
-#ifndef DISABLE_DEPENDENCE
 #pragma HLS dependence variable = local_mem inter false
-#endif
-            // read value from fifo
             auto inValue = lclBufStream.read();
-            // read from input stream
             auto tmp = inStream.read();
-            // write new value to fifo
             lclBufStream << nextVal.data[0];
-            // update next val
             nextVal = tmp;
 
             uint8_t tCh = inValue.range(7, 0);
             uint8_t tLen = inValue.range(15, 8);
             uint16_t tOffset = inValue.range(31, 16);
 
-            if (tOffset < c_boosterOffsetWindow) {
-                boostFlag = true;
-            } else {
-                boostFlag = false;
-            }
+            boostFlag = (tOffset < c_boosterOffsetWindow);
+            
             uint8_t match_ch = nextMatchCh;
             local_mem[iIdx % c_boosterOffsetWindow] = tCh;
             outFlag = false;
@@ -505,59 +498,44 @@ void lzBooster(hls::stream<IntVectorStream_dt<32, 1> >& inStream, hls::stream<In
                 if (iIdx) outFlag = true;
                 outStreamValue.data[0] = outValue;
                 outValue = inValue;
+                
                 if (tLen) {
-                    if (boostFlag) {
-                        matchFlag = true;
-                        skip_len = 0;
-                    } else {
-                        matchFlag = false;
-                        skip_len = tLen - 1;
-                    }
+                    matchFlag = boostFlag;
+                    skip_len = boostFlag ? 0 : (tLen - 1);
                 } else {
                     matchFlag = false;
                 }
             }
+            
             nextMatchCh = local_mem[match_loc % c_boosterOffsetWindow];
             if (outFlag) {
                 outStream << outStreamValue;
             }
         }
+        
         outStreamValue.data[0] = outValue;
         outStream << outStreamValue;
+        
     lz_booster_left_bytes:
         for (uint16_t i = 0; i < LEFT_BYTES; ++i) {
 #pragma HLS PIPELINE II = 1
             outStreamValue.data[0] = lclBufStream.read();
             outStream << outStreamValue;
         }
-        // Block end
+        
         outStreamValue.strobe = 0;
         outStream << outStreamValue;
     }
 }
 
-/**
- * @brief This module helps in improving the compression ratio.
- * Finds a better match length by performing more character matches
- * with supported max match, while maintaining an offset window.
- * Booster offset Window template argument (default value is 16K)
- * internally consume BRAM memory to implement history window.
- * Higher the booster value can give better compression ratio but
- * will consume more BRAM resources.
- *
- * @tparam MAX_MATCH_LEN maximum length allowed for character match
- * @tparam BOOSTER_OFFSET_WINDOW offset window to store/match the character
- *
- * @param inStream input stream 32bit per read
- * @param outStream output stream 32bit per write
- * @param input_size input size
- * @param left_bytes last 64 left over bytes
- *
- */
 template <int MAX_MATCH_LEN, int BOOSTER_OFFSET_WINDOW = 16 * 1024, int LEFT_BYTES = 64>
 void lzBooster(hls::stream<compressd_dt>& inStream, hls::stream<compressd_dt>& outStream, uint32_t input_size) {
     if (input_size == 0) return;
+    
     uint8_t local_mem[BOOSTER_OFFSET_WINDOW];
+#pragma HLS BIND_STORAGE variable = local_mem type = RAM_2P impl = BRAM
+#pragma HLS ARRAY_PARTITION variable = local_mem cyclic factor = 4 dim = 1
+    
     uint32_t match_loc = 0;
     uint32_t match_len = 0;
     compressd_dt outValue;
@@ -576,11 +554,9 @@ lz_booster:
         uint8_t tCh = inValue.range(7, 0);
         uint8_t tLen = inValue.range(15, 8);
         uint16_t tOffset = inValue.range(31, 16);
-        if (tOffset < BOOSTER_OFFSET_WINDOW) {
-            boostFlag = true;
-        } else {
-            boostFlag = false;
-        }
+        
+        boostFlag = (tOffset < BOOSTER_OFFSET_WINDOW);
+        
         uint8_t match_ch = nextMatchCh;
         local_mem[i % BOOSTER_OFFSET_WINDOW] = tCh;
         outFlag = false;
@@ -597,25 +573,24 @@ lz_booster:
             if (i) outFlag = true;
             outStreamValue = outValue;
             outValue = inValue;
+            
             if (tLen) {
-                if (boostFlag) {
-                    matchFlag = true;
-                    skip_len = 0;
-                } else {
-                    matchFlag = false;
-                    skip_len = tLen - 1;
-                }
+                matchFlag = boostFlag;
+                skip_len = boostFlag ? 0 : (tLen - 1);
             } else {
                 matchFlag = false;
             }
         }
+        
         nextMatchCh = local_mem[match_loc % BOOSTER_OFFSET_WINDOW];
         if (outFlag) outStream << outStreamValue;
     }
+    
     outStream << outValue;
+    
 lz_booster_left_bytes:
     for (uint32_t i = 0; i < LEFT_BYTES; i++) {
-#pragma HLS PIPELINE off
+#pragma HLS PIPELINE II = 1
         outStream << inStream.read();
     }
 }

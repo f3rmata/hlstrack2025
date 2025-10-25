@@ -11,6 +11,7 @@ TestResults
 build_dir.*
 _x_temp.*
 .Xil
+L1/tests
 sample_*.ini
 emconfig.json
 profile*.csv

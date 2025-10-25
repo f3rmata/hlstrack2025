@@ -36,3 +36,5 @@
 *.prj
 vivado_hls.log
 xrt.ini
+
+L1/tests
