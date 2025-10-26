@@ -69,6 +69,68 @@ struct sha256_digest_config<false> {
     static const short numH = 8;
 };
 
+struct Sha256RoundState {
+    uint32_t a;
+    uint32_t b;
+    uint32_t c;
+    uint32_t d;
+    uint32_t e;
+    uint32_t f;
+    uint32_t g;
+    uint32_t h;
+};
+
+struct Sha256RoundPrecalc {
+    uint32_t bsig1_e;
+    uint32_t ch_val;
+    uint32_t bsig0_a;
+    uint32_t maj_val;
+};
+
+static inline Sha256RoundPrecalc sha256_make_precalc(const Sha256RoundState& state) {
+#pragma HLS INLINE
+    Sha256RoundPrecalc precalc;
+#pragma HLS aggregate variable = precalc compact = bit
+    precalc.bsig1_e = BSIG1(state.e);
+    precalc.ch_val = CH(state.e, state.f, state.g);
+    precalc.bsig0_a = BSIG0(state.a);
+    precalc.maj_val = MAJ(state.a, state.b, state.c);
+    return precalc;
+}
+
+static inline Sha256RoundState sha256_apply_round(const Sha256RoundState& curr_state,
+                                                  const Sha256RoundPrecalc& precalc,
+                                                  uint32_t W_cur,
+                                                  uint32_t K_cur) {
+#pragma HLS INLINE
+    Sha256RoundState next_state;
+#pragma HLS aggregate variable = next_state compact = bit
+    uint32_t pair_h = curr_state.h + precalc.bsig1_e;
+#pragma HLS BIND_OP variable = pair_h op = add impl = dsp
+    uint32_t sum_kw = W_cur + K_cur;
+#pragma HLS BIND_OP variable = sum_kw op = add impl = dsp
+    uint32_t pair_kw = precalc.ch_val + sum_kw;
+#pragma HLS BIND_OP variable = pair_kw op = add impl = dsp
+    uint32_t T1 = pair_h + pair_kw;
+#pragma HLS BIND_OP variable = T1 op = add impl = dsp
+    uint32_t e_next = curr_state.d + T1;
+#pragma HLS BIND_OP variable = e_next op = add impl = dsp
+    uint32_t T2 = precalc.bsig0_a + precalc.maj_val;
+#pragma HLS BIND_OP variable = T2 op = add impl = dsp
+    uint32_t a_next = T1 + T2;
+#pragma HLS BIND_OP variable = a_next op = add impl = dsp
+
+    next_state.h = curr_state.g;
+    next_state.g = curr_state.f;
+    next_state.f = curr_state.e;
+    next_state.e = e_next;
+    next_state.d = curr_state.c;
+    next_state.c = curr_state.b;
+    next_state.b = curr_state.a;
+    next_state.a = a_next;
+    return next_state;
+}
+
 /// @brief Generate 512bit processing blocks for SHA224/SHA256 (pipeline)
 /// with const width.
 /// The performance goal of this function is to yield a 512b block per cycle.
@@ -527,7 +589,7 @@ inline void dup_strm(hls::stream<uint64_t>& in_strm,
 inline void generateMsgSchedule(hls::stream<SHA256Block>& blk_strm,
                                 hls::stream<uint64_t>& nblk_strm,
                                 hls::stream<bool>& end_nblk_strm,
-                                hls::stream<ap_uint<32> >& w_word_strm) {
+                                hls::stream<ap_uint<64> >& w_pair_strm) {
     bool e = end_nblk_strm.read();
     while (!e) {
         uint64_t n = nblk_strm.read();
@@ -535,60 +597,72 @@ inline void generateMsgSchedule(hls::stream<SHA256Block>& blk_strm,
             SHA256Block blk = blk_strm.read();
 #pragma HLS array_partition variable = blk.M complete
 
-            /// message schedule ring buffers (double-buffered to absorb DSP latency)
-            uint32_t W_even[16];
-#pragma HLS array_partition variable = W_even complete
-// Explicitly tell HLS the buffers have no carried dependencies once the toggle occurs.
-#pragma HLS DEPENDENCE variable = W_even inter false
-            uint32_t W_odd[16];
-#pragma HLS array_partition variable = W_odd complete
-#pragma HLS DEPENDENCE variable = W_odd inter false
+            /// ring buffer for the last 16 schedule words
+            uint32_t W_buf[16];
+#pragma HLS array_partition variable = W_buf complete
+#pragma HLS DEPENDENCE variable = W_buf inter false
 
-        LOOP_SHA256_PREPARE_WT0_15:
-            for (short t = 0; t < 16; ++t) {
-                // Emit the first 16 words straight into the stream.
+        LOOP_SHA256_PREPARE_WT0_15_PAIRS:
+            for (short t = 0; t < 16; t += 2) {
 #pragma HLS pipeline II = 1
-                const uint32_t Wt = blk.M[t];
-                const short idx = t & 0xF;
-                W_even[idx] = Wt;
-                W_odd[idx] = Wt;
-                w_word_strm.write(Wt);
+                const uint32_t W0 = blk.M[t];
+                const uint32_t W1 = blk.M[t + 1];
+                W_buf[t & 0xF] = W0;
+                W_buf[(t + 1) & 0xF] = W1;
+                ap_uint<64> packed;
+                packed.range(31, 0) = W0;
+                packed.range(63, 32) = W1;
+                w_pair_strm.write(packed);
             }
 
-        LOOP_SHA256_PREPARE_WT16_63:
-            for (short t = 16; t < 64; ++t) {
-                // Keep the expanded schedule supplied every cycle using modulo indexing.
+        LOOP_SHA256_PREPARE_WT16_63_PAIRS:
+            for (short t = 16; t < 64; t += 2) {
 #pragma HLS pipeline II = 1
-                const int t_int = t;
-                const int idx_cur = t_int & 0xF;
-                const int idx_tm2 = (t_int - 2) & 0xF;
-                const int idx_tm7 = (t_int - 7) & 0xF;
-                const int idx_tm15 = (t_int - 15) & 0xF;
-                const int idx_tm16 = (t_int - 16) & 0xF;
+                const int idx_cur0 = t & 0xF;
+                const int idx_tm2_0 = (t - 2) & 0xF;
+                const int idx_tm7_0 = (t - 7) & 0xF;
+                const int idx_tm15_0 = (t - 15) & 0xF;
+                const int idx_tm16_0 = (t - 16) & 0xF;
 
-                // Alternate read/write buffers to avoid read-after-write hazards.
-                const bool read_even = ((t >> 1) & 0x1) == 0;
-                uint32_t* W_read = read_even ? W_even : W_odd;
-                uint32_t* W_write = read_even ? W_odd : W_even;
-
-                const uint32_t w_tm2 = W_read[idx_tm2];
-                const uint32_t w_tm7 = W_read[idx_tm7];
-                const uint32_t w_tm15 = W_read[idx_tm15];
-                const uint32_t w_tm16 = W_read[idx_tm16];
-                const uint32_t s1_0 = SSIG1(w_tm2);
-                const uint32_t s0_0 = SSIG0(w_tm15);
-                uint32_t pair_sigma0 = w_tm16 + s0_0;
-#pragma HLS BIND_OP variable = pair_sigma0 op = add impl = fabric
-                uint32_t pair_sigma1 = w_tm7 + s1_0;
-#pragma HLS BIND_OP variable = pair_sigma1 op = add impl = fabric
-                uint32_t Wt = pair_sigma0 + pair_sigma1;
+                const uint32_t w_tm2_0 = W_buf[idx_tm2_0];
+                const uint32_t w_tm7_0 = W_buf[idx_tm7_0];
+                const uint32_t w_tm15_0 = W_buf[idx_tm15_0];
+                const uint32_t w_tm16_0 = W_buf[idx_tm16_0];
+                const uint32_t s1_0 = SSIG1(w_tm2_0);
+                const uint32_t s0_0 = SSIG0(w_tm15_0);
+                uint32_t sum_sigma0 = w_tm16_0 + s0_0;
+#pragma HLS BIND_OP variable = sum_sigma0 op = add impl = fabric
+                uint32_t sum_sigma1 = w_tm7_0 + s1_0;
+#pragma HLS BIND_OP variable = sum_sigma1 op = add impl = fabric
+                uint32_t Wt = sum_sigma0 + sum_sigma1;
 #pragma HLS BIND_OP variable = Wt op = add impl = fabric
+                W_buf[idx_cur0] = Wt;
 
-                // Update both banks so whichever buffer is read next has the latest 16-word window.
-                W_write[idx_cur] = Wt;
-                W_read[idx_cur] = Wt;
+                const short t1 = t + 1;
+                const int idx_cur1 = t1 & 0xF;
+                const int idx_tm2_1 = (t1 - 2) & 0xF;
+                const int idx_tm7_1 = (t1 - 7) & 0xF;
+                const int idx_tm15_1 = (t1 - 15) & 0xF;
+                const int idx_tm16_1 = (t1 - 16) & 0xF;
 
-                w_word_strm.write(Wt);
+                const uint32_t w_tm2_1 = W_buf[idx_tm2_1];
+                const uint32_t w_tm7_1 = W_buf[idx_tm7_1];
+                const uint32_t w_tm15_1 = W_buf[idx_tm15_1];
+                const uint32_t w_tm16_1 = W_buf[idx_tm16_1];
+                const uint32_t s1_1 = SSIG1(w_tm2_1);
+                const uint32_t s0_1 = SSIG0(w_tm15_1);
+                uint32_t sum_sigma0_b = w_tm16_1 + s0_1;
+#pragma HLS BIND_OP variable = sum_sigma0_b op = add impl = fabric
+                uint32_t sum_sigma1_b = w_tm7_1 + s1_1;
+#pragma HLS BIND_OP variable = sum_sigma1_b op = add impl = fabric
+                uint32_t Wt1 = sum_sigma0_b + sum_sigma1_b;
+#pragma HLS BIND_OP variable = Wt1 op = add impl = fabric
+                W_buf[idx_cur1] = Wt1;
+
+                ap_uint<64> packed;
+                packed.range(31, 0) = Wt;
+                packed.range(63, 32) = Wt1;
+                w_pair_strm.write(packed);
             }
         }
         e = end_nblk_strm.read();
@@ -604,7 +678,7 @@ inline void generateMsgSchedule(hls::stream<SHA256Block>& blk_strm,
 template <int h_width>
 void sha256Digest(hls::stream<uint64_t>& nblk_strm,
                   hls::stream<bool>& end_nblk_strm,
-                  hls::stream<ap_uint<32> >& w_word_strm,
+                  hls::stream<ap_uint<64> >& w_pair_strm,
                   hls::stream<ap_uint<h_width> >& hash_strm,
                   hls::stream<bool>& end_hash_strm) {
     // h_width determine the hash type.
@@ -612,16 +686,16 @@ void sha256Digest(hls::stream<uint64_t>& nblk_strm,
                               "Unsupported hash stream width, must be 224 or 256");
 
     /// constant K
-    static const uint32_t K[64] = {
-        0x428a2f98UL, 0x71374491UL, 0xb5c0fbcfUL, 0xe9b5dba5UL, 0x3956c25bUL, 0x59f111f1UL, 0x923f82a4UL, 0xab1c5ed5UL,
-        0xd807aa98UL, 0x12835b01UL, 0x243185beUL, 0x550c7dc3UL, 0x72be5d74UL, 0x80deb1feUL, 0x9bdc06a7UL, 0xc19bf174UL,
-        0xe49b69c1UL, 0xefbe4786UL, 0x0fc19dc6UL, 0x240ca1ccUL, 0x2de92c6fUL, 0x4a7484aaUL, 0x5cb0a9dcUL, 0x76f988daUL,
-        0x983e5152UL, 0xa831c66dUL, 0xb00327c8UL, 0xbf597fc7UL, 0xc6e00bf3UL, 0xd5a79147UL, 0x06ca6351UL, 0x14292967UL,
-        0x27b70a85UL, 0x2e1b2138UL, 0x4d2c6dfcUL, 0x53380d13UL, 0x650a7354UL, 0x766a0abbUL, 0x81c2c92eUL, 0x92722c85UL,
-        0xa2bfe8a1UL, 0xa81a664bUL, 0xc24b8b70UL, 0xc76c51a3UL, 0xd192e819UL, 0xd6990624UL, 0xf40e3585UL, 0x106aa070UL,
-        0x19a4c116UL, 0x1e376c08UL, 0x2748774cUL, 0x34b0bcb5UL, 0x391c0cb3UL, 0x4ed8aa4aUL, 0x5b9cca4fUL, 0x682e6ff3UL,
-        0x748f82eeUL, 0x78a5636fUL, 0x84c87814UL, 0x8cc70208UL, 0x90befffaUL, 0xa4506cebUL, 0xbef9a3f7UL, 0xc67178f2UL};
-#pragma HLS BIND_STORAGE variable = K type = rom_1p impl = lutram
+    static const ap_uint<64> K_PAIR[32] = {
+        0x71374491428a2f98ULL, 0xe9b5dba5b5c0fbcfULL, 0x59f111f13956c25bULL, 0xab1c5ed5923f82a4ULL,
+        0x12835b01d807aa98ULL, 0x550c7dc3243185beULL, 0x80deb1fe72be5d74ULL, 0xc19bf1749bdc06a7ULL,
+        0xefbe4786e49b69c1ULL, 0x240ca1cc0fc19dc6ULL, 0x4a7484aa2de92c6fULL, 0x76f988da5cb0a9dcULL,
+        0xa831c66d983e5152ULL, 0xbf597fc7b00327c8ULL, 0xd5a79147c6e00bf3ULL, 0x1429296706ca6351ULL,
+        0x2e1b213827b70a85ULL, 0x53380d134d2c6dfcULL, 0x766a0abb650a7354ULL, 0x92722c8581c2c92eULL,
+        0xa81a664ba2bfe8a1ULL, 0xc76c51a3c24b8b70ULL, 0xd6990624d192e819ULL, 0x106aa070f40e3585ULL,
+        0x1e376c0819a4c116ULL, 0x34b0bcb52748774cULL, 0x4ed8aa4a391c0cb3ULL, 0x682e6ff35b9cca4fULL,
+        0x78a5636f748f82eeULL, 0x8cc7020884c87814ULL, 0xa4506ceb90befffaULL, 0xc67178f2bef9a3f7ULL};
+#pragma HLS BIND_STORAGE variable = K_PAIR type = rom_1p impl = lutram
 
 LOOP_SHA256_DIGEST_MAIN:
     for (bool end_flag = end_nblk_strm.read(); !end_flag; end_flag = end_nblk_strm.read()) {
@@ -671,108 +745,60 @@ LOOP_SHA256_DIGEST_MAIN:
             g = H[6];
             h = H[7];
 
-            struct RoundState {
-                uint32_t a; // This line is unchanged
-                uint32_t b;
-                uint32_t c;
-                uint32_t d;
-                uint32_t e;
-                uint32_t f;
-                uint32_t g;
-                uint32_t h;
-            };
+            Sha256RoundState working_state = {a, b, c, d, e, f, g, h};
+#pragma HLS aggregate variable = working_state compact = bit
 
-            RoundState h_state = {a, b, c, d, e, f, g, h};
+            Sha256RoundPrecalc working_precalc = sha256_make_precalc(working_state);
+            Sha256RoundState buffered_state = working_state;
+#pragma HLS aggregate variable = buffered_state compact = bit
+            Sha256RoundPrecalc buffered_precalc = working_precalc;
+#pragma HLS aggregate variable = buffered_precalc compact = bit
+            uint32_t buffered_W = 0;
+            uint32_t buffered_K = 0;
+            bool buffered_valid = false;
 
-            struct RoundPrecalc {
-                uint32_t sum_kw;
-                uint32_t bsig1_e;
-                uint32_t ch_val;
-                uint32_t bsig0_a;
-                uint32_t maj_val;
-            };
-
-            RoundPrecalc precalc_reg;
-#pragma HLS aggregate variable = precalc_reg compact = bit
-
-            RoundState curr_state = h_state;
-#pragma HLS aggregate variable = curr_state compact = bit
-
-            uint32_t W_init = w_word_strm.read();
-            uint32_t sum_kw_init = W_init + K[0];
-#pragma HLS BIND_OP variable = sum_kw_init op = add impl = dsp
-            precalc_reg.sum_kw = sum_kw_init;
-            precalc_reg.bsig1_e = BSIG1(curr_state.e);
-            precalc_reg.ch_val = CH(curr_state.e, curr_state.f, curr_state.g);
-            precalc_reg.bsig0_a = BSIG0(curr_state.a);
-            precalc_reg.maj_val = MAJ(curr_state.a, curr_state.b, curr_state.c);
-
-        LOOP_SHA256_UPDATE_64_ROUNDS:
-            for (short t = 0; t < 64; ++t) {
+        LOOP_SHA256_UPDATE_ROUNDS:
+            for (short round = 0; round < 64; round += 2) {
 #pragma HLS pipeline II = 1
-                RoundState state_before = curr_state;
-#pragma HLS aggregate variable = state_before compact = bit
-                RoundState next_state;
-#pragma HLS aggregate variable = next_state compact = bit
-                RoundPrecalc precalc_curr = precalc_reg;
-#pragma HLS aggregate variable = precalc_curr compact = bit
+                ap_uint<64> W_pair = w_pair_strm.read();
+                uint32_t W_even = W_pair.range(31, 0);
+                uint32_t W_odd = W_pair.range(63, 32);
+                ap_uint<64> K_pair = K_PAIR[round >> 1];
+                const uint32_t K_even = K_pair.range(31, 0);
+                const uint32_t K_odd = K_pair.range(63, 32);
 
-                uint32_t pair_h = state_before.h + precalc_curr.bsig1_e;
-// Use carry chain to avoid creating another DSP stage ahead of T1.
-#pragma HLS BIND_OP variable = pair_h op = add impl = fabric
-                uint32_t pair_kw = precalc_curr.ch_val + precalc_curr.sum_kw;
-// Keep CH+K+W accumulation in the fabric carry chain so the T1 path only traverses a single DSP stage.
-#pragma HLS BIND_OP variable = pair_kw op = add impl = fabric
-                uint32_t T1 = pair_h + pair_kw;
-#pragma HLS BIND_OP variable = T1 op = add impl = fabric
-                uint32_t e_next = state_before.d + T1;
-// Fabric adder keeps this update off the DSP chain driven by T1.
-#pragma HLS BIND_OP variable = e_next op = add impl = fabric
-                uint32_t T2 = precalc_curr.bsig0_a + precalc_curr.maj_val;
-#pragma HLS BIND_OP variable = T2 op = add impl = fabric
-                uint32_t a_next = T1 + T2;
-// Move final sum to fabric carry chain to relax DSP-to-DSP routing pressure.
-#pragma HLS BIND_OP variable = a_next op = add impl = fabric
-
-                next_state.h = state_before.g;
-                next_state.g = state_before.f;
-                next_state.f = state_before.e;
-                next_state.e = e_next;
-                next_state.d = state_before.c;
-                next_state.c = state_before.b;
-                next_state.b = state_before.a;
-                next_state.a = a_next;
-
-                if (t < 63) {
-                    uint32_t W_next = w_word_strm.read();
-                    uint32_t sum_kw_next = W_next + K[t + 1];
-#pragma HLS BIND_OP variable = sum_kw_next op = add impl = dsp
-                    uint32_t e_future = e_next;
-                    uint32_t f_future = state_before.e;
-                    uint32_t g_future = state_before.f;
-                    uint32_t a_future = a_next;
-                    uint32_t b_future = state_before.a;
-                    uint32_t c_future = state_before.b;
-                    precalc_reg.sum_kw = sum_kw_next;
-                    precalc_reg.bsig1_e = BSIG1(e_future);
-                    precalc_reg.ch_val = CH(e_future, f_future, g_future);
-                    precalc_reg.bsig0_a = BSIG0(a_future);
-                    precalc_reg.maj_val = MAJ(a_future, b_future, c_future);
+                if (buffered_valid) {
+                    Sha256RoundState odd_state =
+                        sha256_apply_round(buffered_state, buffered_precalc, buffered_W, buffered_K);
+#pragma HLS aggregate variable = odd_state compact = bit
+                    working_state = odd_state;
+                    working_precalc = sha256_make_precalc(working_state);
                 }
 
-                curr_state = next_state;
+                Sha256RoundState even_state = sha256_apply_round(working_state, working_precalc, W_even, K_even);
+#pragma HLS aggregate variable = even_state compact = bit
+                Sha256RoundPrecalc even_precalc = sha256_make_precalc(even_state);
+#pragma HLS aggregate variable = even_precalc compact = bit
+
+                buffered_state = even_state;
+                buffered_precalc = even_precalc;
+                buffered_W = W_odd;
+                buffered_K = K_odd;
+                buffered_valid = true;
             }
 
-            h_state = curr_state;
+            if (buffered_valid) {
+                working_state = sha256_apply_round(buffered_state, buffered_precalc, buffered_W, buffered_K);
+            }
 
-            a = h_state.a;
-            b = h_state.b;
-            c = h_state.c;
-            d = h_state.d;
-            e = h_state.e;
-            f = h_state.f;
-            g = h_state.g;
-            h = h_state.h;
+            a = working_state.a;
+            b = working_state.b;
+            c = working_state.c;
+            d = working_state.d;
+            e = working_state.e;
+            f = working_state.f;
+            g = working_state.g;
+            h = working_state.h;
 
             // store working variables to internal states.
             H[0] = a + H[0];
@@ -878,11 +904,11 @@ inline void sha256_top(hls::stream<ap_uint<m_width> >& msg_strm,
 // #pragma HLS RESOURCE variable = end_nblk_strm2 core = FIFO_LUTRAM
 #pragma HLS BIND_STORAGE variable = end_nblk_strm2 type = fifo impl = lutram
 
-    /// Message schedule words, 64 items per block
-    hls::stream<ap_uint<32> > w_word_strm("w_word_strm");
-#pragma HLS STREAM variable = w_word_strm depth = 64
-// #pragma HLS RESOURCE variable = w_word_strm core = FIFO_LUTRAM
-#pragma HLS BIND_STORAGE variable = w_word_strm type = fifo impl = lutram
+    /// Message schedule word pairs, 32 items per block
+    hls::stream<ap_uint<64> > w_pair_strm("w_pair_strm");
+#pragma HLS STREAM variable = w_pair_strm depth = 64
+// #pragma HLS RESOURCE variable = w_pair_strm core = FIFO_LUTRAM
+#pragma HLS BIND_STORAGE variable = w_pair_strm type = fifo impl = lutram
 
     // Generate block stream
     preProcessing(msg_strm, len_strm, end_len_strm, //
@@ -892,11 +918,11 @@ inline void sha256_top(hls::stream<ap_uint<m_width> >& msg_strm,
     dup_strm(nblk_strm, end_nblk_strm, nblk_strm1, end_nblk_strm1, nblk_strm2, end_nblk_strm2);
 
     // Generate the message schedule in stream
-    generateMsgSchedule(blk_strm, nblk_strm1, end_nblk_strm1, w_word_strm);
+    generateMsgSchedule(blk_strm, nblk_strm1, end_nblk_strm1, w_pair_strm);
 
     // Digest block stream, and write hash stream.
     // fully pipelined version will calculate SHA-224 if hash_strm width is 224.
-    sha256Digest(nblk_strm2, end_nblk_strm2, w_word_strm, //
+    sha256Digest(nblk_strm2, end_nblk_strm2, w_pair_strm, //
                  hash_strm, end_hash_strm);
 } // sha256_top
 } // namespace internal

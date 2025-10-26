@@ -5,3 +5,4 @@ Makefile.*
 *.exe
 *.sh
 *.prj
+hls/hls

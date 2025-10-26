@@ -498,7 +498,7 @@ precalc_reg.maj_val = MAJ(curr_state.a, curr_state.b, curr_state.c);
 
 **理论依据**:
 
-```
+```text
 当前: T_exec = 10.237 ns × 812 cycles = 8.312 µs
 假设: 时钟放宽至 11 ns，延迟降至 780 cycles
 新值: T_exec = 11 ns × 780 cycles = 8.580 µs (反而变差！)
@@ -637,7 +637,7 @@ hls::stream<SHA256Block> blk_strm1, blk_strm2;
 
 **假设模型**（基于当前架构）:
 
-```
+```text
 Estimated = f(binding, retiming) ∈ [8, 13] ns
 Latency   = g(II, warmup, dataflow) ∈ [780, 850] cycles
 
@@ -688,3 +688,91 @@ make run TARGET=cosim XPART=xc7z020-clg484-1
 **优化状态**: 接近极限 (当前 13.848 ns → 目标 ≤13.5 ns，差距0.348 ns)  
 **最新代码**: dev_sha256_v2 分支  
 **下一步**: 实施BSIG/CH流水线化方案
+
+## 优化 Round 13: 双轮流水线初探（2025-10-26 11:20）
+
+**综合结果**:
+
+- Estimated Clock Period: 18.562 ns（目标 12 ns，slack ≈ -7.76 ns）
+- Cosim Latency: 487 cycles（大幅下降，功能 PASS）
+- T_exec = 18.562 ns × 487 cycles ≈ 9.04 µs（较 Round 12 的 10.79 µs 仅改善 16%，未达预期）
+- 资源占用：DSP 4，LUT 15,996，FF 15,327（与 Round 12 基本持平）
+
+**时序回退原因**:
+
+- `LOOP_SHA256_UPDATE_32_PAIRS` 在单次迭代中串行完成偶、奇两轮更新，形成 6 级 32-bit fabric 加法链；缺少 `RoundPrecalc` 错位流水导致 HLS 无法插入寄存器。
+- 偶轮输出立即作为奇轮输入，调度器无法跨周期推迟 `BSIG/CH/MAJ` 组合逻辑 → 单周期内出现“布尔逻辑 → fabric 加法 ×6”的长链。
+- `sum_kw` 仍映射到 DSP，但 T1/T2/T`e_next`/`a_next` 全在 LUT 上串联，导致 Estimated 提升至 18.5 ns；DSP 使用量仅 4 说明新结构没有充分利用 DSP 级联缓冲能力。
+
+**优化思路**:
+
+1. **恢复半轮预计算**：重新引入 `RoundPrecalc` 管线，将偶轮 BSIG/CH/MAJ 的结果延迟 1 个周期交给奇轮使用，打断 6 级加法器链。
+2. **拆分为双阶段流水**：将偶轮、奇轮映射到独立函数（或 `DATAFLOW` 子进程），通过小深度 `RoundState` FIFO 传递，保证每个阶段内仅保留 3~4 级加法。
+3. **增加 DSP 绑定**：尝试将 `T1_even/T1_odd` 或 `a_even/a_odd` 映射到 DSP（`#pragma HLS BIND_OP impl=dsp`），借助 DSP48 的级联寄存器降低 fabric carry 链长度。
+4. **必要时放宽 II**：若无法在 II=1 下压缩关键路径，可探索 `PIPELINE II=2` 并通过更深 DATAFLOW 大幅减少 latency，再评估 T_exec 是否改善。
+
+**下一步计划**:
+
+- 先按思路 1 引入错位预计算，同时保持 W 双字打包，复测综合/仿真；若 Estimated ≤ 13 ns、Latency < 520 cycles，则保留本方案。
+- 如仍超时，则尝试思路 2 拆分两个阶段，并评估额外 FIFO 对资源的影响。
+- 无论结果好坏，需在下一轮记录 Estimated、Latency、T_exec、资源与关键路径描述，用于后续对比。
+
+**修订尝试（2025-10-26 12:05）**:
+
+- 将偶/奇轮的 `pair_*`、`T1`、`T2`、`a`、`e` 累加操作统一绑定到 DSP（`impl=dsp`），利用 DSP48 的单周期寄存器打断长 carry 链，同时保持 W 双字打包与 II=1。
+- 预计 DSP 使用量上升但仍远低于 xc7z020 上限（≤ 40），关键路径应由 6 级 LUT 链缩短为 3 级 DSP pipeline，目标 Estimated ≤ 13 ns，延迟维持 487 cycles。
+- 验证步骤：重新 `source settings64.sh` → `make run TARGET=csynth`/`cosim` → `./analyze_performance.sh`，并将新指标回填此节；若仍超时，按上一节计划继续引入错位预计算或双阶段数据流。
+
+**修订尝试（2025-10-26 12:32）**:
+
+- 在 `sha256Digest` 的双轮循环内新增 `RoundPrecalc` 缓冲，将 BSIG/CH/MAJ 布尔计算提早一个迭代，保持 `sum_kw` 当轮计算，从而把加法链缩短为 “precalc → pair → T1/T2 → 状态写回”。
+- 重新划分偶/奇轮更新：使用 `state_after_even/state_after_odd` 解耦状态写入，奇轮同样复用错位预计算；`pair_*` 回落至 fabric carry 链，而 `T1/T2/e/a` 仍绑定 DSP，以平衡路由与算术延迟。
+- 期望效果：Estimated 恢复至 ≤ 14 ns，同时防止上一轮 DSP 级联导致的 27 ns 超时；延迟保持 487 cycles。按前述流程重新综合/仿真，并记录新数据。若 Estimated 仍 > 15 ns，再考虑将 `e_next/a_next` 切换至 fabric 或引入更细粒度流水。
+
+**修订尝试（2025-10-26 12:45）**:
+
+- 针对最新综合报告中 `pair_h_even/pair_kw_even` 等被映射到 fabric 导致组合路径暴涨（Estimated 28.747 ns，slack ≈ -16.75 ns），恢复这些累加器到 DSP48（`impl=dsp`），利用 DSP 内部寄存器缩短 “BSIG→pair→T1” 链。
+- 保持错位预计算结构，但限制额外逻辑落在布尔阶段而非加法阶段，目标 Estimated 回落至 <15 ns、Latency 维持 487 cycles。
+- 后续验证步骤同上，并依据结果决定是否还需进一步拆分布尔预计算与状态写回阶段。
+
+---
+
+## 优化 Round 14: K 常量对齐压缩 + 双轮辅助结构（2025-10-26 12:40）
+
+**修改内容**:
+
+- 在 `security/L1/include/xf_security/sha224_256.hpp` 新增 `sha256_round_state` / `sha256_round_precalc` 结构体，并调整 `sha256_make_precalc` / `sha256_apply_round`，以统一偶轮/奇轮的状态转移逻辑。
+- 以 `ap_uint<64>` 形式重新存储 SHA-256 K 常量表 (`K_PAIR`)，通过偶/奇轮索引一次取出两个常量，减少 `switch`/mux 逻辑；配套提供 `sha256_round_k_pair` 提取函数。
+- 调整主循环 `LOOP_SHA256_UPDATE_ROUNDS`：每个迭代处理偶/奇两轮，复用共享辅助函数及预计算缓存，并保持 `#pragma HLS PIPELINE II=1`。
+- 恢复关键加法器绑定到 DSP48（`sum_kw`, `pair_kw`, `T1_even/odd`, `T2_even/odd`, `a_next_even/odd`, `e_next_even/odd`），保障算术链长度受控。
+
+**综合 & 仿真结果**:
+
+- Estimated Clock Period: **29.005 ns**（目标 12 ns，slack ≈ -14.1 ns）。
+- Cosim Latency: **491 cycles**（II=1，双轮循环 33 次迭代覆盖 64 轮运算，cosim PASS）。
+- T_exec ≈ **14.25 µs**（29.005 ns × 491 cycles）。
+- 资源使用：DSP **28**、LUT **16612**、FF **18713**、BRAM 0、最大 stream 深度 41。
+
+**原因分析**:
+
+1. **偶/奇轮串联**：尽管减少了存储访存与布尔逻辑的重复，但偶轮输出立即被奇轮消费，组合链长度相较单轮流水加倍，导致 Estimated 拉高至 29 ns。
+2. **DSP 链接压力**：共享辅助函数使多个 DSP48 在同周期级联，7-series 上的路由距离放大关键路径，抵消 K 表压缩带来的收益。
+3. **控制写回延迟**：双轮结构需要在同周期内更新 `sha256_round_state` 与 `sha256_round_precalc`，写回仲裁逻辑增加了约 2 ns 的额外延迟。
+
+**经验总结**:
+
+- **优势**：
+  - 成功把 Cosim latency 稳定在 491 cycles（较单轮流水 812 cycles 有显著改善），验证 II=1 可在双轮结构下维持。
+  - `K_PAIR` 压缩减少 LUT ROM 端口，确认常量对齐在功能上无风险。
+
+- **劣势**：
+  - 关键路径延长导致时序严重退化，未能达到 12 ns 时钟目标。
+  - DSP 使用量翻倍（28 vs. 之前的 14），对后续资源预算施加压力。
+
+**后续计划**:
+
+1. 评估是否恢复单轮流水结构，保留 `K_PAIR` 常量对齐的同时回退至错位预计算模式，以寻求 13 ns 级别时序与 <520 cycles 延迟之间的平衡点。
+2. 针对双轮方案，引入跨轮寄存器或分阶段 DATAFLOW，限制偶/奇轮间组合链深度，并探索 II=2 + 深度流水的替代实现。
+3. 在 `optimization_history.md` 持续记录各方案的 Estimated / Latency / 资源数据，以便后续选型和回滚。
+
+> 提示：本轮尝试虽在延迟上有进展，但未满足时序闭合要求。后续迭代应以恢复时序裕量为首要目标，并避免大幅拉高 DSP 占用。
