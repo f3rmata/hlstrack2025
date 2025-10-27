@@ -1,0 +1,80 @@
+{
+  "0": {
+    "basicblocks": 19,
+    "calls": "5",
+    "file": "kernel_cholesky_0.cpp",
+    "fileloc": 24,
+    "instructions": 223,
+    "loads": {
+      "L": 18
+    },
+    "name": "kernel_cholesky_0",
+    "total_instructions": 1620
+  },
+  "1": {
+    "basicblocks": 47,
+    "calls": "",
+    "file": "x_matrix_utils.hpp",
+    "fileloc": 87,
+    "instructions": 218,
+    "name": "x_sqrt<17, 2, AP_RND_CONV, AP_SAT, 0>",
+    "stores": {
+      "L": 7
+    },
+    "total_instructions": 218
+  },
+  "2": {
+    "basicblocks": 1,
+    "calls": "",
+    "file": "hls_x_complex.h",
+    "fileloc": 351,
+    "instructions": 23,
+    "name": "x_conj<ap_fixed<16, 1, AP_RND_CONV, AP_SAT, 0> >",
+    "stores": {
+      "L": 2
+    },
+    "total_instructions": 23
+  },
+  "3": {
+    "basicblocks": 1,
+    "calls": "",
+    "file": "hls_x_complex.h",
+    "fileloc": 96,
+    "instructions": 183,
+    "loads": {
+      "L": 2
+    },
+    "name": "operator*=",
+    "stores": {
+      "L": 2
+    },
+    "total_instructions": 183
+  },
+  "4": {
+    "basicblocks": 1,
+    "calls": "",
+    "file": "cholesky.hpp",
+    "fileloc": 278,
+    "instructions": 88,
+    "name": "cholesky_prod_sum_mult<ap_fixed<35, 5, AP_RND_CONV, AP_SAT, 0>, ap_fixed<33, 17, AP_RND_CONV, AP_SAT, 0>, ap_fixed<34, 2, AP_RND_CONV, AP_SAT, 0> >",
+    "stores": {
+      "L": 2
+    },
+    "total_instructions": 88
+  },
+  "5": {
+    "basicblocks": 78,
+    "calls": "4 2 3 2 1 2 2",
+    "file": "cholesky.hpp",
+    "fileloc": 412,
+    "instructions": 791,
+    "loads": {
+      "L": 19
+    },
+    "name": "choleskyAlt<false, 3, xf::solver::choleskyTraits<false, 3, hls::x_complex<ap_fixed<16, 1, AP_RND_CONV, AP_WRAP, 0> >, hls::x_complex<ap_fixed<16, 1, AP_RND_CONV, AP_WRAP, 0> > >, hls::x_complex<ap_fixed<16, 1, AP_RND_CONV, AP_WRAP, 0> >, hls::x_complex<ap_fixed<16, 1, AP_RND_CONV, AP_WRAP, 0> > >",
+    "stores": {
+      "L": 38
+    },
+    "total_instructions": 1372
+  }
+}

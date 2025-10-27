@@ -1,0 +1,188 @@
+
+
+================================================================
+== Vitis HLS Report for 'kernel_cholesky_0_Pipeline_write_strm_VITIS_LOOP_596_2'
+================================================================
+* Date:           Mon Oct 27 20:02:44 2025
+
+* Version:        2024.2 (Build 5238294 on Nov  8 2024)
+* Project:        hls
+* Solution:       hls (Vivado IP Flow Target)
+* Product family: zynq
+* Target device:  xc7z020-clg484-1
+
+
+================================================================
+== Performance Estimates
+================================================================
++ Timing: 
+    * Summary: 
+    +--------+---------+----------+------------+
+    |  Clock |  Target | Estimated| Uncertainty|
+    +--------+---------+----------+------------+
+    |ap_clk  |  7.00 ns|  5.734 ns|     0.70 ns|
+    +--------+---------+----------+------------+
+
++ Latency: 
+    * Summary: 
+    +---------+---------+-----------+-----------+-----+-----+------------------------------------------------+
+    |  Latency (cycles) |   Latency (absolute)  |  Interval |                    Pipeline                    |
+    |   min   |   max   |    min    |    max    | min | max |                      Type                      |
+    +---------+---------+-----------+-----------+-----+-----+------------------------------------------------+
+    |       12|       12|  84.000 ns|  84.000 ns|   10|   10|  loop auto-rewind stp (delay=0 clock cycles(s))|
+    +---------+---------+-----------+-----------+-----+-----+------------------------------------------------+
+
+    + Detail: 
+        * Instance: 
+        N/A
+
+        * Loop: 
+        +-------------------------------+---------+---------+----------+-----------+-----------+------+----------+
+        |                               |  Latency (cycles) | Iteration|  Initiation Interval  | Trip |          |
+        |           Loop Name           |   min   |   max   |  Latency |  achieved |   target  | Count| Pipelined|
+        +-------------------------------+---------+---------+----------+-----------+-----------+------+----------+
+        |- write_strm_VITIS_LOOP_596_2  |       10|       10|         3|          1|          1|     9|       yes|
+        +-------------------------------+---------+---------+----------+-----------+-----------+------+----------+
+
+
+
+================================================================
+== Utilization Estimates
+================================================================
+* Summary: 
++-----------------+---------+-----+--------+-------+-----+
+|       Name      | BRAM_18K| DSP |   FF   |  LUT  | URAM|
++-----------------+---------+-----+--------+-------+-----+
+|DSP              |        -|    -|       -|      -|    -|
+|Expression       |        -|    -|       0|     64|    -|
+|FIFO             |        -|    -|       -|      -|    -|
+|Instance         |        -|    -|       0|     72|    -|
+|Memory           |        -|    -|       -|      -|    -|
+|Multiplexer      |        -|    -|       0|     63|    -|
+|Register         |        -|    -|      49|      -|    -|
++-----------------+---------+-----+--------+-------+-----+
+|Total            |        0|    0|      49|    199|    0|
++-----------------+---------+-----+--------+-------+-----+
+|Available        |      280|  220|  106400|  53200|    0|
++-----------------+---------+-----+--------+-------+-----+
+|Utilization (%)  |        0|    0|      ~0|     ~0|    0|
++-----------------+---------+-----+--------+-------+-----+
+
++ Detail: 
+    * Instance: 
+    +----------------------------+-----------------------+---------+----+---+----+-----+
+    |          Instance          |         Module        | BRAM_18K| DSP| FF| LUT| URAM|
+    +----------------------------+-----------------------+---------+----+---+----+-----+
+    |sparsemux_7_2_16_1_1_U102   |sparsemux_7_2_16_1_1   |        0|   0|  0|   9|    0|
+    |sparsemux_7_2_16_1_1_U103   |sparsemux_7_2_16_1_1   |        0|   0|  0|   9|    0|
+    |sparsemux_7_2_16_1_1_U104   |sparsemux_7_2_16_1_1   |        0|   0|  0|   9|    0|
+    |sparsemux_7_2_16_1_1_U105   |sparsemux_7_2_16_1_1   |        0|   0|  0|   9|    0|
+    |sparsemux_7_2_16_1_1_U106   |sparsemux_7_2_16_1_1   |        0|   0|  0|   9|    0|
+    |sparsemux_7_2_16_1_1_U107   |sparsemux_7_2_16_1_1   |        0|   0|  0|   9|    0|
+    |sparsemux_7_2_16_1_1_U109   |sparsemux_7_2_16_1_1   |        0|   0|  0|   9|    0|
+    |sparsemux_7_2_1_1_1_x_U108  |sparsemux_7_2_1_1_1_x  |        0|   0|  0|   9|    0|
+    +----------------------------+-----------------------+---------+----+---+----+-----+
+    |Total                       |                       |        0|   0|  0|  72|    0|
+    +----------------------------+-----------------------+---------+----+---+----+-----+
+
+    * DSP: 
+    N/A
+
+    * Memory: 
+    N/A
+
+    * FIFO: 
+    N/A
+
+    * Expression: 
+    +--------------------------------+----------+----+---+----+------------+------------+
+    |          Variable Name         | Operation| DSP| FF| LUT| Bitwidth P0| Bitwidth P1|
+    +--------------------------------+----------+----+---+----+------------+------------+
+    |add_ln595_1_fu_288_p2           |         +|   0|  0|  10|           2|           1|
+    |add_ln595_fu_257_p2             |         +|   0|  0|  13|           4|           1|
+    |add_ln596_fu_448_p2             |         +|   0|  0|  10|           2|           1|
+    |ap_block_pp0_stage0_01001_grp1  |       and|   0|  0|   2|           1|           1|
+    |icmp_ln595_fu_251_p2            |      icmp|   0|  0|  13|           4|           4|
+    |icmp_ln596_fu_274_p2            |      icmp|   0|  0|  10|           2|           2|
+    |select_ln595_1_fu_294_p3        |    select|   0|  0|   2|           1|           2|
+    |select_ln595_fu_280_p3          |    select|   0|  0|   2|           1|           1|
+    |ap_enable_pp0                   |       xor|   0|  0|   2|           1|           2|
+    +--------------------------------+----------+----+---+----+------------+------------+
+    |Total                           |          |   0|  0|  64|          18|          15|
+    +--------------------------------+----------+----+---+----+------------+------------+
+
+    * Multiplexer: 
+    +---------------------------------------+----+-----------+-----+-----------+
+    |                  Name                 | LUT| Input Size| Bits| Total Bits|
+    +---------------------------------------+----+-----------+-----+-----------+
+    |ap_done_int                            |   9|          2|    1|          2|
+    |ap_enable_reg_pp0_iter1                |   9|          2|    1|          2|
+    |ap_sig_allocacmp_indvar_flatten6_load  |   9|          2|    4|          8|
+    |c_fu_90                                |   9|          2|    2|          4|
+    |indvar_flatten6_fu_98                  |   9|          2|    4|          8|
+    |matrixLStrm_blk_n                      |   9|          2|    1|          2|
+    |r_fu_94                                |   9|          2|    2|          4|
+    +---------------------------------------+----+-----------+-----+-----------+
+    |Total                                  |  63|         14|   15|         30|
+    +---------------------------------------+----+-----------+-----+-----------+
+
+    * Register: 
+    +----------------------------------+----+----+-----+-----------+
+    |               Name               | FF | LUT| Bits| Const Bits|
+    +----------------------------------+----+----+-----+-----------+
+    |ap_CS_fsm                         |   1|   0|    1|          0|
+    |ap_done_reg                       |   1|   0|    1|          0|
+    |ap_enable_reg_pp0_iter1           |   1|   0|    1|          0|
+    |ap_enable_reg_pp0_iter2           |   1|   0|    1|          0|
+    |ap_loop_exit_ready_pp0_iter1_reg  |   1|   0|    1|          0|
+    |c_fu_90                           |   2|   0|    2|          0|
+    |indvar_flatten6_fu_98             |   4|   0|    4|          0|
+    |r_fu_94                           |   2|   0|    2|          0|
+    |tmp_3_reg_586                     |  16|   0|   16|          0|
+    |tmp_7_reg_591                     |  16|   0|   16|          0|
+    |zext_ln575_1_cast_reg_572         |   1|   0|   16|         15|
+    |zext_ln575_2_cast_reg_567         |   1|   0|   16|         15|
+    |zext_ln575_3_cast_reg_562         |   1|   0|   16|         15|
+    |zext_ln575_cast_reg_577           |   1|   0|   16|         15|
+    +----------------------------------+----+----+-----+-----------+
+    |Total                             |  49|   0|  109|         60|
+    +----------------------------------+----+----+-----+-----------+
+
+
+
+================================================================
+== Interface
+================================================================
+* Summary: 
++--------------------+-----+-----+------------+--------------------------------------------------------+--------------+
+|      RTL Ports     | Dir | Bits|  Protocol  |                      Source Object                     |    C Type    |
++--------------------+-----+-----+------------+--------------------------------------------------------+--------------+
+|ap_clk              |   in|    1|  ap_ctrl_hs|  kernel_cholesky_0_Pipeline_write_strm_VITIS_LOOP_596_2|  return value|
+|ap_rst              |   in|    1|  ap_ctrl_hs|  kernel_cholesky_0_Pipeline_write_strm_VITIS_LOOP_596_2|  return value|
+|ap_start            |   in|    1|  ap_ctrl_hs|  kernel_cholesky_0_Pipeline_write_strm_VITIS_LOOP_596_2|  return value|
+|ap_done             |  out|    1|  ap_ctrl_hs|  kernel_cholesky_0_Pipeline_write_strm_VITIS_LOOP_596_2|  return value|
+|ap_idle             |  out|    1|  ap_ctrl_hs|  kernel_cholesky_0_Pipeline_write_strm_VITIS_LOOP_596_2|  return value|
+|ap_ready            |  out|    1|  ap_ctrl_hs|  kernel_cholesky_0_Pipeline_write_strm_VITIS_LOOP_596_2|  return value|
+|matrixLStrm_din     |  out|   32|     ap_fifo|                                             matrixLStrm|       pointer|
+|matrixLStrm_full_n  |   in|    1|     ap_fifo|                                             matrixLStrm|       pointer|
+|matrixLStrm_write   |  out|    1|     ap_fifo|                                             matrixLStrm|       pointer|
+|L_re_load           |   in|   16|     ap_none|                                               L_re_load|        scalar|
+|L_re_1_load         |   in|   16|     ap_none|                                             L_re_1_load|        scalar|
+|L_re_2_load         |   in|   16|     ap_none|                                             L_re_2_load|        scalar|
+|zext_ln575          |   in|    1|     ap_none|                                              zext_ln575|        scalar|
+|L_re_4_load         |   in|   16|     ap_none|                                             L_re_4_load|        scalar|
+|L_re_5_load         |   in|   16|     ap_none|                                             L_re_5_load|        scalar|
+|zext_ln575_1        |   in|    1|     ap_none|                                            zext_ln575_1|        scalar|
+|zext_ln575_2        |   in|    1|     ap_none|                                            zext_ln575_2|        scalar|
+|L_re_8_load         |   in|   16|     ap_none|                                             L_re_8_load|        scalar|
+|L_im_load           |   in|   16|     ap_none|                                               L_im_load|        scalar|
+|L_im_1_load         |   in|   16|     ap_none|                                             L_im_1_load|        scalar|
+|L_im_2_load         |   in|   16|     ap_none|                                             L_im_2_load|        scalar|
+|zext_ln575_3        |   in|    1|     ap_none|                                            zext_ln575_3|        scalar|
+|L_im_4_load         |   in|   16|     ap_none|                                             L_im_4_load|        scalar|
+|L_im_5_load         |   in|   16|     ap_none|                                             L_im_5_load|        scalar|
+|L_im_6_load         |   in|    1|     ap_none|                                             L_im_6_load|        scalar|
+|L_im_7_load         |   in|    1|     ap_none|                                             L_im_7_load|        scalar|
+|L_im_8_load         |   in|    1|     ap_none|                                             L_im_8_load|        scalar|
++--------------------+-----+-----+------------+--------------------------------------------------------+--------------+
+

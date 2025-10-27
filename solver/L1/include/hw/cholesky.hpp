@@ -442,7 +442,7 @@ init_loop:
 row_loop:
     for (int i = 0; i < RowsColsA; i++) {
 #pragma HLS LOOP_TRIPCOUNT min=1 max=16
-#pragma HLS PIPELINE OFF
+#pragma HLS PIPELINE II=2
 
         // Calculate square sum from previous columns
         typename CholeskyTraits::ACCUM_T square_sum;
@@ -450,7 +450,7 @@ row_loop:
         
     col_loop:
         for (int j = 0; j < i; j++) {
-#pragma HLS UNROLL
+#pragma HLS UNROLL factor=2
 #pragma HLS LOOP_TRIPCOUNT min=0 max=15
 
             // Prime product_sum with A value
@@ -466,6 +466,7 @@ row_loop:
             for (int k = 0; k < j; k++) {
 #pragma HLS UNROLL
                 typename CholeskyTraits::PROD_T prod = -L_internal[i][k] * hls::x_conj(L_internal[j][k]);
+#pragma HLS BIND_OP variable=prod op=mul impl=dsp
                 product_sum += prod;
             }
 
@@ -479,6 +480,7 @@ row_loop:
             
             // Update square sum for diagonal calculation
             typename CholeskyTraits::ACCUM_T square_contrib = hls::x_conj(new_L) * new_L;
+#pragma HLS BIND_OP variable=square_contrib op=mul impl=dsp
             square_sum += square_contrib;
 
             // Write to output
