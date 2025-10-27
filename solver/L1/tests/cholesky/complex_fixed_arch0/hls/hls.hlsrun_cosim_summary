@@ -9,10 +9,10 @@
 <ENTRY>
 {
  "type": "ET_CmdStep",
- "dateTimestamp": "Mon Oct 27 20:03:05 2025",
- "timestampMillis": "1761566585362",
+ "dateTimestamp": "Mon Oct 27 20:39:18 2025",
+ "timestampMillis": "1761568758455",
  "buildStep": {
-  "cmdId": "c0d57920-ced4-45f5-a33c-ae995c18f8e7",
+  "cmdId": "9148192a-267d-4421-84cb-a70d6e5791f5",
   "name": "vitis-run",
   "logFile": "/home/vivado/vitis/2/hlstrack2025-43967/solver/L1/tests/cholesky/complex_fixed_arch0/hls/logs/hls.steps.log",
   "commandLine": "/tools/Xilinx/Vitis/2024.2/bin/unwrapped/lnx64.o/vitis-run  --mode hls --config /home/vivado/vitis/2/hlstrack2025-43967/solver/L1/tests/cholesky/complex_fixed_arch0/hls_config.cfg --cosim --work_dir hls --part xc7z020-clg484-1 ",
@@ -35,10 +35,10 @@
 <ENTRY>
 {
  "type": "ET_Status",
- "dateTimestamp": "Mon Oct 27 20:03:05 2025",
- "timestampMillis": "1761566585363",
+ "dateTimestamp": "Mon Oct 27 20:39:18 2025",
+ "timestampMillis": "1761568758455",
  "status": {
-  "cmdId": "c0d57920-ced4-45f5-a33c-ae995c18f8e7",
+  "cmdId": "9148192a-267d-4421-84cb-a70d6e5791f5",
   "state": "CS_RUNNING"
  }
 }
@@ -46,8 +46,8 @@
 <ENTRY>
 {
  "type": "ET_FlowMetaData",
- "dateTimestamp": "Mon Oct 27 20:03:08 2025",
- "timestampMillis": "1761566588980",
+ "dateTimestamp": "Mon Oct 27 20:39:21 2025",
+ "timestampMillis": "1761568761815",
  "buildSummary": {
   "hardwarePlatform": "",
   "hardwareDsa": "",
@@ -82,10 +82,10 @@
 <ENTRY>
 {
  "type": "ET_SubCmdStep",
- "dateTimestamp": "Mon Oct 27 20:03:08 2025",
- "timestampMillis": "1761566588981",
+ "dateTimestamp": "Mon Oct 27 20:39:21 2025",
+ "timestampMillis": "1761568761816",
  "buildStep": {
-  "cmdId": "5643c044-aa78-4eaa-a3f2-c43a810c9cb3",
+  "cmdId": "9d5e219f-a838-4c9d-a1e8-1eca7a510b6e",
   "name": "",
   "logFile": "/home/vivado/vitis/2/hlstrack2025-43967/solver/L1/tests/cholesky/complex_fixed_arch0/hls/hls/hls.log",
   "commandLine": "",
@@ -98,10 +98,10 @@
 <ENTRY>
 {
  "type": "ET_Status",
- "dateTimestamp": "Mon Oct 27 20:03:08 2025",
- "timestampMillis": "1761566588981",
+ "dateTimestamp": "Mon Oct 27 20:39:21 2025",
+ "timestampMillis": "1761568761816",
  "status": {
-  "cmdId": "5643c044-aa78-4eaa-a3f2-c43a810c9cb3",
+  "cmdId": "9d5e219f-a838-4c9d-a1e8-1eca7a510b6e",
   "state": "CS_RUNNING"
  }
 }
@@ -109,8 +109,8 @@
 <ENTRY>
 {
  "type": "ET_Report",
- "dateTimestamp": "Mon Oct 27 20:03:08 2025",
- "timestampMillis": "1761566588981",
+ "dateTimestamp": "Mon Oct 27 20:39:21 2025",
+ "timestampMillis": "1761568761816",
  "report": {
   "path": "/home/vivado/vitis/2/hlstrack2025-43967/solver/L1/tests/cholesky/complex_fixed_arch0/hls/hls/sim/report/kernel_cholesky_0_cosim.rpt",
   "name": "",
@@ -123,8 +123,8 @@
 <ENTRY>
 {
  "type": "ET_Report",
- "dateTimestamp": "Mon Oct 27 20:03:08 2025",
- "timestampMillis": "1761566588981",
+ "dateTimestamp": "Mon Oct 27 20:39:21 2025",
+ "timestampMillis": "1761568761816",
  "report": {
   "path": "/home/vivado/vitis/2/hlstrack2025-43967/solver/L1/tests/cholesky/complex_fixed_arch0/hls/hls",
   "name": "",
@@ -137,8 +137,8 @@
 <ENTRY>
 {
  "type": "ET_Report",
- "dateTimestamp": "Mon Oct 27 20:03:08 2025",
- "timestampMillis": "1761566588982",
+ "dateTimestamp": "Mon Oct 27 20:39:21 2025",
+ "timestampMillis": "1761568761817",
  "report": {
   "path": "/home/vivado/vitis/2/hlstrack2025-43967/solver/L1/tests/cholesky/complex_fixed_arch0/hls/hls",
   "name": "",
@@ -151,8 +151,8 @@
 <ENTRY>
 {
  "type": "ET_Report",
- "dateTimestamp": "Mon Oct 27 20:03:08 2025",
- "timestampMillis": "1761566588982",
+ "dateTimestamp": "Mon Oct 27 20:39:21 2025",
+ "timestampMillis": "1761568761817",
  "report": {
   "path": "/home/vivado/vitis/2/hlstrack2025-43967/solver/L1/tests/cholesky/complex_fixed_arch0/hls/hls",
   "name": "",
@@ -165,8 +165,8 @@
 <ENTRY>
 {
  "type": "ET_Report",
- "dateTimestamp": "Mon Oct 27 20:03:08 2025",
- "timestampMillis": "1761566588982",
+ "dateTimestamp": "Mon Oct 27 20:39:21 2025",
+ "timestampMillis": "1761568761817",
  "report": {
   "path": "/home/vivado/vitis/2/hlstrack2025-43967/solver/L1/tests/cholesky/complex_fixed_arch0/hls/hls",
   "name": "",
@@ -179,10 +179,10 @@
 <ENTRY>
 {
  "type": "ET_Status",
- "dateTimestamp": "Mon Oct 27 20:03:59 2025",
- "timestampMillis": "1761566639690",
+ "dateTimestamp": "Mon Oct 27 20:40:10 2025",
+ "timestampMillis": "1761568810781",
  "status": {
-  "cmdId": "5643c044-aa78-4eaa-a3f2-c43a810c9cb3",
+  "cmdId": "9d5e219f-a838-4c9d-a1e8-1eca7a510b6e",
   "state": "CS_PASSED"
  }
 }
@@ -190,10 +190,10 @@
 <ENTRY>
 {
  "type": "ET_Status",
- "dateTimestamp": "Mon Oct 27 20:03:59 2025",
- "timestampMillis": "1761566639814",
+ "dateTimestamp": "Mon Oct 27 20:40:10 2025",
+ "timestampMillis": "1761568810904",
  "status": {
-  "cmdId": "c0d57920-ced4-45f5-a33c-ae995c18f8e7",
+  "cmdId": "9148192a-267d-4421-84cb-a70d6e5791f5",
   "state": "CS_PASSED"
  }
 }
@@ -201,8 +201,8 @@
 <ENTRY>
 {
  "type": "ET_Report",
- "dateTimestamp": "Mon Oct 27 20:03:59 2025",
- "timestampMillis": "1761566639815",
+ "dateTimestamp": "Mon Oct 27 20:40:10 2025",
+ "timestampMillis": "1761568810905",
  "report": {
   "path": "",
   "name": "",
@@ -215,8 +215,8 @@
 <ENTRY>
 {
  "type": "ET_Report",
- "dateTimestamp": "Mon Oct 27 20:03:59 2025",
- "timestampMillis": "1761566639815",
+ "dateTimestamp": "Mon Oct 27 20:40:10 2025",
+ "timestampMillis": "1761568810905",
  "report": {
   "path": "",
   "name": "",

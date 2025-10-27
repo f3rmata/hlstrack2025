@@ -3,8 +3,8 @@
 # SW Build 5239630 on Fri Nov 08 22:34:34 MST 2024
 # IP Build 5239520 on Sun Nov 10 16:12:51 MST 2024
 # SharedData Build 5239561 on Fri Nov 08 14:39:27 MST 2024
-# Start of session at: Mon Oct 27 20:02:46 2025
-# Process ID         : 50331
+# Start of session at: Mon Oct 27 20:39:00 2025
+# Process ID         : 54810
 # Current directory  : /home/vivado/vitis/2/hlstrack2025-43967/solver/L1/tests/cholesky/complex_fixed_arch0/hls/hls/impl/ip
 # Command line       : vivado -notrace -mode batch -source run_ippack.tcl
 # Log file           : /home/vivado/vitis/2/hlstrack2025-43967/solver/L1/tests/cholesky/complex_fixed_arch0/hls/hls/impl/ip/vivado.log
@@ -19,6 +19,6 @@
 # Host memory        : 33607 MB
 # Swap memory        : 2147 MB
 # Total Virtual      : 35754 MB
-# Available Virtual  : 28592 MB
+# Available Virtual  : 28353 MB
 #-----------------------------------------------------------
 source run_ippack.tcl -notrace

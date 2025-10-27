@@ -25,11 +25,11 @@ module kernel_cholesky_0_kernel_cholesky_0_Pipeline_write_strm_VITIS_LOOP_596_2 
         zext_ln575_1,
         zext_ln575_2,
         L_re_8_load,
-        L_im_load,
+        zext_ln575_3,
         L_im_1_load,
         L_im_2_load,
-        zext_ln575_3,
-        L_im_4_load,
+        zext_ln575_4,
+        zext_ln575_5,
         L_im_5_load,
         L_im_6_load,
         L_im_7_load,
@@ -56,11 +56,11 @@ input  [15:0] L_re_5_load;
 input  [0:0] zext_ln575_1;
 input  [0:0] zext_ln575_2;
 input  [15:0] L_re_8_load;
-input  [15:0] L_im_load;
+input  [0:0] zext_ln575_3;
 input  [15:0] L_im_1_load;
 input  [15:0] L_im_2_load;
-input  [0:0] zext_ln575_3;
-input  [15:0] L_im_4_load;
+input  [0:0] zext_ln575_4;
+input  [0:0] zext_ln575_5;
 input  [15:0] L_im_5_load;
 input  [0:0] L_im_6_load;
 input  [0:0] L_im_7_load;
@@ -76,54 +76,58 @@ reg    ap_enable_reg_pp0_iter1;
 reg    ap_enable_reg_pp0_iter2;
 reg    ap_idle_pp0;
 reg    ap_block_pp0_stage0_subdone;
-wire   [0:0] icmp_ln595_fu_251_p2;
+wire   [0:0] icmp_ln595_fu_259_p2;
 reg    ap_condition_exit_pp0_iter0_stage0;
 wire    ap_loop_exit_ready;
 reg    ap_ready_int;
 reg    matrixLStrm_blk_n;
 wire    ap_block_pp0_stage0_grp1;
 reg    ap_block_pp0_stage0_11001_grp1;
-wire   [15:0] zext_ln575_3_cast_fu_217_p1;
-reg   [15:0] zext_ln575_3_cast_reg_562;
-wire   [15:0] zext_ln575_2_cast_fu_221_p1;
-reg   [15:0] zext_ln575_2_cast_reg_567;
-wire   [15:0] zext_ln575_1_cast_fu_225_p1;
-reg   [15:0] zext_ln575_1_cast_reg_572;
-wire   [15:0] zext_ln575_cast_fu_229_p1;
-reg   [15:0] zext_ln575_cast_reg_577;
+wire   [15:0] zext_ln575_5_cast_fu_217_p1;
+reg   [15:0] zext_ln575_5_cast_reg_560;
+wire   [15:0] zext_ln575_4_cast_fu_221_p1;
+reg   [15:0] zext_ln575_4_cast_reg_565;
+wire   [15:0] zext_ln575_3_cast_fu_225_p1;
+reg   [15:0] zext_ln575_3_cast_reg_570;
+wire   [15:0] zext_ln575_2_cast_fu_229_p1;
+reg   [15:0] zext_ln575_2_cast_reg_575;
+wire   [15:0] zext_ln575_1_cast_fu_233_p1;
+reg   [15:0] zext_ln575_1_cast_reg_580;
+wire   [15:0] zext_ln575_cast_fu_237_p1;
+reg   [15:0] zext_ln575_cast_reg_585;
 reg    ap_block_pp0_stage0_11001;
-wire   [15:0] tmp_3_fu_353_p9;
-reg   [15:0] tmp_3_reg_586;
-wire   [15:0] tmp_7_fu_428_p9;
-reg   [15:0] tmp_7_reg_591;
+wire   [15:0] tmp_3_fu_361_p9;
+reg   [15:0] tmp_3_reg_594;
+wire   [15:0] tmp_7_fu_436_p9;
+reg   [15:0] tmp_7_reg_599;
 reg   [1:0] c_fu_90;
-wire   [1:0] add_ln596_fu_448_p2;
+wire   [1:0] add_ln596_fu_456_p2;
 wire    ap_loop_init;
 reg   [1:0] r_fu_94;
-wire   [1:0] select_ln595_1_fu_294_p3;
+wire   [1:0] select_ln595_1_fu_302_p3;
 reg   [3:0] indvar_flatten6_fu_98;
-wire   [3:0] add_ln595_fu_257_p2;
+wire   [3:0] add_ln595_fu_265_p2;
 reg   [3:0] ap_sig_allocacmp_indvar_flatten6_load;
 wire    ap_block_pp0_stage0;
 reg    ap_block_pp0_stage0_01001_grp1;
-wire   [0:0] icmp_ln596_fu_274_p2;
-wire   [1:0] add_ln595_1_fu_288_p2;
-wire   [15:0] tmp_s_fu_302_p7;
-wire   [1:0] select_ln595_fu_280_p3;
-wire   [15:0] tmp_1_fu_319_p7;
-wire   [15:0] tmp_2_fu_336_p7;
-wire   [15:0] tmp_s_fu_302_p9;
-wire   [15:0] tmp_1_fu_319_p9;
-wire   [15:0] tmp_2_fu_336_p9;
-wire   [15:0] tmp_3_fu_353_p7;
-wire   [15:0] tmp_4_fu_373_p7;
-wire   [15:0] tmp_5_fu_390_p7;
-wire   [0:0] tmp_6_fu_407_p7;
-wire   [0:0] tmp_6_fu_407_p9;
-wire   [15:0] tmp_4_fu_373_p9;
-wire   [15:0] tmp_5_fu_390_p9;
-wire   [15:0] tmp_7_fu_428_p6;
-wire   [15:0] tmp_7_fu_428_p7;
+wire   [0:0] icmp_ln596_fu_282_p2;
+wire   [1:0] add_ln595_1_fu_296_p2;
+wire   [15:0] tmp_s_fu_310_p7;
+wire   [1:0] select_ln595_fu_288_p3;
+wire   [15:0] tmp_1_fu_327_p7;
+wire   [15:0] tmp_2_fu_344_p7;
+wire   [15:0] tmp_s_fu_310_p9;
+wire   [15:0] tmp_1_fu_327_p9;
+wire   [15:0] tmp_2_fu_344_p9;
+wire   [15:0] tmp_3_fu_361_p7;
+wire   [15:0] tmp_4_fu_381_p7;
+wire   [15:0] tmp_5_fu_398_p7;
+wire   [0:0] tmp_6_fu_415_p7;
+wire   [0:0] tmp_6_fu_415_p9;
+wire   [15:0] tmp_4_fu_381_p9;
+wire   [15:0] tmp_5_fu_398_p9;
+wire   [15:0] tmp_7_fu_436_p6;
+wire   [15:0] tmp_7_fu_436_p7;
 reg    ap_done_reg;
 wire    ap_continue_int;
 reg    ap_done_int;
@@ -133,30 +137,30 @@ wire    ap_enable_pp0;
 wire    ap_start_int;
 wire    ap_ready_sig;
 wire    ap_done_sig;
-wire   [1:0] tmp_s_fu_302_p1;
-wire   [1:0] tmp_s_fu_302_p3;
-wire  signed [1:0] tmp_s_fu_302_p5;
-wire   [1:0] tmp_1_fu_319_p1;
-wire   [1:0] tmp_1_fu_319_p3;
-wire  signed [1:0] tmp_1_fu_319_p5;
-wire   [1:0] tmp_2_fu_336_p1;
-wire   [1:0] tmp_2_fu_336_p3;
-wire  signed [1:0] tmp_2_fu_336_p5;
-wire   [1:0] tmp_3_fu_353_p1;
-wire   [1:0] tmp_3_fu_353_p3;
-wire  signed [1:0] tmp_3_fu_353_p5;
-wire   [1:0] tmp_4_fu_373_p1;
-wire   [1:0] tmp_4_fu_373_p3;
-wire  signed [1:0] tmp_4_fu_373_p5;
-wire   [1:0] tmp_5_fu_390_p1;
-wire   [1:0] tmp_5_fu_390_p3;
-wire  signed [1:0] tmp_5_fu_390_p5;
-wire   [1:0] tmp_6_fu_407_p1;
-wire   [1:0] tmp_6_fu_407_p3;
-wire  signed [1:0] tmp_6_fu_407_p5;
-wire   [1:0] tmp_7_fu_428_p1;
-wire   [1:0] tmp_7_fu_428_p3;
-wire  signed [1:0] tmp_7_fu_428_p5;
+wire   [1:0] tmp_s_fu_310_p1;
+wire   [1:0] tmp_s_fu_310_p3;
+wire  signed [1:0] tmp_s_fu_310_p5;
+wire   [1:0] tmp_1_fu_327_p1;
+wire   [1:0] tmp_1_fu_327_p3;
+wire  signed [1:0] tmp_1_fu_327_p5;
+wire   [1:0] tmp_2_fu_344_p1;
+wire   [1:0] tmp_2_fu_344_p3;
+wire  signed [1:0] tmp_2_fu_344_p5;
+wire   [1:0] tmp_3_fu_361_p1;
+wire   [1:0] tmp_3_fu_361_p3;
+wire  signed [1:0] tmp_3_fu_361_p5;
+wire   [1:0] tmp_4_fu_381_p1;
+wire   [1:0] tmp_4_fu_381_p3;
+wire  signed [1:0] tmp_4_fu_381_p5;
+wire   [1:0] tmp_5_fu_398_p1;
+wire   [1:0] tmp_5_fu_398_p3;
+wire  signed [1:0] tmp_5_fu_398_p5;
+wire   [1:0] tmp_6_fu_415_p1;
+wire   [1:0] tmp_6_fu_415_p3;
+wire  signed [1:0] tmp_6_fu_415_p5;
+wire   [1:0] tmp_7_fu_436_p1;
+wire   [1:0] tmp_7_fu_436_p3;
+wire  signed [1:0] tmp_7_fu_436_p5;
 wire    ap_ce_reg;
 
 // power-on initialization
@@ -182,13 +186,13 @@ end
     .def_WIDTH( 16 ),
     .sel_WIDTH( 2 ),
     .dout_WIDTH( 16 ))
-sparsemux_7_2_16_1_1_U102(
+sparsemux_7_2_16_1_1_U94(
     .din0(L_re_load),
     .din1(L_re_1_load),
     .din2(L_re_2_load),
-    .def(tmp_s_fu_302_p7),
-    .sel(select_ln595_fu_280_p3),
-    .dout(tmp_s_fu_302_p9)
+    .def(tmp_s_fu_310_p7),
+    .sel(select_ln595_fu_288_p3),
+    .dout(tmp_s_fu_310_p9)
 );
 
 (* dissolve_hierarchy = "yes" *) kernel_cholesky_0_sparsemux_7_2_16_1_1 #(
@@ -203,13 +207,13 @@ sparsemux_7_2_16_1_1_U102(
     .def_WIDTH( 16 ),
     .sel_WIDTH( 2 ),
     .dout_WIDTH( 16 ))
-sparsemux_7_2_16_1_1_U103(
-    .din0(zext_ln575_cast_reg_577),
+sparsemux_7_2_16_1_1_U95(
+    .din0(zext_ln575_cast_reg_585),
     .din1(L_re_4_load),
     .din2(L_re_5_load),
-    .def(tmp_1_fu_319_p7),
-    .sel(select_ln595_fu_280_p3),
-    .dout(tmp_1_fu_319_p9)
+    .def(tmp_1_fu_327_p7),
+    .sel(select_ln595_fu_288_p3),
+    .dout(tmp_1_fu_327_p9)
 );
 
 (* dissolve_hierarchy = "yes" *) kernel_cholesky_0_sparsemux_7_2_16_1_1 #(
@@ -224,13 +228,13 @@ sparsemux_7_2_16_1_1_U103(
     .def_WIDTH( 16 ),
     .sel_WIDTH( 2 ),
     .dout_WIDTH( 16 ))
-sparsemux_7_2_16_1_1_U104(
-    .din0(zext_ln575_1_cast_reg_572),
-    .din1(zext_ln575_2_cast_reg_567),
+sparsemux_7_2_16_1_1_U96(
+    .din0(zext_ln575_1_cast_reg_580),
+    .din1(zext_ln575_2_cast_reg_575),
     .din2(L_re_8_load),
-    .def(tmp_2_fu_336_p7),
-    .sel(select_ln595_fu_280_p3),
-    .dout(tmp_2_fu_336_p9)
+    .def(tmp_2_fu_344_p7),
+    .sel(select_ln595_fu_288_p3),
+    .dout(tmp_2_fu_344_p9)
 );
 
 (* dissolve_hierarchy = "yes" *) kernel_cholesky_0_sparsemux_7_2_16_1_1 #(
@@ -245,13 +249,13 @@ sparsemux_7_2_16_1_1_U104(
     .def_WIDTH( 16 ),
     .sel_WIDTH( 2 ),
     .dout_WIDTH( 16 ))
-sparsemux_7_2_16_1_1_U105(
-    .din0(tmp_s_fu_302_p9),
-    .din1(tmp_1_fu_319_p9),
-    .din2(tmp_2_fu_336_p9),
-    .def(tmp_3_fu_353_p7),
-    .sel(select_ln595_1_fu_294_p3),
-    .dout(tmp_3_fu_353_p9)
+sparsemux_7_2_16_1_1_U97(
+    .din0(tmp_s_fu_310_p9),
+    .din1(tmp_1_fu_327_p9),
+    .din2(tmp_2_fu_344_p9),
+    .def(tmp_3_fu_361_p7),
+    .sel(select_ln595_1_fu_302_p3),
+    .dout(tmp_3_fu_361_p9)
 );
 
 (* dissolve_hierarchy = "yes" *) kernel_cholesky_0_sparsemux_7_2_16_1_1 #(
@@ -266,13 +270,13 @@ sparsemux_7_2_16_1_1_U105(
     .def_WIDTH( 16 ),
     .sel_WIDTH( 2 ),
     .dout_WIDTH( 16 ))
-sparsemux_7_2_16_1_1_U106(
-    .din0(L_im_load),
+sparsemux_7_2_16_1_1_U98(
+    .din0(zext_ln575_3_cast_reg_570),
     .din1(L_im_1_load),
     .din2(L_im_2_load),
-    .def(tmp_4_fu_373_p7),
-    .sel(select_ln595_fu_280_p3),
-    .dout(tmp_4_fu_373_p9)
+    .def(tmp_4_fu_381_p7),
+    .sel(select_ln595_fu_288_p3),
+    .dout(tmp_4_fu_381_p9)
 );
 
 (* dissolve_hierarchy = "yes" *) kernel_cholesky_0_sparsemux_7_2_16_1_1 #(
@@ -287,16 +291,16 @@ sparsemux_7_2_16_1_1_U106(
     .def_WIDTH( 16 ),
     .sel_WIDTH( 2 ),
     .dout_WIDTH( 16 ))
-sparsemux_7_2_16_1_1_U107(
-    .din0(zext_ln575_3_cast_reg_562),
-    .din1(L_im_4_load),
+sparsemux_7_2_16_1_1_U99(
+    .din0(zext_ln575_4_cast_reg_565),
+    .din1(zext_ln575_5_cast_reg_560),
     .din2(L_im_5_load),
-    .def(tmp_5_fu_390_p7),
-    .sel(select_ln595_fu_280_p3),
-    .dout(tmp_5_fu_390_p9)
+    .def(tmp_5_fu_398_p7),
+    .sel(select_ln595_fu_288_p3),
+    .dout(tmp_5_fu_398_p9)
 );
 
-(* dissolve_hierarchy = "yes" *) kernel_cholesky_0_sparsemux_7_2_1_1_1_x #(
+(* dissolve_hierarchy = "yes" *) kernel_cholesky_0_sparsemux_7_2_1_1_1 #(
     .ID( 1 ),
     .NUM_STAGE( 1 ),
     .CASE0( 2'h0 ),
@@ -308,13 +312,13 @@ sparsemux_7_2_16_1_1_U107(
     .def_WIDTH( 1 ),
     .sel_WIDTH( 2 ),
     .dout_WIDTH( 1 ))
-sparsemux_7_2_1_1_1_x_U108(
+sparsemux_7_2_1_1_1_U100(
     .din0(L_im_6_load),
     .din1(L_im_7_load),
     .din2(L_im_8_load),
-    .def(tmp_6_fu_407_p7),
-    .sel(select_ln595_fu_280_p3),
-    .dout(tmp_6_fu_407_p9)
+    .def(tmp_6_fu_415_p7),
+    .sel(select_ln595_fu_288_p3),
+    .dout(tmp_6_fu_415_p9)
 );
 
 (* dissolve_hierarchy = "yes" *) kernel_cholesky_0_sparsemux_7_2_16_1_1 #(
@@ -329,13 +333,13 @@ sparsemux_7_2_1_1_1_x_U108(
     .def_WIDTH( 16 ),
     .sel_WIDTH( 2 ),
     .dout_WIDTH( 16 ))
-sparsemux_7_2_16_1_1_U109(
-    .din0(tmp_4_fu_373_p9),
-    .din1(tmp_5_fu_390_p9),
-    .din2(tmp_7_fu_428_p6),
-    .def(tmp_7_fu_428_p7),
-    .sel(select_ln595_1_fu_294_p3),
-    .dout(tmp_7_fu_428_p9)
+sparsemux_7_2_16_1_1_U101(
+    .din0(tmp_4_fu_381_p9),
+    .din1(tmp_5_fu_398_p9),
+    .din2(tmp_7_fu_436_p6),
+    .def(tmp_7_fu_436_p7),
+    .sel(select_ln595_1_fu_302_p3),
+    .dout(tmp_7_fu_436_p9)
 );
 
 kernel_cholesky_0_flow_control_loop_pipe_sequential_init flow_control_loop_pipe_sequential_init_U(
@@ -400,15 +404,15 @@ always @ (posedge ap_clk) begin
         if ((ap_loop_init == 1'b1)) begin
             c_fu_90 <= 2'd0;
         end else if ((ap_enable_reg_pp0_iter1 == 1'b1)) begin
-            c_fu_90 <= add_ln596_fu_448_p2;
+            c_fu_90 <= add_ln596_fu_456_p2;
         end
     end
 end
 
 always @ (posedge ap_clk) begin
     if (((1'b0 == ap_block_pp0_stage0_11001) & (1'b1 == ap_CS_fsm_pp0_stage0))) begin
-        if (((icmp_ln595_fu_251_p2 == 1'd0) & (ap_enable_reg_pp0_iter0 == 1'b1))) begin
-            indvar_flatten6_fu_98 <= add_ln595_fu_257_p2;
+        if (((icmp_ln595_fu_259_p2 == 1'd0) & (ap_enable_reg_pp0_iter0 == 1'b1))) begin
+            indvar_flatten6_fu_98 <= add_ln595_fu_265_p2;
         end else if ((ap_loop_init == 1'b1)) begin
             indvar_flatten6_fu_98 <= 4'd0;
         end
@@ -420,7 +424,7 @@ always @ (posedge ap_clk) begin
         if ((ap_loop_init == 1'b1)) begin
             r_fu_94 <= 2'd0;
         end else if ((ap_enable_reg_pp0_iter1 == 1'b1)) begin
-            r_fu_94 <= select_ln595_1_fu_294_p3;
+            r_fu_94 <= select_ln595_1_fu_302_p3;
         end
     end
 end
@@ -433,17 +437,19 @@ end
 
 always @ (posedge ap_clk) begin
     if (((1'b0 == ap_block_pp0_stage0_11001_grp1) & (1'b1 == ap_CS_fsm_pp0_stage0))) begin
-        tmp_3_reg_586 <= tmp_3_fu_353_p9;
-        tmp_7_reg_591 <= tmp_7_fu_428_p9;
-        zext_ln575_1_cast_reg_572[0] <= zext_ln575_1_cast_fu_225_p1[0];
-        zext_ln575_2_cast_reg_567[0] <= zext_ln575_2_cast_fu_221_p1[0];
-        zext_ln575_3_cast_reg_562[0] <= zext_ln575_3_cast_fu_217_p1[0];
-        zext_ln575_cast_reg_577[0] <= zext_ln575_cast_fu_229_p1[0];
+        tmp_3_reg_594 <= tmp_3_fu_361_p9;
+        tmp_7_reg_599 <= tmp_7_fu_436_p9;
+        zext_ln575_1_cast_reg_580[0] <= zext_ln575_1_cast_fu_233_p1[0];
+        zext_ln575_2_cast_reg_575[0] <= zext_ln575_2_cast_fu_229_p1[0];
+        zext_ln575_3_cast_reg_570[0] <= zext_ln575_3_cast_fu_225_p1[0];
+        zext_ln575_4_cast_reg_565[0] <= zext_ln575_4_cast_fu_221_p1[0];
+        zext_ln575_5_cast_reg_560[0] <= zext_ln575_5_cast_fu_217_p1[0];
+        zext_ln575_cast_reg_585[0] <= zext_ln575_cast_fu_237_p1[0];
     end
 end
 
 always @ (*) begin
-    if (((icmp_ln595_fu_251_p2 == 1'd1) & (1'b0 == ap_block_pp0_stage0_subdone) & (ap_enable_reg_pp0_iter0 == 1'b1) & (1'b1 == ap_CS_fsm_pp0_stage0))) begin
+    if (((icmp_ln595_fu_259_p2 == 1'd1) & (1'b0 == ap_block_pp0_stage0_subdone) & (ap_enable_reg_pp0_iter0 == 1'b1) & (1'b1 == ap_CS_fsm_pp0_stage0))) begin
         ap_condition_exit_pp0_iter0_stage0 = 1'b1;
     end else begin
         ap_condition_exit_pp0_iter0_stage0 = 1'b0;
@@ -517,11 +523,11 @@ always @ (*) begin
     endcase
 end
 
-assign add_ln595_1_fu_288_p2 = (r_fu_94 + 2'd1);
+assign add_ln595_1_fu_296_p2 = (r_fu_94 + 2'd1);
 
-assign add_ln595_fu_257_p2 = (ap_sig_allocacmp_indvar_flatten6_load + 4'd1);
+assign add_ln595_fu_265_p2 = (ap_sig_allocacmp_indvar_flatten6_load + 4'd1);
 
-assign add_ln596_fu_448_p2 = (select_ln595_fu_280_p3 + 2'd1);
+assign add_ln596_fu_456_p2 = (select_ln595_fu_288_p3 + 2'd1);
 
 assign ap_CS_fsm_pp0_stage0 = ap_CS_fsm[32'd0];
 
@@ -555,47 +561,53 @@ assign ap_loop_exit_ready = ap_condition_exit_pp0_iter0_stage0;
 
 assign ap_ready = ap_ready_sig;
 
-assign icmp_ln595_fu_251_p2 = ((ap_sig_allocacmp_indvar_flatten6_load == 4'd9) ? 1'b1 : 1'b0);
+assign icmp_ln595_fu_259_p2 = ((ap_sig_allocacmp_indvar_flatten6_load == 4'd9) ? 1'b1 : 1'b0);
 
-assign icmp_ln596_fu_274_p2 = ((c_fu_90 == 2'd3) ? 1'b1 : 1'b0);
+assign icmp_ln596_fu_282_p2 = ((c_fu_90 == 2'd3) ? 1'b1 : 1'b0);
 
-assign matrixLStrm_din = {{tmp_7_reg_591}, {tmp_3_reg_586}};
+assign matrixLStrm_din = {{tmp_7_reg_599}, {tmp_3_reg_594}};
 
-assign select_ln595_1_fu_294_p3 = ((icmp_ln596_fu_274_p2[0:0] == 1'b1) ? add_ln595_1_fu_288_p2 : r_fu_94);
+assign select_ln595_1_fu_302_p3 = ((icmp_ln596_fu_282_p2[0:0] == 1'b1) ? add_ln595_1_fu_296_p2 : r_fu_94);
 
-assign select_ln595_fu_280_p3 = ((icmp_ln596_fu_274_p2[0:0] == 1'b1) ? 2'd0 : c_fu_90);
+assign select_ln595_fu_288_p3 = ((icmp_ln596_fu_282_p2[0:0] == 1'b1) ? 2'd0 : c_fu_90);
 
-assign tmp_1_fu_319_p7 = 'bx;
+assign tmp_1_fu_327_p7 = 'bx;
 
-assign tmp_2_fu_336_p7 = 'bx;
+assign tmp_2_fu_344_p7 = 'bx;
 
-assign tmp_3_fu_353_p7 = 'bx;
+assign tmp_3_fu_361_p7 = 'bx;
 
-assign tmp_4_fu_373_p7 = 'bx;
+assign tmp_4_fu_381_p7 = 'bx;
 
-assign tmp_5_fu_390_p7 = 'bx;
+assign tmp_5_fu_398_p7 = 'bx;
 
-assign tmp_6_fu_407_p7 = 'bx;
+assign tmp_6_fu_415_p7 = 'bx;
 
-assign tmp_7_fu_428_p6 = tmp_6_fu_407_p9;
+assign tmp_7_fu_436_p6 = tmp_6_fu_415_p9;
 
-assign tmp_7_fu_428_p7 = 'bx;
+assign tmp_7_fu_436_p7 = 'bx;
 
-assign tmp_s_fu_302_p7 = 'bx;
+assign tmp_s_fu_310_p7 = 'bx;
 
-assign zext_ln575_1_cast_fu_225_p1 = zext_ln575_1;
+assign zext_ln575_1_cast_fu_233_p1 = zext_ln575_1;
 
-assign zext_ln575_2_cast_fu_221_p1 = zext_ln575_2;
+assign zext_ln575_2_cast_fu_229_p1 = zext_ln575_2;
 
-assign zext_ln575_3_cast_fu_217_p1 = zext_ln575_3;
+assign zext_ln575_3_cast_fu_225_p1 = zext_ln575_3;
 
-assign zext_ln575_cast_fu_229_p1 = zext_ln575;
+assign zext_ln575_4_cast_fu_221_p1 = zext_ln575_4;
+
+assign zext_ln575_5_cast_fu_217_p1 = zext_ln575_5;
+
+assign zext_ln575_cast_fu_237_p1 = zext_ln575;
 
 always @ (posedge ap_clk) begin
-    zext_ln575_3_cast_reg_562[15:1] <= 15'b000000000000000;
-    zext_ln575_2_cast_reg_567[15:1] <= 15'b000000000000000;
-    zext_ln575_1_cast_reg_572[15:1] <= 15'b000000000000000;
-    zext_ln575_cast_reg_577[15:1] <= 15'b000000000000000;
+    zext_ln575_5_cast_reg_560[15:1] <= 15'b000000000000000;
+    zext_ln575_4_cast_reg_565[15:1] <= 15'b000000000000000;
+    zext_ln575_3_cast_reg_570[15:1] <= 15'b000000000000000;
+    zext_ln575_2_cast_reg_575[15:1] <= 15'b000000000000000;
+    zext_ln575_1_cast_reg_580[15:1] <= 15'b000000000000000;
+    zext_ln575_cast_reg_585[15:1] <= 15'b000000000000000;
 end
 
 endmodule //kernel_cholesky_0_kernel_cholesky_0_Pipeline_write_strm_VITIS_LOOP_596_2

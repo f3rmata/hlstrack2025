@@ -4,59 +4,17 @@
     "calls": "2",
     "file": "kernel_cholesky_0.cpp",
     "fileloc": 24,
-    "instructions": 334,
+    "instructions": 346,
     "loads": {
-      "L": 33
+      "L": 34
     },
     "name": "kernel_cholesky_0",
     "stores": {
-      "L": 15
+      "L": 16
     },
-    "total_instructions": 1782
+    "total_instructions": 4373
   },
   "1": {
-    "basicblocks": 47,
-    "calls": "",
-    "file": "x_matrix_utils.hpp",
-    "fileloc": 87,
-    "instructions": 218,
-    "name": "x_sqrt<17, 2, AP_RND_CONV, AP_SAT, 0>",
-    "stores": {
-      "L": 7
-    },
-    "total_instructions": 218
-  },
-  "2": {
-    "basicblocks": 78,
-    "calls": "5 3 4 3 1 3 3",
-    "file": "cholesky.hpp",
-    "fileloc": 412,
-    "instructions": 832,
-    "loads": {
-      "L": 40
-    },
-    "name": "choleskyAlt<false, 3, xf::solver::choleskyTraits<false, 3, hls::x_complex<ap_fixed<16, 1, AP_RND_CONV, AP_WRAP, 0> >, hls::x_complex<ap_fixed<16, 1, AP_RND_CONV, AP_WRAP, 0> > >, hls::x_complex<ap_fixed<16, 1, AP_RND_CONV, AP_WRAP, 0> >, hls::x_complex<ap_fixed<16, 1, AP_RND_CONV, AP_WRAP, 0> > >",
-    "stores": {
-      "L": 42
-    },
-    "total_instructions": 1423
-  },
-  "3": {
-    "basicblocks": 1,
-    "calls": "",
-    "file": "hls_x_complex.h",
-    "fileloc": 351,
-    "instructions": 25,
-    "loads": {
-      "L": 2
-    },
-    "name": "x_conj<ap_fixed<16, 1, AP_RND_CONV, AP_SAT, 0> >",
-    "stores": {
-      "L": 2
-    },
-    "total_instructions": 25
-  },
-  "4": {
     "basicblocks": 1,
     "calls": "",
     "file": "hls_x_complex.h",
@@ -71,7 +29,22 @@
     },
     "total_instructions": 185
   },
-  "5": {
+  "2": {
+    "basicblocks": 106,
+    "calls": "3 7 1 8 7 4 5 3 7 1 8 7 6 7 7 4 5 3 7 1 8 7 6 7 7 4 5 3 7 1 8 7",
+    "file": "cholesky.hpp",
+    "fileloc": 412,
+    "instructions": 1679,
+    "loads": {
+      "L": 108
+    },
+    "name": "choleskyAlt<false, 3, xf::solver::choleskyTraits<false, 3, hls::x_complex<ap_fixed<16, 1, AP_RND_CONV, AP_WRAP, 0> >, hls::x_complex<ap_fixed<16, 1, AP_RND_CONV, AP_WRAP, 0> > >, hls::x_complex<ap_fixed<16, 1, AP_RND_CONV, AP_WRAP, 0> >, hls::x_complex<ap_fixed<16, 1, AP_RND_CONV, AP_WRAP, 0> > >",
+    "stores": {
+      "L": 124
+    },
+    "total_instructions": 4002
+  },
+  "3": {
     "basicblocks": 1,
     "calls": "",
     "file": "cholesky.hpp",
@@ -82,5 +55,77 @@
       "L": 2
     },
     "total_instructions": 88
+  },
+  "4": {
+    "basicblocks": 1,
+    "calls": "",
+    "file": "hls_x_complex.h",
+    "fileloc": 119,
+    "instructions": 60,
+    "loads": {
+      "L": 4
+    },
+    "name": "operator*",
+    "stores": {
+      "L": 2
+    },
+    "total_instructions": 60
+  },
+  "5": {
+    "basicblocks": 1,
+    "calls": "",
+    "file": "hls_x_complex.h",
+    "fileloc": 186,
+    "instructions": 45,
+    "loads": {
+      "L": 4
+    },
+    "name": "operator+=<ap_fixed<32, 2, AP_RND_CONV, AP_SAT, 0> >",
+    "stores": {
+      "L": 4
+    },
+    "total_instructions": 45
+  },
+  "6": {
+    "basicblocks": 47,
+    "calls": "",
+    "file": "x_matrix_utils.hpp",
+    "fileloc": 87,
+    "instructions": 218,
+    "name": "x_sqrt<17, 2, AP_RND_CONV, AP_SAT, 0>",
+    "stores": {
+      "L": 7
+    },
+    "total_instructions": 218
+  },
+  "7": {
+    "basicblocks": 1,
+    "calls": "",
+    "file": "hls_x_complex.h",
+    "fileloc": 351,
+    "instructions": 25,
+    "loads": {
+      "L": 2
+    },
+    "name": "x_conj<ap_fixed<16, 1, AP_RND_CONV, AP_SAT, 0> >",
+    "stores": {
+      "L": 2
+    },
+    "total_instructions": 25
+  },
+  "8": {
+    "basicblocks": 1,
+    "calls": "",
+    "file": "hls_x_complex.h",
+    "fileloc": 177,
+    "instructions": 45,
+    "loads": {
+      "L": 4
+    },
+    "name": "operator+=",
+    "stores": {
+      "L": 4
+    },
+    "total_instructions": 45
   }
 }

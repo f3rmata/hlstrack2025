@@ -6,56 +6,62 @@ Multi-threading is on. Using 14 slave threads.
 WARNING: [XSIM 43-3431] One or more environment variables have been detected which affect the operation of the C compiler. These are typically not set in standard installations and are not tested by AMD, however they may be appropriate for your system, so the flow will attempt to continue.  If errors occur, try running xelab with the "-mt off -v 1" switches to see more information from the C compiler. The following environment variables have been detected:
 INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/vivado/vitis/2/hlstrack2025-43967/solver/L1/tests/cholesky/complex_fixed_arch0/hls/hls/sim/verilog/ip/xil_defaultlib/kernel_cholesky_0_fpext_32ns_64_2_no_dsp_1_ip.v" into library xil_defaultlib
 INFO: [VRFC 10-311] analyzing module kernel_cholesky_0_fpext_32ns_64_2_no_dsp_1_ip
-INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/vivado/vitis/2/hlstrack2025-43967/solver/L1/tests/cholesky/complex_fixed_arch0/hls/hls/sim/verilog/ip/xil_defaultlib/kernel_cholesky_0_dsqrt_64ns_64ns_64_57_no_dsp_1_ip.v" into library xil_defaultlib
-INFO: [VRFC 10-311] analyzing module kernel_cholesky_0_dsqrt_64ns_64ns_64_57_no_dsp_1_ip
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/vivado/vitis/2/hlstrack2025-43967/solver/L1/tests/cholesky/complex_fixed_arch0/hls/hls/sim/verilog/ip/xil_defaultlib/kernel_cholesky_0_dsqrt_64ns_64ns_64_57_no_dsp_0_ip.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module kernel_cholesky_0_dsqrt_64ns_64ns_64_57_no_dsp_0_ip
 INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/vivado/vitis/2/hlstrack2025-43967/solver/L1/tests/cholesky/complex_fixed_arch0/hls/hls/sim/verilog/ip/xil_defaultlib/kernel_cholesky_0_frsqrt_32ns_32ns_32_15_full_dsp_1_ip.v" into library xil_defaultlib
 INFO: [VRFC 10-311] analyzing module kernel_cholesky_0_frsqrt_32ns_32ns_32_15_full_dsp_1_ip
 INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/vivado/vitis/2/hlstrack2025-43967/solver/L1/tests/cholesky/complex_fixed_arch0/hls/hls/sim/verilog/glbl.v" into library work
 INFO: [VRFC 10-311] analyzing module glbl
-INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/vivado/vitis/2/hlstrack2025-43967/solver/L1/tests/cholesky/complex_fixed_arch0/hls/hls/sim/verilog/kernel_cholesky_0_sparsemux_7_2_17_1_1.v" into library xil_defaultlib
-INFO: [VRFC 10-311] analyzing module kernel_cholesky_0_sparsemux_7_2_17_1_1
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/vivado/vitis/2/hlstrack2025-43967/solver/L1/tests/cholesky/complex_fixed_arch0/hls/hls/sim/verilog/kernel_cholesky_0_dsqrt_64ns_64ns_64_57_no_dsp_0.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module kernel_cholesky_0_dsqrt_64ns_64ns_64_57_no_dsp_0
 INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/vivado/vitis/2/hlstrack2025-43967/solver/L1/tests/cholesky/complex_fixed_arch0/hls/hls/sim/verilog/AESL_autofifo_matrixLStrm.v" into library xil_defaultlib
 INFO: [VRFC 10-311] analyzing module AESL_autofifo_matrixLStrm
 INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/vivado/vitis/2/hlstrack2025-43967/solver/L1/tests/cholesky/complex_fixed_arch0/hls/hls/sim/verilog/kernel_cholesky_0_kernel_cholesky_0_Pipeline_read_strm_VITIS_LOOP_583_1.v" into library xil_defaultlib
 INFO: [VRFC 10-311] analyzing module kernel_cholesky_0_kernel_cholesky_0_Pipeline_read_strm_VITIS_LOOP_583_1
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/vivado/vitis/2/hlstrack2025-43967/solver/L1/tests/cholesky/complex_fixed_arch0/hls/hls/sim/verilog/kernel_cholesky_0_operator_mul_assign.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module kernel_cholesky_0_operator_mul_assign
 INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/vivado/vitis/2/hlstrack2025-43967/solver/L1/tests/cholesky/complex_fixed_arch0/hls/hls/sim/verilog/kernel_cholesky_0_kernel_cholesky_0_Pipeline_write_strm_VITIS_LOOP_596_2.v" into library xil_defaultlib
 INFO: [VRFC 10-311] analyzing module kernel_cholesky_0_kernel_cholesky_0_Pipeline_write_strm_VITIS_LOOP_596_2
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/vivado/vitis/2/hlstrack2025-43967/solver/L1/tests/cholesky/complex_fixed_arch0/hls/hls/sim/verilog/kernel_cholesky_0_x_sqrt_17_2_4_0_0_s.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module kernel_cholesky_0_x_sqrt_17_2_4_0_0_s
 INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/vivado/vitis/2/hlstrack2025-43967/solver/L1/tests/cholesky/complex_fixed_arch0/hls/hls/sim/verilog/kernel_cholesky_0_mul_16s_16s_32_1_1.v" into library xil_defaultlib
 INFO: [VRFC 10-311] analyzing module kernel_cholesky_0_mul_16s_16s_32_1_1
-INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/vivado/vitis/2/hlstrack2025-43967/solver/L1/tests/cholesky/complex_fixed_arch0/hls/hls/sim/verilog/kernel_cholesky_0_sparsemux_7_2_1_1_1_x.v" into library xil_defaultlib
-INFO: [VRFC 10-311] analyzing module kernel_cholesky_0_sparsemux_7_2_1_1_1_x
 INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/vivado/vitis/2/hlstrack2025-43967/solver/L1/tests/cholesky/complex_fixed_arch0/hls/hls/sim/verilog/kernel_cholesky_0_fpext_32ns_64_2_no_dsp_1.v" into library xil_defaultlib
 INFO: [VRFC 10-311] analyzing module kernel_cholesky_0_fpext_32ns_64_2_no_dsp_1
-INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/vivado/vitis/2/hlstrack2025-43967/solver/L1/tests/cholesky/complex_fixed_arch0/hls/hls/sim/verilog/kernel_cholesky_0_sparsemux_7_2_35_1_1.v" into library xil_defaultlib
-INFO: [VRFC 10-311] analyzing module kernel_cholesky_0_sparsemux_7_2_35_1_1
-INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/vivado/vitis/2/hlstrack2025-43967/solver/L1/tests/cholesky/complex_fixed_arch0/hls/hls/sim/verilog/kernel_cholesky_0_dsqrt_64ns_64ns_64_57_no_dsp_1.v" into library xil_defaultlib
-INFO: [VRFC 10-311] analyzing module kernel_cholesky_0_dsqrt_64ns_64ns_64_57_no_dsp_1
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/vivado/vitis/2/hlstrack2025-43967/solver/L1/tests/cholesky/complex_fixed_arch0/hls/hls/sim/verilog/kernel_cholesky_0_sparsemux_7_2_1_1_0.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module kernel_cholesky_0_sparsemux_7_2_1_1_0
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/vivado/vitis/2/hlstrack2025-43967/solver/L1/tests/cholesky/complex_fixed_arch0/hls/hls/sim/verilog/kernel_cholesky_0_ctlz_17_17_1_0.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module kernel_cholesky_0_ctlz_17_17_1_0
 INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/vivado/vitis/2/hlstrack2025-43967/solver/L1/tests/cholesky/complex_fixed_arch0/hls/hls/sim/verilog/kernel_cholesky_0.autotb.v" into library xil_defaultlib
 INFO: [VRFC 10-311] analyzing module apatb_kernel_cholesky_0_top
 INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/vivado/vitis/2/hlstrack2025-43967/solver/L1/tests/cholesky/complex_fixed_arch0/hls/hls/sim/verilog/kernel_cholesky_0_flow_control_loop_pipe_sequential_init.v" into library xil_defaultlib
 INFO: [VRFC 10-311] analyzing module kernel_cholesky_0_flow_control_loop_pipe_sequential_init
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/vivado/vitis/2/hlstrack2025-43967/solver/L1/tests/cholesky/complex_fixed_arch0/hls/hls/sim/verilog/kernel_cholesky_0_mul_32s_33s_65_3_1.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module kernel_cholesky_0_mul_32s_33s_65_3_1
 INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/vivado/vitis/2/hlstrack2025-43967/solver/L1/tests/cholesky/complex_fixed_arch0/hls/hls/sim/verilog/kernel_cholesky_0_sparsemux_7_2_16_1_1.v" into library xil_defaultlib
 INFO: [VRFC 10-311] analyzing module kernel_cholesky_0_sparsemux_7_2_16_1_1
-INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/vivado/vitis/2/hlstrack2025-43967/solver/L1/tests/cholesky/complex_fixed_arch0/hls/hls/sim/verilog/kernel_cholesky_0_mul_35s_33s_68_3_1.v" into library xil_defaultlib
-INFO: [VRFC 10-311] analyzing module kernel_cholesky_0_mul_35s_33s_68_3_1
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/vivado/vitis/2/hlstrack2025-43967/solver/L1/tests/cholesky/complex_fixed_arch0/hls/hls/sim/verilog/kernel_cholesky_0_bitselect_1ns_54ns_32s_1_1_0.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module kernel_cholesky_0_bitselect_1ns_54ns_32s_1_1_0
 INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/vivado/vitis/2/hlstrack2025-43967/solver/L1/tests/cholesky/complex_fixed_arch0/hls/hls/sim/verilog/kernel_cholesky_0_frsqrt_32ns_32ns_32_15_full_dsp_1.v" into library xil_defaultlib
 INFO: [VRFC 10-311] analyzing module kernel_cholesky_0_frsqrt_32ns_32ns_32_15_full_dsp_1
 INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/vivado/vitis/2/hlstrack2025-43967/solver/L1/tests/cholesky/complex_fixed_arch0/hls/hls/sim/verilog/AESL_autofifo_matrixAStrm.v" into library xil_defaultlib
 INFO: [VRFC 10-311] analyzing module AESL_autofifo_matrixAStrm
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/vivado/vitis/2/hlstrack2025-43967/solver/L1/tests/cholesky/complex_fixed_arch0/hls/hls/sim/verilog/kernel_cholesky_0_sparsemux_9_3_17_1_0.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module kernel_cholesky_0_sparsemux_9_3_17_1_0
 INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/vivado/vitis/2/hlstrack2025-43967/solver/L1/tests/cholesky/complex_fixed_arch0/hls/hls/sim/verilog/kernel_cholesky_0_sparsemux_7_2_1_1_1.v" into library xil_defaultlib
 INFO: [VRFC 10-311] analyzing module kernel_cholesky_0_sparsemux_7_2_1_1_1
 INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/vivado/vitis/2/hlstrack2025-43967/solver/L1/tests/cholesky/complex_fixed_arch0/hls/hls/sim/verilog/kernel_cholesky_0.v" into library xil_defaultlib
 INFO: [VRFC 10-311] analyzing module kernel_cholesky_0
-INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/vivado/vitis/2/hlstrack2025-43967/solver/L1/tests/cholesky/complex_fixed_arch0/hls/hls/sim/verilog/kernel_cholesky_0_ctlz_17_17_1_1.v" into library xil_defaultlib
-INFO: [VRFC 10-311] analyzing module kernel_cholesky_0_ctlz_17_17_1_1
 INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/vivado/vitis/2/hlstrack2025-43967/solver/L1/tests/cholesky/complex_fixed_arch0/hls/hls/sim/verilog/kernel_cholesky_0_choleskyAlt_false_3_choleskyTraits_x_complex_x_complex_ap_fixed_s.v" into library xil_defaultlib
 INFO: [VRFC 10-311] analyzing module kernel_cholesky_0_choleskyAlt_false_3_choleskyTraits_x_complex_x_complex_ap_fixed_s
 INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/vivado/vitis/2/hlstrack2025-43967/solver/L1/tests/cholesky/complex_fixed_arch0/hls/hls/sim/verilog/kernel_cholesky_0_sparsemux_7_2_33_1_1.v" into library xil_defaultlib
 INFO: [VRFC 10-311] analyzing module kernel_cholesky_0_sparsemux_7_2_33_1_1
-INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/vivado/vitis/2/hlstrack2025-43967/solver/L1/tests/cholesky/complex_fixed_arch0/hls/hls/sim/verilog/kernel_cholesky_0_bitselect_1ns_54ns_32s_1_1_1.v" into library xil_defaultlib
-INFO: [VRFC 10-311] analyzing module kernel_cholesky_0_bitselect_1ns_54ns_32s_1_1_1
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/vivado/vitis/2/hlstrack2025-43967/solver/L1/tests/cholesky/complex_fixed_arch0/hls/hls/sim/verilog/kernel_cholesky_0_sparsemux_7_2_17_1_0.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module kernel_cholesky_0_sparsemux_7_2_17_1_0
 INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/vivado/vitis/2/hlstrack2025-43967/solver/L1/tests/cholesky/complex_fixed_arch0/hls/hls/sim/verilog/kernel_cholesky_0_ctlz_33_33_1_1.v" into library xil_defaultlib
 INFO: [VRFC 10-311] analyzing module kernel_cholesky_0_ctlz_33_33_1_1
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/vivado/vitis/2/hlstrack2025-43967/solver/L1/tests/cholesky/complex_fixed_arch0/hls/hls/sim/verilog/kernel_cholesky_0_cholesky_prod_sum_mult_ap_fixed_ap_fixed_ap_fixed_34_2_4_0_0_s.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module kernel_cholesky_0_cholesky_prod_sum_mult_ap_fixed_ap_fixed_ap_fixed_34_2_4_0_0_s
 INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/vivado/vitis/2/hlstrack2025-43967/solver/L1/tests/cholesky/complex_fixed_arch0/hls/hls/sim/verilog/dataflow_monitor.sv" into library xil_defaultlib
 INFO: [VRFC 10-311] analyzing module dataflow_monitor
 Starting static elaboration
@@ -79,8 +85,8 @@ Compiling package ieee.std_logic_arith
 Compiling package ieee.std_logic_signed
 Compiling package floating_point_v7_1_19.floating_point_v7_1_19_pkg
 Compiling package floating_point_v7_1_19.flt_utils
-Compiling package unisim.vcomponents
 Compiling package xbip_pipe_v3_0_10.xbip_pipe_v3_0_10_viv_comp
+Compiling package unisim.vcomponents
 Compiling package floating_point_v7_1_19.flt_recipsqrt_sp_sqrt_r_rom
 Compiling package mult_gen_v12_0_22.dsp_pkg
 Compiling package ieee.vital_timing
@@ -89,159 +95,28 @@ Compiling package unisim.vpkg
 Compiling package xil_defaultlib.$unit_dataflow_monitor_sv
 Compiling module xil_defaultlib.kernel_cholesky_0_flow_control_l...
 Compiling module xil_defaultlib.kernel_cholesky_0_kernel_cholesk...
-Compiling architecture synth of entity xbip_pipe_v3_0_10.xbip_pipe_v3_0_10_viv [\xbip_pipe_v3_0_10_viv(c_has_ce=...]
-Compiling architecture rtl of entity floating_point_v7_1_19.delay [\delay(width=23,length=0)\]
-Compiling architecture synth of entity xbip_pipe_v3_0_10.xbip_pipe_v3_0_10_viv [\xbip_pipe_v3_0_10_viv(c_has_ce=...]
-Compiling architecture rtl of entity floating_point_v7_1_19.delay [\delay(width=8,length=0)\]
-Compiling architecture muxcy_v of entity unisim.MUXCY [muxcy_default]
-Compiling architecture synth of entity xbip_pipe_v3_0_10.xbip_pipe_v3_0_10_viv [\xbip_pipe_v3_0_10_viv(c_has_ce=...]
-Compiling architecture rtl of entity floating_point_v7_1_19.delay [\delay(width=4,length=0)\]
-Compiling architecture struct of entity floating_point_v7_1_19.carry_chain [\carry_chain(c_xdevicefamily="ki...]
-Compiling architecture synth of entity floating_point_v7_1_19.compare_eq_im [\compare_eq_im(c_xdevicefamily="...]
-Compiling architecture rtl of entity floating_point_v7_1_19.delay [\delay(length=0,fast_input=true)...]
-Compiling architecture rtl of entity floating_point_v7_1_19.special_detect [\special_detect(a_fw=24,op_delay...]
-Compiling architecture synth of entity xbip_pipe_v3_0_10.xbip_pipe_v3_0_10_viv [\xbip_pipe_v3_0_10_viv(c_has_ce=...]
-Compiling architecture rtl of entity floating_point_v7_1_19.delay [\delay(length=0)\]
-Compiling architecture synth of entity xbip_pipe_v3_0_10.xbip_pipe_v3_0_10_viv [\xbip_pipe_v3_0_10_viv(c_has_ce=...]
-Compiling architecture rtl of entity floating_point_v7_1_19.delay [\delay(width=2,length=0)\]
-Compiling architecture synth of entity xbip_pipe_v3_0_10.xbip_pipe_v3_0_10_viv [\xbip_pipe_v3_0_10_viv(c_has_ce=...]
-Compiling architecture rtl of entity floating_point_v7_1_19.delay [\delay(width=4,length=0,fast_inp...]
-Compiling architecture rtl of entity floating_point_v7_1_19.flt_to_flt_conv_exp [\flt_to_flt_conv_exp(r_w=64,r_ew...]
-Compiling architecture synth of entity floating_point_v7_1_19.flt_dec_op [\flt_dec_op(c_xdevicefamily="zyn...]
-Compiling architecture rtl of entity floating_point_v7_1_19.flt_to_flt_conv [\flt_to_flt_conv(c_xdevicefamily...]
-Compiling module unisims_ver.x_lut1_mux2
-Compiling module unisims_ver.LUT1
-Compiling architecture synth of entity xbip_pipe_v3_0_10.xbip_pipe_v3_0_10_viv [\xbip_pipe_v3_0_10_viv(c_has_ce=...]
-Compiling architecture synth of entity xbip_pipe_v3_0_10.xbip_pipe_v3_0_10_viv [\xbip_pipe_v3_0_10_viv(c_has_ce=...]
-Compiling architecture rtl of entity floating_point_v7_1_19.delay [\delay(width=64,length=0)\]
-Compiling architecture xilinx of entity floating_point_v7_1_19.floating_point_v7_1_19_viv [\floating_point_v7_1_19_viv(c_xd...]
-Compiling architecture xilinx of entity floating_point_v7_1_19.floating_point_v7_1_19 [\floating_point_v7_1_19(c_xdevic...]
-Compiling module xil_defaultlib.kernel_cholesky_0_fpext_32ns_64_...
-Compiling module xil_defaultlib.kernel_cholesky_0_fpext_32ns_64_...
-Compiling architecture synth of entity xbip_pipe_v3_0_10.xbip_pipe_v3_0_10_viv [\xbip_pipe_v3_0_10_viv(c_latency...]
-Compiling architecture rtl of entity floating_point_v7_1_19.delay [\delay(length=10)\]
-Compiling architecture synth of entity xbip_pipe_v3_0_10.xbip_pipe_v3_0_10_viv [\xbip_pipe_v3_0_10_viv(c_latency...]
-Compiling architecture rtl of entity floating_point_v7_1_19.delay [\delay(width=8,length=5)\]
-Compiling architecture synth of entity xbip_pipe_v3_0_10.xbip_pipe_v3_0_10_viv [\xbip_pipe_v3_0_10_viv(c_has_ce=...]
-Compiling architecture rtl of entity floating_point_v7_1_19.delay [\delay(width=28,length=0)\]
-Compiling architecture dsp48e1_v of entity unisim.DSP48E1 [\DSP48E1(acascreg=0,alumodereg=0...]
-Compiling architecture synth of entity xbip_pipe_v3_0_10.xbip_pipe_v3_0_10_viv [\xbip_pipe_v3_0_10_viv(c_has_ce=...]
-Compiling architecture rtl of entity floating_point_v7_1_19.delay [\delay(width=7,length=0)\]
-Compiling architecture synth of entity xbip_pipe_v3_0_10.xbip_pipe_v3_0_10_viv [\xbip_pipe_v3_0_10_viv(c_has_ce=...]
-Compiling architecture rtl of entity floating_point_v7_1_19.delay [\delay(width=16,length=0)\]
-Compiling architecture synth of entity xbip_pipe_v3_0_10.xbip_pipe_v3_0_10_viv [\xbip_pipe_v3_0_10_viv(c_has_ce=...]
-Compiling architecture rtl of entity floating_point_v7_1_19.delay [\delay(width=10,length=0)\]
-Compiling architecture synth of entity xbip_pipe_v3_0_10.xbip_pipe_v3_0_10_viv [\xbip_pipe_v3_0_10_viv(c_has_ce=...]
-Compiling architecture rtl of entity floating_point_v7_1_19.delay [\delay(width=25,length=0)\]
-Compiling architecture rtl of entity floating_point_v7_1_19.dsp48e1_wrapper [\dsp48e1_wrapper(a_width=10,b_wi...]
-Compiling architecture synth of entity xbip_pipe_v3_0_10.xbip_pipe_v3_0_10_viv [\xbip_pipe_v3_0_10_viv(c_has_ce=...]
-Compiling architecture rtl of entity floating_point_v7_1_19.delay [\delay(width=3,length=0)\]
-Compiling architecture xilinx of entity mult_gen_v12_0_22.delay_line [\delay_line(c_xdevicefamily="zyn...]
-Compiling architecture xilinx of entity mult_gen_v12_0_22.op_resize [\op_resize(ai_width=10,bi_width=...]
-Compiling architecture xilinx of entity mult_gen_v12_0_22.dsp [\dsp(c_xdevicefamily="zynq",c_a_...]
-Compiling architecture xilinx of entity mult_gen_v12_0_22.mult_gen_v12_0_22_viv [\mult_gen_v12_0_22_viv(c_verbosi...]
-Compiling architecture synth of entity floating_point_v7_1_19.flt_recip_approx [\flt_recip_approx(c_xdevicefamil...]
-Compiling architecture synth of entity xbip_pipe_v3_0_10.xbip_pipe_v3_0_10_viv [\xbip_pipe_v3_0_10_viv(c_latency...]
-Compiling architecture rtl of entity floating_point_v7_1_19.delay [\delay(width=7)\]
-Compiling architecture xilinx of entity mult_gen_v12_0_22.op_resize [\op_resize(ai_width=8,bi_width=8...]
-Compiling architecture xilinx of entity mult_gen_v12_0_22.dsp [\dsp(c_xdevicefamily="zynq",c_a_...]
-Compiling architecture xilinx of entity mult_gen_v12_0_22.mult_gen_v12_0_22_viv [\mult_gen_v12_0_22_viv(c_verbosi...]
-Compiling architecture synth of entity xbip_pipe_v3_0_10.xbip_pipe_v3_0_10_viv [\xbip_pipe_v3_0_10_viv(c_latency...]
-Compiling architecture rtl of entity floating_point_v7_1_19.delay [\delay(width=8)\]
-Compiling architecture synth of entity xbip_pipe_v3_0_10.xbip_pipe_v3_0_10_viv [\xbip_pipe_v3_0_10_viv(c_latency...]
-Compiling architecture rtl of entity floating_point_v7_1_19.delay [\delay(width=8,length=2)\]
-Compiling architecture synth of entity floating_point_v7_1_19.flt_recip_nr [\flt_recip_nr(c_xdevicefamily="z...]
-Compiling architecture synth of entity xbip_pipe_v3_0_10.xbip_pipe_v3_0_10_viv [\xbip_pipe_v3_0_10_viv(c_latency...]
-Compiling architecture rtl of entity floating_point_v7_1_19.delay [\delay(width=23,length=5)\]
-Compiling architecture xilinx of entity mult_gen_v12_0_22.delay_line [\delay_line(c_xdevicefamily="zyn...]
-Compiling architecture xilinx of entity mult_gen_v12_0_22.delay_line [\delay_line(c_xdevicefamily="zyn...]
-Compiling architecture dsp48e1_v of entity unisim.DSP48E1 [\DSP48E1(acascreg=0,alumodereg=0...]
-Compiling architecture xilinx of entity mult_gen_v12_0_22.op_resize [\op_resize(ai_width=25,bi_width=...]
-Compiling architecture xilinx of entity mult_gen_v12_0_22.dsp [\dsp(c_xdevicefamily="zynq",c_a_...]
-Compiling architecture synth of entity xbip_pipe_v3_0_10.xbip_pipe_v3_0_10_viv [\xbip_pipe_v3_0_10_viv(c_has_ce=...]
-Compiling architecture rtl of entity floating_point_v7_1_19.delay [\delay(width=34,length=0)\]
-Compiling architecture synth of entity floating_point_v7_1_19.multadd [\multadd(c_xdevicefamily="zynq",...]
-Compiling architecture synth of entity floating_point_v7_1_19.flt_recip_reduction_calc [\flt_recip_reduction_calc(c_xdev...]
-Compiling architecture xilinx of entity mult_gen_v12_0_22.op_resize [\op_resize(ai_width=8,bi_width=8...]
-Compiling architecture xilinx of entity mult_gen_v12_0_22.dsp [\dsp(c_xdevicefamily="zynq",c_a_...]
-Compiling architecture xilinx of entity mult_gen_v12_0_22.mult_gen_v12_0_22_viv [\mult_gen_v12_0_22_viv(c_verbosi...]
-Compiling architecture dsp48e1_v of entity unisim.DSP48E1 [\DSP48E1(adreg=0,alumodereg=0,ca...]
-Compiling architecture synth of entity xbip_pipe_v3_0_10.xbip_pipe_v3_0_10_viv [\xbip_pipe_v3_0_10_viv(c_has_ce=...]
-Compiling architecture rtl of entity floating_point_v7_1_19.delay [\delay(width=48,length=0)\]
-Compiling architecture synth of entity xbip_pipe_v3_0_10.xbip_pipe_v3_0_10_viv [\xbip_pipe_v3_0_10_viv(c_has_ce=...]
-Compiling architecture rtl of entity floating_point_v7_1_19.delay [\delay(width=18,length=0)\]
-Compiling architecture rtl of entity floating_point_v7_1_19.dsp48e1_wrapper [\dsp48e1_wrapper(a_width=25,b_wi...]
-Compiling architecture synth of entity xbip_pipe_v3_0_10.xbip_pipe_v3_0_10_viv [\xbip_pipe_v3_0_10_viv(c_latency...]
-Compiling architecture rtl of entity floating_point_v7_1_19.delay [\delay(width=23)\]
-Compiling architecture synth of entity xbip_pipe_v3_0_10.xbip_pipe_v3_0_10_viv [\xbip_pipe_v3_0_10_viv(c_has_ce=...]
-Compiling architecture rtl of entity floating_point_v7_1_19.delay [\delay(width=24,length=0)\]
-Compiling architecture synth of entity floating_point_v7_1_19.multadd [\multadd(c_xdevicefamily="zynq",...]
-Compiling architecture synth of entity xbip_pipe_v3_0_10.xbip_pipe_v3_0_10_viv [\xbip_pipe_v3_0_10_viv(c_latency...]
-Compiling architecture rtl of entity floating_point_v7_1_19.delay [\delay(width=8,length=3)\]
-Compiling architecture dsp48e1_v of entity unisim.DSP48E1 [\DSP48E1(acascreg=0,adreg=0,alum...]
-Compiling architecture rtl of entity floating_point_v7_1_19.dsp48e1_wrapper [\dsp48e1_wrapper(a_width=25,b_wi...]
-Compiling architecture synth of entity xbip_pipe_v3_0_10.xbip_pipe_v3_0_10_viv [\xbip_pipe_v3_0_10_viv(c_has_ce=...]
-Compiling architecture rtl of entity floating_point_v7_1_19.delay [\delay(width=26,length=0)\]
-Compiling architecture synth of entity xbip_pipe_v3_0_10.xbip_pipe_v3_0_10_viv [\xbip_pipe_v3_0_10_viv(c_has_ce=...]
-Compiling architecture rtl of entity floating_point_v7_1_19.delay [\delay(width=27,length=0)\]
-Compiling architecture synth of entity floating_point_v7_1_19.multadd [\multadd(c_xdevicefamily="zynq",...]
-Compiling architecture synth of entity xbip_pipe_v3_0_10.xbip_pipe_v3_0_10_viv [\xbip_pipe_v3_0_10_viv(c_latency...]
-Compiling architecture rtl of entity floating_point_v7_1_19.delay [\delay(width=22,length=4,fast_in...]
-Compiling architecture synth of entity floating_point_v7_1_19.flt_recip_eval [\flt_recip_eval(c_xdevicefamily=...]
-Compiling architecture synth of entity xbip_pipe_v3_0_10.xbip_pipe_v3_0_10_viv [\xbip_pipe_v3_0_10_viv(c_latency...]
-Compiling architecture rtl of entity floating_point_v7_1_19.delay [\delay(width=46,fast_input=true)...]
-Compiling architecture xilinx of entity mult_gen_v12_0_22.delay_line [\delay_line(c_xdevicefamily="zyn...]
-Compiling architecture dsp48e1_v of entity unisim.DSP48E1 [\DSP48E1(alumodereg=0,carryinreg...]
-Compiling architecture xilinx of entity mult_gen_v12_0_22.delay_line [\delay_line(c_xdevicefamily="zyn...]
-Compiling architecture dsp48e1_v of entity unisim.DSP48E1 [\DSP48E1(acascreg=0,alumodereg=0...]
-Compiling architecture xilinx of entity mult_gen_v12_0_22.op_resize [\op_resize(ai_width=29,bi_width=...]
-Compiling architecture xilinx of entity mult_gen_v12_0_22.dsp [\dsp(c_xdevicefamily="zynq",c_a_...]
-Compiling architecture synth of entity xbip_pipe_v3_0_10.xbip_pipe_v3_0_10_viv [\xbip_pipe_v3_0_10_viv(c_has_ce=...]
-Compiling architecture rtl of entity floating_point_v7_1_19.delay [\delay(width=46,length=0)\]
-Compiling architecture synth of entity xbip_pipe_v3_0_10.xbip_pipe_v3_0_10_viv [\xbip_pipe_v3_0_10_viv(c_latency...]
-Compiling architecture rtl of entity floating_point_v7_1_19.delay [\delay(width=11,length=2,fast_in...]
-Compiling architecture synth of entity xbip_pipe_v3_0_10.xbip_pipe_v3_0_10_viv [\xbip_pipe_v3_0_10_viv(c_has_ce=...]
-Compiling architecture rtl of entity floating_point_v7_1_19.delay [\delay(width=11,length=0)\]
-Compiling architecture synth of entity xbip_pipe_v3_0_10.xbip_pipe_v3_0_10_viv [\xbip_pipe_v3_0_10_viv(c_has_ce=...]
-Compiling architecture rtl of entity floating_point_v7_1_19.delay [\delay(width=57,length=0)\]
-Compiling architecture synth of entity floating_point_v7_1_19.multadd [\multadd(c_xdevicefamily="zynq",...]
-Compiling architecture synth of entity floating_point_v7_1_19.flt_recip_postprocess [\flt_recip_postprocess(c_xdevice...]
-Compiling architecture synth of entity xbip_pipe_v3_0_10.xbip_pipe_v3_0_10_viv [\xbip_pipe_v3_0_10_viv(c_latency...]
-Compiling architecture rtl of entity floating_point_v7_1_19.delay [\delay(width=9,length=12)\]
-Compiling architecture synth of entity xbip_pipe_v3_0_10.xbip_pipe_v3_0_10_viv [\xbip_pipe_v3_0_10_viv(c_has_ce=...]
-Compiling architecture rtl of entity floating_point_v7_1_19.delay [\delay(width=9,length=0)\]
-Compiling architecture synth of entity xbip_pipe_v3_0_10.xbip_pipe_v3_0_10_viv [\xbip_pipe_v3_0_10_viv(c_latency...]
-Compiling architecture rtl of entity floating_point_v7_1_19.delay [\delay(fast_input=true)\]
-Compiling architecture rtl of entity floating_point_v7_1_19.special_detect [\special_detect(c_xdevicefamily=...]
-Compiling architecture synth of entity xbip_pipe_v3_0_10.xbip_pipe_v3_0_10_viv [\xbip_pipe_v3_0_10_viv(c_latency...]
-Compiling architecture rtl of entity floating_point_v7_1_19.delay [\delay(width=2,length=11,fast_in...]
-Compiling architecture synth of entity xbip_pipe_v3_0_10.xbip_pipe_v3_0_10_viv [\xbip_pipe_v3_0_10_viv(c_latency...]
-Compiling architecture rtl of entity floating_point_v7_1_19.delay [\delay(length=11,fast_input=true...]
-Compiling architecture synth of entity floating_point_v7_1_19.flt_recip_specialcase [\flt_recip_specialcase(c_xdevice...]
-Compiling architecture synth of entity xbip_pipe_v3_0_10.xbip_pipe_v3_0_10_viv [\xbip_pipe_v3_0_10_viv(c_latency...]
-Compiling architecture rtl of entity floating_point_v7_1_19.delay [\delay(width=32)\]
-Compiling architecture synth of entity xbip_pipe_v3_0_10.xbip_pipe_v3_0_10_viv [\xbip_pipe_v3_0_10_viv(c_latency...]
-Compiling architecture rtl of entity floating_point_v7_1_19.delay [delay_default]
-Compiling architecture synth of entity floating_point_v7_1_19.flt_recip_recomb [\flt_recip_recomb(c_xdevicefamil...]
-Compiling architecture synth of entity floating_point_v7_1_19.flt_recip [\flt_recip(c_xdevicefamily="zynq...]
-Compiling architecture synth of entity xbip_pipe_v3_0_10.xbip_pipe_v3_0_10_viv [\xbip_pipe_v3_0_10_viv(c_latency...]
-Compiling architecture synth of entity xbip_pipe_v3_0_10.xbip_pipe_v3_0_10_viv [\xbip_pipe_v3_0_10_viv(c_has_ce=...]
-Compiling architecture rtl of entity floating_point_v7_1_19.delay [\delay(width=32,length=0)\]
-Compiling architecture xilinx of entity floating_point_v7_1_19.floating_point_v7_1_19_viv [\floating_point_v7_1_19_viv(c_xd...]
-Compiling architecture xilinx of entity floating_point_v7_1_19.floating_point_v7_1_19 [\floating_point_v7_1_19(c_xdevic...]
-Compiling module xil_defaultlib.kernel_cholesky_0_frsqrt_32ns_32...
-Compiling module xil_defaultlib.kernel_cholesky_0_frsqrt_32ns_32...
+Compiling module xil_defaultlib.kernel_cholesky_0_mul_32s_33s_65...
+Compiling module xil_defaultlib.kernel_cholesky_0_cholesky_prod_...
+Compiling module xil_defaultlib.kernel_cholesky_0_mul_16s_16s_32...
+Compiling module xil_defaultlib.kernel_cholesky_0_operator_mul_a...
 Compiling architecture synth of entity xbip_pipe_v3_0_10.xbip_pipe_v3_0_10_viv [\xbip_pipe_v3_0_10_viv(c_has_ce=...]
 Compiling architecture rtl of entity floating_point_v7_1_19.delay [\delay(width=54,length=0)\]
+Compiling architecture synth of entity xbip_pipe_v3_0_10.xbip_pipe_v3_0_10_viv [\xbip_pipe_v3_0_10_viv(c_has_ce=...]
+Compiling architecture rtl of entity floating_point_v7_1_19.delay [\delay(length=0)\]
 Compiling architecture synth of entity xbip_pipe_v3_0_10.xbip_pipe_v3_0_10_viv [\xbip_pipe_v3_0_10_viv(c_latency...]
 Compiling architecture rtl of entity floating_point_v7_1_19.delay [\delay(width=55)\]
+Compiling architecture muxcy_v of entity unisim.MUXCY [muxcy_default]
 Compiling architecture xorcy_v of entity unisim.XORCY [xorcy_default]
+Compiling architecture synth of entity xbip_pipe_v3_0_10.xbip_pipe_v3_0_10_viv [\xbip_pipe_v3_0_10_viv(c_has_ce=...]
+Compiling architecture rtl of entity floating_point_v7_1_19.delay [\delay(width=4,length=0)\]
 Compiling architecture synth of entity xbip_pipe_v3_0_10.xbip_pipe_v3_0_10_viv [\xbip_pipe_v3_0_10_viv(c_latency...]
 Compiling architecture rtl of entity floating_point_v7_1_19.delay [\delay(width=5,fast_input=true)\]
 Compiling architecture struct of entity floating_point_v7_1_19.carry_chain [\carry_chain(c_xdevicefamily="zy...]
 Compiling architecture synth of entity floating_point_v7_1_19.flt_sqrt_mant_addsub [\flt_sqrt_mant_addsub(c_xdevicef...]
 Compiling architecture synth of entity xbip_pipe_v3_0_10.xbip_pipe_v3_0_10_viv [\xbip_pipe_v3_0_10_viv(c_latency...]
 Compiling architecture rtl of entity floating_point_v7_1_19.delay [\delay(width=2)\]
+Compiling architecture synth of entity xbip_pipe_v3_0_10.xbip_pipe_v3_0_10_viv [\xbip_pipe_v3_0_10_viv(c_latency...]
+Compiling architecture rtl of entity floating_point_v7_1_19.delay [delay_default]
 Compiling architecture synth of entity xbip_pipe_v3_0_10.xbip_pipe_v3_0_10_viv [\xbip_pipe_v3_0_10_viv(c_latency...]
 Compiling architecture rtl of entity floating_point_v7_1_19.delay [\delay(width=53)\]
 Compiling architecture synth of entity xbip_pipe_v3_0_10.xbip_pipe_v3_0_10_viv [\xbip_pipe_v3_0_10_viv(c_has_ce=...]
@@ -264,6 +139,8 @@ Compiling architecture synth of entity xbip_pipe_v3_0_10.xbip_pipe_v3_0_10_viv [
 Compiling architecture rtl of entity floating_point_v7_1_19.delay [\delay(width=4)\]
 Compiling architecture synth of entity xbip_pipe_v3_0_10.xbip_pipe_v3_0_10_viv [\xbip_pipe_v3_0_10_viv(c_latency...]
 Compiling architecture rtl of entity floating_point_v7_1_19.delay [\delay(width=49)\]
+Compiling architecture synth of entity xbip_pipe_v3_0_10.xbip_pipe_v3_0_10_viv [\xbip_pipe_v3_0_10_viv(c_has_ce=...]
+Compiling architecture rtl of entity floating_point_v7_1_19.delay [\delay(width=7,length=0)\]
 Compiling architecture synth of entity xbip_pipe_v3_0_10.xbip_pipe_v3_0_10_viv [\xbip_pipe_v3_0_10_viv(c_latency...]
 Compiling architecture rtl of entity floating_point_v7_1_19.delay [\delay(width=8,fast_input=true)\]
 Compiling architecture struct of entity floating_point_v7_1_19.carry_chain [\carry_chain(c_xdevicefamily="zy...]
@@ -272,6 +149,8 @@ Compiling architecture synth of entity xbip_pipe_v3_0_10.xbip_pipe_v3_0_10_viv [
 Compiling architecture rtl of entity floating_point_v7_1_19.delay [\delay(width=5)\]
 Compiling architecture synth of entity xbip_pipe_v3_0_10.xbip_pipe_v3_0_10_viv [\xbip_pipe_v3_0_10_viv(c_latency...]
 Compiling architecture rtl of entity floating_point_v7_1_19.delay [\delay(width=47)\]
+Compiling architecture synth of entity xbip_pipe_v3_0_10.xbip_pipe_v3_0_10_viv [\xbip_pipe_v3_0_10_viv(c_has_ce=...]
+Compiling architecture rtl of entity floating_point_v7_1_19.delay [\delay(width=8,length=0)\]
 Compiling architecture synth of entity xbip_pipe_v3_0_10.xbip_pipe_v3_0_10_viv [\xbip_pipe_v3_0_10_viv(c_latency...]
 Compiling architecture rtl of entity floating_point_v7_1_19.delay [\delay(width=9,fast_input=true)\]
 Compiling architecture struct of entity floating_point_v7_1_19.carry_chain [\carry_chain(c_xdevicefamily="zy...]
@@ -280,18 +159,28 @@ Compiling architecture synth of entity xbip_pipe_v3_0_10.xbip_pipe_v3_0_10_viv [
 Compiling architecture rtl of entity floating_point_v7_1_19.delay [\delay(width=6)\]
 Compiling architecture synth of entity xbip_pipe_v3_0_10.xbip_pipe_v3_0_10_viv [\xbip_pipe_v3_0_10_viv(c_latency...]
 Compiling architecture rtl of entity floating_point_v7_1_19.delay [\delay(width=45)\]
+Compiling architecture synth of entity xbip_pipe_v3_0_10.xbip_pipe_v3_0_10_viv [\xbip_pipe_v3_0_10_viv(c_has_ce=...]
+Compiling architecture rtl of entity floating_point_v7_1_19.delay [\delay(width=9,length=0)\]
 Compiling architecture synth of entity xbip_pipe_v3_0_10.xbip_pipe_v3_0_10_viv [\xbip_pipe_v3_0_10_viv(c_latency...]
 Compiling architecture rtl of entity floating_point_v7_1_19.delay [\delay(width=10,fast_input=true)...]
 Compiling architecture struct of entity floating_point_v7_1_19.carry_chain [\carry_chain(c_xdevicefamily="zy...]
 Compiling architecture synth of entity floating_point_v7_1_19.flt_sqrt_mant_addsub [\flt_sqrt_mant_addsub(c_xdevicef...]
 Compiling architecture synth of entity xbip_pipe_v3_0_10.xbip_pipe_v3_0_10_viv [\xbip_pipe_v3_0_10_viv(c_latency...]
+Compiling architecture rtl of entity floating_point_v7_1_19.delay [\delay(width=7)\]
+Compiling architecture synth of entity xbip_pipe_v3_0_10.xbip_pipe_v3_0_10_viv [\xbip_pipe_v3_0_10_viv(c_latency...]
 Compiling architecture rtl of entity floating_point_v7_1_19.delay [\delay(width=43)\]
+Compiling architecture synth of entity xbip_pipe_v3_0_10.xbip_pipe_v3_0_10_viv [\xbip_pipe_v3_0_10_viv(c_has_ce=...]
+Compiling architecture rtl of entity floating_point_v7_1_19.delay [\delay(width=10,length=0)\]
 Compiling architecture synth of entity xbip_pipe_v3_0_10.xbip_pipe_v3_0_10_viv [\xbip_pipe_v3_0_10_viv(c_latency...]
 Compiling architecture rtl of entity floating_point_v7_1_19.delay [\delay(width=11,fast_input=true)...]
 Compiling architecture struct of entity floating_point_v7_1_19.carry_chain [\carry_chain(c_xdevicefamily="zy...]
 Compiling architecture synth of entity floating_point_v7_1_19.flt_sqrt_mant_addsub [\flt_sqrt_mant_addsub(c_xdevicef...]
 Compiling architecture synth of entity xbip_pipe_v3_0_10.xbip_pipe_v3_0_10_viv [\xbip_pipe_v3_0_10_viv(c_latency...]
+Compiling architecture rtl of entity floating_point_v7_1_19.delay [\delay(width=8)\]
+Compiling architecture synth of entity xbip_pipe_v3_0_10.xbip_pipe_v3_0_10_viv [\xbip_pipe_v3_0_10_viv(c_latency...]
 Compiling architecture rtl of entity floating_point_v7_1_19.delay [\delay(width=41)\]
+Compiling architecture synth of entity xbip_pipe_v3_0_10.xbip_pipe_v3_0_10_viv [\xbip_pipe_v3_0_10_viv(c_has_ce=...]
+Compiling architecture rtl of entity floating_point_v7_1_19.delay [\delay(width=11,length=0)\]
 Compiling architecture synth of entity xbip_pipe_v3_0_10.xbip_pipe_v3_0_10_viv [\xbip_pipe_v3_0_10_viv(c_latency...]
 Compiling architecture rtl of entity floating_point_v7_1_19.delay [\delay(width=12,fast_input=true)...]
 Compiling architecture struct of entity floating_point_v7_1_19.carry_chain [\carry_chain(c_xdevicefamily="zy...]
@@ -340,6 +229,8 @@ Compiling architecture synth of entity xbip_pipe_v3_0_10.xbip_pipe_v3_0_10_viv [
 Compiling architecture rtl of entity floating_point_v7_1_19.delay [\delay(width=13)\]
 Compiling architecture synth of entity xbip_pipe_v3_0_10.xbip_pipe_v3_0_10_viv [\xbip_pipe_v3_0_10_viv(c_latency...]
 Compiling architecture rtl of entity floating_point_v7_1_19.delay [\delay(width=31)\]
+Compiling architecture synth of entity xbip_pipe_v3_0_10.xbip_pipe_v3_0_10_viv [\xbip_pipe_v3_0_10_viv(c_has_ce=...]
+Compiling architecture rtl of entity floating_point_v7_1_19.delay [\delay(width=16,length=0)\]
 Compiling architecture synth of entity xbip_pipe_v3_0_10.xbip_pipe_v3_0_10_viv [\xbip_pipe_v3_0_10_viv(c_latency...]
 Compiling architecture rtl of entity floating_point_v7_1_19.delay [\delay(width=17,fast_input=true)...]
 Compiling architecture struct of entity floating_point_v7_1_19.carry_chain [\carry_chain(c_xdevicefamily="zy...]
@@ -358,6 +249,8 @@ Compiling architecture synth of entity xbip_pipe_v3_0_10.xbip_pipe_v3_0_10_viv [
 Compiling architecture rtl of entity floating_point_v7_1_19.delay [\delay(width=15)\]
 Compiling architecture synth of entity xbip_pipe_v3_0_10.xbip_pipe_v3_0_10_viv [\xbip_pipe_v3_0_10_viv(c_latency...]
 Compiling architecture rtl of entity floating_point_v7_1_19.delay [\delay(width=27)\]
+Compiling architecture synth of entity xbip_pipe_v3_0_10.xbip_pipe_v3_0_10_viv [\xbip_pipe_v3_0_10_viv(c_has_ce=...]
+Compiling architecture rtl of entity floating_point_v7_1_19.delay [\delay(width=18,length=0)\]
 Compiling architecture synth of entity xbip_pipe_v3_0_10.xbip_pipe_v3_0_10_viv [\xbip_pipe_v3_0_10_viv(c_latency...]
 Compiling architecture rtl of entity floating_point_v7_1_19.delay [\delay(width=19,fast_input=true)...]
 Compiling architecture struct of entity floating_point_v7_1_19.carry_chain [\carry_chain(c_xdevicefamily="zy...]
@@ -374,6 +267,8 @@ Compiling architecture struct of entity floating_point_v7_1_19.carry_chain [\car
 Compiling architecture synth of entity floating_point_v7_1_19.flt_sqrt_mant_addsub [\flt_sqrt_mant_addsub(c_xdevicef...]
 Compiling architecture synth of entity xbip_pipe_v3_0_10.xbip_pipe_v3_0_10_viv [\xbip_pipe_v3_0_10_viv(c_latency...]
 Compiling architecture rtl of entity floating_point_v7_1_19.delay [\delay(width=17)\]
+Compiling architecture synth of entity xbip_pipe_v3_0_10.xbip_pipe_v3_0_10_viv [\xbip_pipe_v3_0_10_viv(c_latency...]
+Compiling architecture rtl of entity floating_point_v7_1_19.delay [\delay(width=23)\]
 Compiling architecture synth of entity xbip_pipe_v3_0_10.xbip_pipe_v3_0_10_viv [\xbip_pipe_v3_0_10_viv(c_has_ce=...]
 Compiling architecture rtl of entity floating_point_v7_1_19.delay [\delay(width=20,length=0)\]
 Compiling architecture synth of entity xbip_pipe_v3_0_10.xbip_pipe_v3_0_10_viv [\xbip_pipe_v3_0_10_viv(c_latency...]
@@ -400,30 +295,42 @@ Compiling architecture struct of entity floating_point_v7_1_19.carry_chain [\car
 Compiling architecture synth of entity floating_point_v7_1_19.flt_sqrt_mant_addsub [\flt_sqrt_mant_addsub(c_xdevicef...]
 Compiling architecture synth of entity xbip_pipe_v3_0_10.xbip_pipe_v3_0_10_viv [\xbip_pipe_v3_0_10_viv(c_latency...]
 Compiling architecture rtl of entity floating_point_v7_1_19.delay [\delay(width=20)\]
+Compiling architecture synth of entity xbip_pipe_v3_0_10.xbip_pipe_v3_0_10_viv [\xbip_pipe_v3_0_10_viv(c_has_ce=...]
+Compiling architecture rtl of entity floating_point_v7_1_19.delay [\delay(width=23,length=0)\]
 Compiling architecture synth of entity xbip_pipe_v3_0_10.xbip_pipe_v3_0_10_viv [\xbip_pipe_v3_0_10_viv(c_latency...]
 Compiling architecture rtl of entity floating_point_v7_1_19.delay [\delay(width=24,fast_input=true)...]
 Compiling architecture struct of entity floating_point_v7_1_19.carry_chain [\carry_chain(c_xdevicefamily="zy...]
 Compiling architecture synth of entity floating_point_v7_1_19.flt_sqrt_mant_addsub [\flt_sqrt_mant_addsub(c_xdevicef...]
+Compiling architecture synth of entity xbip_pipe_v3_0_10.xbip_pipe_v3_0_10_viv [\xbip_pipe_v3_0_10_viv(c_has_ce=...]
+Compiling architecture rtl of entity floating_point_v7_1_19.delay [\delay(width=24,length=0)\]
 Compiling architecture synth of entity xbip_pipe_v3_0_10.xbip_pipe_v3_0_10_viv [\xbip_pipe_v3_0_10_viv(c_latency...]
 Compiling architecture rtl of entity floating_point_v7_1_19.delay [\delay(width=25,fast_input=true)...]
 Compiling architecture struct of entity floating_point_v7_1_19.carry_chain [\carry_chain(c_xdevicefamily="zy...]
 Compiling architecture synth of entity floating_point_v7_1_19.flt_sqrt_mant_addsub [\flt_sqrt_mant_addsub(c_xdevicef...]
 Compiling architecture synth of entity xbip_pipe_v3_0_10.xbip_pipe_v3_0_10_viv [\xbip_pipe_v3_0_10_viv(c_latency...]
 Compiling architecture rtl of entity floating_point_v7_1_19.delay [\delay(width=22)\]
+Compiling architecture synth of entity xbip_pipe_v3_0_10.xbip_pipe_v3_0_10_viv [\xbip_pipe_v3_0_10_viv(c_has_ce=...]
+Compiling architecture rtl of entity floating_point_v7_1_19.delay [\delay(width=25,length=0)\]
 Compiling architecture synth of entity xbip_pipe_v3_0_10.xbip_pipe_v3_0_10_viv [\xbip_pipe_v3_0_10_viv(c_latency...]
 Compiling architecture rtl of entity floating_point_v7_1_19.delay [\delay(width=26,fast_input=true)...]
 Compiling architecture struct of entity floating_point_v7_1_19.carry_chain [\carry_chain(c_xdevicefamily="zy...]
 Compiling architecture synth of entity floating_point_v7_1_19.flt_sqrt_mant_addsub [\flt_sqrt_mant_addsub(c_xdevicef...]
+Compiling architecture synth of entity xbip_pipe_v3_0_10.xbip_pipe_v3_0_10_viv [\xbip_pipe_v3_0_10_viv(c_has_ce=...]
+Compiling architecture rtl of entity floating_point_v7_1_19.delay [\delay(width=26,length=0)\]
 Compiling architecture synth of entity xbip_pipe_v3_0_10.xbip_pipe_v3_0_10_viv [\xbip_pipe_v3_0_10_viv(c_latency...]
 Compiling architecture rtl of entity floating_point_v7_1_19.delay [\delay(width=27,fast_input=true)...]
 Compiling architecture struct of entity floating_point_v7_1_19.carry_chain [\carry_chain(c_xdevicefamily="zy...]
 Compiling architecture synth of entity floating_point_v7_1_19.flt_sqrt_mant_addsub [\flt_sqrt_mant_addsub(c_xdevicef...]
 Compiling architecture synth of entity xbip_pipe_v3_0_10.xbip_pipe_v3_0_10_viv [\xbip_pipe_v3_0_10_viv(c_latency...]
 Compiling architecture rtl of entity floating_point_v7_1_19.delay [\delay(width=24)\]
+Compiling architecture synth of entity xbip_pipe_v3_0_10.xbip_pipe_v3_0_10_viv [\xbip_pipe_v3_0_10_viv(c_has_ce=...]
+Compiling architecture rtl of entity floating_point_v7_1_19.delay [\delay(width=27,length=0)\]
 Compiling architecture synth of entity xbip_pipe_v3_0_10.xbip_pipe_v3_0_10_viv [\xbip_pipe_v3_0_10_viv(c_latency...]
 Compiling architecture rtl of entity floating_point_v7_1_19.delay [\delay(width=28,fast_input=true)...]
 Compiling architecture struct of entity floating_point_v7_1_19.carry_chain [\carry_chain(c_xdevicefamily="zy...]
 Compiling architecture synth of entity floating_point_v7_1_19.flt_sqrt_mant_addsub [\flt_sqrt_mant_addsub(c_xdevicef...]
+Compiling architecture synth of entity xbip_pipe_v3_0_10.xbip_pipe_v3_0_10_viv [\xbip_pipe_v3_0_10_viv(c_has_ce=...]
+Compiling architecture rtl of entity floating_point_v7_1_19.delay [\delay(width=28,length=0)\]
 Compiling architecture synth of entity xbip_pipe_v3_0_10.xbip_pipe_v3_0_10_viv [\xbip_pipe_v3_0_10_viv(c_latency...]
 Compiling architecture rtl of entity floating_point_v7_1_19.delay [\delay(width=29,fast_input=true)...]
 Compiling architecture struct of entity floating_point_v7_1_19.carry_chain [\carry_chain(c_xdevicefamily="zy...]
@@ -450,6 +357,8 @@ Compiling architecture synth of entity xbip_pipe_v3_0_10.xbip_pipe_v3_0_10_viv [
 Compiling architecture rtl of entity floating_point_v7_1_19.delay [\delay(width=32,fast_input=true)...]
 Compiling architecture struct of entity floating_point_v7_1_19.carry_chain [\carry_chain(c_xdevicefamily="zy...]
 Compiling architecture synth of entity floating_point_v7_1_19.flt_sqrt_mant_addsub [\flt_sqrt_mant_addsub(c_xdevicef...]
+Compiling architecture synth of entity xbip_pipe_v3_0_10.xbip_pipe_v3_0_10_viv [\xbip_pipe_v3_0_10_viv(c_has_ce=...]
+Compiling architecture rtl of entity floating_point_v7_1_19.delay [\delay(width=32,length=0)\]
 Compiling architecture synth of entity xbip_pipe_v3_0_10.xbip_pipe_v3_0_10_viv [\xbip_pipe_v3_0_10_viv(c_latency...]
 Compiling architecture rtl of entity floating_point_v7_1_19.delay [\delay(width=33,fast_input=true)...]
 Compiling architecture struct of entity floating_point_v7_1_19.carry_chain [\carry_chain(c_xdevicefamily="zy...]
@@ -462,10 +371,14 @@ Compiling architecture synth of entity xbip_pipe_v3_0_10.xbip_pipe_v3_0_10_viv [
 Compiling architecture rtl of entity floating_point_v7_1_19.delay [\delay(width=34,fast_input=true)...]
 Compiling architecture struct of entity floating_point_v7_1_19.carry_chain [\carry_chain(c_xdevicefamily="zy...]
 Compiling architecture synth of entity floating_point_v7_1_19.flt_sqrt_mant_addsub [\flt_sqrt_mant_addsub(c_xdevicef...]
+Compiling architecture synth of entity xbip_pipe_v3_0_10.xbip_pipe_v3_0_10_viv [\xbip_pipe_v3_0_10_viv(c_has_ce=...]
+Compiling architecture rtl of entity floating_point_v7_1_19.delay [\delay(width=34,length=0)\]
 Compiling architecture synth of entity xbip_pipe_v3_0_10.xbip_pipe_v3_0_10_viv [\xbip_pipe_v3_0_10_viv(c_latency...]
 Compiling architecture rtl of entity floating_point_v7_1_19.delay [\delay(width=35,fast_input=true)...]
 Compiling architecture struct of entity floating_point_v7_1_19.carry_chain [\carry_chain(c_xdevicefamily="zy...]
 Compiling architecture synth of entity floating_point_v7_1_19.flt_sqrt_mant_addsub [\flt_sqrt_mant_addsub(c_xdevicef...]
+Compiling architecture synth of entity xbip_pipe_v3_0_10.xbip_pipe_v3_0_10_viv [\xbip_pipe_v3_0_10_viv(c_latency...]
+Compiling architecture rtl of entity floating_point_v7_1_19.delay [\delay(width=32)\]
 Compiling architecture synth of entity xbip_pipe_v3_0_10.xbip_pipe_v3_0_10_viv [\xbip_pipe_v3_0_10_viv(c_has_ce=...]
 Compiling architecture rtl of entity floating_point_v7_1_19.delay [\delay(width=35,length=0)\]
 Compiling architecture synth of entity xbip_pipe_v3_0_10.xbip_pipe_v3_0_10_viv [\xbip_pipe_v3_0_10_viv(c_latency...]
@@ -538,8 +451,12 @@ Compiling architecture synth of entity xbip_pipe_v3_0_10.xbip_pipe_v3_0_10_viv [
 Compiling architecture rtl of entity floating_point_v7_1_19.delay [\delay(width=42)\]
 Compiling architecture synth of entity xbip_pipe_v3_0_10.xbip_pipe_v3_0_10_viv [\xbip_pipe_v3_0_10_viv(c_has_ce=...]
 Compiling architecture rtl of entity floating_point_v7_1_19.delay [\delay(width=45,length=0)\]
+Compiling architecture synth of entity xbip_pipe_v3_0_10.xbip_pipe_v3_0_10_viv [\xbip_pipe_v3_0_10_viv(c_latency...]
+Compiling architecture rtl of entity floating_point_v7_1_19.delay [\delay(width=46,fast_input=true)...]
 Compiling architecture struct of entity floating_point_v7_1_19.carry_chain [\carry_chain(c_xdevicefamily="zy...]
 Compiling architecture synth of entity floating_point_v7_1_19.flt_sqrt_mant_addsub [\flt_sqrt_mant_addsub(c_xdevicef...]
+Compiling architecture synth of entity xbip_pipe_v3_0_10.xbip_pipe_v3_0_10_viv [\xbip_pipe_v3_0_10_viv(c_has_ce=...]
+Compiling architecture rtl of entity floating_point_v7_1_19.delay [\delay(width=46,length=0)\]
 Compiling architecture synth of entity xbip_pipe_v3_0_10.xbip_pipe_v3_0_10_viv [\xbip_pipe_v3_0_10_viv(c_latency...]
 Compiling architecture rtl of entity floating_point_v7_1_19.delay [\delay(width=47,fast_input=true)...]
 Compiling architecture struct of entity floating_point_v7_1_19.carry_chain [\carry_chain(c_xdevicefamily="zy...]
@@ -552,6 +469,8 @@ Compiling architecture synth of entity xbip_pipe_v3_0_10.xbip_pipe_v3_0_10_viv [
 Compiling architecture rtl of entity floating_point_v7_1_19.delay [\delay(width=48,fast_input=true)...]
 Compiling architecture struct of entity floating_point_v7_1_19.carry_chain [\carry_chain(c_xdevicefamily="zy...]
 Compiling architecture synth of entity floating_point_v7_1_19.flt_sqrt_mant_addsub [\flt_sqrt_mant_addsub(c_xdevicef...]
+Compiling architecture synth of entity xbip_pipe_v3_0_10.xbip_pipe_v3_0_10_viv [\xbip_pipe_v3_0_10_viv(c_has_ce=...]
+Compiling architecture rtl of entity floating_point_v7_1_19.delay [\delay(width=48,length=0)\]
 Compiling architecture synth of entity xbip_pipe_v3_0_10.xbip_pipe_v3_0_10_viv [\xbip_pipe_v3_0_10_viv(c_latency...]
 Compiling architecture rtl of entity floating_point_v7_1_19.delay [\delay(width=49,fast_input=true)...]
 Compiling architecture struct of entity floating_point_v7_1_19.carry_chain [\carry_chain(c_xdevicefamily="zy...]
@@ -612,6 +531,8 @@ Compiling architecture struct of entity floating_point_v7_1_19.carry_chain [\car
 Compiling architecture synth of entity floating_point_v7_1_19.flt_sqrt_mant_addsub [\flt_sqrt_mant_addsub(c_xdevicef...]
 Compiling architecture synth of entity xbip_pipe_v3_0_10.xbip_pipe_v3_0_10_viv [\xbip_pipe_v3_0_10_viv(c_latency...]
 Compiling architecture rtl of entity floating_point_v7_1_19.delay [\delay(width=54)\]
+Compiling architecture synth of entity xbip_pipe_v3_0_10.xbip_pipe_v3_0_10_viv [\xbip_pipe_v3_0_10_viv(c_has_ce=...]
+Compiling architecture rtl of entity floating_point_v7_1_19.delay [\delay(width=57,length=0)\]
 Compiling architecture synth of entity xbip_pipe_v3_0_10.xbip_pipe_v3_0_10_viv [\xbip_pipe_v3_0_10_viv(c_latency...]
 Compiling architecture rtl of entity floating_point_v7_1_19.delay [\delay(width=58,fast_input=true)...]
 Compiling architecture struct of entity floating_point_v7_1_19.carry_chain [\carry_chain(c_xdevicefamily="zy...]
@@ -621,6 +542,8 @@ Compiling architecture synth of entity xbip_pipe_v3_0_10.xbip_pipe_v3_0_10_viv [
 Compiling architecture rtl of entity floating_point_v7_1_19.delay [\delay(width=11,length=54,fast_i...]
 Compiling architecture synth of entity xbip_pipe_v3_0_10.xbip_pipe_v3_0_10_viv [\xbip_pipe_v3_0_10_viv(c_has_ce=...]
 Compiling architecture rtl of entity floating_point_v7_1_19.delay [\delay(width=2,length=0,fast_inp...]
+Compiling architecture synth of entity xbip_pipe_v3_0_10.xbip_pipe_v3_0_10_viv [\xbip_pipe_v3_0_10_viv(c_has_ce=...]
+Compiling architecture rtl of entity floating_point_v7_1_19.delay [\delay(length=0,fast_input=true)...]
 Compiling architecture rtl of entity floating_point_v7_1_19.special_detect [\special_detect(c_xdevicefamily=...]
 Compiling architecture synth of entity xbip_pipe_v3_0_10.xbip_pipe_v3_0_10_viv [\xbip_pipe_v3_0_10_viv(c_latency...]
 Compiling architecture rtl of entity floating_point_v7_1_19.delay [\delay(width=2,length=54,fast_in...]
@@ -635,35 +558,121 @@ Compiling architecture rtl of entity floating_point_v7_1_19.delay [\delay(width=
 Compiling architecture struct of entity floating_point_v7_1_19.carry_chain [\carry_chain(c_xdevicefamily="zy...]
 Compiling architecture synth of entity xbip_pipe_v3_0_10.xbip_pipe_v3_0_10_viv [\xbip_pipe_v3_0_10_viv(c_has_ce=...]
 Compiling architecture rtl of entity floating_point_v7_1_19.delay [\delay(width=54,length=0,fast_in...]
+Compiling architecture synth of entity xbip_pipe_v3_0_10.xbip_pipe_v3_0_10_viv [\xbip_pipe_v3_0_10_viv(c_has_ce=...]
+Compiling architecture rtl of entity floating_point_v7_1_19.delay [\delay(width=3,length=0)\]
+Compiling architecture synth of entity xbip_pipe_v3_0_10.xbip_pipe_v3_0_10_viv [\xbip_pipe_v3_0_10_viv(c_has_ce=...]
+Compiling architecture rtl of entity floating_point_v7_1_19.delay [\delay(width=2,length=0)\]
 Compiling architecture struct of entity floating_point_v7_1_19.carry_chain [\carry_chain(c_xdevicefamily="zy...]
 Compiling architecture rtl of entity floating_point_v7_1_19.flt_round_bit [\flt_round_bit(c_xdevicefamily="...]
 Compiling architecture rtl of entity floating_point_v7_1_19.renorm_and_round_logic [\renorm_and_round_logic(c_xdevic...]
 Compiling architecture synth of entity floating_point_v7_1_19.flt_dec_op [\flt_dec_op(c_xdevicefamily="zyn...]
 Compiling architecture virtex of entity floating_point_v7_1_19.flt_sqrt [\flt_sqrt(c_xdevicefamily="zynq"...]
+Compiling module unisims_ver.x_lut1_mux2
+Compiling module unisims_ver.LUT1
 Compiling architecture synth of entity xbip_pipe_v3_0_10.xbip_pipe_v3_0_10_viv [\xbip_pipe_v3_0_10_viv(c_latency...]
+Compiling architecture synth of entity xbip_pipe_v3_0_10.xbip_pipe_v3_0_10_viv [\xbip_pipe_v3_0_10_viv(c_has_ce=...]
+Compiling architecture rtl of entity floating_point_v7_1_19.delay [\delay(width=64,length=0)\]
 Compiling architecture xilinx of entity floating_point_v7_1_19.floating_point_v7_1_19_viv [\floating_point_v7_1_19_viv(c_xd...]
 Compiling architecture xilinx of entity floating_point_v7_1_19.floating_point_v7_1_19 [\floating_point_v7_1_19(c_xdevic...]
 Compiling module xil_defaultlib.kernel_cholesky_0_dsqrt_64ns_64n...
 Compiling module xil_defaultlib.kernel_cholesky_0_dsqrt_64ns_64n...
-Compiling module xil_defaultlib.kernel_cholesky_0_mul_35s_33s_68...
-Compiling module xil_defaultlib.kernel_cholesky_0_sparsemux_7_2_...
-Compiling module xil_defaultlib.kernel_cholesky_0_sparsemux_7_2_...
-Compiling module xil_defaultlib.kernel_cholesky_0_mul_16s_16s_32...
-Compiling module xil_defaultlib.kernel_cholesky_0_ctlz_17_17_1_1...
-Compiling module xil_defaultlib.kernel_cholesky_0_ctlz_33_33_1_1...
+Compiling module xil_defaultlib.kernel_cholesky_0_ctlz_17_17_1_0...
 Compiling module xil_defaultlib.kernel_cholesky_0_bitselect_1ns_...
 Compiling module xil_defaultlib.kernel_cholesky_0_sparsemux_7_2_...
 Compiling module xil_defaultlib.kernel_cholesky_0_sparsemux_7_2_...
+Compiling module xil_defaultlib.kernel_cholesky_0_sparsemux_9_3_...
+Compiling module xil_defaultlib.kernel_cholesky_0_x_sqrt_17_2_4_...
+Compiling architecture struct of entity floating_point_v7_1_19.carry_chain [\carry_chain(c_xdevicefamily="ki...]
+Compiling architecture synth of entity floating_point_v7_1_19.compare_eq_im [\compare_eq_im(c_xdevicefamily="...]
+Compiling architecture rtl of entity floating_point_v7_1_19.special_detect [\special_detect(a_fw=24,op_delay...]
+Compiling architecture synth of entity xbip_pipe_v3_0_10.xbip_pipe_v3_0_10_viv [\xbip_pipe_v3_0_10_viv(c_has_ce=...]
+Compiling architecture rtl of entity floating_point_v7_1_19.delay [\delay(width=4,length=0,fast_inp...]
+Compiling architecture rtl of entity floating_point_v7_1_19.flt_to_flt_conv_exp [\flt_to_flt_conv_exp(r_w=64,r_ew...]
+Compiling architecture synth of entity floating_point_v7_1_19.flt_dec_op [\flt_dec_op(c_xdevicefamily="zyn...]
+Compiling architecture rtl of entity floating_point_v7_1_19.flt_to_flt_conv [\flt_to_flt_conv(c_xdevicefamily...]
+Compiling architecture xilinx of entity floating_point_v7_1_19.floating_point_v7_1_19_viv [\floating_point_v7_1_19_viv(c_xd...]
+Compiling architecture xilinx of entity floating_point_v7_1_19.floating_point_v7_1_19 [\floating_point_v7_1_19(c_xdevic...]
+Compiling module xil_defaultlib.kernel_cholesky_0_fpext_32ns_64_...
+Compiling module xil_defaultlib.kernel_cholesky_0_fpext_32ns_64_...
+Compiling architecture synth of entity xbip_pipe_v3_0_10.xbip_pipe_v3_0_10_viv [\xbip_pipe_v3_0_10_viv(c_latency...]
+Compiling architecture rtl of entity floating_point_v7_1_19.delay [\delay(length=10)\]
+Compiling architecture synth of entity xbip_pipe_v3_0_10.xbip_pipe_v3_0_10_viv [\xbip_pipe_v3_0_10_viv(c_latency...]
+Compiling architecture rtl of entity floating_point_v7_1_19.delay [\delay(width=8,length=5)\]
+Compiling architecture dsp48e1_v of entity unisim.DSP48E1 [\DSP48E1(acascreg=0,alumodereg=0...]
+Compiling architecture rtl of entity floating_point_v7_1_19.dsp48e1_wrapper [\dsp48e1_wrapper(a_width=10,b_wi...]
+Compiling architecture xilinx of entity mult_gen_v12_0_22.delay_line [\delay_line(c_xdevicefamily="zyn...]
+Compiling architecture xilinx of entity mult_gen_v12_0_22.op_resize [\op_resize(ai_width=10,bi_width=...]
+Compiling architecture xilinx of entity mult_gen_v12_0_22.dsp [\dsp(c_xdevicefamily="zynq",c_a_...]
+Compiling architecture xilinx of entity mult_gen_v12_0_22.mult_gen_v12_0_22_viv [\mult_gen_v12_0_22_viv(c_verbosi...]
+Compiling architecture synth of entity floating_point_v7_1_19.flt_recip_approx [\flt_recip_approx(c_xdevicefamil...]
+Compiling architecture xilinx of entity mult_gen_v12_0_22.op_resize [\op_resize(ai_width=8,bi_width=8...]
+Compiling architecture xilinx of entity mult_gen_v12_0_22.dsp [\dsp(c_xdevicefamily="zynq",c_a_...]
+Compiling architecture xilinx of entity mult_gen_v12_0_22.mult_gen_v12_0_22_viv [\mult_gen_v12_0_22_viv(c_verbosi...]
+Compiling architecture synth of entity xbip_pipe_v3_0_10.xbip_pipe_v3_0_10_viv [\xbip_pipe_v3_0_10_viv(c_latency...]
+Compiling architecture rtl of entity floating_point_v7_1_19.delay [\delay(width=8,length=2)\]
+Compiling architecture synth of entity floating_point_v7_1_19.flt_recip_nr [\flt_recip_nr(c_xdevicefamily="z...]
+Compiling architecture synth of entity xbip_pipe_v3_0_10.xbip_pipe_v3_0_10_viv [\xbip_pipe_v3_0_10_viv(c_latency...]
+Compiling architecture rtl of entity floating_point_v7_1_19.delay [\delay(width=23,length=5)\]
+Compiling architecture xilinx of entity mult_gen_v12_0_22.delay_line [\delay_line(c_xdevicefamily="zyn...]
+Compiling architecture xilinx of entity mult_gen_v12_0_22.delay_line [\delay_line(c_xdevicefamily="zyn...]
+Compiling architecture dsp48e1_v of entity unisim.DSP48E1 [\DSP48E1(acascreg=0,alumodereg=0...]
+Compiling architecture xilinx of entity mult_gen_v12_0_22.op_resize [\op_resize(ai_width=25,bi_width=...]
+Compiling architecture xilinx of entity mult_gen_v12_0_22.dsp [\dsp(c_xdevicefamily="zynq",c_a_...]
+Compiling architecture synth of entity floating_point_v7_1_19.multadd [\multadd(c_xdevicefamily="zynq",...]
+Compiling architecture synth of entity floating_point_v7_1_19.flt_recip_reduction_calc [\flt_recip_reduction_calc(c_xdev...]
+Compiling architecture xilinx of entity mult_gen_v12_0_22.op_resize [\op_resize(ai_width=8,bi_width=8...]
+Compiling architecture xilinx of entity mult_gen_v12_0_22.dsp [\dsp(c_xdevicefamily="zynq",c_a_...]
+Compiling architecture xilinx of entity mult_gen_v12_0_22.mult_gen_v12_0_22_viv [\mult_gen_v12_0_22_viv(c_verbosi...]
+Compiling architecture dsp48e1_v of entity unisim.DSP48E1 [\DSP48E1(adreg=0,alumodereg=0,ca...]
+Compiling architecture rtl of entity floating_point_v7_1_19.dsp48e1_wrapper [\dsp48e1_wrapper(a_width=25,b_wi...]
+Compiling architecture synth of entity floating_point_v7_1_19.multadd [\multadd(c_xdevicefamily="zynq",...]
+Compiling architecture synth of entity xbip_pipe_v3_0_10.xbip_pipe_v3_0_10_viv [\xbip_pipe_v3_0_10_viv(c_latency...]
+Compiling architecture rtl of entity floating_point_v7_1_19.delay [\delay(width=8,length=3)\]
+Compiling architecture dsp48e1_v of entity unisim.DSP48E1 [\DSP48E1(acascreg=0,adreg=0,alum...]
+Compiling architecture rtl of entity floating_point_v7_1_19.dsp48e1_wrapper [\dsp48e1_wrapper(a_width=25,b_wi...]
+Compiling architecture synth of entity floating_point_v7_1_19.multadd [\multadd(c_xdevicefamily="zynq",...]
+Compiling architecture synth of entity xbip_pipe_v3_0_10.xbip_pipe_v3_0_10_viv [\xbip_pipe_v3_0_10_viv(c_latency...]
+Compiling architecture rtl of entity floating_point_v7_1_19.delay [\delay(width=22,length=4,fast_in...]
+Compiling architecture synth of entity floating_point_v7_1_19.flt_recip_eval [\flt_recip_eval(c_xdevicefamily=...]
+Compiling architecture xilinx of entity mult_gen_v12_0_22.delay_line [\delay_line(c_xdevicefamily="zyn...]
+Compiling architecture dsp48e1_v of entity unisim.DSP48E1 [\DSP48E1(alumodereg=0,carryinreg...]
+Compiling architecture xilinx of entity mult_gen_v12_0_22.delay_line [\delay_line(c_xdevicefamily="zyn...]
+Compiling architecture dsp48e1_v of entity unisim.DSP48E1 [\DSP48E1(acascreg=0,alumodereg=0...]
+Compiling architecture xilinx of entity mult_gen_v12_0_22.op_resize [\op_resize(ai_width=29,bi_width=...]
+Compiling architecture xilinx of entity mult_gen_v12_0_22.dsp [\dsp(c_xdevicefamily="zynq",c_a_...]
+Compiling architecture synth of entity xbip_pipe_v3_0_10.xbip_pipe_v3_0_10_viv [\xbip_pipe_v3_0_10_viv(c_latency...]
+Compiling architecture rtl of entity floating_point_v7_1_19.delay [\delay(width=11,length=2,fast_in...]
+Compiling architecture synth of entity floating_point_v7_1_19.multadd [\multadd(c_xdevicefamily="zynq",...]
+Compiling architecture synth of entity floating_point_v7_1_19.flt_recip_postprocess [\flt_recip_postprocess(c_xdevice...]
+Compiling architecture synth of entity xbip_pipe_v3_0_10.xbip_pipe_v3_0_10_viv [\xbip_pipe_v3_0_10_viv(c_latency...]
+Compiling architecture rtl of entity floating_point_v7_1_19.delay [\delay(width=9,length=12)\]
+Compiling architecture synth of entity xbip_pipe_v3_0_10.xbip_pipe_v3_0_10_viv [\xbip_pipe_v3_0_10_viv(c_latency...]
+Compiling architecture rtl of entity floating_point_v7_1_19.delay [\delay(fast_input=true)\]
+Compiling architecture rtl of entity floating_point_v7_1_19.special_detect [\special_detect(c_xdevicefamily=...]
+Compiling architecture synth of entity xbip_pipe_v3_0_10.xbip_pipe_v3_0_10_viv [\xbip_pipe_v3_0_10_viv(c_latency...]
+Compiling architecture rtl of entity floating_point_v7_1_19.delay [\delay(width=2,length=11,fast_in...]
+Compiling architecture synth of entity xbip_pipe_v3_0_10.xbip_pipe_v3_0_10_viv [\xbip_pipe_v3_0_10_viv(c_latency...]
+Compiling architecture rtl of entity floating_point_v7_1_19.delay [\delay(length=11,fast_input=true...]
+Compiling architecture synth of entity floating_point_v7_1_19.flt_recip_specialcase [\flt_recip_specialcase(c_xdevice...]
+Compiling architecture synth of entity floating_point_v7_1_19.flt_recip_recomb [\flt_recip_recomb(c_xdevicefamil...]
+Compiling architecture synth of entity floating_point_v7_1_19.flt_recip [\flt_recip(c_xdevicefamily="zynq...]
+Compiling architecture synth of entity xbip_pipe_v3_0_10.xbip_pipe_v3_0_10_viv [\xbip_pipe_v3_0_10_viv(c_latency...]
+Compiling architecture xilinx of entity floating_point_v7_1_19.floating_point_v7_1_19_viv [\floating_point_v7_1_19_viv(c_xd...]
+Compiling architecture xilinx of entity floating_point_v7_1_19.floating_point_v7_1_19 [\floating_point_v7_1_19(c_xdevic...]
+Compiling module xil_defaultlib.kernel_cholesky_0_frsqrt_32ns_32...
+Compiling module xil_defaultlib.kernel_cholesky_0_frsqrt_32ns_32...
+Compiling module xil_defaultlib.kernel_cholesky_0_ctlz_33_33_1_1...
 Compiling module xil_defaultlib.kernel_cholesky_0_sparsemux_7_2_...
 Compiling module xil_defaultlib.kernel_cholesky_0_choleskyAlt_fa...
+Compiling module xil_defaultlib.kernel_cholesky_0_sparsemux_7_2_...
 Compiling module xil_defaultlib.kernel_cholesky_0_sparsemux_7_2_...
 Compiling module xil_defaultlib.kernel_cholesky_0_kernel_cholesk...
 Compiling module xil_defaultlib.kernel_cholesky_0
 Compiling module xil_defaultlib.AESL_autofifo_matrixAStrm
 Compiling module xil_defaultlib.AESL_autofifo_matrixLStrm
 Compiling module xil_defaultlib.nodf_module_intf_default
-Compiling module xil_defaultlib.seq_loop_intf(FSM_WIDTH=88)
 Compiling module xil_defaultlib.upc_loop_intf(FSM_WIDTH=1)
+Compiling module xil_defaultlib.upc_loop_intf(FSM_WIDTH=74)
 Compiling module xil_defaultlib.dataflow_monitor_1
 Compiling module xil_defaultlib.apatb_kernel_cholesky_0_top
 Compiling module work.glbl

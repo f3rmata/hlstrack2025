@@ -3,7 +3,7 @@
 ================================================================
 == Vitis HLS Report for 'kernel_cholesky_0'
 ================================================================
-* Date:           Mon Oct 27 20:02:45 2025
+* Date:           Mon Oct 27 20:38:58 2025
 
 * Version:        2024.2 (Build 5238294 on Nov  8 2024)
 * Project:        hls
@@ -29,7 +29,7 @@
     |  Latency (cycles) |  Latency (absolute) |  Interval | Pipeline|
     |   min   |   max   |    min   |    max   | min | max |   Type  |
     +---------+---------+----------+----------+-----+-----+---------+
-    |      242|      350|  1.694 us|  2.450 us|  243|  351|       no|
+    |      307|      307|  2.149 us|  2.149 us|  308|  308|       no|
     +---------+---------+----------+----------+-----+-----+---------+
 
     + Detail: 
@@ -38,9 +38,9 @@
         |                                                                              |                                                                   |  Latency (cycles) |   Latency (absolute)  |  Interval |                    Pipeline                    |
         |                                   Instance                                   |                               Module                              |   min   |   max   |    min    |    max    | min | max |                      Type                      |
         +------------------------------------------------------------------------------+-------------------------------------------------------------------+---------+---------+-----------+-----------+-----+-----+------------------------------------------------+
-        |grp_kernel_cholesky_0_Pipeline_read_strm_VITIS_LOOP_583_1_fu_160              |kernel_cholesky_0_Pipeline_read_strm_VITIS_LOOP_583_1              |       11|       11|  77.000 ns|  77.000 ns|   10|   10|  loop auto-rewind stp (delay=0 clock cycles(s))|
-        |grp_choleskyAlt_false_3_choleskyTraits_x_complex_x_complex_ap_fixed_s_fu_181  |choleskyAlt_false_3_choleskyTraits_x_complex_x_complex_ap_fixed_s  |      214|      322|   1.498 us|   2.254 us|  214|  322|                                              no|
-        |grp_kernel_cholesky_0_Pipeline_write_strm_VITIS_LOOP_596_2_fu_218             |kernel_cholesky_0_Pipeline_write_strm_VITIS_LOOP_596_2             |       12|       12|  84.000 ns|  84.000 ns|   10|   10|  loop auto-rewind stp (delay=0 clock cycles(s))|
+        |grp_kernel_cholesky_0_Pipeline_read_strm_VITIS_LOOP_583_1_fu_136              |kernel_cholesky_0_Pipeline_read_strm_VITIS_LOOP_583_1              |       12|       12|  84.000 ns|  84.000 ns|   10|   10|  loop auto-rewind stp (delay=0 clock cycles(s))|
+        |grp_choleskyAlt_false_3_choleskyTraits_x_complex_x_complex_ap_fixed_s_fu_151  |choleskyAlt_false_3_choleskyTraits_x_complex_x_complex_ap_fixed_s  |      278|      278|   1.946 us|   1.946 us|  222|  222|  loop auto-rewind stp (delay=0 clock cycles(s))|
+        |grp_kernel_cholesky_0_Pipeline_write_strm_VITIS_LOOP_596_2_fu_182             |kernel_cholesky_0_Pipeline_write_strm_VITIS_LOOP_596_2             |       12|       12|  84.000 ns|  84.000 ns|   10|   10|  loop auto-rewind stp (delay=0 clock cycles(s))|
         +------------------------------------------------------------------------------+-------------------------------------------------------------------+---------+---------+-----------+-----------+-----+-----+------------------------------------------------+
 
         * Loop: 
@@ -58,29 +58,29 @@
 |DSP              |        -|    -|       -|      -|    -|
 |Expression       |        -|    -|       -|      -|    -|
 |FIFO             |        -|    -|       -|      -|    -|
-|Instance         |        -|   25|    4478|   8724|    -|
+|Instance         |        -|   25|    5367|  12361|    -|
 |Memory           |        -|    -|       -|      -|    -|
 |Multiplexer      |        -|    -|       0|     37|    -|
-|Register         |        -|    -|     224|      -|    -|
+|Register         |        -|    -|     194|      -|    -|
 +-----------------+---------+-----+--------+-------+-----+
-|Total            |        0|   25|    4702|   8761|    0|
+|Total            |        0|   25|    5561|  12398|    0|
 +-----------------+---------+-----+--------+-------+-----+
 |Available        |      280|  220|  106400|  53200|    0|
 +-----------------+---------+-----+--------+-------+-----+
-|Utilization (%)  |        0|   11|       4|     16|    0|
+|Utilization (%)  |        0|   11|       5|     23|    0|
 +-----------------+---------+-----+--------+-------+-----+
 
 + Detail: 
     * Instance: 
-    +------------------------------------------------------------------------------+-------------------------------------------------------------------+---------+----+------+------+-----+
-    |                                   Instance                                   |                               Module                              | BRAM_18K| DSP|  FF  |  LUT | URAM|
-    +------------------------------------------------------------------------------+-------------------------------------------------------------------+---------+----+------+------+-----+
-    |grp_choleskyAlt_false_3_choleskyTraits_x_complex_x_complex_ap_fixed_s_fu_181  |choleskyAlt_false_3_choleskyTraits_x_complex_x_complex_ap_fixed_s  |        0|  25|  4178|  8398|    0|
-    |grp_kernel_cholesky_0_Pipeline_read_strm_VITIS_LOOP_583_1_fu_160              |kernel_cholesky_0_Pipeline_read_strm_VITIS_LOOP_583_1              |        0|   0|   251|   127|    0|
-    |grp_kernel_cholesky_0_Pipeline_write_strm_VITIS_LOOP_596_2_fu_218             |kernel_cholesky_0_Pipeline_write_strm_VITIS_LOOP_596_2             |        0|   0|    49|   199|    0|
-    +------------------------------------------------------------------------------+-------------------------------------------------------------------+---------+----+------+------+-----+
-    |Total                                                                         |                                                                   |        0|  25|  4478|  8724|    0|
-    +------------------------------------------------------------------------------+-------------------------------------------------------------------+---------+----+------+------+-----+
+    +------------------------------------------------------------------------------+-------------------------------------------------------------------+---------+----+------+-------+-----+
+    |                                   Instance                                   |                               Module                              | BRAM_18K| DSP|  FF  |  LUT  | URAM|
+    +------------------------------------------------------------------------------+-------------------------------------------------------------------+---------+----+------+-------+-----+
+    |grp_choleskyAlt_false_3_choleskyTraits_x_complex_x_complex_ap_fixed_s_fu_151  |choleskyAlt_false_3_choleskyTraits_x_complex_x_complex_ap_fixed_s  |        0|  25|  5123|  11801|    0|
+    |grp_kernel_cholesky_0_Pipeline_read_strm_VITIS_LOOP_583_1_fu_136              |kernel_cholesky_0_Pipeline_read_strm_VITIS_LOOP_583_1              |        0|   0|   193|    361|    0|
+    |grp_kernel_cholesky_0_Pipeline_write_strm_VITIS_LOOP_596_2_fu_182             |kernel_cholesky_0_Pipeline_write_strm_VITIS_LOOP_596_2             |        0|   0|    51|    199|    0|
+    +------------------------------------------------------------------------------+-------------------------------------------------------------------+---------+----+------+-------+-----+
+    |Total                                                                         |                                                                   |        0|  25|  5367|  12361|    0|
+    +------------------------------------------------------------------------------+-------------------------------------------------------------------+---------+----+------+-------+-----+
 
     * DSP: 
     N/A
@@ -107,31 +107,31 @@
     +-------------------------------------------------------------------------------------------+----+----+-----+-----------+
     |                                            Name                                           | FF | LUT| Bits| Const Bits|
     +-------------------------------------------------------------------------------------------+----+----+-----+-----------+
-    |L_im_1_fu_128                                                                              |  16|   0|   16|          0|
-    |L_im_2_fu_132                                                                              |  16|   0|   16|          0|
-    |L_im_3_fu_136                                                                              |   1|   0|    1|          0|
-    |L_im_4_fu_140                                                                              |  16|   0|   16|          0|
-    |L_im_5_fu_144                                                                              |  16|   0|   16|          0|
-    |L_im_6_fu_148                                                                              |   1|   0|    1|          0|
-    |L_im_7_fu_152                                                                              |   1|   0|    1|          0|
-    |L_im_8_fu_156                                                                              |   1|   0|    1|          0|
-    |L_im_fu_124                                                                                |  16|   0|   16|          0|
-    |L_re_1_fu_92                                                                               |  16|   0|   16|          0|
-    |L_re_2_fu_96                                                                               |  16|   0|   16|          0|
-    |L_re_3_fu_100                                                                              |   1|   0|    1|          0|
-    |L_re_4_fu_104                                                                              |  16|   0|   16|          0|
-    |L_re_5_fu_108                                                                              |  16|   0|   16|          0|
-    |L_re_6_fu_112                                                                              |   1|   0|    1|          0|
-    |L_re_7_fu_116                                                                              |   1|   0|    1|          0|
-    |L_re_8_fu_120                                                                              |  16|   0|   16|          0|
-    |L_re_fu_88                                                                                 |  16|   0|   16|          0|
+    |L_im_1_fu_104                                                                              |  16|   0|   16|          0|
+    |L_im_2_fu_108                                                                              |  16|   0|   16|          0|
+    |L_im_3_fu_112                                                                              |   1|   0|    1|          0|
+    |L_im_4_fu_116                                                                              |   1|   0|    1|          0|
+    |L_im_5_fu_120                                                                              |  16|   0|   16|          0|
+    |L_im_6_fu_124                                                                              |   1|   0|    1|          0|
+    |L_im_7_fu_128                                                                              |   1|   0|    1|          0|
+    |L_im_8_fu_132                                                                              |   1|   0|    1|          0|
+    |L_im_fu_100                                                                                |   1|   0|    1|          0|
+    |L_re_1_fu_68                                                                               |  16|   0|   16|          0|
+    |L_re_2_fu_72                                                                               |  16|   0|   16|          0|
+    |L_re_3_fu_76                                                                               |   1|   0|    1|          0|
+    |L_re_4_fu_80                                                                               |  16|   0|   16|          0|
+    |L_re_5_fu_84                                                                               |  16|   0|   16|          0|
+    |L_re_6_fu_88                                                                               |   1|   0|    1|          0|
+    |L_re_7_fu_92                                                                               |   1|   0|    1|          0|
+    |L_re_8_fu_96                                                                               |  16|   0|   16|          0|
+    |L_re_fu_64                                                                                 |  16|   0|   16|          0|
     |ap_CS_fsm                                                                                  |   6|   0|    6|          0|
-    |grp_choleskyAlt_false_3_choleskyTraits_x_complex_x_complex_ap_fixed_s_fu_181_ap_start_reg  |   1|   0|    1|          0|
-    |grp_kernel_cholesky_0_Pipeline_read_strm_VITIS_LOOP_583_1_fu_160_ap_start_reg              |   1|   0|    1|          0|
-    |grp_kernel_cholesky_0_Pipeline_write_strm_VITIS_LOOP_596_2_fu_218_ap_start_reg             |   1|   0|    1|          0|
-    |ret_reg_617                                                                                |  32|   0|   32|          0|
+    |grp_choleskyAlt_false_3_choleskyTraits_x_complex_x_complex_ap_fixed_s_fu_151_ap_start_reg  |   1|   0|    1|          0|
+    |grp_kernel_cholesky_0_Pipeline_read_strm_VITIS_LOOP_583_1_fu_136_ap_start_reg              |   1|   0|    1|          0|
+    |grp_kernel_cholesky_0_Pipeline_write_strm_VITIS_LOOP_596_2_fu_182_ap_start_reg             |   1|   0|    1|          0|
+    |ret_reg_503                                                                                |  32|   0|   32|          0|
     +-------------------------------------------------------------------------------------------+----+----+-----+-----------+
-    |Total                                                                                      | 224|   0|  224|          0|
+    |Total                                                                                      | 194|   0|  194|          0|
     +-------------------------------------------------------------------------------------------+----+----+-----+-----------+
 
 

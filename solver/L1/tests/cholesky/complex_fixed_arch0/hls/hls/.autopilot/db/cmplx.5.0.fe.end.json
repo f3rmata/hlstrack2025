@@ -1,59 +1,67 @@
 {
+    "0": {
+        "name": "kernel_cholesky_0",
+        "file": "kernel_cholesky_0.cpp",
+        "fileloc": "24",
+        "instructions": "64",
+        "total_instructions": "2176",
+        "calls": "4 6 5",
+        "basicblocks": "1",
+        "loads": {
+            "L": "27"
+        }
+    },
     "1": {
+        "name": "cholesky_prod_sum_mult<ap_fixed,ap_fixed,ap_fixed<34,2,4,0,0>>",
+        "file": "\/home\/vivado\/vitis\/2\/hlstrack2025-43967\/solver\/L1\/include\/hw\/cholesky.hpp",
+        "fileloc": "278",
+        "instructions": "85",
+        "total_instructions": "85",
+        "calls": "",
+        "basicblocks": "1"
+    },
+    "2": {
+        "name": "operator*=",
+        "file": "\/tools\/Xilinx\/Vitis\/2024.2\/common\/technology\/autopilot\/hls_x_complex.h",
+        "fileloc": "0",
+        "instructions": "149",
+        "total_instructions": "149",
+        "calls": "",
+        "basicblocks": "1"
+    },
+    "3": {
+        "name": "x_sqrt<17, 2, 4, 0, 0>",
+        "file": "\/home\/vivado\/vitis\/2\/hlstrack2025-43967\/solver\/L1\/include\/hw\/utils\/x_matrix_utils.hpp",
+        "fileloc": "87",
+        "instructions": "156",
+        "total_instructions": "156",
+        "calls": "",
+        "basicblocks": "1"
+    },
+    "4": {
         "name": "kernel_cholesky_0_Pipeline_read_strm_VITIS_LOOP_583_1",
         "file": "..\/kernel\/kernel_cholesky_0.cpp",
         "fileloc": "26",
-        "instructions": "103",
-        "total_instructions": "103",
+        "instructions": "99",
+        "total_instructions": "99",
         "calls": "",
-        "basicblocks": "17",
+        "basicblocks": "4",
         "loads": {
-            "L": "18"
+            "L": "21"
         },
         "stores": {
-            "L": "21"
+            "L": "15"
         },
         "loops": {
             "L": "1"
         }
     },
-    "2": {
-        "name": "choleskyAlt<false, 3, xf::solver::choleskyTraits<false, 3, hls::x_complex<ap_fixed<16, 1, AP_RND_CONV, AP_WRAP, 0> >, hls::x_complex<ap_fixed<16, 1, AP_RND_CONV, AP_WRAP, 0> > >, hls::x_complex<ap_fixed<16, 1, AP_RND_CONV, AP_WRAP, 0> >, hls::x_complex<ap_fixed<16, 1, AP_RND_CONV, AP_WRAP, 0> > >",
-        "file": "cholesky.hpp",
-        "fileloc": "412",
-        "instructions": "942",
-        "total_instructions": "942",
-        "calls": "",
-        "basicblocks": "28",
-        "loads": {
-            "L": "19"
-        },
-        "stores": {
-            "L": "32"
-        },
-        "loops": {
-            "L": "1",
-            "N": "2"
-        }
-    },
-    "0": {
-        "name": "kernel_cholesky_0",
-        "file": "kernel_cholesky_0.cpp",
-        "fileloc": "24",
-        "instructions": "76",
-        "total_instructions": "1181",
-        "calls": "1 2 3",
-        "basicblocks": "1",
-        "loads": {
-            "L": "33"
-        }
-    },
-    "3": {
+    "5": {
         "name": "kernel_cholesky_0_Pipeline_write_strm_VITIS_LOOP_596_2",
         "file": "..\/kernel\/kernel_cholesky_0.cpp",
         "fileloc": "26",
-        "instructions": "60",
-        "total_instructions": "60",
+        "instructions": "62",
+        "total_instructions": "62",
         "calls": "",
         "basicblocks": "4",
         "loads": {
@@ -61,6 +69,24 @@
         },
         "stores": {
             "L": "6"
+        },
+        "loops": {
+            "L": "1"
+        }
+    },
+    "6": {
+        "name": "choleskyAlt<false,3,choleskyTraits,x_complex,x_complex<ap_fixed >>",
+        "file": "\/home\/vivado\/vitis\/2\/hlstrack2025-43967\/solver\/L1\/include\/hw\/cholesky.hpp",
+        "fileloc": "412",
+        "instructions": "937",
+        "total_instructions": "1951",
+        "calls": "1 2 1 2 3 1 2 3",
+        "basicblocks": "22",
+        "loads": {
+            "L": "13"
+        },
+        "stores": {
+            "L": "24"
         },
         "loops": {
             "L": "1"

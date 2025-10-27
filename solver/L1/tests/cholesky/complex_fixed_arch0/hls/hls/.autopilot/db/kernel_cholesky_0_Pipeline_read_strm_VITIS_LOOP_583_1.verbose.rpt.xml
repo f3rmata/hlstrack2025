@@ -1,7 +1,7 @@
 <profile>
 
 <section name = "Vitis HLS Report for 'kernel_cholesky_0_Pipeline_read_strm_VITIS_LOOP_583_1'" level="0">
-<item name = "Date">Mon Oct 27 20:02:44 2025
+<item name = "Date">Mon Oct 27 20:38:57 2025
 </item>
 <item name = "Version">2024.2 (Build 5238294 on Nov  8 2024)</item>
 <item name = "Project">hls</item>
@@ -15,7 +15,7 @@
 <section name = "" level="1">
 <item name = "Summary"><table name="" hasTotal="0">
 <keys size="4">Clock, Target, Estimated, Uncertainty</keys>
-<column name="ap_clk">7.00 ns, 5.711 ns, 0.70 ns</column>
+<column name="ap_clk">7.00 ns, 6.079 ns, 0.70 ns</column>
 </table>
 </item>
 </section>
@@ -24,7 +24,7 @@
 <section name = "" level="1">
 <item name = "Summary"><table name="" hasTotal="0">
 <keys size="8">, min, max, min, max, min, max, Type</keys>
-<column name="">11, 11, 77.000 ns, 77.000 ns, 10, 10, loop auto-rewind stp (delay=0 clock cycles(s))</column>
+<column name="">12, 12, 84.000 ns, 84.000 ns, 10, 10, loop auto-rewind stp (delay=0 clock cycles(s))</column>
 </table>
 </item>
 <item name = "Detail">
@@ -35,7 +35,7 @@
 </item>
 <item name = "Loop"><table name="" hasTotal="0">
 <keys size="8">Loop Name, min, max, Latency, achieved, target, Count, Pipelined</keys>
-<column name="- read_strm_VITIS_LOOP_583_1">9, 9, 2, 1, 1, 9, yes</column>
+<column name="- read_strm_VITIS_LOOP_583_1">10, 10, 3, 1, 1, 9, yes</column>
 </table>
 </item>
 </section>
@@ -48,12 +48,12 @@
 <item name = "Summary"><table name="" hasTotal="1">
 <keys size="6">Name, BRAM_18K, DSP, FF, LUT, URAM</keys>
 <column name="DSP">-, -, -, -, -</column>
-<column name="Expression">-, -, 0, 64, -</column>
+<column name="Expression">-, -, 0, 298, -</column>
 <column name="FIFO">-, -, -, -, -</column>
 <column name="Instance">-, -, -, -, -</column>
 <column name="Memory">-, -, -, -, -</column>
 <column name="Multiplexer">-, -, 0, 63, -</column>
-<column name="Register">-, -, 251, -, -</column>
+<column name="Register">-, -, 193, -, -</column>
 <specialColumn name="Available">280, 220, 106400, 53200, 0</specialColumn>
 <specialColumn name="Utilization (%)">0, 0, ~0, ~0, 0</specialColumn>
 </table>
@@ -78,14 +78,37 @@
 </item>
 <item name = "Expression"><table name="" hasTotal="1">
 <keys size="7">Variable Name, Operation, DSP, FF, LUT, Bitwidth P0, Bitwidth P1</keys>
-<column name="add_ln582_1_fu_314_p2">+, 0, 0, 10, 2, 1</column>
-<column name="add_ln582_fu_283_p2">+, 0, 0, 13, 4, 1</column>
-<column name="add_ln583_fu_417_p2">+, 0, 0, 10, 2, 1</column>
+<column name="add_ln582_1_fu_253_p2">+, 0, 0, 10, 2, 1</column>
+<column name="add_ln582_fu_207_p2">+, 0, 0, 13, 4, 1</column>
+<column name="add_ln583_fu_415_p2">+, 0, 0, 10, 2, 1</column>
+<column name="and_ln585_1_fu_341_p2">and, 0, 0, 2, 1, 1</column>
+<column name="and_ln585_2_fu_373_p2">and, 0, 0, 2, 1, 1</column>
+<column name="and_ln585_3_fu_395_p2">and, 0, 0, 2, 1, 1</column>
+<column name="and_ln585_4_fu_401_p2">and, 0, 0, 2, 1, 1</column>
+<column name="and_ln585_fu_335_p2">and, 0, 0, 2, 1, 1</column>
 <column name="ap_block_pp0_stage0_01001_grp1">and, 0, 0, 2, 1, 1</column>
-<column name="icmp_ln582_fu_277_p2">icmp, 0, 0, 13, 4, 4</column>
-<column name="icmp_ln583_fu_300_p2">icmp, 0, 0, 10, 2, 2</column>
-<column name="select_ln582_1_fu_320_p3">select, 0, 0, 2, 1, 2</column>
-<column name="select_ln582_fu_306_p3">select, 0, 0, 2, 1, 1</column>
+<column name="icmp_ln582_fu_201_p2">icmp, 0, 0, 13, 4, 4</column>
+<column name="icmp_ln583_fu_239_p2">icmp, 0, 0, 10, 2, 2</column>
+<column name="icmp_ln585_1_fu_303_p2">icmp, 0, 0, 10, 2, 1</column>
+<column name="icmp_ln585_2_fu_323_p2">icmp, 0, 0, 10, 2, 1</column>
+<column name="icmp_ln585_3_fu_329_p2">icmp, 0, 0, 10, 2, 1</column>
+<column name="icmp_ln585_4_fu_353_p2">icmp, 0, 0, 10, 2, 1</column>
+<column name="icmp_ln585_5_fu_367_p2">icmp, 0, 0, 10, 2, 1</column>
+<column name="icmp_ln585_fu_297_p2">icmp, 0, 0, 10, 2, 1</column>
+<column name="or_ln585_1_fu_347_p2">or, 0, 0, 2, 2, 2</column>
+<column name="or_ln585_fu_309_p2">or, 0, 0, 2, 1, 1</column>
+<column name="A_im_1_fu_379_p3">select, 0, 0, 16, 1, 16</column>
+<column name="A_im_2_fu_468_p3">select, 0, 0, 16, 1, 16</column>
+<column name="A_im_fu_480_p3">select, 0, 0, 16, 1, 16</column>
+<column name="A_re_1_fu_486_p3">select, 0, 0, 16, 1, 16</column>
+<column name="A_re_2_fu_387_p3">select, 0, 0, 16, 1, 16</column>
+<column name="A_re_3_fu_359_p3">select, 0, 0, 16, 1, 16</column>
+<column name="A_re_4_fu_474_p3">select, 0, 0, 16, 1, 16</column>
+<column name="A_re_5_fu_315_p3">select, 0, 0, 16, 1, 16</column>
+<column name="A_re_fu_407_p3">select, 0, 0, 16, 1, 16</column>
+<column name="select_ln582_1_fu_259_p3">select, 0, 0, 2, 1, 2</column>
+<column name="select_ln582_fu_245_p3">select, 0, 0, 2, 1, 1</column>
+<column name="select_ln585_fu_289_p3">select, 0, 0, 16, 1, 16</column>
 <column name="ap_enable_pp0">xor, 0, 0, 2, 1, 2</column>
 </table>
 </item>
@@ -94,35 +117,37 @@
 <column name="ap_done_int">9, 2, 1, 2</column>
 <column name="ap_enable_reg_pp0_iter1">9, 2, 1, 2</column>
 <column name="ap_sig_allocacmp_indvar_flatten_load">9, 2, 4, 8</column>
-<column name="c_fu_76">9, 2, 2, 4</column>
-<column name="indvar_flatten_fu_84">9, 2, 4, 8</column>
+<column name="c_fu_66">9, 2, 2, 4</column>
+<column name="indvar_flatten_fu_110">9, 2, 4, 8</column>
 <column name="matrixAStrm_blk_n">9, 2, 1, 2</column>
-<column name="r_fu_80">9, 2, 2, 4</column>
+<column name="r_fu_106">9, 2, 2, 4</column>
 </table>
 </item>
 <item name = "Register"><table name="" hasTotal="1">
 <keys size="5">Name, FF, LUT, Bits, Const Bits</keys>
+<column name="A_im_3_reg_642">16, 0, 16, 0</column>
+<column name="and_ln585_1_reg_648">1, 0, 1, 0</column>
+<column name="and_ln585_3_reg_654">1, 0, 1, 0</column>
 <column name="ap_CS_fsm">1, 0, 1, 0</column>
+<column name="ap_block_pp0_stage0_subdone_grp0_done_reg">1, 0, 1, 0</column>
 <column name="ap_done_reg">1, 0, 1, 0</column>
 <column name="ap_enable_reg_pp0_iter1">1, 0, 1, 0</column>
-<column name="c_fu_76">2, 0, 2, 0</column>
-<column name="indvar_flatten_fu_84">4, 0, 4, 0</column>
-<column name="p_0_0_0_0_i11_fu_96">16, 0, 16, 0</column>
-<column name="p_0_0_0_0_i17_fu_104">16, 0, 16, 0</column>
-<column name="p_0_0_0_0_i21_fu_112">16, 0, 16, 0</column>
-<column name="p_0_0_0_0_i27_fu_120">16, 0, 16, 0</column>
-<column name="p_0_0_0_0_i33_fu_128">16, 0, 16, 0</column>
-<column name="p_0_0_0_0_i41_fu_136">16, 0, 16, 0</column>
-<column name="p_0_0_0_0_i44_fu_140">16, 0, 16, 0</column>
-<column name="p_0_0_0_0_i47_fu_144">16, 0, 16, 0</column>
-<column name="p_0_0_0_0_i5_fu_88">16, 0, 16, 0</column>
-<column name="p_1_0_0_0_i14_fu_100">16, 0, 16, 0</column>
-<column name="p_1_0_0_0_i20_fu_108">16, 0, 16, 0</column>
-<column name="p_1_0_0_0_i24_fu_116">16, 0, 16, 0</column>
-<column name="p_1_0_0_0_i30_fu_124">16, 0, 16, 0</column>
-<column name="p_1_0_0_0_i36_fu_132">16, 0, 16, 0</column>
-<column name="p_1_0_0_0_i8_fu_92">16, 0, 16, 0</column>
-<column name="r_fu_80">2, 0, 2, 0</column>
+<column name="ap_enable_reg_pp0_iter2">1, 0, 1, 0</column>
+<column name="ap_loop_exit_ready_pp0_iter1_reg">1, 0, 1, 0</column>
+<column name="c_fu_66">2, 0, 2, 0</column>
+<column name="icmp_ln582_reg_632">1, 0, 1, 0</column>
+<column name="indvar_flatten_fu_110">4, 0, 4, 0</column>
+<column name="p_0_0_0_0_i17_fu_74">16, 0, 16, 0</column>
+<column name="p_0_0_0_0_i21_fu_82">16, 0, 16, 0</column>
+<column name="p_0_0_0_0_i27_fu_90">16, 0, 16, 0</column>
+<column name="p_0_0_0_0_i33_fu_94">16, 0, 16, 0</column>
+<column name="p_0_0_0_0_i50_fu_102">16, 0, 16, 0</column>
+<column name="p_0_0_0_0_i5_fu_70">16, 0, 16, 0</column>
+<column name="p_1_0_0_0_i20_fu_78">16, 0, 16, 0</column>
+<column name="p_1_0_0_0_i24_fu_86">16, 0, 16, 0</column>
+<column name="p_1_0_0_0_i36_fu_98">16, 0, 16, 0</column>
+<column name="r_fu_106">2, 0, 2, 0</column>
+<column name="trunc_ln585_reg_636">16, 0, 16, 0</column>
 </table>
 </item>
 </section>
@@ -141,18 +166,12 @@
 <column name="matrixAStrm_dout">in, 32, ap_fifo, matrixAStrm, pointer</column>
 <column name="matrixAStrm_empty_n">in, 1, ap_fifo, matrixAStrm, pointer</column>
 <column name="matrixAStrm_read">out, 1, ap_fifo, matrixAStrm, pointer</column>
-<column name="p_0_0_0_0_i47_out">out, 16, ap_vld, p_0_0_0_0_i47_out, pointer</column>
-<column name="p_0_0_0_0_i47_out_ap_vld">out, 1, ap_vld, p_0_0_0_0_i47_out, pointer</column>
-<column name="p_0_0_0_0_i44_out">out, 16, ap_vld, p_0_0_0_0_i44_out, pointer</column>
-<column name="p_0_0_0_0_i44_out_ap_vld">out, 1, ap_vld, p_0_0_0_0_i44_out, pointer</column>
-<column name="p_0_0_0_0_i41_out">out, 16, ap_vld, p_0_0_0_0_i41_out, pointer</column>
-<column name="p_0_0_0_0_i41_out_ap_vld">out, 1, ap_vld, p_0_0_0_0_i41_out, pointer</column>
+<column name="p_0_0_0_0_i50_out">out, 16, ap_vld, p_0_0_0_0_i50_out, pointer</column>
+<column name="p_0_0_0_0_i50_out_ap_vld">out, 1, ap_vld, p_0_0_0_0_i50_out, pointer</column>
 <column name="p_1_0_0_0_i36_out">out, 16, ap_vld, p_1_0_0_0_i36_out, pointer</column>
 <column name="p_1_0_0_0_i36_out_ap_vld">out, 1, ap_vld, p_1_0_0_0_i36_out, pointer</column>
 <column name="p_0_0_0_0_i33_out">out, 16, ap_vld, p_0_0_0_0_i33_out, pointer</column>
 <column name="p_0_0_0_0_i33_out_ap_vld">out, 1, ap_vld, p_0_0_0_0_i33_out, pointer</column>
-<column name="p_1_0_0_0_i30_out">out, 16, ap_vld, p_1_0_0_0_i30_out, pointer</column>
-<column name="p_1_0_0_0_i30_out_ap_vld">out, 1, ap_vld, p_1_0_0_0_i30_out, pointer</column>
 <column name="p_0_0_0_0_i27_out">out, 16, ap_vld, p_0_0_0_0_i27_out, pointer</column>
 <column name="p_0_0_0_0_i27_out_ap_vld">out, 1, ap_vld, p_0_0_0_0_i27_out, pointer</column>
 <column name="p_1_0_0_0_i24_out">out, 16, ap_vld, p_1_0_0_0_i24_out, pointer</column>
@@ -163,12 +182,6 @@
 <column name="p_1_0_0_0_i20_out_ap_vld">out, 1, ap_vld, p_1_0_0_0_i20_out, pointer</column>
 <column name="p_0_0_0_0_i17_out">out, 16, ap_vld, p_0_0_0_0_i17_out, pointer</column>
 <column name="p_0_0_0_0_i17_out_ap_vld">out, 1, ap_vld, p_0_0_0_0_i17_out, pointer</column>
-<column name="p_1_0_0_0_i14_out">out, 16, ap_vld, p_1_0_0_0_i14_out, pointer</column>
-<column name="p_1_0_0_0_i14_out_ap_vld">out, 1, ap_vld, p_1_0_0_0_i14_out, pointer</column>
-<column name="p_0_0_0_0_i11_out">out, 16, ap_vld, p_0_0_0_0_i11_out, pointer</column>
-<column name="p_0_0_0_0_i11_out_ap_vld">out, 1, ap_vld, p_0_0_0_0_i11_out, pointer</column>
-<column name="p_1_0_0_0_i8_out">out, 16, ap_vld, p_1_0_0_0_i8_out, pointer</column>
-<column name="p_1_0_0_0_i8_out_ap_vld">out, 1, ap_vld, p_1_0_0_0_i8_out, pointer</column>
 <column name="p_0_0_0_0_i5_out">out, 16, ap_vld, p_0_0_0_0_i5_out, pointer</column>
 <column name="p_0_0_0_0_i5_out_ap_vld">out, 1, ap_vld, p_0_0_0_0_i5_out, pointer</column>
 </table>

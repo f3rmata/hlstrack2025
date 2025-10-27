@@ -1327,28 +1327,6 @@ Args:
                        Column: 0 }
   - String:          ' because it should never be inlined (cost=never)'
 ...
---- !Passed
-Pass:            reflow-infer-unroll
-Name:            ImplicitUnroll
-DebugLoc:        { File: /home/vivado/vitis/2/hlstrack2025-43967/solver/L1/include/hw/cholesky.hpp, 
-                   Line: 452, Column: 9 }
-Function:        _ZN2xf6solver11choleskyAltILb0ELi3ENS0_14choleskyTraitsILb0ELi3EN3hls9x_complexI8ap_fixedILi16ELi1EL9ap_q_mode4EL9ap_o_mode3ELi0EEEES9_EES9_S9_EEiPAT0__KT2_PAT0__T3_
-Args:            
-  - String:          'Loop '''
-  - LoopName:        col_loop
-  - String:          ''' is marked as complete unroll implied by the pipeline pragma'
-...
---- !Passed
-Pass:            reflow-infer-unroll
-Name:            ImplicitUnroll
-DebugLoc:        { File: /home/vivado/vitis/2/hlstrack2025-43967/solver/L1/include/hw/cholesky.hpp, 
-                   Line: 466, Column: 13 }
-Function:        _ZN2xf6solver11choleskyAltILb0ELi3ENS0_14choleskyTraitsILb0ELi3EN3hls9x_complexI8ap_fixedILi16ELi1EL9ap_q_mode4EL9ap_o_mode3ELi0EEEES9_EES9_S9_EEiPAT0__KT2_PAT0__T3_
-Args:            
-  - String:          'Loop '''
-  - LoopName:        sum_loop
-  - String:          ''' is marked as complete unroll implied by the pipeline pragma'
-...
 --- !Missed
 Pass:            reflow-infer-loop-tripcount
 Name:            UpdateLoopBound
@@ -1459,6 +1437,63 @@ Args:
   - String:          'in function '''
   - String:          'xf::solver::choleskyAlt<false, 3, xf::solver::choleskyTraits<false, 3, hls::x_complex<ap_fixed<16, 1, (ap_q_mode)4, (ap_o_mode)3, 0> >, hls::x_complex<ap_fixed<16, 1, (ap_q_mode)4, (ap_o_mode)3, 0> > >, hls::x_complex<ap_fixed<16, 1, (ap_q_mode)4, (ap_o_mode)3, 0> >, hls::x_complex<ap_fixed<16, 1, (ap_q_mode)4, (ap_o_mode)3, 0> > >'
   - String:          ''' completely with a factor of '
+  - Factor:          '2'
+...
+--- !Passed
+Pass:            reflow-pragma-loop-unroll
+Name:            PragmaPartiallyUnroll
+DebugLoc:        { File: /home/vivado/vitis/2/hlstrack2025-43967/solver/L1/include/hw/cholesky.hpp, 
+                   Line: 412, Column: 0 }
+Function:        _ZN2xf6solver11choleskyAltILb0ELi3ENS0_14choleskyTraitsILb0ELi3EN3hls9x_complexI8ap_fixedILi16ELi1EL9ap_q_mode4EL9ap_o_mode3ELi0EEEES9_EES9_S9_EEiPAT0__KT2_PAT0__T3_
+Args:            
+  - String:          'Unrolling loop '''
+  - LoopName:        row_loop
+  - String:          ''' ('
+  - LoopLoc:         '/home/vivado/vitis/2/hlstrack2025-43967/solver/L1/include/hw/cholesky.hpp:443:5'
+  - String:          ') '
+  - String:          'in function '''
+  - String:          'xf::solver::choleskyAlt<false, 3, xf::solver::choleskyTraits<false, 3, hls::x_complex<ap_fixed<16, 1, (ap_q_mode)4, (ap_o_mode)3, 0> >, hls::x_complex<ap_fixed<16, 1, (ap_q_mode)4, (ap_o_mode)3, 0> > >, hls::x_complex<ap_fixed<16, 1, (ap_q_mode)4, (ap_o_mode)3, 0> >, hls::x_complex<ap_fixed<16, 1, (ap_q_mode)4, (ap_o_mode)3, 0> > >'
+  - String:          ''' partially '
+  - String:          ''
+  - String:          'with a factor of '
+  - Factor:          '2'
+...
+--- !Passed
+Pass:            reflow-pragma-loop-unroll
+Name:            PragmaPartiallyUnroll
+DebugLoc:        { File: /home/vivado/vitis/2/hlstrack2025-43967/solver/L1/include/hw/cholesky.hpp, 
+                   Line: 412, Column: 0 }
+Function:        _ZN2xf6solver11choleskyAltILb0ELi3ENS0_14choleskyTraitsILb0ELi3EN3hls9x_complexI8ap_fixedILi16ELi1EL9ap_q_mode4EL9ap_o_mode3ELi0EEEES9_EES9_S9_EEiPAT0__KT2_PAT0__T3_
+Args:            
+  - String:          'Unrolling loop '''
+  - LoopName:        col_loop
+  - String:          ''' ('
+  - LoopLoc:         '/home/vivado/vitis/2/hlstrack2025-43967/solver/L1/include/hw/cholesky.hpp:452:9'
+  - String:          ') '
+  - String:          'in function '''
+  - String:          'xf::solver::choleskyAlt<false, 3, xf::solver::choleskyTraits<false, 3, hls::x_complex<ap_fixed<16, 1, (ap_q_mode)4, (ap_o_mode)3, 0> >, hls::x_complex<ap_fixed<16, 1, (ap_q_mode)4, (ap_o_mode)3, 0> > >, hls::x_complex<ap_fixed<16, 1, (ap_q_mode)4, (ap_o_mode)3, 0> >, hls::x_complex<ap_fixed<16, 1, (ap_q_mode)4, (ap_o_mode)3, 0> > >'
+  - String:          ''' partially '
+  - String:          ''
+  - String:          'with a factor of '
+  - Factor:          '2'
+...
+--- !Passed
+Pass:            reflow-pragma-loop-unroll
+Name:            PragmaPartiallyUnroll
+DebugLoc:        { File: /home/vivado/vitis/2/hlstrack2025-43967/solver/L1/include/hw/cholesky.hpp, 
+                   Line: 412, Column: 0 }
+Function:        _ZN2xf6solver11choleskyAltILb0ELi3ENS0_14choleskyTraitsILb0ELi3EN3hls9x_complexI8ap_fixedILi16ELi1EL9ap_q_mode4EL9ap_o_mode3ELi0EEEES9_EES9_S9_EEiPAT0__KT2_PAT0__T3_
+Args:            
+  - String:          'Unrolling loop '''
+  - LoopName:        col_loop
+  - String:          ''' ('
+  - LoopLoc:         '/home/vivado/vitis/2/hlstrack2025-43967/solver/L1/include/hw/cholesky.hpp:452:9'
+  - String:          ') '
+  - String:          'in function '''
+  - String:          'xf::solver::choleskyAlt<false, 3, xf::solver::choleskyTraits<false, 3, hls::x_complex<ap_fixed<16, 1, (ap_q_mode)4, (ap_o_mode)3, 0> >, hls::x_complex<ap_fixed<16, 1, (ap_q_mode)4, (ap_o_mode)3, 0> > >, hls::x_complex<ap_fixed<16, 1, (ap_q_mode)4, (ap_o_mode)3, 0> >, hls::x_complex<ap_fixed<16, 1, (ap_q_mode)4, (ap_o_mode)3, 0> > >'
+  - String:          ''' partially '
+  - String:          ''
+  - String:          'with a factor of '
   - Factor:          '2'
 ...
 --- !Passed
@@ -2615,125 +2650,6 @@ Args:
 --- !Passed
 Pass:            reflow-inliner
 Name:            Inline
-DebugLoc:        { File: /tools/Xilinx/Vitis/2024.2/common/technology/autopilot/hls_x_complex.h, 
-                   Line: 258, Column: 0 }
-Function:        _ZN3hls9x_complexI8ap_fixedILi16ELi1EL9ap_q_mode4EL9ap_o_mode3ELi0EEEngEv
-Args:            
-  - String:          'Inlining function '''
-  - Callee:          'hls::x_complex<ap_fixed<16, 1, (ap_q_mode)4, (ap_o_mode)3, 0> >::real(ap_fixed<16, 1, (ap_q_mode)4, (ap_o_mode)3, 0> const&)'
-    DebugLoc:        { File: /tools/Xilinx/Vitis/2024.2/common/technology/autopilot/hls_x_complex.h, 
-                       Line: 67, Column: 0 }
-  - String:          ''' into '''
-  - Caller:          'hls::x_complex<ap_fixed<16, 1, (ap_q_mode)4, (ap_o_mode)3, 0> >::operator-()'
-    DebugLoc:        { File: /tools/Xilinx/Vitis/2024.2/common/technology/autopilot/hls_x_complex.h, 
-                       Line: 258, Column: 0 }
-  - String:          ''''
-...
---- !Passed
-Pass:            reflow-inliner
-Name:            Inline
-DebugLoc:        { File: /tools/Xilinx/Vitis/2024.2/common/technology/autopilot/hls_x_complex.h, 
-                   Line: 258, Column: 0 }
-Function:        _ZN3hls9x_complexI8ap_fixedILi16ELi1EL9ap_q_mode4EL9ap_o_mode3ELi0EEEngEv
-Args:            
-  - String:          'Inlining function '''
-  - Callee:          'hls::x_complex<ap_fixed<16, 1, (ap_q_mode)4, (ap_o_mode)3, 0> >::imag(ap_fixed<16, 1, (ap_q_mode)4, (ap_o_mode)3, 0> const&) (.377)'
-    DebugLoc:        { File: /tools/Xilinx/Vitis/2024.2/common/technology/autopilot/hls_x_complex.h, 
-                       Line: 72, Column: 0 }
-  - String:          ''' into '''
-  - Caller:          'hls::x_complex<ap_fixed<16, 1, (ap_q_mode)4, (ap_o_mode)3, 0> >::operator-()'
-    DebugLoc:        { File: /tools/Xilinx/Vitis/2024.2/common/technology/autopilot/hls_x_complex.h, 
-                       Line: 258, Column: 0 }
-  - String:          ''''
-...
---- !Passed
-Pass:            reflow-inliner
-Name:            Inline
-DebugLoc:        { File: /tools/Xilinx/Vitis/2024.2/common/technology/autopilot/hls_x_complex.h, 
-                   Line: 343, Column: 0 }
-Function:        _ZN3hls6x_conjI8ap_fixedILi16ELi1EL9ap_q_mode4EL9ap_o_mode3ELi0EEEENS_9x_complexIT_EERKS7_.508
-Args:            
-  - String:          'Inlining function '''
-  - Callee:          'hls::x_complex<ap_fixed<16, 1, (ap_q_mode)4, (ap_o_mode)3, 0> >::imag(ap_fixed<16, 1, (ap_q_mode)4, (ap_o_mode)3, 0> const&) (.377.384)'
-    DebugLoc:        { File: /tools/Xilinx/Vitis/2024.2/common/technology/autopilot/hls_x_complex.h, 
-                       Line: 72, Column: 0 }
-  - String:          ''' into '''
-  - Caller:          'hls::x_complex<ap_fixed<16, 1, (ap_q_mode)4, (ap_o_mode)3, 0> > hls::x_conj<ap_fixed<16, 1, (ap_q_mode)4, (ap_o_mode)3, 0> >(hls::x_complex<ap_fixed<16, 1, (ap_q_mode)4, (ap_o_mode)3, 0> > const&) (.508)'
-    DebugLoc:        { File: /tools/Xilinx/Vitis/2024.2/common/technology/autopilot/hls_x_complex.h, 
-                       Line: 343, Column: 0 }
-  - String:          ''''
-...
---- !Passed
-Pass:            reflow-inliner
-Name:            Inline
-DebugLoc:        { File: /tools/Xilinx/Vitis/2024.2/common/technology/autopilot/hls_x_complex.h, 
-                   Line: 351, Column: 0 }
-Function:        _ZN3hls6x_conjI8ap_fixedILi16ELi1EL9ap_q_mode4EL9ap_o_mode3ELi0EEEENS_9x_complexIT_EERS7_
-Args:            
-  - String:          'Inlining function '''
-  - Callee:          'hls::x_complex<ap_fixed<16, 1, (ap_q_mode)4, (ap_o_mode)3, 0> > hls::x_conj<ap_fixed<16, 1, (ap_q_mode)4, (ap_o_mode)3, 0> >(hls::x_complex<ap_fixed<16, 1, (ap_q_mode)4, (ap_o_mode)3, 0> > const&) (.508)'
-    DebugLoc:        { File: /tools/Xilinx/Vitis/2024.2/common/technology/autopilot/hls_x_complex.h, 
-                       Line: 343, Column: 0 }
-  - String:          ''' into '''
-  - Caller:          'hls::x_complex<ap_fixed<16, 1, (ap_q_mode)4, (ap_o_mode)3, 0> > hls::x_conj<ap_fixed<16, 1, (ap_q_mode)4, (ap_o_mode)3, 0> >(hls::x_complex<ap_fixed<16, 1, (ap_q_mode)4, (ap_o_mode)3, 0> >&)'
-    DebugLoc:        { File: /tools/Xilinx/Vitis/2024.2/common/technology/autopilot/hls_x_complex.h, 
-                       Line: 351, Column: 0 }
-  - String:          ''''
-...
---- !Passed
-Pass:            reflow-inliner
-Name:            Inline
-DebugLoc:        { File: /tools/Xilinx/Vitis/2024.2/common/technology/autopilot/hls_x_complex.h, 
-                   Line: 96, Column: 0 }
-Function:        _ZN3hls9x_complexI8ap_fixedILi16ELi1EL9ap_q_mode4EL9ap_o_mode3ELi0EEEmLERKS5_
-Args:            
-  - String:          'Inlining function '''
-  - Callee:          'hls::x_complex<ap_fixed<16, 1, (ap_q_mode)4, (ap_o_mode)3, 0> >::x_complex(ap_fixed<16, 1, (ap_q_mode)4, (ap_o_mode)3, 0> const&, ap_fixed<16, 1, (ap_q_mode)4, (ap_o_mode)3, 0> const&)'
-    DebugLoc:        { File: /tools/Xilinx/Vitis/2024.2/common/technology/autopilot/hls_x_complex.h, 
-                       Line: 48, Column: 0 }
-  - String:          ''' into '''
-  - Caller:          'hls::x_complex<ap_fixed<16, 1, (ap_q_mode)4, (ap_o_mode)3, 0> >::operator*=(hls::x_complex<ap_fixed<16, 1, (ap_q_mode)4, (ap_o_mode)3, 0> > const&)'
-    DebugLoc:        { File: /tools/Xilinx/Vitis/2024.2/common/technology/autopilot/hls_x_complex.h, 
-                       Line: 96, Column: 0 }
-  - String:          ''''
-...
---- !Passed
-Pass:            reflow-inliner
-Name:            Inline
-DebugLoc:        { File: /tools/Xilinx/Vitis/2024.2/common/technology/autopilot/hls_x_complex.h, 
-                   Line: 119, Column: 0 }
-Function:        _ZN3hls9x_complexI8ap_fixedILi16ELi1EL9ap_q_mode4EL9ap_o_mode3ELi0EEEmlERKS5_
-Args:            
-  - String:          'Inlining function '''
-  - Callee:          'hls::x_complex<ap_fixed<16, 1, (ap_q_mode)4, (ap_o_mode)3, 0> >::operator*=(hls::x_complex<ap_fixed<16, 1, (ap_q_mode)4, (ap_o_mode)3, 0> > const&)'
-    DebugLoc:        { File: /tools/Xilinx/Vitis/2024.2/common/technology/autopilot/hls_x_complex.h, 
-                       Line: 96, Column: 0 }
-  - String:          ''' into '''
-  - Caller:          'hls::x_complex<ap_fixed<16, 1, (ap_q_mode)4, (ap_o_mode)3, 0> >::operator*(hls::x_complex<ap_fixed<16, 1, (ap_q_mode)4, (ap_o_mode)3, 0> > const&)'
-    DebugLoc:        { File: /tools/Xilinx/Vitis/2024.2/common/technology/autopilot/hls_x_complex.h, 
-                       Line: 119, Column: 0 }
-  - String:          ''''
-...
---- !Passed
-Pass:            reflow-inliner
-Name:            Inline
-DebugLoc:        { File: /tools/Xilinx/Vitis/2024.2/common/technology/autopilot/hls_x_complex.h, 
-                   Line: 57, Column: 0 }
-Function:        _ZN3hls9x_complexI8ap_fixedILi32ELi2EL9ap_q_mode4EL9ap_o_mode0ELi0EEEC2IS1_ILi16ELi1ELS2_4ELS3_3ELi0EEEERKNS0_IT_EE
-Args:            
-  - String:          'Inlining function '''
-  - Callee:          'hls::x_complex<ap_fixed<32, 2, (ap_q_mode)4, (ap_o_mode)0, 0> >::x_complex(ap_fixed<32, 2, (ap_q_mode)4, (ap_o_mode)0, 0> const&, ap_fixed<32, 2, (ap_q_mode)4, (ap_o_mode)0, 0> const&)'
-    DebugLoc:        { File: /tools/Xilinx/Vitis/2024.2/common/technology/autopilot/hls_x_complex.h, 
-                       Line: 48, Column: 0 }
-  - String:          ''' into '''
-  - Caller:          'hls::x_complex<ap_fixed<32, 2, (ap_q_mode)4, (ap_o_mode)0, 0> >::x_complex<ap_fixed<16, 1, (ap_q_mode)4, (ap_o_mode)3, 0> >(hls::x_complex<ap_fixed<16, 1, (ap_q_mode)4, (ap_o_mode)3, 0> > const&)'
-    DebugLoc:        { File: /tools/Xilinx/Vitis/2024.2/common/technology/autopilot/hls_x_complex.h, 
-                       Line: 57, Column: 0 }
-  - String:          ''''
-...
---- !Passed
-Pass:            reflow-inliner
-Name:            Inline
 DebugLoc:        { File: /home/vivado/vitis/2/hlstrack2025-43967/solver/L1/include/hw/cholesky.hpp, 
                    Line: 278, Column: 0 }
 Function:        _ZN2xf6solver22cholesky_prod_sum_multI8ap_fixedILi35ELi5EL9ap_q_mode4EL9ap_o_mode0ELi0EES2_ILi33ELi17ELS3_4ELS4_0ELi0EES2_ILi34ELi2ELS3_4ELS4_0ELi0EEEEvN3hls9x_complexIT_EET0_RNS9_IT1_EE
@@ -3091,6 +3007,125 @@ Args:
 --- !Passed
 Pass:            reflow-inliner
 Name:            Inline
+DebugLoc:        { File: /tools/Xilinx/Vitis/2024.2/common/technology/autopilot/hls_x_complex.h, 
+                   Line: 258, Column: 0 }
+Function:        _ZN3hls9x_complexI8ap_fixedILi16ELi1EL9ap_q_mode4EL9ap_o_mode3ELi0EEEngEv
+Args:            
+  - String:          'Inlining function '''
+  - Callee:          'hls::x_complex<ap_fixed<16, 1, (ap_q_mode)4, (ap_o_mode)3, 0> >::real(ap_fixed<16, 1, (ap_q_mode)4, (ap_o_mode)3, 0> const&)'
+    DebugLoc:        { File: /tools/Xilinx/Vitis/2024.2/common/technology/autopilot/hls_x_complex.h, 
+                       Line: 67, Column: 0 }
+  - String:          ''' into '''
+  - Caller:          'hls::x_complex<ap_fixed<16, 1, (ap_q_mode)4, (ap_o_mode)3, 0> >::operator-()'
+    DebugLoc:        { File: /tools/Xilinx/Vitis/2024.2/common/technology/autopilot/hls_x_complex.h, 
+                       Line: 258, Column: 0 }
+  - String:          ''''
+...
+--- !Passed
+Pass:            reflow-inliner
+Name:            Inline
+DebugLoc:        { File: /tools/Xilinx/Vitis/2024.2/common/technology/autopilot/hls_x_complex.h, 
+                   Line: 258, Column: 0 }
+Function:        _ZN3hls9x_complexI8ap_fixedILi16ELi1EL9ap_q_mode4EL9ap_o_mode3ELi0EEEngEv
+Args:            
+  - String:          'Inlining function '''
+  - Callee:          'hls::x_complex<ap_fixed<16, 1, (ap_q_mode)4, (ap_o_mode)3, 0> >::imag(ap_fixed<16, 1, (ap_q_mode)4, (ap_o_mode)3, 0> const&) (.377)'
+    DebugLoc:        { File: /tools/Xilinx/Vitis/2024.2/common/technology/autopilot/hls_x_complex.h, 
+                       Line: 72, Column: 0 }
+  - String:          ''' into '''
+  - Caller:          'hls::x_complex<ap_fixed<16, 1, (ap_q_mode)4, (ap_o_mode)3, 0> >::operator-()'
+    DebugLoc:        { File: /tools/Xilinx/Vitis/2024.2/common/technology/autopilot/hls_x_complex.h, 
+                       Line: 258, Column: 0 }
+  - String:          ''''
+...
+--- !Passed
+Pass:            reflow-inliner
+Name:            Inline
+DebugLoc:        { File: /tools/Xilinx/Vitis/2024.2/common/technology/autopilot/hls_x_complex.h, 
+                   Line: 343, Column: 0 }
+Function:        _ZN3hls6x_conjI8ap_fixedILi16ELi1EL9ap_q_mode4EL9ap_o_mode3ELi0EEEENS_9x_complexIT_EERKS7_.508
+Args:            
+  - String:          'Inlining function '''
+  - Callee:          'hls::x_complex<ap_fixed<16, 1, (ap_q_mode)4, (ap_o_mode)3, 0> >::imag(ap_fixed<16, 1, (ap_q_mode)4, (ap_o_mode)3, 0> const&) (.377.384)'
+    DebugLoc:        { File: /tools/Xilinx/Vitis/2024.2/common/technology/autopilot/hls_x_complex.h, 
+                       Line: 72, Column: 0 }
+  - String:          ''' into '''
+  - Caller:          'hls::x_complex<ap_fixed<16, 1, (ap_q_mode)4, (ap_o_mode)3, 0> > hls::x_conj<ap_fixed<16, 1, (ap_q_mode)4, (ap_o_mode)3, 0> >(hls::x_complex<ap_fixed<16, 1, (ap_q_mode)4, (ap_o_mode)3, 0> > const&) (.508)'
+    DebugLoc:        { File: /tools/Xilinx/Vitis/2024.2/common/technology/autopilot/hls_x_complex.h, 
+                       Line: 343, Column: 0 }
+  - String:          ''''
+...
+--- !Passed
+Pass:            reflow-inliner
+Name:            Inline
+DebugLoc:        { File: /tools/Xilinx/Vitis/2024.2/common/technology/autopilot/hls_x_complex.h, 
+                   Line: 351, Column: 0 }
+Function:        _ZN3hls6x_conjI8ap_fixedILi16ELi1EL9ap_q_mode4EL9ap_o_mode3ELi0EEEENS_9x_complexIT_EERS7_
+Args:            
+  - String:          'Inlining function '''
+  - Callee:          'hls::x_complex<ap_fixed<16, 1, (ap_q_mode)4, (ap_o_mode)3, 0> > hls::x_conj<ap_fixed<16, 1, (ap_q_mode)4, (ap_o_mode)3, 0> >(hls::x_complex<ap_fixed<16, 1, (ap_q_mode)4, (ap_o_mode)3, 0> > const&) (.508)'
+    DebugLoc:        { File: /tools/Xilinx/Vitis/2024.2/common/technology/autopilot/hls_x_complex.h, 
+                       Line: 343, Column: 0 }
+  - String:          ''' into '''
+  - Caller:          'hls::x_complex<ap_fixed<16, 1, (ap_q_mode)4, (ap_o_mode)3, 0> > hls::x_conj<ap_fixed<16, 1, (ap_q_mode)4, (ap_o_mode)3, 0> >(hls::x_complex<ap_fixed<16, 1, (ap_q_mode)4, (ap_o_mode)3, 0> >&)'
+    DebugLoc:        { File: /tools/Xilinx/Vitis/2024.2/common/technology/autopilot/hls_x_complex.h, 
+                       Line: 351, Column: 0 }
+  - String:          ''''
+...
+--- !Passed
+Pass:            reflow-inliner
+Name:            Inline
+DebugLoc:        { File: /tools/Xilinx/Vitis/2024.2/common/technology/autopilot/hls_x_complex.h, 
+                   Line: 96, Column: 0 }
+Function:        _ZN3hls9x_complexI8ap_fixedILi16ELi1EL9ap_q_mode4EL9ap_o_mode3ELi0EEEmLERKS5_
+Args:            
+  - String:          'Inlining function '''
+  - Callee:          'hls::x_complex<ap_fixed<16, 1, (ap_q_mode)4, (ap_o_mode)3, 0> >::x_complex(ap_fixed<16, 1, (ap_q_mode)4, (ap_o_mode)3, 0> const&, ap_fixed<16, 1, (ap_q_mode)4, (ap_o_mode)3, 0> const&)'
+    DebugLoc:        { File: /tools/Xilinx/Vitis/2024.2/common/technology/autopilot/hls_x_complex.h, 
+                       Line: 48, Column: 0 }
+  - String:          ''' into '''
+  - Caller:          'hls::x_complex<ap_fixed<16, 1, (ap_q_mode)4, (ap_o_mode)3, 0> >::operator*=(hls::x_complex<ap_fixed<16, 1, (ap_q_mode)4, (ap_o_mode)3, 0> > const&)'
+    DebugLoc:        { File: /tools/Xilinx/Vitis/2024.2/common/technology/autopilot/hls_x_complex.h, 
+                       Line: 96, Column: 0 }
+  - String:          ''''
+...
+--- !Passed
+Pass:            reflow-inliner
+Name:            Inline
+DebugLoc:        { File: /tools/Xilinx/Vitis/2024.2/common/technology/autopilot/hls_x_complex.h, 
+                   Line: 119, Column: 0 }
+Function:        _ZN3hls9x_complexI8ap_fixedILi16ELi1EL9ap_q_mode4EL9ap_o_mode3ELi0EEEmlERKS5_
+Args:            
+  - String:          'Inlining function '''
+  - Callee:          'hls::x_complex<ap_fixed<16, 1, (ap_q_mode)4, (ap_o_mode)3, 0> >::operator*=(hls::x_complex<ap_fixed<16, 1, (ap_q_mode)4, (ap_o_mode)3, 0> > const&)'
+    DebugLoc:        { File: /tools/Xilinx/Vitis/2024.2/common/technology/autopilot/hls_x_complex.h, 
+                       Line: 96, Column: 0 }
+  - String:          ''' into '''
+  - Caller:          'hls::x_complex<ap_fixed<16, 1, (ap_q_mode)4, (ap_o_mode)3, 0> >::operator*(hls::x_complex<ap_fixed<16, 1, (ap_q_mode)4, (ap_o_mode)3, 0> > const&)'
+    DebugLoc:        { File: /tools/Xilinx/Vitis/2024.2/common/technology/autopilot/hls_x_complex.h, 
+                       Line: 119, Column: 0 }
+  - String:          ''''
+...
+--- !Passed
+Pass:            reflow-inliner
+Name:            Inline
+DebugLoc:        { File: /tools/Xilinx/Vitis/2024.2/common/technology/autopilot/hls_x_complex.h, 
+                   Line: 57, Column: 0 }
+Function:        _ZN3hls9x_complexI8ap_fixedILi32ELi2EL9ap_q_mode4EL9ap_o_mode0ELi0EEEC2IS1_ILi16ELi1ELS2_4ELS3_3ELi0EEEERKNS0_IT_EE
+Args:            
+  - String:          'Inlining function '''
+  - Callee:          'hls::x_complex<ap_fixed<32, 2, (ap_q_mode)4, (ap_o_mode)0, 0> >::x_complex(ap_fixed<32, 2, (ap_q_mode)4, (ap_o_mode)0, 0> const&, ap_fixed<32, 2, (ap_q_mode)4, (ap_o_mode)0, 0> const&)'
+    DebugLoc:        { File: /tools/Xilinx/Vitis/2024.2/common/technology/autopilot/hls_x_complex.h, 
+                       Line: 48, Column: 0 }
+  - String:          ''' into '''
+  - Caller:          'hls::x_complex<ap_fixed<32, 2, (ap_q_mode)4, (ap_o_mode)0, 0> >::x_complex<ap_fixed<16, 1, (ap_q_mode)4, (ap_o_mode)3, 0> >(hls::x_complex<ap_fixed<16, 1, (ap_q_mode)4, (ap_o_mode)3, 0> > const&)'
+    DebugLoc:        { File: /tools/Xilinx/Vitis/2024.2/common/technology/autopilot/hls_x_complex.h, 
+                       Line: 57, Column: 0 }
+  - String:          ''''
+...
+--- !Passed
+Pass:            reflow-inliner
+Name:            Inline
 DebugLoc:        { File: /home/vivado/vitis/2/hlstrack2025-43967/solver/L1/include/hw/cholesky.hpp, 
                    Line: 412, Column: 0 }
 Function:        _ZN2xf6solver11choleskyAltILb0ELi3ENS0_14choleskyTraitsILb0ELi3EN3hls9x_complexI8ap_fixedILi16ELi1EL9ap_q_mode4EL9ap_o_mode3ELi0EEEES9_EES9_S9_EEiPAT0__KT2_PAT0__T3_
@@ -3164,91 +3199,6 @@ DebugLoc:        { File: /home/vivado/vitis/2/hlstrack2025-43967/solver/L1/inclu
 Function:        _ZN2xf6solver11choleskyAltILb0ELi3ENS0_14choleskyTraitsILb0ELi3EN3hls9x_complexI8ap_fixedILi16ELi1EL9ap_q_mode4EL9ap_o_mode3ELi0EEEES9_EES9_S9_EEiPAT0__KT2_PAT0__T3_
 Args:            
   - String:          'Inlining function '''
-  - Callee:          'hls::x_complex<ap_fixed<16, 1, (ap_q_mode)4, (ap_o_mode)3, 0> >::operator-()'
-    DebugLoc:        { File: /tools/Xilinx/Vitis/2024.2/common/technology/autopilot/hls_x_complex.h, 
-                       Line: 258, Column: 0 }
-  - String:          ''' into '''
-  - Caller:          'int xf::solver::choleskyAlt<false, 3, xf::solver::choleskyTraits<false, 3, hls::x_complex<ap_fixed<16, 1, (ap_q_mode)4, (ap_o_mode)3, 0> >, hls::x_complex<ap_fixed<16, 1, (ap_q_mode)4, (ap_o_mode)3, 0> > >, hls::x_complex<ap_fixed<16, 1, (ap_q_mode)4, (ap_o_mode)3, 0> >, hls::x_complex<ap_fixed<16, 1, (ap_q_mode)4, (ap_o_mode)3, 0> > >(hls::x_complex<ap_fixed<16, 1, (ap_q_mode)4, (ap_o_mode)3, 0> > const (*) [3], hls::x_complex<ap_fixed<16, 1, (ap_q_mode)4, (ap_o_mode)3, 0> > (*) [3])'
-    DebugLoc:        { File: /home/vivado/vitis/2/hlstrack2025-43967/solver/L1/include/hw/cholesky.hpp, 
-                       Line: 412, Column: 0 }
-  - String:          ''''
-...
---- !Passed
-Pass:            reflow-inliner
-Name:            Inline
-DebugLoc:        { File: /home/vivado/vitis/2/hlstrack2025-43967/solver/L1/include/hw/cholesky.hpp, 
-                   Line: 412, Column: 0 }
-Function:        _ZN2xf6solver11choleskyAltILb0ELi3ENS0_14choleskyTraitsILb0ELi3EN3hls9x_complexI8ap_fixedILi16ELi1EL9ap_q_mode4EL9ap_o_mode3ELi0EEEES9_EES9_S9_EEiPAT0__KT2_PAT0__T3_
-Args:            
-  - String:          'Inlining function '''
-  - Callee:          'hls::x_complex<ap_fixed<16, 1, (ap_q_mode)4, (ap_o_mode)3, 0> > hls::x_conj<ap_fixed<16, 1, (ap_q_mode)4, (ap_o_mode)3, 0> >(hls::x_complex<ap_fixed<16, 1, (ap_q_mode)4, (ap_o_mode)3, 0> >&)'
-    DebugLoc:        { File: /tools/Xilinx/Vitis/2024.2/common/technology/autopilot/hls_x_complex.h, 
-                       Line: 351, Column: 0 }
-  - String:          ''' into '''
-  - Caller:          'int xf::solver::choleskyAlt<false, 3, xf::solver::choleskyTraits<false, 3, hls::x_complex<ap_fixed<16, 1, (ap_q_mode)4, (ap_o_mode)3, 0> >, hls::x_complex<ap_fixed<16, 1, (ap_q_mode)4, (ap_o_mode)3, 0> > >, hls::x_complex<ap_fixed<16, 1, (ap_q_mode)4, (ap_o_mode)3, 0> >, hls::x_complex<ap_fixed<16, 1, (ap_q_mode)4, (ap_o_mode)3, 0> > >(hls::x_complex<ap_fixed<16, 1, (ap_q_mode)4, (ap_o_mode)3, 0> > const (*) [3], hls::x_complex<ap_fixed<16, 1, (ap_q_mode)4, (ap_o_mode)3, 0> > (*) [3])'
-    DebugLoc:        { File: /home/vivado/vitis/2/hlstrack2025-43967/solver/L1/include/hw/cholesky.hpp, 
-                       Line: 412, Column: 0 }
-  - String:          ''''
-...
---- !Passed
-Pass:            reflow-inliner
-Name:            Inline
-DebugLoc:        { File: /home/vivado/vitis/2/hlstrack2025-43967/solver/L1/include/hw/cholesky.hpp, 
-                   Line: 412, Column: 0 }
-Function:        _ZN2xf6solver11choleskyAltILb0ELi3ENS0_14choleskyTraitsILb0ELi3EN3hls9x_complexI8ap_fixedILi16ELi1EL9ap_q_mode4EL9ap_o_mode3ELi0EEEES9_EES9_S9_EEiPAT0__KT2_PAT0__T3_
-Args:            
-  - String:          'Inlining function '''
-  - Callee:          'hls::x_complex<ap_fixed<16, 1, (ap_q_mode)4, (ap_o_mode)3, 0> >::operator*(hls::x_complex<ap_fixed<16, 1, (ap_q_mode)4, (ap_o_mode)3, 0> > const&)'
-    DebugLoc:        { File: /tools/Xilinx/Vitis/2024.2/common/technology/autopilot/hls_x_complex.h, 
-                       Line: 119, Column: 0 }
-  - String:          ''' into '''
-  - Caller:          'int xf::solver::choleskyAlt<false, 3, xf::solver::choleskyTraits<false, 3, hls::x_complex<ap_fixed<16, 1, (ap_q_mode)4, (ap_o_mode)3, 0> >, hls::x_complex<ap_fixed<16, 1, (ap_q_mode)4, (ap_o_mode)3, 0> > >, hls::x_complex<ap_fixed<16, 1, (ap_q_mode)4, (ap_o_mode)3, 0> >, hls::x_complex<ap_fixed<16, 1, (ap_q_mode)4, (ap_o_mode)3, 0> > >(hls::x_complex<ap_fixed<16, 1, (ap_q_mode)4, (ap_o_mode)3, 0> > const (*) [3], hls::x_complex<ap_fixed<16, 1, (ap_q_mode)4, (ap_o_mode)3, 0> > (*) [3])'
-    DebugLoc:        { File: /home/vivado/vitis/2/hlstrack2025-43967/solver/L1/include/hw/cholesky.hpp, 
-                       Line: 412, Column: 0 }
-  - String:          ''''
-...
---- !Passed
-Pass:            reflow-inliner
-Name:            Inline
-DebugLoc:        { File: /home/vivado/vitis/2/hlstrack2025-43967/solver/L1/include/hw/cholesky.hpp, 
-                   Line: 412, Column: 0 }
-Function:        _ZN2xf6solver11choleskyAltILb0ELi3ENS0_14choleskyTraitsILb0ELi3EN3hls9x_complexI8ap_fixedILi16ELi1EL9ap_q_mode4EL9ap_o_mode3ELi0EEEES9_EES9_S9_EEiPAT0__KT2_PAT0__T3_
-Args:            
-  - String:          'Inlining function '''
-  - Callee:          'hls::x_complex<ap_fixed<32, 2, (ap_q_mode)4, (ap_o_mode)0, 0> >::x_complex<ap_fixed<16, 1, (ap_q_mode)4, (ap_o_mode)3, 0> >(hls::x_complex<ap_fixed<16, 1, (ap_q_mode)4, (ap_o_mode)3, 0> > const&)'
-    DebugLoc:        { File: /tools/Xilinx/Vitis/2024.2/common/technology/autopilot/hls_x_complex.h, 
-                       Line: 57, Column: 0 }
-  - String:          ''' into '''
-  - Caller:          'int xf::solver::choleskyAlt<false, 3, xf::solver::choleskyTraits<false, 3, hls::x_complex<ap_fixed<16, 1, (ap_q_mode)4, (ap_o_mode)3, 0> >, hls::x_complex<ap_fixed<16, 1, (ap_q_mode)4, (ap_o_mode)3, 0> > >, hls::x_complex<ap_fixed<16, 1, (ap_q_mode)4, (ap_o_mode)3, 0> >, hls::x_complex<ap_fixed<16, 1, (ap_q_mode)4, (ap_o_mode)3, 0> > >(hls::x_complex<ap_fixed<16, 1, (ap_q_mode)4, (ap_o_mode)3, 0> > const (*) [3], hls::x_complex<ap_fixed<16, 1, (ap_q_mode)4, (ap_o_mode)3, 0> > (*) [3])'
-    DebugLoc:        { File: /home/vivado/vitis/2/hlstrack2025-43967/solver/L1/include/hw/cholesky.hpp, 
-                       Line: 412, Column: 0 }
-  - String:          ''''
-...
---- !Passed
-Pass:            reflow-inliner
-Name:            Inline
-DebugLoc:        { File: /home/vivado/vitis/2/hlstrack2025-43967/solver/L1/include/hw/cholesky.hpp, 
-                   Line: 412, Column: 0 }
-Function:        _ZN2xf6solver11choleskyAltILb0ELi3ENS0_14choleskyTraitsILb0ELi3EN3hls9x_complexI8ap_fixedILi16ELi1EL9ap_q_mode4EL9ap_o_mode3ELi0EEEES9_EES9_S9_EEiPAT0__KT2_PAT0__T3_
-Args:            
-  - String:          'Inlining function '''
-  - Callee:          'hls::x_complex<ap_fixed<35, 5, (ap_q_mode)4, (ap_o_mode)0, 0> > hls::x_complex<ap_fixed<35, 5, (ap_q_mode)4, (ap_o_mode)0, 0> >::operator+=<ap_fixed<32, 2, (ap_q_mode)4, (ap_o_mode)0, 0> >(hls::x_complex<ap_fixed<32, 2, (ap_q_mode)4, (ap_o_mode)0, 0> > const&)'
-    DebugLoc:        { File: /tools/Xilinx/Vitis/2024.2/common/technology/autopilot/hls_x_complex.h, 
-                       Line: 186, Column: 0 }
-  - String:          ''' into '''
-  - Caller:          'int xf::solver::choleskyAlt<false, 3, xf::solver::choleskyTraits<false, 3, hls::x_complex<ap_fixed<16, 1, (ap_q_mode)4, (ap_o_mode)3, 0> >, hls::x_complex<ap_fixed<16, 1, (ap_q_mode)4, (ap_o_mode)3, 0> > >, hls::x_complex<ap_fixed<16, 1, (ap_q_mode)4, (ap_o_mode)3, 0> >, hls::x_complex<ap_fixed<16, 1, (ap_q_mode)4, (ap_o_mode)3, 0> > >(hls::x_complex<ap_fixed<16, 1, (ap_q_mode)4, (ap_o_mode)3, 0> > const (*) [3], hls::x_complex<ap_fixed<16, 1, (ap_q_mode)4, (ap_o_mode)3, 0> > (*) [3])'
-    DebugLoc:        { File: /home/vivado/vitis/2/hlstrack2025-43967/solver/L1/include/hw/cholesky.hpp, 
-                       Line: 412, Column: 0 }
-  - String:          ''''
-...
---- !Passed
-Pass:            reflow-inliner
-Name:            Inline
-DebugLoc:        { File: /home/vivado/vitis/2/hlstrack2025-43967/solver/L1/include/hw/cholesky.hpp, 
-                   Line: 412, Column: 0 }
-Function:        _ZN2xf6solver11choleskyAltILb0ELi3ENS0_14choleskyTraitsILb0ELi3EN3hls9x_complexI8ap_fixedILi16ELi1EL9ap_q_mode4EL9ap_o_mode3ELi0EEEES9_EES9_S9_EEiPAT0__KT2_PAT0__T3_
-Args:            
-  - String:          'Inlining function '''
   - Callee:          'hls::x_complex<ap_fixed<16, 1, (ap_q_mode)4, (ap_o_mode)0, 0> >::x_complex<ap_fixed<34, 2, (ap_q_mode)4, (ap_o_mode)0, 0> >(hls::x_complex<ap_fixed<34, 2, (ap_q_mode)4, (ap_o_mode)0, 0> > const&)'
     DebugLoc:        { File: /tools/Xilinx/Vitis/2024.2/common/technology/autopilot/hls_x_complex.h, 
                        Line: 57, Column: 0 }
@@ -3303,23 +3253,6 @@ Args:
   - Callee:          'hls::x_complex<ap_fixed<35, 5, (ap_q_mode)4, (ap_o_mode)0, 0> >::x_complex<ap_fixed<16, 1, (ap_q_mode)4, (ap_o_mode)0, 0> >(hls::x_complex<ap_fixed<16, 1, (ap_q_mode)4, (ap_o_mode)0, 0> > const&)'
     DebugLoc:        { File: /tools/Xilinx/Vitis/2024.2/common/technology/autopilot/hls_x_complex.h, 
                        Line: 57, Column: 0 }
-  - String:          ''' into '''
-  - Caller:          'int xf::solver::choleskyAlt<false, 3, xf::solver::choleskyTraits<false, 3, hls::x_complex<ap_fixed<16, 1, (ap_q_mode)4, (ap_o_mode)3, 0> >, hls::x_complex<ap_fixed<16, 1, (ap_q_mode)4, (ap_o_mode)3, 0> > >, hls::x_complex<ap_fixed<16, 1, (ap_q_mode)4, (ap_o_mode)3, 0> >, hls::x_complex<ap_fixed<16, 1, (ap_q_mode)4, (ap_o_mode)3, 0> > >(hls::x_complex<ap_fixed<16, 1, (ap_q_mode)4, (ap_o_mode)3, 0> > const (*) [3], hls::x_complex<ap_fixed<16, 1, (ap_q_mode)4, (ap_o_mode)3, 0> > (*) [3])'
-    DebugLoc:        { File: /home/vivado/vitis/2/hlstrack2025-43967/solver/L1/include/hw/cholesky.hpp, 
-                       Line: 412, Column: 0 }
-  - String:          ''''
-...
---- !Passed
-Pass:            reflow-inliner
-Name:            Inline
-DebugLoc:        { File: /home/vivado/vitis/2/hlstrack2025-43967/solver/L1/include/hw/cholesky.hpp, 
-                   Line: 412, Column: 0 }
-Function:        _ZN2xf6solver11choleskyAltILb0ELi3ENS0_14choleskyTraitsILb0ELi3EN3hls9x_complexI8ap_fixedILi16ELi1EL9ap_q_mode4EL9ap_o_mode3ELi0EEEES9_EES9_S9_EEiPAT0__KT2_PAT0__T3_
-Args:            
-  - String:          'Inlining function '''
-  - Callee:          'hls::x_complex<ap_fixed<35, 5, (ap_q_mode)4, (ap_o_mode)0, 0> >::operator+=(hls::x_complex<ap_fixed<35, 5, (ap_q_mode)4, (ap_o_mode)0, 0> > const&)'
-    DebugLoc:        { File: /tools/Xilinx/Vitis/2024.2/common/technology/autopilot/hls_x_complex.h, 
-                       Line: 177, Column: 0 }
   - String:          ''' into '''
   - Caller:          'int xf::solver::choleskyAlt<false, 3, xf::solver::choleskyTraits<false, 3, hls::x_complex<ap_fixed<16, 1, (ap_q_mode)4, (ap_o_mode)3, 0> >, hls::x_complex<ap_fixed<16, 1, (ap_q_mode)4, (ap_o_mode)3, 0> > >, hls::x_complex<ap_fixed<16, 1, (ap_q_mode)4, (ap_o_mode)3, 0> >, hls::x_complex<ap_fixed<16, 1, (ap_q_mode)4, (ap_o_mode)3, 0> > >(hls::x_complex<ap_fixed<16, 1, (ap_q_mode)4, (ap_o_mode)3, 0> > const (*) [3], hls::x_complex<ap_fixed<16, 1, (ap_q_mode)4, (ap_o_mode)3, 0> > (*) [3])'
     DebugLoc:        { File: /home/vivado/vitis/2/hlstrack2025-43967/solver/L1/include/hw/cholesky.hpp, 
@@ -3449,6 +3382,57 @@ Args:
 Pass:            reflow-inliner
 Name:            Inline
 DebugLoc:        { File: /home/vivado/vitis/2/hlstrack2025-43967/solver/L1/include/hw/cholesky.hpp, 
+                   Line: 412, Column: 0 }
+Function:        _ZN2xf6solver11choleskyAltILb0ELi3ENS0_14choleskyTraitsILb0ELi3EN3hls9x_complexI8ap_fixedILi16ELi1EL9ap_q_mode4EL9ap_o_mode3ELi0EEEES9_EES9_S9_EEiPAT0__KT2_PAT0__T3_
+Args:            
+  - String:          'Inlining function '''
+  - Callee:          'hls::x_complex<ap_fixed<16, 1, (ap_q_mode)4, (ap_o_mode)3, 0> >::operator-()'
+    DebugLoc:        { File: /tools/Xilinx/Vitis/2024.2/common/technology/autopilot/hls_x_complex.h, 
+                       Line: 258, Column: 0 }
+  - String:          ''' into '''
+  - Caller:          'int xf::solver::choleskyAlt<false, 3, xf::solver::choleskyTraits<false, 3, hls::x_complex<ap_fixed<16, 1, (ap_q_mode)4, (ap_o_mode)3, 0> >, hls::x_complex<ap_fixed<16, 1, (ap_q_mode)4, (ap_o_mode)3, 0> > >, hls::x_complex<ap_fixed<16, 1, (ap_q_mode)4, (ap_o_mode)3, 0> >, hls::x_complex<ap_fixed<16, 1, (ap_q_mode)4, (ap_o_mode)3, 0> > >(hls::x_complex<ap_fixed<16, 1, (ap_q_mode)4, (ap_o_mode)3, 0> > const (*) [3], hls::x_complex<ap_fixed<16, 1, (ap_q_mode)4, (ap_o_mode)3, 0> > (*) [3])'
+    DebugLoc:        { File: /home/vivado/vitis/2/hlstrack2025-43967/solver/L1/include/hw/cholesky.hpp, 
+                       Line: 412, Column: 0 }
+  - String:          ''''
+...
+--- !Passed
+Pass:            reflow-inliner
+Name:            Inline
+DebugLoc:        { File: /home/vivado/vitis/2/hlstrack2025-43967/solver/L1/include/hw/cholesky.hpp, 
+                   Line: 412, Column: 0 }
+Function:        _ZN2xf6solver11choleskyAltILb0ELi3ENS0_14choleskyTraitsILb0ELi3EN3hls9x_complexI8ap_fixedILi16ELi1EL9ap_q_mode4EL9ap_o_mode3ELi0EEEES9_EES9_S9_EEiPAT0__KT2_PAT0__T3_
+Args:            
+  - String:          'Inlining function '''
+  - Callee:          'hls::x_complex<ap_fixed<16, 1, (ap_q_mode)4, (ap_o_mode)3, 0> > hls::x_conj<ap_fixed<16, 1, (ap_q_mode)4, (ap_o_mode)3, 0> >(hls::x_complex<ap_fixed<16, 1, (ap_q_mode)4, (ap_o_mode)3, 0> >&)'
+    DebugLoc:        { File: /tools/Xilinx/Vitis/2024.2/common/technology/autopilot/hls_x_complex.h, 
+                       Line: 351, Column: 0 }
+  - String:          ''' into '''
+  - Caller:          'int xf::solver::choleskyAlt<false, 3, xf::solver::choleskyTraits<false, 3, hls::x_complex<ap_fixed<16, 1, (ap_q_mode)4, (ap_o_mode)3, 0> >, hls::x_complex<ap_fixed<16, 1, (ap_q_mode)4, (ap_o_mode)3, 0> > >, hls::x_complex<ap_fixed<16, 1, (ap_q_mode)4, (ap_o_mode)3, 0> >, hls::x_complex<ap_fixed<16, 1, (ap_q_mode)4, (ap_o_mode)3, 0> > >(hls::x_complex<ap_fixed<16, 1, (ap_q_mode)4, (ap_o_mode)3, 0> > const (*) [3], hls::x_complex<ap_fixed<16, 1, (ap_q_mode)4, (ap_o_mode)3, 0> > (*) [3])'
+    DebugLoc:        { File: /home/vivado/vitis/2/hlstrack2025-43967/solver/L1/include/hw/cholesky.hpp, 
+                       Line: 412, Column: 0 }
+  - String:          ''''
+...
+--- !Passed
+Pass:            reflow-inliner
+Name:            Inline
+DebugLoc:        { File: /home/vivado/vitis/2/hlstrack2025-43967/solver/L1/include/hw/cholesky.hpp, 
+                   Line: 412, Column: 0 }
+Function:        _ZN2xf6solver11choleskyAltILb0ELi3ENS0_14choleskyTraitsILb0ELi3EN3hls9x_complexI8ap_fixedILi16ELi1EL9ap_q_mode4EL9ap_o_mode3ELi0EEEES9_EES9_S9_EEiPAT0__KT2_PAT0__T3_
+Args:            
+  - String:          'Inlining function '''
+  - Callee:          'hls::x_complex<ap_fixed<32, 2, (ap_q_mode)4, (ap_o_mode)0, 0> >::x_complex<ap_fixed<16, 1, (ap_q_mode)4, (ap_o_mode)3, 0> >(hls::x_complex<ap_fixed<16, 1, (ap_q_mode)4, (ap_o_mode)3, 0> > const&)'
+    DebugLoc:        { File: /tools/Xilinx/Vitis/2024.2/common/technology/autopilot/hls_x_complex.h, 
+                       Line: 57, Column: 0 }
+  - String:          ''' into '''
+  - Caller:          'int xf::solver::choleskyAlt<false, 3, xf::solver::choleskyTraits<false, 3, hls::x_complex<ap_fixed<16, 1, (ap_q_mode)4, (ap_o_mode)3, 0> >, hls::x_complex<ap_fixed<16, 1, (ap_q_mode)4, (ap_o_mode)3, 0> > >, hls::x_complex<ap_fixed<16, 1, (ap_q_mode)4, (ap_o_mode)3, 0> >, hls::x_complex<ap_fixed<16, 1, (ap_q_mode)4, (ap_o_mode)3, 0> > >(hls::x_complex<ap_fixed<16, 1, (ap_q_mode)4, (ap_o_mode)3, 0> > const (*) [3], hls::x_complex<ap_fixed<16, 1, (ap_q_mode)4, (ap_o_mode)3, 0> > (*) [3])'
+    DebugLoc:        { File: /home/vivado/vitis/2/hlstrack2025-43967/solver/L1/include/hw/cholesky.hpp, 
+                       Line: 412, Column: 0 }
+  - String:          ''''
+...
+--- !Passed
+Pass:            reflow-inliner
+Name:            Inline
+DebugLoc:        { File: /home/vivado/vitis/2/hlstrack2025-43967/solver/L1/include/hw/cholesky.hpp, 
                    Line: 570, Column: 0 }
 Function:        _ZN2xf6solver8choleskyILb0ELi3EN3hls9x_complexI8ap_fixedILi16ELi1EL9ap_q_mode4EL9ap_o_mode3ELi0EEEES8_NS0_14choleskyTraitsILb0ELi3ES8_S8_EEEEiRNS2_6streamIT1_Li0EEERNSB_IT2_Li0EEE
 Args:            
@@ -3477,6 +3461,23 @@ Args:
     DebugLoc:        { File: ../kernel/kernel_cholesky_0.cpp, Line: 24, 
                        Column: 0 }
   - String:          ''''
+...
+--- !Passed
+Pass:            reflow-pragma-loop-unroll
+Name:            PragmaFullyUnroll
+DebugLoc:        { File: /home/vivado/vitis/2/hlstrack2025-43967/solver/L1/include/hw/cholesky.hpp, 
+                   Line: 412, Column: 0 }
+Function:        _ZN2xf6solver11choleskyAltILb0ELi3ENS0_14choleskyTraitsILb0ELi3EN3hls9x_complexI8ap_fixedILi16ELi1EL9ap_q_mode4EL9ap_o_mode3ELi0EEEES9_EES9_S9_EEiPAT0__KT2_PAT0__T3_
+Args:            
+  - String:          'Unrolling loop '''
+  - LoopName:        sum_loop
+  - String:          ''' ('
+  - LoopLoc:         '/home/vivado/vitis/2/hlstrack2025-43967/solver/L1/include/hw/cholesky.hpp:466:13'
+  - String:          ') '
+  - String:          'in function '''
+  - String:          'xf::solver::choleskyAlt<false, 3, xf::solver::choleskyTraits<false, 3, hls::x_complex<ap_fixed<16, 1, (ap_q_mode)4, (ap_o_mode)3, 0> >, hls::x_complex<ap_fixed<16, 1, (ap_q_mode)4, (ap_o_mode)3, 0> > >, hls::x_complex<ap_fixed<16, 1, (ap_q_mode)4, (ap_o_mode)3, 0> >, hls::x_complex<ap_fixed<16, 1, (ap_q_mode)4, (ap_o_mode)3, 0> > >'
+  - String:          ''' completely with a factor of '
+  - Factor:          '1'
 ...
 --- !Passed
 Pass:            reflow-array-partition
@@ -3717,31 +3718,64 @@ Args:
   - Bitwidth:        '32'
   - String:          '-bits'
 ...
---- !Failure
-Pass:            reflow-occurrence-analysis
-Name:            CouldNotAnalyzeBBInfo
+--- !Missed
+Pass:            reflow-burst-inference
+Name:            CouldNotAnalyzeBoundsPattern
 DebugLoc:        { File: /home/vivado/vitis/2/hlstrack2025-43967/solver/L1/include/hw/cholesky.hpp, 
-                   Line: 243, Column: 15 }
+                   Line: 452, Column: 9 }
 Function:        _ZN2xf6solver11choleskyAltILb0ELi3ENS0_14choleskyTraitsILb0ELi3EN3hls9x_complexI8ap_fixedILi16ELi1EL9ap_q_mode4EL9ap_o_mode3ELi0EEEES9_EES9_S9_EEiPAT0__KT2_PAT0__T3_
 Args:            
-  - String:          'Could not analyze occurrence information for '''
-  - BBName:          _ZN2xf6solver16cholesky_sqrt_opI8ap_fixedILi17ELi2EL9ap_q_mode4EL9ap_o_mode0ELi0EES2_ILi34ELi2ELS3_4ELS4_0ELi0EEEEiN3hls9x_complexIT_EERNS8_IT0_EE.exit
-  - String:          ''' living in '''
+  - String:          Could not analyze the loop bounds
+  - String:          ' _XLX_SEP_ '
+  - LoopName:        col_loop
+  - String:          ' '
+  - LoopLoc:         '/home/vivado/vitis/2/hlstrack2025-43967/solver/L1/include/hw/cholesky.hpp:452:9'
+  - String:          ' '
+  - Function:        'int xf::solver::choleskyAlt<false, 3, xf::solver::choleskyTraits<false, 3, hls::x_complex<ap_fixed<16, 1, (ap_q_mode)4, (ap_o_mode)3, 0> >, hls::x_complex<ap_fixed<16, 1, (ap_q_mode)4, (ap_o_mode)3, 0> > >, hls::x_complex<ap_fixed<16, 1, (ap_q_mode)4, (ap_o_mode)3, 0> >, hls::x_complex<ap_fixed<16, 1, (ap_q_mode)4, (ap_o_mode)3, 0> > >(hls::x_complex<ap_fixed<16, 1, (ap_q_mode)4, (ap_o_mode)3, 0> > const (*) [3], hls::x_complex<ap_fixed<16, 1, (ap_q_mode)4, (ap_o_mode)3, 0> > (*) [3])'
+    DebugLoc:        { File: /home/vivado/vitis/2/hlstrack2025-43967/solver/L1/include/hw/cholesky.hpp, 
+                       Line: 412, Column: 0 }
+  - String:          ' '
+...
+--- !Missed
+Pass:            reflow-burst-inference
+Name:            CouldNotAnalyzeBoundsPattern
+DebugLoc:        { File: /home/vivado/vitis/2/hlstrack2025-43967/solver/L1/include/hw/cholesky.hpp, 
+                   Line: 443, Column: 5 }
+Function:        _ZN2xf6solver11choleskyAltILb0ELi3ENS0_14choleskyTraitsILb0ELi3EN3hls9x_complexI8ap_fixedILi16ELi1EL9ap_q_mode4EL9ap_o_mode3ELi0EEEES9_EES9_S9_EEiPAT0__KT2_PAT0__T3_
+Args:            
+  - String:          Could not analyze the loop bounds
+  - String:          ' _XLX_SEP_ '
+  - LoopName:        row_loop
+  - String:          ' '
+  - LoopLoc:         '/home/vivado/vitis/2/hlstrack2025-43967/solver/L1/include/hw/cholesky.hpp:443:5'
+  - String:          ' '
+  - Function:        'int xf::solver::choleskyAlt<false, 3, xf::solver::choleskyTraits<false, 3, hls::x_complex<ap_fixed<16, 1, (ap_q_mode)4, (ap_o_mode)3, 0> >, hls::x_complex<ap_fixed<16, 1, (ap_q_mode)4, (ap_o_mode)3, 0> > >, hls::x_complex<ap_fixed<16, 1, (ap_q_mode)4, (ap_o_mode)3, 0> >, hls::x_complex<ap_fixed<16, 1, (ap_q_mode)4, (ap_o_mode)3, 0> > >(hls::x_complex<ap_fixed<16, 1, (ap_q_mode)4, (ap_o_mode)3, 0> > const (*) [3], hls::x_complex<ap_fixed<16, 1, (ap_q_mode)4, (ap_o_mode)3, 0> > (*) [3])'
+    DebugLoc:        { File: /home/vivado/vitis/2/hlstrack2025-43967/solver/L1/include/hw/cholesky.hpp, 
+                       Line: 412, Column: 0 }
+  - String:          ' '
+...
+--- !Failure
+Pass:            reflow-occurrence-inference
+Name:            NonComputableLoopForm
+DebugLoc:        { File: /home/vivado/vitis/2/hlstrack2025-43967/solver/L1/include/hw/cholesky.hpp, 
+                   Line: 443, Column: 5 }
+Function:        _ZN2xf6solver11choleskyAltILb0ELi3ENS0_14choleskyTraitsILb0ELi3EN3hls9x_complexI8ap_fixedILi16ELi1EL9ap_q_mode4EL9ap_o_mode3ELi0EEEES9_EES9_S9_EEiPAT0__KT2_PAT0__T3_
+Args:            
+  - String:          'Could not analyze occurrence information within '''
   - LoopName:        row_loop
   - String:          '''('
   - LoopLoc:         '/home/vivado/vitis/2/hlstrack2025-43967/solver/L1/include/hw/cholesky.hpp:443:5'
-  - String:          ') .'
+  - String:          ') . Requires loop in simplify form and with single exit.'
 ...
---- !Passed
-Pass:            reflow-infer-unroll
-Name:            ImplicitUnroll
-DebugLoc:        { File: /home/vivado/vitis/2/hlstrack2025-43967/solver/L1/include/hw/cholesky.hpp, 
-                   Line: 452, Column: 9 }
-Function:        _ZN2xf6solver11choleskyAltILb0ELi3ENS0_14choleskyTraitsILb0ELi3EN3hls9x_complexI8ap_fixedILi16ELi1EL9ap_q_mode4EL9ap_o_mode3ELi0EEEES9_EES9_S9_EEiPAT0__KT2_PAT0__T3_
+--- !HLSReportInfo
+Pass:            auto-loop-pipeline
+Name:            AutoLoopPipeline
 Args:            
-  - String:          'Loop '''
-  - LoopName:        col_loop
-  - String:          ''' is marked as complete unroll implied by the pipeline pragma'
+  - String:          'automatically set the pipeline for Loop< '
+  - LoopName:        row_loop
+  - String:          '> at '
+  - LoopLoc:         '/home/vivado/vitis/2/hlstrack2025-43967/solver/L1/include/hw/cholesky.hpp:443:5'
+  - String:          ' '
 ...
 --- !Passed
 Pass:            reflow-infer-unroll
@@ -3755,235 +3789,133 @@ Args:
   - String:          ''' is marked as complete unroll implied by the pipeline pragma'
 ...
 --- !Passed
-Pass:            reflow-infer-unroll
-Name:            ImplicitUnroll
-DebugLoc:        { File: /home/vivado/vitis/2/hlstrack2025-43967/solver/L1/include/hw/cholesky.hpp, 
-                   Line: 452, Column: 9 }
-Function:        _ZN2xf6solver11choleskyAltILb0ELi3ENS0_14choleskyTraitsILb0ELi3EN3hls9x_complexI8ap_fixedILi16ELi1EL9ap_q_mode4EL9ap_o_mode3ELi0EEEES9_EES9_S9_EEiPAT0__KT2_PAT0__T3_
-Args:            
-  - String:          'Loop '''
-  - LoopName:        col_loop
-  - String:          ''' is marked as complete unroll implied by the pipeline pragma'
-...
---- !Passed
-Pass:            reflow-infer-unroll
-Name:            ImplicitUnroll
-DebugLoc:        { File: /home/vivado/vitis/2/hlstrack2025-43967/solver/L1/include/hw/cholesky.hpp, 
-                   Line: 466, Column: 13 }
-Function:        _ZN2xf6solver11choleskyAltILb0ELi3ENS0_14choleskyTraitsILb0ELi3EN3hls9x_complexI8ap_fixedILi16ELi1EL9ap_q_mode4EL9ap_o_mode3ELi0EEEES9_EES9_S9_EEiPAT0__KT2_PAT0__T3_
-Args:            
-  - String:          'Loop '''
-  - LoopName:        sum_loop
-  - String:          ''' is marked as complete unroll implied by the pipeline pragma'
-...
---- !Passed
-Pass:            reflow-auto-inline-performance-driven
-Name:            AutoInlinePerf
-DebugLoc:        { File: /home/vivado/vitis/2/hlstrack2025-43967/solver/L1/include/hw/cholesky.hpp, 
-                   Line: 475, Column: 13 }
-Function:        _ZN2xf6solver11choleskyAltILb0ELi3ENS0_14choleskyTraitsILb0ELi3EN3hls9x_complexI8ap_fixedILi16ELi1EL9ap_q_mode4EL9ap_o_mode3ELi0EEEES9_EES9_S9_EEiPAT0__KT2_PAT0__T3_
-Args:            
-  - String:          'Automatically inlining function '''
-  - Callee:          'void xf::solver::cholesky_prod_sum_mult<ap_fixed<35, 5, (ap_q_mode)4, (ap_o_mode)0, 0>, ap_fixed<33, 17, (ap_q_mode)4, (ap_o_mode)0, 0>, ap_fixed<34, 2, (ap_q_mode)4, (ap_o_mode)0, 0> >(hls::x_complex<ap_fixed<35, 5, (ap_q_mode)4, (ap_o_mode)0, 0> >, ap_fixed<33, 17, (ap_q_mode)4, (ap_o_mode)0, 0>, hls::x_complex<ap_fixed<34, 2, (ap_q_mode)4, (ap_o_mode)0, 0> >&)'
-    DebugLoc:        { File: /home/vivado/vitis/2/hlstrack2025-43967/solver/L1/include/hw/cholesky.hpp, 
-                       Line: 278, Column: 0 }
-  - String:          ''' to improve effectiveness of pipeline pragma in function '''
-  - Caller:          'int xf::solver::choleskyAlt<false, 3, xf::solver::choleskyTraits<false, 3, hls::x_complex<ap_fixed<16, 1, (ap_q_mode)4, (ap_o_mode)3, 0> >, hls::x_complex<ap_fixed<16, 1, (ap_q_mode)4, (ap_o_mode)3, 0> > >, hls::x_complex<ap_fixed<16, 1, (ap_q_mode)4, (ap_o_mode)3, 0> >, hls::x_complex<ap_fixed<16, 1, (ap_q_mode)4, (ap_o_mode)3, 0> > >(hls::x_complex<ap_fixed<16, 1, (ap_q_mode)4, (ap_o_mode)3, 0> > const (*) [3], hls::x_complex<ap_fixed<16, 1, (ap_q_mode)4, (ap_o_mode)3, 0> > (*) [3])'
-    DebugLoc:        { File: /home/vivado/vitis/2/hlstrack2025-43967/solver/L1/include/hw/cholesky.hpp, 
-                       Line: 412, Column: 0 }
-  - String:          ''''
-...
---- !Passed
-Pass:            reflow-auto-inline-performance-driven
-Name:            AutoInlinePerf
-DebugLoc:        { File: /home/vivado/vitis/2/hlstrack2025-43967/solver/L1/include/hw/cholesky.hpp, 
-                   Line: 482, Column: 63 }
-Function:        _ZN2xf6solver11choleskyAltILb0ELi3ENS0_14choleskyTraitsILb0ELi3EN3hls9x_complexI8ap_fixedILi16ELi1EL9ap_q_mode4EL9ap_o_mode3ELi0EEEES9_EES9_S9_EEiPAT0__KT2_PAT0__T3_
-Args:            
-  - String:          'Automatically inlining function '''
-  - Callee:          'hls::x_complex<ap_fixed<16, 1, (ap_q_mode)4, (ap_o_mode)0, 0> > hls::x_conj<ap_fixed<16, 1, (ap_q_mode)4, (ap_o_mode)0, 0> >(hls::x_complex<ap_fixed<16, 1, (ap_q_mode)4, (ap_o_mode)0, 0> >&)'
-    DebugLoc:        { File: /tools/Xilinx/Vitis/2024.2/common/technology/autopilot/hls_x_complex.h, 
-                       Line: 351, Column: 0 }
-  - String:          ''' to improve effectiveness of pipeline pragma in function '''
-  - Caller:          'int xf::solver::choleskyAlt<false, 3, xf::solver::choleskyTraits<false, 3, hls::x_complex<ap_fixed<16, 1, (ap_q_mode)4, (ap_o_mode)3, 0> >, hls::x_complex<ap_fixed<16, 1, (ap_q_mode)4, (ap_o_mode)3, 0> > >, hls::x_complex<ap_fixed<16, 1, (ap_q_mode)4, (ap_o_mode)3, 0> >, hls::x_complex<ap_fixed<16, 1, (ap_q_mode)4, (ap_o_mode)3, 0> > >(hls::x_complex<ap_fixed<16, 1, (ap_q_mode)4, (ap_o_mode)3, 0> > const (*) [3], hls::x_complex<ap_fixed<16, 1, (ap_q_mode)4, (ap_o_mode)3, 0> > (*) [3])'
-    DebugLoc:        { File: /home/vivado/vitis/2/hlstrack2025-43967/solver/L1/include/hw/cholesky.hpp, 
-                       Line: 412, Column: 0 }
-  - String:          ''''
-...
---- !Passed
-Pass:            reflow-auto-inline-performance-driven
-Name:            AutoInlinePerf
-DebugLoc:        { File: /tools/Xilinx/Vitis/2024.2/common/technology/autopilot/hls_x_complex.h, 
-                   Line: 121, Column: 9 }
-Function:        _ZN2xf6solver11choleskyAltILb0ELi3ENS0_14choleskyTraitsILb0ELi3EN3hls9x_complexI8ap_fixedILi16ELi1EL9ap_q_mode4EL9ap_o_mode3ELi0EEEES9_EES9_S9_EEiPAT0__KT2_PAT0__T3_
-Args:            
-  - String:          'Automatically inlining function '''
-  - Callee:          'hls::x_complex<ap_fixed<16, 1, (ap_q_mode)4, (ap_o_mode)0, 0> >::operator*=(hls::x_complex<ap_fixed<16, 1, (ap_q_mode)4, (ap_o_mode)0, 0> > const&)'
-    DebugLoc:        { File: /tools/Xilinx/Vitis/2024.2/common/technology/autopilot/hls_x_complex.h, 
-                       Line: 96, Column: 0 }
-  - String:          ''' to improve effectiveness of pipeline pragma in function '''
-  - Caller:          'int xf::solver::choleskyAlt<false, 3, xf::solver::choleskyTraits<false, 3, hls::x_complex<ap_fixed<16, 1, (ap_q_mode)4, (ap_o_mode)3, 0> >, hls::x_complex<ap_fixed<16, 1, (ap_q_mode)4, (ap_o_mode)3, 0> > >, hls::x_complex<ap_fixed<16, 1, (ap_q_mode)4, (ap_o_mode)3, 0> >, hls::x_complex<ap_fixed<16, 1, (ap_q_mode)4, (ap_o_mode)3, 0> > >(hls::x_complex<ap_fixed<16, 1, (ap_q_mode)4, (ap_o_mode)3, 0> > const (*) [3], hls::x_complex<ap_fixed<16, 1, (ap_q_mode)4, (ap_o_mode)3, 0> > (*) [3])'
-    DebugLoc:        { File: /home/vivado/vitis/2/hlstrack2025-43967/solver/L1/include/hw/cholesky.hpp, 
-                       Line: 412, Column: 0 }
-  - String:          ''''
-...
---- !Passed
-Pass:            reflow-auto-inline-performance-driven
-Name:            AutoInlinePerf
-DebugLoc:        { File: /home/vivado/vitis/2/hlstrack2025-43967/solver/L1/include/hw/cholesky.hpp, 
-                   Line: 490, Column: 27 }
-Function:        _ZN2xf6solver11choleskyAltILb0ELi3ENS0_14choleskyTraitsILb0ELi3EN3hls9x_complexI8ap_fixedILi16ELi1EL9ap_q_mode4EL9ap_o_mode3ELi0EEEES9_EES9_S9_EEiPAT0__KT2_PAT0__T3_
-Args:            
-  - String:          'Automatically inlining function '''
-  - Callee:          'hls::x_complex<ap_fixed<16, 1, (ap_q_mode)4, (ap_o_mode)0, 0> > hls::x_conj<ap_fixed<16, 1, (ap_q_mode)4, (ap_o_mode)0, 0> >(hls::x_complex<ap_fixed<16, 1, (ap_q_mode)4, (ap_o_mode)0, 0> >&)'
-    DebugLoc:        { File: /tools/Xilinx/Vitis/2024.2/common/technology/autopilot/hls_x_complex.h, 
-                       Line: 351, Column: 0 }
-  - String:          ''' to improve effectiveness of pipeline pragma in function '''
-  - Caller:          'int xf::solver::choleskyAlt<false, 3, xf::solver::choleskyTraits<false, 3, hls::x_complex<ap_fixed<16, 1, (ap_q_mode)4, (ap_o_mode)3, 0> >, hls::x_complex<ap_fixed<16, 1, (ap_q_mode)4, (ap_o_mode)3, 0> > >, hls::x_complex<ap_fixed<16, 1, (ap_q_mode)4, (ap_o_mode)3, 0> >, hls::x_complex<ap_fixed<16, 1, (ap_q_mode)4, (ap_o_mode)3, 0> > >(hls::x_complex<ap_fixed<16, 1, (ap_q_mode)4, (ap_o_mode)3, 0> > const (*) [3], hls::x_complex<ap_fixed<16, 1, (ap_q_mode)4, (ap_o_mode)3, 0> > (*) [3])'
-    DebugLoc:        { File: /home/vivado/vitis/2/hlstrack2025-43967/solver/L1/include/hw/cholesky.hpp, 
-                       Line: 412, Column: 0 }
-  - String:          ''''
-...
---- !Passed
-Pass:            reflow-auto-inline-performance-driven
-Name:            AutoInlinePerf
-DebugLoc:        { File: /home/vivado/vitis/2/hlstrack2025-43967/solver/L1/include/hw/cholesky.hpp, 
-                   Line: 243, Column: 15 }
-Function:        _ZN2xf6solver11choleskyAltILb0ELi3ENS0_14choleskyTraitsILb0ELi3EN3hls9x_complexI8ap_fixedILi16ELi1EL9ap_q_mode4EL9ap_o_mode3ELi0EEEES9_EES9_S9_EEiPAT0__KT2_PAT0__T3_
-Args:            
-  - String:          'Automatically inlining function '''
-  - Callee:          'ap_fixed<17, 2, (ap_q_mode)4, (ap_o_mode)0, 0> xf::solver::x_sqrt<17, 2, (ap_q_mode)4, (ap_o_mode)0, 0>(ap_fixed<17, 2, (ap_q_mode)4, (ap_o_mode)0, 0>)'
-    DebugLoc:        { File: /home/vivado/vitis/2/hlstrack2025-43967/solver/L1/include/hw/utils/x_matrix_utils.hpp, 
-                       Line: 87, Column: 0 }
-  - String:          ''' to improve effectiveness of pipeline pragma in function '''
-  - Caller:          'int xf::solver::choleskyAlt<false, 3, xf::solver::choleskyTraits<false, 3, hls::x_complex<ap_fixed<16, 1, (ap_q_mode)4, (ap_o_mode)3, 0> >, hls::x_complex<ap_fixed<16, 1, (ap_q_mode)4, (ap_o_mode)3, 0> > >, hls::x_complex<ap_fixed<16, 1, (ap_q_mode)4, (ap_o_mode)3, 0> >, hls::x_complex<ap_fixed<16, 1, (ap_q_mode)4, (ap_o_mode)3, 0> > >(hls::x_complex<ap_fixed<16, 1, (ap_q_mode)4, (ap_o_mode)3, 0> > const (*) [3], hls::x_complex<ap_fixed<16, 1, (ap_q_mode)4, (ap_o_mode)3, 0> > (*) [3])'
-    DebugLoc:        { File: /home/vivado/vitis/2/hlstrack2025-43967/solver/L1/include/hw/cholesky.hpp, 
-                       Line: 412, Column: 0 }
-  - String:          ''''
-...
---- !Passed
-Pass:            reflow-auto-inline-performance-driven
-Name:            AutoInlinePerf
-DebugLoc:        { File: /home/vivado/vitis/2/hlstrack2025-43967/solver/L1/include/hw/cholesky.hpp, 
-                   Line: 531, Column: 32 }
-Function:        _ZN2xf6solver11choleskyAltILb0ELi3ENS0_14choleskyTraitsILb0ELi3EN3hls9x_complexI8ap_fixedILi16ELi1EL9ap_q_mode4EL9ap_o_mode3ELi0EEEES9_EES9_S9_EEiPAT0__KT2_PAT0__T3_
-Args:            
-  - String:          'Automatically inlining function '''
-  - Callee:          'hls::x_complex<ap_fixed<16, 1, (ap_q_mode)4, (ap_o_mode)0, 0> > hls::x_conj<ap_fixed<16, 1, (ap_q_mode)4, (ap_o_mode)0, 0> >(hls::x_complex<ap_fixed<16, 1, (ap_q_mode)4, (ap_o_mode)0, 0> >&)'
-    DebugLoc:        { File: /tools/Xilinx/Vitis/2024.2/common/technology/autopilot/hls_x_complex.h, 
-                       Line: 351, Column: 0 }
-  - String:          ''' to improve effectiveness of pipeline pragma in function '''
-  - Caller:          'int xf::solver::choleskyAlt<false, 3, xf::solver::choleskyTraits<false, 3, hls::x_complex<ap_fixed<16, 1, (ap_q_mode)4, (ap_o_mode)3, 0> >, hls::x_complex<ap_fixed<16, 1, (ap_q_mode)4, (ap_o_mode)3, 0> > >, hls::x_complex<ap_fixed<16, 1, (ap_q_mode)4, (ap_o_mode)3, 0> >, hls::x_complex<ap_fixed<16, 1, (ap_q_mode)4, (ap_o_mode)3, 0> > >(hls::x_complex<ap_fixed<16, 1, (ap_q_mode)4, (ap_o_mode)3, 0> > const (*) [3], hls::x_complex<ap_fixed<16, 1, (ap_q_mode)4, (ap_o_mode)3, 0> > (*) [3])'
-    DebugLoc:        { File: /home/vivado/vitis/2/hlstrack2025-43967/solver/L1/include/hw/cholesky.hpp, 
-                       Line: 412, Column: 0 }
-  - String:          ''''
-...
---- !Passed
-Pass:            reflow-auto-inline-performance-driven
-Name:            AutoInlinePerf
-DebugLoc:        { File: /home/vivado/vitis/2/hlstrack2025-43967/solver/L1/include/hw/cholesky.hpp, 
-                   Line: 532, Column: 23 }
-Function:        _ZN2xf6solver11choleskyAltILb0ELi3ENS0_14choleskyTraitsILb0ELi3EN3hls9x_complexI8ap_fixedILi16ELi1EL9ap_q_mode4EL9ap_o_mode3ELi0EEEES9_EES9_S9_EEiPAT0__KT2_PAT0__T3_
-Args:            
-  - String:          'Automatically inlining function '''
-  - Callee:          'hls::x_complex<ap_fixed<16, 1, (ap_q_mode)4, (ap_o_mode)0, 0> > hls::x_conj<ap_fixed<16, 1, (ap_q_mode)4, (ap_o_mode)0, 0> >(hls::x_complex<ap_fixed<16, 1, (ap_q_mode)4, (ap_o_mode)0, 0> >&)'
-    DebugLoc:        { File: /tools/Xilinx/Vitis/2024.2/common/technology/autopilot/hls_x_complex.h, 
-                       Line: 351, Column: 0 }
-  - String:          ''' to improve effectiveness of pipeline pragma in function '''
-  - Caller:          'int xf::solver::choleskyAlt<false, 3, xf::solver::choleskyTraits<false, 3, hls::x_complex<ap_fixed<16, 1, (ap_q_mode)4, (ap_o_mode)3, 0> >, hls::x_complex<ap_fixed<16, 1, (ap_q_mode)4, (ap_o_mode)3, 0> > >, hls::x_complex<ap_fixed<16, 1, (ap_q_mode)4, (ap_o_mode)3, 0> >, hls::x_complex<ap_fixed<16, 1, (ap_q_mode)4, (ap_o_mode)3, 0> > >(hls::x_complex<ap_fixed<16, 1, (ap_q_mode)4, (ap_o_mode)3, 0> > const (*) [3], hls::x_complex<ap_fixed<16, 1, (ap_q_mode)4, (ap_o_mode)3, 0> > (*) [3])'
-    DebugLoc:        { File: /home/vivado/vitis/2/hlstrack2025-43967/solver/L1/include/hw/cholesky.hpp, 
-                       Line: 412, Column: 0 }
-  - String:          ''''
-...
---- !Passed
-Pass:            reflow-loop-flatten-cost-model
-Name:            FlattenOffInference
-DebugLoc:        { File: /home/vivado/vitis/2/hlstrack2025-43967/solver/L1/include/hw/cholesky.hpp, 
-                   Line: 452, Column: 9 }
-Function:        _ZN2xf6solver11choleskyAltILb0ELi3ENS0_14choleskyTraitsILb0ELi3EN3hls9x_complexI8ap_fixedILi16ELi1EL9ap_q_mode4EL9ap_o_mode3ELi0EEEES9_EES9_S9_EEiPAT0__KT2_PAT0__T3_
-Args:            
-  - String:          'Automatically disabling loop flattening for loop '''
-  - LoopName:        col_loop
-  - String:          '''.'
-...
---- !Passed
-Pass:            reflow-loop-flatten-cost-model
-Name:            AutoParallelPerformanceDrivenVerbosePassed
-DebugLoc:        { File: /home/vivado/vitis/2/hlstrack2025-43967/solver/L1/include/hw/cholesky.hpp, 
-                   Line: 452, Column: 9 }
-Function:        _ZN2xf6solver11choleskyAltILb0ELi3ENS0_14choleskyTraitsILb0ELi3EN3hls9x_complexI8ap_fixedILi16ELi1EL9ap_q_mode4EL9ap_o_mode3ELi0EEEES9_EES9_S9_EEiPAT0__KT2_PAT0__T3_
-Args:            
-  - PragmaType:      loop_flatten
-  - String:          ' '
-  - PragmaOptions:   off
-  - String:          ' '
-  - PragmaIsAuto:    '1'
-  - String:          ' '
-  - PragmaFunction:  'xf::solver::choleskyAlt<false, 3, xf::solver::choleskyTraits<false, 3, hls::x_complex<ap_fixed<16, 1, (ap_q_mode)4, (ap_o_mode)3, 0> >, hls::x_complex<ap_fixed<16, 1, (ap_q_mode)4, (ap_o_mode)3, 0> > >, hls::x_complex<ap_fixed<16, 1, (ap_q_mode)4, (ap_o_mode)3, 0> >, hls::x_complex<ap_fixed<16, 1, (ap_q_mode)4, (ap_o_mode)3, 0> > >'
-  - String:          ' '
-  - PragmaSrcLoc:    '/home/vivado/vitis/2/hlstrack2025-43967/solver/L1/include/hw/cholesky.hpp:452:9'
-    DebugLoc:        { File: /home/vivado/vitis/2/hlstrack2025-43967/solver/L1/include/hw/cholesky.hpp, 
-                       Line: 452, Column: 9 }
-  - LoopName:        col_loop
-  - String:          ' '
-  - LoopLoc:         '/home/vivado/vitis/2/hlstrack2025-43967/solver/L1/include/hw/cholesky.hpp:452:9'
-    DebugLoc:        { File: /home/vivado/vitis/2/hlstrack2025-43967/solver/L1/include/hw/cholesky.hpp, 
-                       Line: 452, Column: 9 }
-  - String:          ' '
-...
---- !Passed
-Pass:            reflow-infer-unroll
-Name:            ImplicitUnroll
-DebugLoc:        { File: /home/vivado/vitis/2/hlstrack2025-43967/solver/L1/include/hw/cholesky.hpp, 
-                   Line: 452, Column: 9 }
-Function:        _ZN2xf6solver11choleskyAltILb0ELi3ENS0_14choleskyTraitsILb0ELi3EN3hls9x_complexI8ap_fixedILi16ELi1EL9ap_q_mode4EL9ap_o_mode3ELi0EEEES9_EES9_S9_EEiPAT0__KT2_PAT0__T3_
-Args:            
-  - String:          'Loop '''
-  - LoopName:        col_loop
-  - String:          ''' is marked as complete unroll implied by the pipeline pragma'
-...
---- !Passed
-Pass:            reflow-infer-unroll
-Name:            ImplicitUnroll
-DebugLoc:        { File: /home/vivado/vitis/2/hlstrack2025-43967/solver/L1/include/hw/cholesky.hpp, 
-                   Line: 466, Column: 13 }
-Function:        _ZN2xf6solver11choleskyAltILb0ELi3ENS0_14choleskyTraitsILb0ELi3EN3hls9x_complexI8ap_fixedILi16ELi1EL9ap_q_mode4EL9ap_o_mode3ELi0EEEES9_EES9_S9_EEiPAT0__KT2_PAT0__T3_
-Args:            
-  - String:          'Loop '''
-  - LoopName:        sum_loop
-  - String:          ''' is marked as complete unroll implied by the pipeline pragma'
-...
---- !Missed
 Pass:            reflow-pragma-loop-unroll
-Name:            PragmaFailFullyUnroll
+Name:            PragmaFullyUnroll
 DebugLoc:        { File: /home/vivado/vitis/2/hlstrack2025-43967/solver/L1/include/hw/cholesky.hpp, 
-                   Line: 452, Column: 9 }
+                   Line: 412, Column: 0 }
 Function:        _ZN2xf6solver11choleskyAltILb0ELi3ENS0_14choleskyTraitsILb0ELi3EN3hls9x_complexI8ap_fixedILi16ELi1EL9ap_q_mode4EL9ap_o_mode3ELi0EEEES9_EES9_S9_EEiPAT0__KT2_PAT0__T3_
 Args:            
-  - String:          'Cannot unroll loop '''
-  - LoopName:        col_loop
-  - String:          ''' ('
-  - LoopLoc:         '/home/vivado/vitis/2/hlstrack2025-43967/solver/L1/include/hw/cholesky.hpp:452:9'
-  - String:          ') '
-  - String:          'in function '''
-  - String:          'xf::solver::choleskyAlt<false, 3, xf::solver::choleskyTraits<false, 3, hls::x_complex<ap_fixed<16, 1, (ap_q_mode)4, (ap_o_mode)3, 0> >, hls::x_complex<ap_fixed<16, 1, (ap_q_mode)4, (ap_o_mode)3, 0> > >, hls::x_complex<ap_fixed<16, 1, (ap_q_mode)4, (ap_o_mode)3, 0> >, hls::x_complex<ap_fixed<16, 1, (ap_q_mode)4, (ap_o_mode)3, 0> > >'
-  - String:          ''' as it has a variable trip count'
-...
---- !Missed
-Pass:            reflow-pragma-loop-unroll
-Name:            PragmaFailFullyUnroll
-DebugLoc:        { File: /home/vivado/vitis/2/hlstrack2025-43967/solver/L1/include/hw/cholesky.hpp, 
-                   Line: 466, Column: 13 }
-Function:        _ZN2xf6solver11choleskyAltILb0ELi3ENS0_14choleskyTraitsILb0ELi3EN3hls9x_complexI8ap_fixedILi16ELi1EL9ap_q_mode4EL9ap_o_mode3ELi0EEEES9_EES9_S9_EEiPAT0__KT2_PAT0__T3_
-Args:            
-  - String:          'Cannot unroll loop '''
+  - String:          'Unrolling loop '''
   - LoopName:        sum_loop
   - String:          ''' ('
   - LoopLoc:         '/home/vivado/vitis/2/hlstrack2025-43967/solver/L1/include/hw/cholesky.hpp:466:13'
   - String:          ') '
   - String:          'in function '''
   - String:          'xf::solver::choleskyAlt<false, 3, xf::solver::choleskyTraits<false, 3, hls::x_complex<ap_fixed<16, 1, (ap_q_mode)4, (ap_o_mode)3, 0> >, hls::x_complex<ap_fixed<16, 1, (ap_q_mode)4, (ap_o_mode)3, 0> > >, hls::x_complex<ap_fixed<16, 1, (ap_q_mode)4, (ap_o_mode)3, 0> >, hls::x_complex<ap_fixed<16, 1, (ap_q_mode)4, (ap_o_mode)3, 0> > >'
-  - String:          ''' as it has a variable trip count'
+  - String:          ''' completely with a factor of '
+  - Factor:          '1'
+...
+--- !Missed
+Pass:            inline
+Name:            NeverInline
+DebugLoc:        { File: /home/vivado/vitis/2/hlstrack2025-43967/solver/L1/include/hw/cholesky.hpp, 
+                   Line: 475, Column: 13 }
+Function:        _ZN2xf6solver11choleskyAltILb0ELi3ENS0_14choleskyTraitsILb0ELi3EN3hls9x_complexI8ap_fixedILi16ELi1EL9ap_q_mode4EL9ap_o_mode3ELi0EEEES9_EES9_S9_EEiPAT0__KT2_PAT0__T3_
+Args:            
+  - Callee:          'void xf::solver::cholesky_prod_sum_mult<ap_fixed<35, 5, (ap_q_mode)4, (ap_o_mode)0, 0>, ap_fixed<33, 17, (ap_q_mode)4, (ap_o_mode)0, 0>, ap_fixed<34, 2, (ap_q_mode)4, (ap_o_mode)0, 0> >(hls::x_complex<ap_fixed<35, 5, (ap_q_mode)4, (ap_o_mode)0, 0> >, ap_fixed<33, 17, (ap_q_mode)4, (ap_o_mode)0, 0>, hls::x_complex<ap_fixed<34, 2, (ap_q_mode)4, (ap_o_mode)0, 0> >&)'
+    DebugLoc:        { File: /home/vivado/vitis/2/hlstrack2025-43967/solver/L1/include/hw/cholesky.hpp, 
+                       Line: 278, Column: 0 }
+  - String:          ' not inlined into '
+  - Caller:          'int xf::solver::choleskyAlt<false, 3, xf::solver::choleskyTraits<false, 3, hls::x_complex<ap_fixed<16, 1, (ap_q_mode)4, (ap_o_mode)3, 0> >, hls::x_complex<ap_fixed<16, 1, (ap_q_mode)4, (ap_o_mode)3, 0> > >, hls::x_complex<ap_fixed<16, 1, (ap_q_mode)4, (ap_o_mode)3, 0> >, hls::x_complex<ap_fixed<16, 1, (ap_q_mode)4, (ap_o_mode)3, 0> > >(hls::x_complex<ap_fixed<16, 1, (ap_q_mode)4, (ap_o_mode)3, 0> > const (*) [3], hls::x_complex<ap_fixed<16, 1, (ap_q_mode)4, (ap_o_mode)3, 0> > (*) [3])'
+    DebugLoc:        { File: /home/vivado/vitis/2/hlstrack2025-43967/solver/L1/include/hw/cholesky.hpp, 
+                       Line: 412, Column: 0 }
+  - String:          ' because it should never be inlined (cost=never)'
+...
+--- !Missed
+Pass:            inline
+Name:            NeverInline
+DebugLoc:        { File: /home/vivado/vitis/2/hlstrack2025-43967/solver/L1/include/hw/cholesky.hpp, 
+                   Line: 482, Column: 63 }
+Function:        _ZN2xf6solver11choleskyAltILb0ELi3ENS0_14choleskyTraitsILb0ELi3EN3hls9x_complexI8ap_fixedILi16ELi1EL9ap_q_mode4EL9ap_o_mode3ELi0EEEES9_EES9_S9_EEiPAT0__KT2_PAT0__T3_
+Args:            
+  - Callee:          'hls::x_complex<ap_fixed<16, 1, (ap_q_mode)4, (ap_o_mode)0, 0> > hls::x_conj<ap_fixed<16, 1, (ap_q_mode)4, (ap_o_mode)0, 0> >(hls::x_complex<ap_fixed<16, 1, (ap_q_mode)4, (ap_o_mode)0, 0> >&) (.1)'
+    DebugLoc:        { File: /tools/Xilinx/Vitis/2024.2/common/technology/autopilot/hls_x_complex.h, 
+                       Line: 351, Column: 0 }
+  - String:          ' not inlined into '
+  - Caller:          'int xf::solver::choleskyAlt<false, 3, xf::solver::choleskyTraits<false, 3, hls::x_complex<ap_fixed<16, 1, (ap_q_mode)4, (ap_o_mode)3, 0> >, hls::x_complex<ap_fixed<16, 1, (ap_q_mode)4, (ap_o_mode)3, 0> > >, hls::x_complex<ap_fixed<16, 1, (ap_q_mode)4, (ap_o_mode)3, 0> >, hls::x_complex<ap_fixed<16, 1, (ap_q_mode)4, (ap_o_mode)3, 0> > >(hls::x_complex<ap_fixed<16, 1, (ap_q_mode)4, (ap_o_mode)3, 0> > const (*) [3], hls::x_complex<ap_fixed<16, 1, (ap_q_mode)4, (ap_o_mode)3, 0> > (*) [3])'
+    DebugLoc:        { File: /home/vivado/vitis/2/hlstrack2025-43967/solver/L1/include/hw/cholesky.hpp, 
+                       Line: 412, Column: 0 }
+  - String:          ' because it should never be inlined (cost=never)'
+...
+--- !Missed
+Pass:            inline
+Name:            NeverInline
+DebugLoc:        { File: /tools/Xilinx/Vitis/2024.2/common/technology/autopilot/hls_x_complex.h, 
+                   Line: 121, Column: 9 }
+Function:        _ZN2xf6solver11choleskyAltILb0ELi3ENS0_14choleskyTraitsILb0ELi3EN3hls9x_complexI8ap_fixedILi16ELi1EL9ap_q_mode4EL9ap_o_mode3ELi0EEEES9_EES9_S9_EEiPAT0__KT2_PAT0__T3_
+Args:            
+  - Callee:          'hls::x_complex<ap_fixed<16, 1, (ap_q_mode)4, (ap_o_mode)0, 0> >::operator*=(hls::x_complex<ap_fixed<16, 1, (ap_q_mode)4, (ap_o_mode)0, 0> > const&)'
+    DebugLoc:        { File: /tools/Xilinx/Vitis/2024.2/common/technology/autopilot/hls_x_complex.h, 
+                       Line: 96, Column: 0 }
+  - String:          ' not inlined into '
+  - Caller:          'int xf::solver::choleskyAlt<false, 3, xf::solver::choleskyTraits<false, 3, hls::x_complex<ap_fixed<16, 1, (ap_q_mode)4, (ap_o_mode)3, 0> >, hls::x_complex<ap_fixed<16, 1, (ap_q_mode)4, (ap_o_mode)3, 0> > >, hls::x_complex<ap_fixed<16, 1, (ap_q_mode)4, (ap_o_mode)3, 0> >, hls::x_complex<ap_fixed<16, 1, (ap_q_mode)4, (ap_o_mode)3, 0> > >(hls::x_complex<ap_fixed<16, 1, (ap_q_mode)4, (ap_o_mode)3, 0> > const (*) [3], hls::x_complex<ap_fixed<16, 1, (ap_q_mode)4, (ap_o_mode)3, 0> > (*) [3])'
+    DebugLoc:        { File: /home/vivado/vitis/2/hlstrack2025-43967/solver/L1/include/hw/cholesky.hpp, 
+                       Line: 412, Column: 0 }
+  - String:          ' because it should never be inlined (cost=never)'
+...
+--- !Missed
+Pass:            inline
+Name:            NeverInline
+DebugLoc:        { File: /home/vivado/vitis/2/hlstrack2025-43967/solver/L1/include/hw/cholesky.hpp, 
+                   Line: 484, Column: 13 }
+Function:        _ZN2xf6solver11choleskyAltILb0ELi3ENS0_14choleskyTraitsILb0ELi3EN3hls9x_complexI8ap_fixedILi16ELi1EL9ap_q_mode4EL9ap_o_mode3ELi0EEEES9_EES9_S9_EEiPAT0__KT2_PAT0__T3_
+Args:            
+  - Callee:          'hls::x_complex<ap_fixed<35, 5, (ap_q_mode)4, (ap_o_mode)0, 0> >::operator+=(hls::x_complex<ap_fixed<35, 5, (ap_q_mode)4, (ap_o_mode)0, 0> > const&)'
+    DebugLoc:        { File: /tools/Xilinx/Vitis/2024.2/common/technology/autopilot/hls_x_complex.h, 
+                       Line: 177, Column: 0 }
+  - String:          ' not inlined into '
+  - Caller:          'int xf::solver::choleskyAlt<false, 3, xf::solver::choleskyTraits<false, 3, hls::x_complex<ap_fixed<16, 1, (ap_q_mode)4, (ap_o_mode)3, 0> >, hls::x_complex<ap_fixed<16, 1, (ap_q_mode)4, (ap_o_mode)3, 0> > >, hls::x_complex<ap_fixed<16, 1, (ap_q_mode)4, (ap_o_mode)3, 0> >, hls::x_complex<ap_fixed<16, 1, (ap_q_mode)4, (ap_o_mode)3, 0> > >(hls::x_complex<ap_fixed<16, 1, (ap_q_mode)4, (ap_o_mode)3, 0> > const (*) [3], hls::x_complex<ap_fixed<16, 1, (ap_q_mode)4, (ap_o_mode)3, 0> > (*) [3])'
+    DebugLoc:        { File: /home/vivado/vitis/2/hlstrack2025-43967/solver/L1/include/hw/cholesky.hpp, 
+                       Line: 412, Column: 0 }
+  - String:          ' because it should never be inlined (cost=never)'
+...
+--- !Missed
+Pass:            inline
+Name:            NeverInline
+DebugLoc:        { File: /home/vivado/vitis/2/hlstrack2025-43967/solver/L1/include/hw/cholesky.hpp, 
+                   Line: 468, Column: 59 }
+Function:        _ZN2xf6solver11choleskyAltILb0ELi3ENS0_14choleskyTraitsILb0ELi3EN3hls9x_complexI8ap_fixedILi16ELi1EL9ap_q_mode4EL9ap_o_mode3ELi0EEEES9_EES9_S9_EEiPAT0__KT2_PAT0__T3_
+Args:            
+  - Callee:          'hls::x_complex<ap_fixed<16, 1, (ap_q_mode)4, (ap_o_mode)3, 0> >::operator*(hls::x_complex<ap_fixed<16, 1, (ap_q_mode)4, (ap_o_mode)3, 0> > const&)'
+    DebugLoc:        { File: /tools/Xilinx/Vitis/2024.2/common/technology/autopilot/hls_x_complex.h, 
+                       Line: 119, Column: 0 }
+  - String:          ' not inlined into '
+  - Caller:          'int xf::solver::choleskyAlt<false, 3, xf::solver::choleskyTraits<false, 3, hls::x_complex<ap_fixed<16, 1, (ap_q_mode)4, (ap_o_mode)3, 0> >, hls::x_complex<ap_fixed<16, 1, (ap_q_mode)4, (ap_o_mode)3, 0> > >, hls::x_complex<ap_fixed<16, 1, (ap_q_mode)4, (ap_o_mode)3, 0> >, hls::x_complex<ap_fixed<16, 1, (ap_q_mode)4, (ap_o_mode)3, 0> > >(hls::x_complex<ap_fixed<16, 1, (ap_q_mode)4, (ap_o_mode)3, 0> > const (*) [3], hls::x_complex<ap_fixed<16, 1, (ap_q_mode)4, (ap_o_mode)3, 0> > (*) [3])'
+    DebugLoc:        { File: /home/vivado/vitis/2/hlstrack2025-43967/solver/L1/include/hw/cholesky.hpp, 
+                       Line: 412, Column: 0 }
+  - String:          ' because it should never be inlined (cost=never)'
+...
+--- !Missed
+Pass:            inline
+Name:            NeverInline
+DebugLoc:        { File: /home/vivado/vitis/2/hlstrack2025-43967/solver/L1/include/hw/cholesky.hpp, 
+                   Line: 470, Column: 14 }
+Function:        _ZN2xf6solver11choleskyAltILb0ELi3ENS0_14choleskyTraitsILb0ELi3EN3hls9x_complexI8ap_fixedILi16ELi1EL9ap_q_mode4EL9ap_o_mode3ELi0EEEES9_EES9_S9_EEiPAT0__KT2_PAT0__T3_
+Args:            
+  - Callee:          'hls::x_complex<ap_fixed<35, 5, (ap_q_mode)4, (ap_o_mode)0, 0> > hls::x_complex<ap_fixed<35, 5, (ap_q_mode)4, (ap_o_mode)0, 0> >::operator+=<ap_fixed<32, 2, (ap_q_mode)4, (ap_o_mode)0, 0> >(hls::x_complex<ap_fixed<32, 2, (ap_q_mode)4, (ap_o_mode)0, 0> > const&)'
+    DebugLoc:        { File: /tools/Xilinx/Vitis/2024.2/common/technology/autopilot/hls_x_complex.h, 
+                       Line: 186, Column: 0 }
+  - String:          ' not inlined into '
+  - Caller:          'int xf::solver::choleskyAlt<false, 3, xf::solver::choleskyTraits<false, 3, hls::x_complex<ap_fixed<16, 1, (ap_q_mode)4, (ap_o_mode)3, 0> >, hls::x_complex<ap_fixed<16, 1, (ap_q_mode)4, (ap_o_mode)3, 0> > >, hls::x_complex<ap_fixed<16, 1, (ap_q_mode)4, (ap_o_mode)3, 0> >, hls::x_complex<ap_fixed<16, 1, (ap_q_mode)4, (ap_o_mode)3, 0> > >(hls::x_complex<ap_fixed<16, 1, (ap_q_mode)4, (ap_o_mode)3, 0> > const (*) [3], hls::x_complex<ap_fixed<16, 1, (ap_q_mode)4, (ap_o_mode)3, 0> > (*) [3])'
+    DebugLoc:        { File: /home/vivado/vitis/2/hlstrack2025-43967/solver/L1/include/hw/cholesky.hpp, 
+                       Line: 412, Column: 0 }
+  - String:          ' because it should never be inlined (cost=never)'
+...
+--- !Missed
+Pass:            inline
+Name:            NeverInline
+DebugLoc:        { File: /home/vivado/vitis/2/hlstrack2025-43967/solver/L1/include/hw/cholesky.hpp, 
+                   Line: 243, Column: 15 }
+Function:        _ZN2xf6solver11choleskyAltILb0ELi3ENS0_14choleskyTraitsILb0ELi3EN3hls9x_complexI8ap_fixedILi16ELi1EL9ap_q_mode4EL9ap_o_mode3ELi0EEEES9_EES9_S9_EEiPAT0__KT2_PAT0__T3_
+Args:            
+  - Callee:          'ap_fixed<17, 2, (ap_q_mode)4, (ap_o_mode)0, 0> xf::solver::x_sqrt<17, 2, (ap_q_mode)4, (ap_o_mode)0, 0>(ap_fixed<17, 2, (ap_q_mode)4, (ap_o_mode)0, 0>)'
+    DebugLoc:        { File: /home/vivado/vitis/2/hlstrack2025-43967/solver/L1/include/hw/utils/x_matrix_utils.hpp, 
+                       Line: 87, Column: 0 }
+  - String:          ' not inlined into '
+  - Caller:          'int xf::solver::choleskyAlt<false, 3, xf::solver::choleskyTraits<false, 3, hls::x_complex<ap_fixed<16, 1, (ap_q_mode)4, (ap_o_mode)3, 0> >, hls::x_complex<ap_fixed<16, 1, (ap_q_mode)4, (ap_o_mode)3, 0> > >, hls::x_complex<ap_fixed<16, 1, (ap_q_mode)4, (ap_o_mode)3, 0> >, hls::x_complex<ap_fixed<16, 1, (ap_q_mode)4, (ap_o_mode)3, 0> > >(hls::x_complex<ap_fixed<16, 1, (ap_q_mode)4, (ap_o_mode)3, 0> > const (*) [3], hls::x_complex<ap_fixed<16, 1, (ap_q_mode)4, (ap_o_mode)3, 0> > (*) [3])'
+    DebugLoc:        { File: /home/vivado/vitis/2/hlstrack2025-43967/solver/L1/include/hw/cholesky.hpp, 
+                       Line: 412, Column: 0 }
+  - String:          ' because it should never be inlined (cost=never)'
 ...
 --- !Missed
 Pass:            inline

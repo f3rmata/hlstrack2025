@@ -17,7 +17,7 @@
 <pragma file="" line="0" pragmaType="inline" parentfunction="ap_fixed<16, 1, (ap_q_mode)4, (ap_o_mode)3, 0>::ap_fixed(int)" off="0" region="0" recursive="0"/>
 <pragma file="/home/vivado/vitis/2/hlstrack2025-43967/solver/L1/include/hw/cholesky.hpp" line="540" pragmaType="unroll" parentfunction="choleskyAlt" factor="-1" skip_exit_check="0"/>
 <pragma file="/home/vivado/vitis/2/hlstrack2025-43967/solver/L1/include/hw/cholesky.hpp" line="543" pragmaType="unroll" parentfunction="choleskyAlt" factor="-1" skip_exit_check="0"/>
-<pragma file="/home/vivado/vitis/2/hlstrack2025-43967/solver/L1/include/hw/cholesky.hpp" line="445" pragmaType="pipeline" parentfunction="choleskyAlt" off="0" ii="2" rewind="0" style=""/>
+<pragma file="/home/vivado/vitis/2/hlstrack2025-43967/solver/L1/include/hw/cholesky.hpp" line="445" pragmaType="unroll" parentfunction="choleskyAlt" factor="2" skip_exit_check="0"/>
 <pragma file="/home/vivado/vitis/2/hlstrack2025-43967/solver/L1/include/hw/cholesky.hpp" line="444" pragmaType="loop_tripcount" parentfunction="choleskyAlt" min="1" max="16" avg="8"/>
 <pragma file="/home/vivado/vitis/2/hlstrack2025-43967/solver/L1/include/hw/cholesky.hpp" line="453" pragmaType="unroll" parentfunction="choleskyAlt" factor="2" skip_exit_check="0"/>
 <pragma file="/home/vivado/vitis/2/hlstrack2025-43967/solver/L1/include/hw/cholesky.hpp" line="454" pragmaType="loop_tripcount" parentfunction="choleskyAlt" min="0" max="15" avg="7"/>

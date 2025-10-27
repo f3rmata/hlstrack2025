@@ -6,7 +6,7 @@
 
 `timescale 1 ns / 1 ps 
 
-(* CORE_GENERATION_INFO="kernel_cholesky_0_kernel_cholesky_0,hls_ip_2024_2,{HLS_INPUT_TYPE=cxx,HLS_INPUT_FLOAT=0,HLS_INPUT_FIXED=0,HLS_INPUT_PART=xc7z020-clg484-1,HLS_INPUT_CLOCK=7.000000,HLS_INPUT_ARCH=others,HLS_SYN_CLOCK=6.284167,HLS_SYN_LAT=-1,HLS_SYN_TPT=none,HLS_SYN_MEM=0,HLS_SYN_DSP=0,HLS_SYN_FF=4702,HLS_SYN_LUT=8761,HLS_VERSION=2024_2}" *)
+(* CORE_GENERATION_INFO="kernel_cholesky_0_kernel_cholesky_0,hls_ip_2024_2,{HLS_INPUT_TYPE=cxx,HLS_INPUT_FLOAT=0,HLS_INPUT_FIXED=0,HLS_INPUT_PART=xc7z020-clg484-1,HLS_INPUT_CLOCK=7.000000,HLS_INPUT_ARCH=others,HLS_SYN_CLOCK=6.284167,HLS_SYN_LAT=307,HLS_SYN_TPT=none,HLS_SYN_MEM=0,HLS_SYN_DSP=0,HLS_SYN_FF=5561,HLS_SYN_LUT=12398,HLS_VERSION=2024_2}" *)
 
 module kernel_cholesky_0 (
         ap_clk,
@@ -51,113 +51,101 @@ reg ap_ready;
 
 (* fsm_encoding = "none" *) reg   [5:0] ap_CS_fsm;
 wire    ap_CS_fsm_state1;
-wire   [31:0] grp_choleskyAlt_false_3_choleskyTraits_x_complex_x_complex_ap_fixed_s_fu_181_ap_return;
-reg   [31:0] ret_reg_617;
+wire   [31:0] grp_choleskyAlt_false_3_choleskyTraits_x_complex_x_complex_ap_fixed_s_fu_151_ap_return;
+reg   [31:0] ret_reg_503;
 wire    ap_CS_fsm_state4;
-wire    grp_kernel_cholesky_0_Pipeline_read_strm_VITIS_LOOP_583_1_fu_160_ap_start;
-wire    grp_kernel_cholesky_0_Pipeline_read_strm_VITIS_LOOP_583_1_fu_160_ap_done;
-wire    grp_kernel_cholesky_0_Pipeline_read_strm_VITIS_LOOP_583_1_fu_160_ap_idle;
-wire    grp_kernel_cholesky_0_Pipeline_read_strm_VITIS_LOOP_583_1_fu_160_ap_ready;
-wire    grp_kernel_cholesky_0_Pipeline_read_strm_VITIS_LOOP_583_1_fu_160_matrixAStrm_read;
-wire   [15:0] grp_kernel_cholesky_0_Pipeline_read_strm_VITIS_LOOP_583_1_fu_160_p_0_0_0_0_i47_out;
-wire    grp_kernel_cholesky_0_Pipeline_read_strm_VITIS_LOOP_583_1_fu_160_p_0_0_0_0_i47_out_ap_vld;
-wire   [15:0] grp_kernel_cholesky_0_Pipeline_read_strm_VITIS_LOOP_583_1_fu_160_p_0_0_0_0_i44_out;
-wire    grp_kernel_cholesky_0_Pipeline_read_strm_VITIS_LOOP_583_1_fu_160_p_0_0_0_0_i44_out_ap_vld;
-wire   [15:0] grp_kernel_cholesky_0_Pipeline_read_strm_VITIS_LOOP_583_1_fu_160_p_0_0_0_0_i41_out;
-wire    grp_kernel_cholesky_0_Pipeline_read_strm_VITIS_LOOP_583_1_fu_160_p_0_0_0_0_i41_out_ap_vld;
-wire   [15:0] grp_kernel_cholesky_0_Pipeline_read_strm_VITIS_LOOP_583_1_fu_160_p_1_0_0_0_i36_out;
-wire    grp_kernel_cholesky_0_Pipeline_read_strm_VITIS_LOOP_583_1_fu_160_p_1_0_0_0_i36_out_ap_vld;
-wire   [15:0] grp_kernel_cholesky_0_Pipeline_read_strm_VITIS_LOOP_583_1_fu_160_p_0_0_0_0_i33_out;
-wire    grp_kernel_cholesky_0_Pipeline_read_strm_VITIS_LOOP_583_1_fu_160_p_0_0_0_0_i33_out_ap_vld;
-wire   [15:0] grp_kernel_cholesky_0_Pipeline_read_strm_VITIS_LOOP_583_1_fu_160_p_1_0_0_0_i30_out;
-wire    grp_kernel_cholesky_0_Pipeline_read_strm_VITIS_LOOP_583_1_fu_160_p_1_0_0_0_i30_out_ap_vld;
-wire   [15:0] grp_kernel_cholesky_0_Pipeline_read_strm_VITIS_LOOP_583_1_fu_160_p_0_0_0_0_i27_out;
-wire    grp_kernel_cholesky_0_Pipeline_read_strm_VITIS_LOOP_583_1_fu_160_p_0_0_0_0_i27_out_ap_vld;
-wire   [15:0] grp_kernel_cholesky_0_Pipeline_read_strm_VITIS_LOOP_583_1_fu_160_p_1_0_0_0_i24_out;
-wire    grp_kernel_cholesky_0_Pipeline_read_strm_VITIS_LOOP_583_1_fu_160_p_1_0_0_0_i24_out_ap_vld;
-wire   [15:0] grp_kernel_cholesky_0_Pipeline_read_strm_VITIS_LOOP_583_1_fu_160_p_0_0_0_0_i21_out;
-wire    grp_kernel_cholesky_0_Pipeline_read_strm_VITIS_LOOP_583_1_fu_160_p_0_0_0_0_i21_out_ap_vld;
-wire   [15:0] grp_kernel_cholesky_0_Pipeline_read_strm_VITIS_LOOP_583_1_fu_160_p_1_0_0_0_i20_out;
-wire    grp_kernel_cholesky_0_Pipeline_read_strm_VITIS_LOOP_583_1_fu_160_p_1_0_0_0_i20_out_ap_vld;
-wire   [15:0] grp_kernel_cholesky_0_Pipeline_read_strm_VITIS_LOOP_583_1_fu_160_p_0_0_0_0_i17_out;
-wire    grp_kernel_cholesky_0_Pipeline_read_strm_VITIS_LOOP_583_1_fu_160_p_0_0_0_0_i17_out_ap_vld;
-wire   [15:0] grp_kernel_cholesky_0_Pipeline_read_strm_VITIS_LOOP_583_1_fu_160_p_1_0_0_0_i14_out;
-wire    grp_kernel_cholesky_0_Pipeline_read_strm_VITIS_LOOP_583_1_fu_160_p_1_0_0_0_i14_out_ap_vld;
-wire   [15:0] grp_kernel_cholesky_0_Pipeline_read_strm_VITIS_LOOP_583_1_fu_160_p_0_0_0_0_i11_out;
-wire    grp_kernel_cholesky_0_Pipeline_read_strm_VITIS_LOOP_583_1_fu_160_p_0_0_0_0_i11_out_ap_vld;
-wire   [15:0] grp_kernel_cholesky_0_Pipeline_read_strm_VITIS_LOOP_583_1_fu_160_p_1_0_0_0_i8_out;
-wire    grp_kernel_cholesky_0_Pipeline_read_strm_VITIS_LOOP_583_1_fu_160_p_1_0_0_0_i8_out_ap_vld;
-wire   [15:0] grp_kernel_cholesky_0_Pipeline_read_strm_VITIS_LOOP_583_1_fu_160_p_0_0_0_0_i5_out;
-wire    grp_kernel_cholesky_0_Pipeline_read_strm_VITIS_LOOP_583_1_fu_160_p_0_0_0_0_i5_out_ap_vld;
-wire    grp_choleskyAlt_false_3_choleskyTraits_x_complex_x_complex_ap_fixed_s_fu_181_ap_start;
-wire    grp_choleskyAlt_false_3_choleskyTraits_x_complex_x_complex_ap_fixed_s_fu_181_ap_done;
-wire    grp_choleskyAlt_false_3_choleskyTraits_x_complex_x_complex_ap_fixed_s_fu_181_ap_idle;
-wire    grp_choleskyAlt_false_3_choleskyTraits_x_complex_x_complex_ap_fixed_s_fu_181_ap_ready;
-wire   [15:0] grp_choleskyAlt_false_3_choleskyTraits_x_complex_x_complex_ap_fixed_s_fu_181_L_re_0_0;
-wire    grp_choleskyAlt_false_3_choleskyTraits_x_complex_x_complex_ap_fixed_s_fu_181_L_re_0_0_ap_vld;
-wire   [15:0] grp_choleskyAlt_false_3_choleskyTraits_x_complex_x_complex_ap_fixed_s_fu_181_L_re_0_1;
-wire    grp_choleskyAlt_false_3_choleskyTraits_x_complex_x_complex_ap_fixed_s_fu_181_L_re_0_1_ap_vld;
-wire   [15:0] grp_choleskyAlt_false_3_choleskyTraits_x_complex_x_complex_ap_fixed_s_fu_181_L_re_0_2;
-wire    grp_choleskyAlt_false_3_choleskyTraits_x_complex_x_complex_ap_fixed_s_fu_181_L_re_0_2_ap_vld;
-wire   [0:0] grp_choleskyAlt_false_3_choleskyTraits_x_complex_x_complex_ap_fixed_s_fu_181_L_re_1_0;
-wire    grp_choleskyAlt_false_3_choleskyTraits_x_complex_x_complex_ap_fixed_s_fu_181_L_re_1_0_ap_vld;
-wire   [15:0] grp_choleskyAlt_false_3_choleskyTraits_x_complex_x_complex_ap_fixed_s_fu_181_L_re_1_1;
-wire    grp_choleskyAlt_false_3_choleskyTraits_x_complex_x_complex_ap_fixed_s_fu_181_L_re_1_1_ap_vld;
-wire   [15:0] grp_choleskyAlt_false_3_choleskyTraits_x_complex_x_complex_ap_fixed_s_fu_181_L_re_1_2;
-wire    grp_choleskyAlt_false_3_choleskyTraits_x_complex_x_complex_ap_fixed_s_fu_181_L_re_1_2_ap_vld;
-wire   [0:0] grp_choleskyAlt_false_3_choleskyTraits_x_complex_x_complex_ap_fixed_s_fu_181_L_re_2_0;
-wire    grp_choleskyAlt_false_3_choleskyTraits_x_complex_x_complex_ap_fixed_s_fu_181_L_re_2_0_ap_vld;
-wire   [0:0] grp_choleskyAlt_false_3_choleskyTraits_x_complex_x_complex_ap_fixed_s_fu_181_L_re_2_1;
-wire    grp_choleskyAlt_false_3_choleskyTraits_x_complex_x_complex_ap_fixed_s_fu_181_L_re_2_1_ap_vld;
-wire   [15:0] grp_choleskyAlt_false_3_choleskyTraits_x_complex_x_complex_ap_fixed_s_fu_181_L_re_2_2;
-wire    grp_choleskyAlt_false_3_choleskyTraits_x_complex_x_complex_ap_fixed_s_fu_181_L_re_2_2_ap_vld;
-wire   [15:0] grp_choleskyAlt_false_3_choleskyTraits_x_complex_x_complex_ap_fixed_s_fu_181_L_im_0_0;
-wire    grp_choleskyAlt_false_3_choleskyTraits_x_complex_x_complex_ap_fixed_s_fu_181_L_im_0_0_ap_vld;
-wire   [15:0] grp_choleskyAlt_false_3_choleskyTraits_x_complex_x_complex_ap_fixed_s_fu_181_L_im_0_1;
-wire    grp_choleskyAlt_false_3_choleskyTraits_x_complex_x_complex_ap_fixed_s_fu_181_L_im_0_1_ap_vld;
-wire   [15:0] grp_choleskyAlt_false_3_choleskyTraits_x_complex_x_complex_ap_fixed_s_fu_181_L_im_0_2;
-wire    grp_choleskyAlt_false_3_choleskyTraits_x_complex_x_complex_ap_fixed_s_fu_181_L_im_0_2_ap_vld;
-wire   [0:0] grp_choleskyAlt_false_3_choleskyTraits_x_complex_x_complex_ap_fixed_s_fu_181_L_im_1_0;
-wire    grp_choleskyAlt_false_3_choleskyTraits_x_complex_x_complex_ap_fixed_s_fu_181_L_im_1_0_ap_vld;
-wire   [15:0] grp_choleskyAlt_false_3_choleskyTraits_x_complex_x_complex_ap_fixed_s_fu_181_L_im_1_1;
-wire    grp_choleskyAlt_false_3_choleskyTraits_x_complex_x_complex_ap_fixed_s_fu_181_L_im_1_1_ap_vld;
-wire   [15:0] grp_choleskyAlt_false_3_choleskyTraits_x_complex_x_complex_ap_fixed_s_fu_181_L_im_1_2;
-wire    grp_choleskyAlt_false_3_choleskyTraits_x_complex_x_complex_ap_fixed_s_fu_181_L_im_1_2_ap_vld;
-wire   [0:0] grp_choleskyAlt_false_3_choleskyTraits_x_complex_x_complex_ap_fixed_s_fu_181_L_im_2_0;
-wire    grp_choleskyAlt_false_3_choleskyTraits_x_complex_x_complex_ap_fixed_s_fu_181_L_im_2_0_ap_vld;
-wire   [0:0] grp_choleskyAlt_false_3_choleskyTraits_x_complex_x_complex_ap_fixed_s_fu_181_L_im_2_1;
-wire    grp_choleskyAlt_false_3_choleskyTraits_x_complex_x_complex_ap_fixed_s_fu_181_L_im_2_1_ap_vld;
-wire   [0:0] grp_choleskyAlt_false_3_choleskyTraits_x_complex_x_complex_ap_fixed_s_fu_181_L_im_2_2;
-wire    grp_choleskyAlt_false_3_choleskyTraits_x_complex_x_complex_ap_fixed_s_fu_181_L_im_2_2_ap_vld;
-wire    grp_kernel_cholesky_0_Pipeline_write_strm_VITIS_LOOP_596_2_fu_218_ap_start;
-wire    grp_kernel_cholesky_0_Pipeline_write_strm_VITIS_LOOP_596_2_fu_218_ap_done;
-wire    grp_kernel_cholesky_0_Pipeline_write_strm_VITIS_LOOP_596_2_fu_218_ap_idle;
-wire    grp_kernel_cholesky_0_Pipeline_write_strm_VITIS_LOOP_596_2_fu_218_ap_ready;
-wire   [31:0] grp_kernel_cholesky_0_Pipeline_write_strm_VITIS_LOOP_596_2_fu_218_matrixLStrm_din;
-wire    grp_kernel_cholesky_0_Pipeline_write_strm_VITIS_LOOP_596_2_fu_218_matrixLStrm_write;
-reg    grp_kernel_cholesky_0_Pipeline_read_strm_VITIS_LOOP_583_1_fu_160_ap_start_reg;
+wire    grp_kernel_cholesky_0_Pipeline_read_strm_VITIS_LOOP_583_1_fu_136_ap_start;
+wire    grp_kernel_cholesky_0_Pipeline_read_strm_VITIS_LOOP_583_1_fu_136_ap_done;
+wire    grp_kernel_cholesky_0_Pipeline_read_strm_VITIS_LOOP_583_1_fu_136_ap_idle;
+wire    grp_kernel_cholesky_0_Pipeline_read_strm_VITIS_LOOP_583_1_fu_136_ap_ready;
+wire    grp_kernel_cholesky_0_Pipeline_read_strm_VITIS_LOOP_583_1_fu_136_matrixAStrm_read;
+wire   [15:0] grp_kernel_cholesky_0_Pipeline_read_strm_VITIS_LOOP_583_1_fu_136_p_0_0_0_0_i50_out;
+wire    grp_kernel_cholesky_0_Pipeline_read_strm_VITIS_LOOP_583_1_fu_136_p_0_0_0_0_i50_out_ap_vld;
+wire   [15:0] grp_kernel_cholesky_0_Pipeline_read_strm_VITIS_LOOP_583_1_fu_136_p_1_0_0_0_i36_out;
+wire    grp_kernel_cholesky_0_Pipeline_read_strm_VITIS_LOOP_583_1_fu_136_p_1_0_0_0_i36_out_ap_vld;
+wire   [15:0] grp_kernel_cholesky_0_Pipeline_read_strm_VITIS_LOOP_583_1_fu_136_p_0_0_0_0_i33_out;
+wire    grp_kernel_cholesky_0_Pipeline_read_strm_VITIS_LOOP_583_1_fu_136_p_0_0_0_0_i33_out_ap_vld;
+wire   [15:0] grp_kernel_cholesky_0_Pipeline_read_strm_VITIS_LOOP_583_1_fu_136_p_0_0_0_0_i27_out;
+wire    grp_kernel_cholesky_0_Pipeline_read_strm_VITIS_LOOP_583_1_fu_136_p_0_0_0_0_i27_out_ap_vld;
+wire   [15:0] grp_kernel_cholesky_0_Pipeline_read_strm_VITIS_LOOP_583_1_fu_136_p_1_0_0_0_i24_out;
+wire    grp_kernel_cholesky_0_Pipeline_read_strm_VITIS_LOOP_583_1_fu_136_p_1_0_0_0_i24_out_ap_vld;
+wire   [15:0] grp_kernel_cholesky_0_Pipeline_read_strm_VITIS_LOOP_583_1_fu_136_p_0_0_0_0_i21_out;
+wire    grp_kernel_cholesky_0_Pipeline_read_strm_VITIS_LOOP_583_1_fu_136_p_0_0_0_0_i21_out_ap_vld;
+wire   [15:0] grp_kernel_cholesky_0_Pipeline_read_strm_VITIS_LOOP_583_1_fu_136_p_1_0_0_0_i20_out;
+wire    grp_kernel_cholesky_0_Pipeline_read_strm_VITIS_LOOP_583_1_fu_136_p_1_0_0_0_i20_out_ap_vld;
+wire   [15:0] grp_kernel_cholesky_0_Pipeline_read_strm_VITIS_LOOP_583_1_fu_136_p_0_0_0_0_i17_out;
+wire    grp_kernel_cholesky_0_Pipeline_read_strm_VITIS_LOOP_583_1_fu_136_p_0_0_0_0_i17_out_ap_vld;
+wire   [15:0] grp_kernel_cholesky_0_Pipeline_read_strm_VITIS_LOOP_583_1_fu_136_p_0_0_0_0_i5_out;
+wire    grp_kernel_cholesky_0_Pipeline_read_strm_VITIS_LOOP_583_1_fu_136_p_0_0_0_0_i5_out_ap_vld;
+wire    grp_choleskyAlt_false_3_choleskyTraits_x_complex_x_complex_ap_fixed_s_fu_151_ap_start;
+wire    grp_choleskyAlt_false_3_choleskyTraits_x_complex_x_complex_ap_fixed_s_fu_151_ap_done;
+wire    grp_choleskyAlt_false_3_choleskyTraits_x_complex_x_complex_ap_fixed_s_fu_151_ap_idle;
+wire    grp_choleskyAlt_false_3_choleskyTraits_x_complex_x_complex_ap_fixed_s_fu_151_ap_ready;
+wire   [15:0] grp_choleskyAlt_false_3_choleskyTraits_x_complex_x_complex_ap_fixed_s_fu_151_L_re_0_0;
+wire    grp_choleskyAlt_false_3_choleskyTraits_x_complex_x_complex_ap_fixed_s_fu_151_L_re_0_0_ap_vld;
+wire   [15:0] grp_choleskyAlt_false_3_choleskyTraits_x_complex_x_complex_ap_fixed_s_fu_151_L_re_0_1;
+wire    grp_choleskyAlt_false_3_choleskyTraits_x_complex_x_complex_ap_fixed_s_fu_151_L_re_0_1_ap_vld;
+wire   [15:0] grp_choleskyAlt_false_3_choleskyTraits_x_complex_x_complex_ap_fixed_s_fu_151_L_re_0_2;
+wire    grp_choleskyAlt_false_3_choleskyTraits_x_complex_x_complex_ap_fixed_s_fu_151_L_re_0_2_ap_vld;
+wire   [0:0] grp_choleskyAlt_false_3_choleskyTraits_x_complex_x_complex_ap_fixed_s_fu_151_L_re_1_0;
+wire    grp_choleskyAlt_false_3_choleskyTraits_x_complex_x_complex_ap_fixed_s_fu_151_L_re_1_0_ap_vld;
+wire   [15:0] grp_choleskyAlt_false_3_choleskyTraits_x_complex_x_complex_ap_fixed_s_fu_151_L_re_1_1;
+wire    grp_choleskyAlt_false_3_choleskyTraits_x_complex_x_complex_ap_fixed_s_fu_151_L_re_1_1_ap_vld;
+wire   [15:0] grp_choleskyAlt_false_3_choleskyTraits_x_complex_x_complex_ap_fixed_s_fu_151_L_re_1_2;
+wire    grp_choleskyAlt_false_3_choleskyTraits_x_complex_x_complex_ap_fixed_s_fu_151_L_re_1_2_ap_vld;
+wire   [0:0] grp_choleskyAlt_false_3_choleskyTraits_x_complex_x_complex_ap_fixed_s_fu_151_L_re_2_0;
+wire    grp_choleskyAlt_false_3_choleskyTraits_x_complex_x_complex_ap_fixed_s_fu_151_L_re_2_0_ap_vld;
+wire   [0:0] grp_choleskyAlt_false_3_choleskyTraits_x_complex_x_complex_ap_fixed_s_fu_151_L_re_2_1;
+wire    grp_choleskyAlt_false_3_choleskyTraits_x_complex_x_complex_ap_fixed_s_fu_151_L_re_2_1_ap_vld;
+wire   [15:0] grp_choleskyAlt_false_3_choleskyTraits_x_complex_x_complex_ap_fixed_s_fu_151_L_re_2_2;
+wire    grp_choleskyAlt_false_3_choleskyTraits_x_complex_x_complex_ap_fixed_s_fu_151_L_re_2_2_ap_vld;
+wire   [0:0] grp_choleskyAlt_false_3_choleskyTraits_x_complex_x_complex_ap_fixed_s_fu_151_L_im_0_0;
+wire    grp_choleskyAlt_false_3_choleskyTraits_x_complex_x_complex_ap_fixed_s_fu_151_L_im_0_0_ap_vld;
+wire   [15:0] grp_choleskyAlt_false_3_choleskyTraits_x_complex_x_complex_ap_fixed_s_fu_151_L_im_0_1;
+wire    grp_choleskyAlt_false_3_choleskyTraits_x_complex_x_complex_ap_fixed_s_fu_151_L_im_0_1_ap_vld;
+wire   [15:0] grp_choleskyAlt_false_3_choleskyTraits_x_complex_x_complex_ap_fixed_s_fu_151_L_im_0_2;
+wire    grp_choleskyAlt_false_3_choleskyTraits_x_complex_x_complex_ap_fixed_s_fu_151_L_im_0_2_ap_vld;
+wire   [0:0] grp_choleskyAlt_false_3_choleskyTraits_x_complex_x_complex_ap_fixed_s_fu_151_L_im_1_0;
+wire    grp_choleskyAlt_false_3_choleskyTraits_x_complex_x_complex_ap_fixed_s_fu_151_L_im_1_0_ap_vld;
+wire   [0:0] grp_choleskyAlt_false_3_choleskyTraits_x_complex_x_complex_ap_fixed_s_fu_151_L_im_1_1;
+wire    grp_choleskyAlt_false_3_choleskyTraits_x_complex_x_complex_ap_fixed_s_fu_151_L_im_1_1_ap_vld;
+wire   [15:0] grp_choleskyAlt_false_3_choleskyTraits_x_complex_x_complex_ap_fixed_s_fu_151_L_im_1_2;
+wire    grp_choleskyAlt_false_3_choleskyTraits_x_complex_x_complex_ap_fixed_s_fu_151_L_im_1_2_ap_vld;
+wire   [0:0] grp_choleskyAlt_false_3_choleskyTraits_x_complex_x_complex_ap_fixed_s_fu_151_L_im_2_0;
+wire    grp_choleskyAlt_false_3_choleskyTraits_x_complex_x_complex_ap_fixed_s_fu_151_L_im_2_0_ap_vld;
+wire   [0:0] grp_choleskyAlt_false_3_choleskyTraits_x_complex_x_complex_ap_fixed_s_fu_151_L_im_2_1;
+wire    grp_choleskyAlt_false_3_choleskyTraits_x_complex_x_complex_ap_fixed_s_fu_151_L_im_2_1_ap_vld;
+wire   [0:0] grp_choleskyAlt_false_3_choleskyTraits_x_complex_x_complex_ap_fixed_s_fu_151_L_im_2_2;
+wire    grp_choleskyAlt_false_3_choleskyTraits_x_complex_x_complex_ap_fixed_s_fu_151_L_im_2_2_ap_vld;
+wire    grp_kernel_cholesky_0_Pipeline_write_strm_VITIS_LOOP_596_2_fu_182_ap_start;
+wire    grp_kernel_cholesky_0_Pipeline_write_strm_VITIS_LOOP_596_2_fu_182_ap_done;
+wire    grp_kernel_cholesky_0_Pipeline_write_strm_VITIS_LOOP_596_2_fu_182_ap_idle;
+wire    grp_kernel_cholesky_0_Pipeline_write_strm_VITIS_LOOP_596_2_fu_182_ap_ready;
+wire   [31:0] grp_kernel_cholesky_0_Pipeline_write_strm_VITIS_LOOP_596_2_fu_182_matrixLStrm_din;
+wire    grp_kernel_cholesky_0_Pipeline_write_strm_VITIS_LOOP_596_2_fu_182_matrixLStrm_write;
+reg    grp_kernel_cholesky_0_Pipeline_read_strm_VITIS_LOOP_583_1_fu_136_ap_start_reg;
 wire    ap_CS_fsm_state2;
-reg    grp_choleskyAlt_false_3_choleskyTraits_x_complex_x_complex_ap_fixed_s_fu_181_ap_start_reg;
+reg    grp_choleskyAlt_false_3_choleskyTraits_x_complex_x_complex_ap_fixed_s_fu_151_ap_start_reg;
 wire    ap_CS_fsm_state3;
-reg   [15:0] L_re_fu_88;
-reg   [15:0] L_re_1_fu_92;
-reg   [15:0] L_re_2_fu_96;
-reg   [0:0] L_re_3_fu_100;
-reg   [15:0] L_re_4_fu_104;
-reg   [15:0] L_re_5_fu_108;
-reg   [0:0] L_re_6_fu_112;
-reg   [0:0] L_re_7_fu_116;
-reg   [15:0] L_re_8_fu_120;
-reg   [15:0] L_im_fu_124;
-reg   [15:0] L_im_1_fu_128;
-reg   [15:0] L_im_2_fu_132;
-reg   [0:0] L_im_3_fu_136;
-reg   [15:0] L_im_4_fu_140;
-reg   [15:0] L_im_5_fu_144;
-reg   [0:0] L_im_6_fu_148;
-reg   [0:0] L_im_7_fu_152;
-reg   [0:0] L_im_8_fu_156;
-reg    grp_kernel_cholesky_0_Pipeline_write_strm_VITIS_LOOP_596_2_fu_218_ap_start_reg;
+reg   [15:0] L_re_fu_64;
+reg   [15:0] L_re_1_fu_68;
+reg   [15:0] L_re_2_fu_72;
+reg   [0:0] L_re_3_fu_76;
+reg   [15:0] L_re_4_fu_80;
+reg   [15:0] L_re_5_fu_84;
+reg   [0:0] L_re_6_fu_88;
+reg   [0:0] L_re_7_fu_92;
+reg   [15:0] L_re_8_fu_96;
+reg   [0:0] L_im_fu_100;
+reg   [15:0] L_im_1_fu_104;
+reg   [15:0] L_im_2_fu_108;
+reg   [0:0] L_im_3_fu_112;
+reg   [0:0] L_im_4_fu_116;
+reg   [15:0] L_im_5_fu_120;
+reg   [0:0] L_im_6_fu_124;
+reg   [0:0] L_im_7_fu_128;
+reg   [0:0] L_im_8_fu_132;
+reg    grp_kernel_cholesky_0_Pipeline_write_strm_VITIS_LOOP_596_2_fu_182_ap_start_reg;
 wire    ap_CS_fsm_state5;
 wire    ap_CS_fsm_state6;
 reg   [5:0] ap_NS_fsm;
@@ -172,142 +160,124 @@ wire    ap_ce_reg;
 // power-on initialization
 initial begin
 #0 ap_CS_fsm = 6'd1;
-#0 grp_kernel_cholesky_0_Pipeline_read_strm_VITIS_LOOP_583_1_fu_160_ap_start_reg = 1'b0;
-#0 grp_choleskyAlt_false_3_choleskyTraits_x_complex_x_complex_ap_fixed_s_fu_181_ap_start_reg = 1'b0;
-#0 grp_kernel_cholesky_0_Pipeline_write_strm_VITIS_LOOP_596_2_fu_218_ap_start_reg = 1'b0;
+#0 grp_kernel_cholesky_0_Pipeline_read_strm_VITIS_LOOP_583_1_fu_136_ap_start_reg = 1'b0;
+#0 grp_choleskyAlt_false_3_choleskyTraits_x_complex_x_complex_ap_fixed_s_fu_151_ap_start_reg = 1'b0;
+#0 grp_kernel_cholesky_0_Pipeline_write_strm_VITIS_LOOP_596_2_fu_182_ap_start_reg = 1'b0;
 end
 
-kernel_cholesky_0_kernel_cholesky_0_Pipeline_read_strm_VITIS_LOOP_583_1 grp_kernel_cholesky_0_Pipeline_read_strm_VITIS_LOOP_583_1_fu_160(
+kernel_cholesky_0_kernel_cholesky_0_Pipeline_read_strm_VITIS_LOOP_583_1 grp_kernel_cholesky_0_Pipeline_read_strm_VITIS_LOOP_583_1_fu_136(
     .ap_clk(ap_clk),
     .ap_rst(ap_rst),
-    .ap_start(grp_kernel_cholesky_0_Pipeline_read_strm_VITIS_LOOP_583_1_fu_160_ap_start),
-    .ap_done(grp_kernel_cholesky_0_Pipeline_read_strm_VITIS_LOOP_583_1_fu_160_ap_done),
-    .ap_idle(grp_kernel_cholesky_0_Pipeline_read_strm_VITIS_LOOP_583_1_fu_160_ap_idle),
-    .ap_ready(grp_kernel_cholesky_0_Pipeline_read_strm_VITIS_LOOP_583_1_fu_160_ap_ready),
+    .ap_start(grp_kernel_cholesky_0_Pipeline_read_strm_VITIS_LOOP_583_1_fu_136_ap_start),
+    .ap_done(grp_kernel_cholesky_0_Pipeline_read_strm_VITIS_LOOP_583_1_fu_136_ap_done),
+    .ap_idle(grp_kernel_cholesky_0_Pipeline_read_strm_VITIS_LOOP_583_1_fu_136_ap_idle),
+    .ap_ready(grp_kernel_cholesky_0_Pipeline_read_strm_VITIS_LOOP_583_1_fu_136_ap_ready),
     .matrixAStrm_dout(matrixAStrm_dout),
     .matrixAStrm_empty_n(matrixAStrm_empty_n),
-    .matrixAStrm_read(grp_kernel_cholesky_0_Pipeline_read_strm_VITIS_LOOP_583_1_fu_160_matrixAStrm_read),
-    .p_0_0_0_0_i47_out(grp_kernel_cholesky_0_Pipeline_read_strm_VITIS_LOOP_583_1_fu_160_p_0_0_0_0_i47_out),
-    .p_0_0_0_0_i47_out_ap_vld(grp_kernel_cholesky_0_Pipeline_read_strm_VITIS_LOOP_583_1_fu_160_p_0_0_0_0_i47_out_ap_vld),
-    .p_0_0_0_0_i44_out(grp_kernel_cholesky_0_Pipeline_read_strm_VITIS_LOOP_583_1_fu_160_p_0_0_0_0_i44_out),
-    .p_0_0_0_0_i44_out_ap_vld(grp_kernel_cholesky_0_Pipeline_read_strm_VITIS_LOOP_583_1_fu_160_p_0_0_0_0_i44_out_ap_vld),
-    .p_0_0_0_0_i41_out(grp_kernel_cholesky_0_Pipeline_read_strm_VITIS_LOOP_583_1_fu_160_p_0_0_0_0_i41_out),
-    .p_0_0_0_0_i41_out_ap_vld(grp_kernel_cholesky_0_Pipeline_read_strm_VITIS_LOOP_583_1_fu_160_p_0_0_0_0_i41_out_ap_vld),
-    .p_1_0_0_0_i36_out(grp_kernel_cholesky_0_Pipeline_read_strm_VITIS_LOOP_583_1_fu_160_p_1_0_0_0_i36_out),
-    .p_1_0_0_0_i36_out_ap_vld(grp_kernel_cholesky_0_Pipeline_read_strm_VITIS_LOOP_583_1_fu_160_p_1_0_0_0_i36_out_ap_vld),
-    .p_0_0_0_0_i33_out(grp_kernel_cholesky_0_Pipeline_read_strm_VITIS_LOOP_583_1_fu_160_p_0_0_0_0_i33_out),
-    .p_0_0_0_0_i33_out_ap_vld(grp_kernel_cholesky_0_Pipeline_read_strm_VITIS_LOOP_583_1_fu_160_p_0_0_0_0_i33_out_ap_vld),
-    .p_1_0_0_0_i30_out(grp_kernel_cholesky_0_Pipeline_read_strm_VITIS_LOOP_583_1_fu_160_p_1_0_0_0_i30_out),
-    .p_1_0_0_0_i30_out_ap_vld(grp_kernel_cholesky_0_Pipeline_read_strm_VITIS_LOOP_583_1_fu_160_p_1_0_0_0_i30_out_ap_vld),
-    .p_0_0_0_0_i27_out(grp_kernel_cholesky_0_Pipeline_read_strm_VITIS_LOOP_583_1_fu_160_p_0_0_0_0_i27_out),
-    .p_0_0_0_0_i27_out_ap_vld(grp_kernel_cholesky_0_Pipeline_read_strm_VITIS_LOOP_583_1_fu_160_p_0_0_0_0_i27_out_ap_vld),
-    .p_1_0_0_0_i24_out(grp_kernel_cholesky_0_Pipeline_read_strm_VITIS_LOOP_583_1_fu_160_p_1_0_0_0_i24_out),
-    .p_1_0_0_0_i24_out_ap_vld(grp_kernel_cholesky_0_Pipeline_read_strm_VITIS_LOOP_583_1_fu_160_p_1_0_0_0_i24_out_ap_vld),
-    .p_0_0_0_0_i21_out(grp_kernel_cholesky_0_Pipeline_read_strm_VITIS_LOOP_583_1_fu_160_p_0_0_0_0_i21_out),
-    .p_0_0_0_0_i21_out_ap_vld(grp_kernel_cholesky_0_Pipeline_read_strm_VITIS_LOOP_583_1_fu_160_p_0_0_0_0_i21_out_ap_vld),
-    .p_1_0_0_0_i20_out(grp_kernel_cholesky_0_Pipeline_read_strm_VITIS_LOOP_583_1_fu_160_p_1_0_0_0_i20_out),
-    .p_1_0_0_0_i20_out_ap_vld(grp_kernel_cholesky_0_Pipeline_read_strm_VITIS_LOOP_583_1_fu_160_p_1_0_0_0_i20_out_ap_vld),
-    .p_0_0_0_0_i17_out(grp_kernel_cholesky_0_Pipeline_read_strm_VITIS_LOOP_583_1_fu_160_p_0_0_0_0_i17_out),
-    .p_0_0_0_0_i17_out_ap_vld(grp_kernel_cholesky_0_Pipeline_read_strm_VITIS_LOOP_583_1_fu_160_p_0_0_0_0_i17_out_ap_vld),
-    .p_1_0_0_0_i14_out(grp_kernel_cholesky_0_Pipeline_read_strm_VITIS_LOOP_583_1_fu_160_p_1_0_0_0_i14_out),
-    .p_1_0_0_0_i14_out_ap_vld(grp_kernel_cholesky_0_Pipeline_read_strm_VITIS_LOOP_583_1_fu_160_p_1_0_0_0_i14_out_ap_vld),
-    .p_0_0_0_0_i11_out(grp_kernel_cholesky_0_Pipeline_read_strm_VITIS_LOOP_583_1_fu_160_p_0_0_0_0_i11_out),
-    .p_0_0_0_0_i11_out_ap_vld(grp_kernel_cholesky_0_Pipeline_read_strm_VITIS_LOOP_583_1_fu_160_p_0_0_0_0_i11_out_ap_vld),
-    .p_1_0_0_0_i8_out(grp_kernel_cholesky_0_Pipeline_read_strm_VITIS_LOOP_583_1_fu_160_p_1_0_0_0_i8_out),
-    .p_1_0_0_0_i8_out_ap_vld(grp_kernel_cholesky_0_Pipeline_read_strm_VITIS_LOOP_583_1_fu_160_p_1_0_0_0_i8_out_ap_vld),
-    .p_0_0_0_0_i5_out(grp_kernel_cholesky_0_Pipeline_read_strm_VITIS_LOOP_583_1_fu_160_p_0_0_0_0_i5_out),
-    .p_0_0_0_0_i5_out_ap_vld(grp_kernel_cholesky_0_Pipeline_read_strm_VITIS_LOOP_583_1_fu_160_p_0_0_0_0_i5_out_ap_vld)
+    .matrixAStrm_read(grp_kernel_cholesky_0_Pipeline_read_strm_VITIS_LOOP_583_1_fu_136_matrixAStrm_read),
+    .p_0_0_0_0_i50_out(grp_kernel_cholesky_0_Pipeline_read_strm_VITIS_LOOP_583_1_fu_136_p_0_0_0_0_i50_out),
+    .p_0_0_0_0_i50_out_ap_vld(grp_kernel_cholesky_0_Pipeline_read_strm_VITIS_LOOP_583_1_fu_136_p_0_0_0_0_i50_out_ap_vld),
+    .p_1_0_0_0_i36_out(grp_kernel_cholesky_0_Pipeline_read_strm_VITIS_LOOP_583_1_fu_136_p_1_0_0_0_i36_out),
+    .p_1_0_0_0_i36_out_ap_vld(grp_kernel_cholesky_0_Pipeline_read_strm_VITIS_LOOP_583_1_fu_136_p_1_0_0_0_i36_out_ap_vld),
+    .p_0_0_0_0_i33_out(grp_kernel_cholesky_0_Pipeline_read_strm_VITIS_LOOP_583_1_fu_136_p_0_0_0_0_i33_out),
+    .p_0_0_0_0_i33_out_ap_vld(grp_kernel_cholesky_0_Pipeline_read_strm_VITIS_LOOP_583_1_fu_136_p_0_0_0_0_i33_out_ap_vld),
+    .p_0_0_0_0_i27_out(grp_kernel_cholesky_0_Pipeline_read_strm_VITIS_LOOP_583_1_fu_136_p_0_0_0_0_i27_out),
+    .p_0_0_0_0_i27_out_ap_vld(grp_kernel_cholesky_0_Pipeline_read_strm_VITIS_LOOP_583_1_fu_136_p_0_0_0_0_i27_out_ap_vld),
+    .p_1_0_0_0_i24_out(grp_kernel_cholesky_0_Pipeline_read_strm_VITIS_LOOP_583_1_fu_136_p_1_0_0_0_i24_out),
+    .p_1_0_0_0_i24_out_ap_vld(grp_kernel_cholesky_0_Pipeline_read_strm_VITIS_LOOP_583_1_fu_136_p_1_0_0_0_i24_out_ap_vld),
+    .p_0_0_0_0_i21_out(grp_kernel_cholesky_0_Pipeline_read_strm_VITIS_LOOP_583_1_fu_136_p_0_0_0_0_i21_out),
+    .p_0_0_0_0_i21_out_ap_vld(grp_kernel_cholesky_0_Pipeline_read_strm_VITIS_LOOP_583_1_fu_136_p_0_0_0_0_i21_out_ap_vld),
+    .p_1_0_0_0_i20_out(grp_kernel_cholesky_0_Pipeline_read_strm_VITIS_LOOP_583_1_fu_136_p_1_0_0_0_i20_out),
+    .p_1_0_0_0_i20_out_ap_vld(grp_kernel_cholesky_0_Pipeline_read_strm_VITIS_LOOP_583_1_fu_136_p_1_0_0_0_i20_out_ap_vld),
+    .p_0_0_0_0_i17_out(grp_kernel_cholesky_0_Pipeline_read_strm_VITIS_LOOP_583_1_fu_136_p_0_0_0_0_i17_out),
+    .p_0_0_0_0_i17_out_ap_vld(grp_kernel_cholesky_0_Pipeline_read_strm_VITIS_LOOP_583_1_fu_136_p_0_0_0_0_i17_out_ap_vld),
+    .p_0_0_0_0_i5_out(grp_kernel_cholesky_0_Pipeline_read_strm_VITIS_LOOP_583_1_fu_136_p_0_0_0_0_i5_out),
+    .p_0_0_0_0_i5_out_ap_vld(grp_kernel_cholesky_0_Pipeline_read_strm_VITIS_LOOP_583_1_fu_136_p_0_0_0_0_i5_out_ap_vld)
 );
 
-kernel_cholesky_0_choleskyAlt_false_3_choleskyTraits_x_complex_x_complex_ap_fixed_s grp_choleskyAlt_false_3_choleskyTraits_x_complex_x_complex_ap_fixed_s_fu_181(
+kernel_cholesky_0_choleskyAlt_false_3_choleskyTraits_x_complex_x_complex_ap_fixed_s grp_choleskyAlt_false_3_choleskyTraits_x_complex_x_complex_ap_fixed_s_fu_151(
     .ap_clk(ap_clk),
     .ap_rst(ap_rst),
-    .ap_start(grp_choleskyAlt_false_3_choleskyTraits_x_complex_x_complex_ap_fixed_s_fu_181_ap_start),
-    .ap_done(grp_choleskyAlt_false_3_choleskyTraits_x_complex_x_complex_ap_fixed_s_fu_181_ap_done),
-    .ap_idle(grp_choleskyAlt_false_3_choleskyTraits_x_complex_x_complex_ap_fixed_s_fu_181_ap_idle),
-    .ap_ready(grp_choleskyAlt_false_3_choleskyTraits_x_complex_x_complex_ap_fixed_s_fu_181_ap_ready),
-    .A_re_0_0_val(grp_kernel_cholesky_0_Pipeline_read_strm_VITIS_LOOP_583_1_fu_160_p_0_0_0_0_i27_out),
-    .A_re_0_1_val(grp_kernel_cholesky_0_Pipeline_read_strm_VITIS_LOOP_583_1_fu_160_p_0_0_0_0_i21_out),
-    .A_re_0_2_val(grp_kernel_cholesky_0_Pipeline_read_strm_VITIS_LOOP_583_1_fu_160_p_0_0_0_0_i33_out),
-    .A_re_1_0_val(grp_kernel_cholesky_0_Pipeline_read_strm_VITIS_LOOP_583_1_fu_160_p_0_0_0_0_i11_out),
-    .A_re_1_1_val(grp_kernel_cholesky_0_Pipeline_read_strm_VITIS_LOOP_583_1_fu_160_p_0_0_0_0_i5_out),
-    .A_re_1_2_val(grp_kernel_cholesky_0_Pipeline_read_strm_VITIS_LOOP_583_1_fu_160_p_0_0_0_0_i17_out),
-    .A_re_2_0_val(grp_kernel_cholesky_0_Pipeline_read_strm_VITIS_LOOP_583_1_fu_160_p_0_0_0_0_i44_out),
-    .A_re_2_1_val(grp_kernel_cholesky_0_Pipeline_read_strm_VITIS_LOOP_583_1_fu_160_p_0_0_0_0_i41_out),
-    .A_re_2_2_val(grp_kernel_cholesky_0_Pipeline_read_strm_VITIS_LOOP_583_1_fu_160_p_0_0_0_0_i47_out),
-    .A_im_0_0_val(grp_kernel_cholesky_0_Pipeline_read_strm_VITIS_LOOP_583_1_fu_160_p_1_0_0_0_i30_out),
-    .A_im_0_1_val(grp_kernel_cholesky_0_Pipeline_read_strm_VITIS_LOOP_583_1_fu_160_p_1_0_0_0_i24_out),
-    .A_im_0_2_val(grp_kernel_cholesky_0_Pipeline_read_strm_VITIS_LOOP_583_1_fu_160_p_1_0_0_0_i36_out),
-    .A_im_1_0_val(grp_kernel_cholesky_0_Pipeline_read_strm_VITIS_LOOP_583_1_fu_160_p_1_0_0_0_i14_out),
-    .A_im_1_1_val(grp_kernel_cholesky_0_Pipeline_read_strm_VITIS_LOOP_583_1_fu_160_p_1_0_0_0_i8_out),
-    .A_im_1_2_val(grp_kernel_cholesky_0_Pipeline_read_strm_VITIS_LOOP_583_1_fu_160_p_1_0_0_0_i20_out),
-    .L_re_0_0(grp_choleskyAlt_false_3_choleskyTraits_x_complex_x_complex_ap_fixed_s_fu_181_L_re_0_0),
-    .L_re_0_0_ap_vld(grp_choleskyAlt_false_3_choleskyTraits_x_complex_x_complex_ap_fixed_s_fu_181_L_re_0_0_ap_vld),
-    .L_re_0_1(grp_choleskyAlt_false_3_choleskyTraits_x_complex_x_complex_ap_fixed_s_fu_181_L_re_0_1),
-    .L_re_0_1_ap_vld(grp_choleskyAlt_false_3_choleskyTraits_x_complex_x_complex_ap_fixed_s_fu_181_L_re_0_1_ap_vld),
-    .L_re_0_2(grp_choleskyAlt_false_3_choleskyTraits_x_complex_x_complex_ap_fixed_s_fu_181_L_re_0_2),
-    .L_re_0_2_ap_vld(grp_choleskyAlt_false_3_choleskyTraits_x_complex_x_complex_ap_fixed_s_fu_181_L_re_0_2_ap_vld),
-    .L_re_1_0(grp_choleskyAlt_false_3_choleskyTraits_x_complex_x_complex_ap_fixed_s_fu_181_L_re_1_0),
-    .L_re_1_0_ap_vld(grp_choleskyAlt_false_3_choleskyTraits_x_complex_x_complex_ap_fixed_s_fu_181_L_re_1_0_ap_vld),
-    .L_re_1_1(grp_choleskyAlt_false_3_choleskyTraits_x_complex_x_complex_ap_fixed_s_fu_181_L_re_1_1),
-    .L_re_1_1_ap_vld(grp_choleskyAlt_false_3_choleskyTraits_x_complex_x_complex_ap_fixed_s_fu_181_L_re_1_1_ap_vld),
-    .L_re_1_2(grp_choleskyAlt_false_3_choleskyTraits_x_complex_x_complex_ap_fixed_s_fu_181_L_re_1_2),
-    .L_re_1_2_ap_vld(grp_choleskyAlt_false_3_choleskyTraits_x_complex_x_complex_ap_fixed_s_fu_181_L_re_1_2_ap_vld),
-    .L_re_2_0(grp_choleskyAlt_false_3_choleskyTraits_x_complex_x_complex_ap_fixed_s_fu_181_L_re_2_0),
-    .L_re_2_0_ap_vld(grp_choleskyAlt_false_3_choleskyTraits_x_complex_x_complex_ap_fixed_s_fu_181_L_re_2_0_ap_vld),
-    .L_re_2_1(grp_choleskyAlt_false_3_choleskyTraits_x_complex_x_complex_ap_fixed_s_fu_181_L_re_2_1),
-    .L_re_2_1_ap_vld(grp_choleskyAlt_false_3_choleskyTraits_x_complex_x_complex_ap_fixed_s_fu_181_L_re_2_1_ap_vld),
-    .L_re_2_2(grp_choleskyAlt_false_3_choleskyTraits_x_complex_x_complex_ap_fixed_s_fu_181_L_re_2_2),
-    .L_re_2_2_ap_vld(grp_choleskyAlt_false_3_choleskyTraits_x_complex_x_complex_ap_fixed_s_fu_181_L_re_2_2_ap_vld),
-    .L_im_0_0(grp_choleskyAlt_false_3_choleskyTraits_x_complex_x_complex_ap_fixed_s_fu_181_L_im_0_0),
-    .L_im_0_0_ap_vld(grp_choleskyAlt_false_3_choleskyTraits_x_complex_x_complex_ap_fixed_s_fu_181_L_im_0_0_ap_vld),
-    .L_im_0_1(grp_choleskyAlt_false_3_choleskyTraits_x_complex_x_complex_ap_fixed_s_fu_181_L_im_0_1),
-    .L_im_0_1_ap_vld(grp_choleskyAlt_false_3_choleskyTraits_x_complex_x_complex_ap_fixed_s_fu_181_L_im_0_1_ap_vld),
-    .L_im_0_2(grp_choleskyAlt_false_3_choleskyTraits_x_complex_x_complex_ap_fixed_s_fu_181_L_im_0_2),
-    .L_im_0_2_ap_vld(grp_choleskyAlt_false_3_choleskyTraits_x_complex_x_complex_ap_fixed_s_fu_181_L_im_0_2_ap_vld),
-    .L_im_1_0(grp_choleskyAlt_false_3_choleskyTraits_x_complex_x_complex_ap_fixed_s_fu_181_L_im_1_0),
-    .L_im_1_0_ap_vld(grp_choleskyAlt_false_3_choleskyTraits_x_complex_x_complex_ap_fixed_s_fu_181_L_im_1_0_ap_vld),
-    .L_im_1_1(grp_choleskyAlt_false_3_choleskyTraits_x_complex_x_complex_ap_fixed_s_fu_181_L_im_1_1),
-    .L_im_1_1_ap_vld(grp_choleskyAlt_false_3_choleskyTraits_x_complex_x_complex_ap_fixed_s_fu_181_L_im_1_1_ap_vld),
-    .L_im_1_2(grp_choleskyAlt_false_3_choleskyTraits_x_complex_x_complex_ap_fixed_s_fu_181_L_im_1_2),
-    .L_im_1_2_ap_vld(grp_choleskyAlt_false_3_choleskyTraits_x_complex_x_complex_ap_fixed_s_fu_181_L_im_1_2_ap_vld),
-    .L_im_2_0(grp_choleskyAlt_false_3_choleskyTraits_x_complex_x_complex_ap_fixed_s_fu_181_L_im_2_0),
-    .L_im_2_0_ap_vld(grp_choleskyAlt_false_3_choleskyTraits_x_complex_x_complex_ap_fixed_s_fu_181_L_im_2_0_ap_vld),
-    .L_im_2_1(grp_choleskyAlt_false_3_choleskyTraits_x_complex_x_complex_ap_fixed_s_fu_181_L_im_2_1),
-    .L_im_2_1_ap_vld(grp_choleskyAlt_false_3_choleskyTraits_x_complex_x_complex_ap_fixed_s_fu_181_L_im_2_1_ap_vld),
-    .L_im_2_2(grp_choleskyAlt_false_3_choleskyTraits_x_complex_x_complex_ap_fixed_s_fu_181_L_im_2_2),
-    .L_im_2_2_ap_vld(grp_choleskyAlt_false_3_choleskyTraits_x_complex_x_complex_ap_fixed_s_fu_181_L_im_2_2_ap_vld),
-    .ap_return(grp_choleskyAlt_false_3_choleskyTraits_x_complex_x_complex_ap_fixed_s_fu_181_ap_return)
+    .ap_start(grp_choleskyAlt_false_3_choleskyTraits_x_complex_x_complex_ap_fixed_s_fu_151_ap_start),
+    .ap_done(grp_choleskyAlt_false_3_choleskyTraits_x_complex_x_complex_ap_fixed_s_fu_151_ap_done),
+    .ap_idle(grp_choleskyAlt_false_3_choleskyTraits_x_complex_x_complex_ap_fixed_s_fu_151_ap_idle),
+    .ap_ready(grp_choleskyAlt_false_3_choleskyTraits_x_complex_x_complex_ap_fixed_s_fu_151_ap_ready),
+    .A_re_0_0_val(grp_kernel_cholesky_0_Pipeline_read_strm_VITIS_LOOP_583_1_fu_136_p_0_0_0_0_i27_out),
+    .A_re_0_1_val(grp_kernel_cholesky_0_Pipeline_read_strm_VITIS_LOOP_583_1_fu_136_p_0_0_0_0_i21_out),
+    .A_re_0_2_val(grp_kernel_cholesky_0_Pipeline_read_strm_VITIS_LOOP_583_1_fu_136_p_0_0_0_0_i33_out),
+    .A_re_1_1_val(grp_kernel_cholesky_0_Pipeline_read_strm_VITIS_LOOP_583_1_fu_136_p_0_0_0_0_i5_out),
+    .A_re_1_2_val(grp_kernel_cholesky_0_Pipeline_read_strm_VITIS_LOOP_583_1_fu_136_p_0_0_0_0_i17_out),
+    .A_re_2_2_val(grp_kernel_cholesky_0_Pipeline_read_strm_VITIS_LOOP_583_1_fu_136_p_0_0_0_0_i50_out),
+    .A_im_0_1_val(grp_kernel_cholesky_0_Pipeline_read_strm_VITIS_LOOP_583_1_fu_136_p_1_0_0_0_i24_out),
+    .A_im_0_2_val(grp_kernel_cholesky_0_Pipeline_read_strm_VITIS_LOOP_583_1_fu_136_p_1_0_0_0_i36_out),
+    .A_im_1_2_val(grp_kernel_cholesky_0_Pipeline_read_strm_VITIS_LOOP_583_1_fu_136_p_1_0_0_0_i20_out),
+    .L_re_0_0(grp_choleskyAlt_false_3_choleskyTraits_x_complex_x_complex_ap_fixed_s_fu_151_L_re_0_0),
+    .L_re_0_0_ap_vld(grp_choleskyAlt_false_3_choleskyTraits_x_complex_x_complex_ap_fixed_s_fu_151_L_re_0_0_ap_vld),
+    .L_re_0_1(grp_choleskyAlt_false_3_choleskyTraits_x_complex_x_complex_ap_fixed_s_fu_151_L_re_0_1),
+    .L_re_0_1_ap_vld(grp_choleskyAlt_false_3_choleskyTraits_x_complex_x_complex_ap_fixed_s_fu_151_L_re_0_1_ap_vld),
+    .L_re_0_2(grp_choleskyAlt_false_3_choleskyTraits_x_complex_x_complex_ap_fixed_s_fu_151_L_re_0_2),
+    .L_re_0_2_ap_vld(grp_choleskyAlt_false_3_choleskyTraits_x_complex_x_complex_ap_fixed_s_fu_151_L_re_0_2_ap_vld),
+    .L_re_1_0(grp_choleskyAlt_false_3_choleskyTraits_x_complex_x_complex_ap_fixed_s_fu_151_L_re_1_0),
+    .L_re_1_0_ap_vld(grp_choleskyAlt_false_3_choleskyTraits_x_complex_x_complex_ap_fixed_s_fu_151_L_re_1_0_ap_vld),
+    .L_re_1_1(grp_choleskyAlt_false_3_choleskyTraits_x_complex_x_complex_ap_fixed_s_fu_151_L_re_1_1),
+    .L_re_1_1_ap_vld(grp_choleskyAlt_false_3_choleskyTraits_x_complex_x_complex_ap_fixed_s_fu_151_L_re_1_1_ap_vld),
+    .L_re_1_2(grp_choleskyAlt_false_3_choleskyTraits_x_complex_x_complex_ap_fixed_s_fu_151_L_re_1_2),
+    .L_re_1_2_ap_vld(grp_choleskyAlt_false_3_choleskyTraits_x_complex_x_complex_ap_fixed_s_fu_151_L_re_1_2_ap_vld),
+    .L_re_2_0(grp_choleskyAlt_false_3_choleskyTraits_x_complex_x_complex_ap_fixed_s_fu_151_L_re_2_0),
+    .L_re_2_0_ap_vld(grp_choleskyAlt_false_3_choleskyTraits_x_complex_x_complex_ap_fixed_s_fu_151_L_re_2_0_ap_vld),
+    .L_re_2_1(grp_choleskyAlt_false_3_choleskyTraits_x_complex_x_complex_ap_fixed_s_fu_151_L_re_2_1),
+    .L_re_2_1_ap_vld(grp_choleskyAlt_false_3_choleskyTraits_x_complex_x_complex_ap_fixed_s_fu_151_L_re_2_1_ap_vld),
+    .L_re_2_2(grp_choleskyAlt_false_3_choleskyTraits_x_complex_x_complex_ap_fixed_s_fu_151_L_re_2_2),
+    .L_re_2_2_ap_vld(grp_choleskyAlt_false_3_choleskyTraits_x_complex_x_complex_ap_fixed_s_fu_151_L_re_2_2_ap_vld),
+    .L_im_0_0(grp_choleskyAlt_false_3_choleskyTraits_x_complex_x_complex_ap_fixed_s_fu_151_L_im_0_0),
+    .L_im_0_0_ap_vld(grp_choleskyAlt_false_3_choleskyTraits_x_complex_x_complex_ap_fixed_s_fu_151_L_im_0_0_ap_vld),
+    .L_im_0_1(grp_choleskyAlt_false_3_choleskyTraits_x_complex_x_complex_ap_fixed_s_fu_151_L_im_0_1),
+    .L_im_0_1_ap_vld(grp_choleskyAlt_false_3_choleskyTraits_x_complex_x_complex_ap_fixed_s_fu_151_L_im_0_1_ap_vld),
+    .L_im_0_2(grp_choleskyAlt_false_3_choleskyTraits_x_complex_x_complex_ap_fixed_s_fu_151_L_im_0_2),
+    .L_im_0_2_ap_vld(grp_choleskyAlt_false_3_choleskyTraits_x_complex_x_complex_ap_fixed_s_fu_151_L_im_0_2_ap_vld),
+    .L_im_1_0(grp_choleskyAlt_false_3_choleskyTraits_x_complex_x_complex_ap_fixed_s_fu_151_L_im_1_0),
+    .L_im_1_0_ap_vld(grp_choleskyAlt_false_3_choleskyTraits_x_complex_x_complex_ap_fixed_s_fu_151_L_im_1_0_ap_vld),
+    .L_im_1_1(grp_choleskyAlt_false_3_choleskyTraits_x_complex_x_complex_ap_fixed_s_fu_151_L_im_1_1),
+    .L_im_1_1_ap_vld(grp_choleskyAlt_false_3_choleskyTraits_x_complex_x_complex_ap_fixed_s_fu_151_L_im_1_1_ap_vld),
+    .L_im_1_2(grp_choleskyAlt_false_3_choleskyTraits_x_complex_x_complex_ap_fixed_s_fu_151_L_im_1_2),
+    .L_im_1_2_ap_vld(grp_choleskyAlt_false_3_choleskyTraits_x_complex_x_complex_ap_fixed_s_fu_151_L_im_1_2_ap_vld),
+    .L_im_2_0(grp_choleskyAlt_false_3_choleskyTraits_x_complex_x_complex_ap_fixed_s_fu_151_L_im_2_0),
+    .L_im_2_0_ap_vld(grp_choleskyAlt_false_3_choleskyTraits_x_complex_x_complex_ap_fixed_s_fu_151_L_im_2_0_ap_vld),
+    .L_im_2_1(grp_choleskyAlt_false_3_choleskyTraits_x_complex_x_complex_ap_fixed_s_fu_151_L_im_2_1),
+    .L_im_2_1_ap_vld(grp_choleskyAlt_false_3_choleskyTraits_x_complex_x_complex_ap_fixed_s_fu_151_L_im_2_1_ap_vld),
+    .L_im_2_2(grp_choleskyAlt_false_3_choleskyTraits_x_complex_x_complex_ap_fixed_s_fu_151_L_im_2_2),
+    .L_im_2_2_ap_vld(grp_choleskyAlt_false_3_choleskyTraits_x_complex_x_complex_ap_fixed_s_fu_151_L_im_2_2_ap_vld),
+    .ap_return(grp_choleskyAlt_false_3_choleskyTraits_x_complex_x_complex_ap_fixed_s_fu_151_ap_return)
 );
 
-kernel_cholesky_0_kernel_cholesky_0_Pipeline_write_strm_VITIS_LOOP_596_2 grp_kernel_cholesky_0_Pipeline_write_strm_VITIS_LOOP_596_2_fu_218(
+kernel_cholesky_0_kernel_cholesky_0_Pipeline_write_strm_VITIS_LOOP_596_2 grp_kernel_cholesky_0_Pipeline_write_strm_VITIS_LOOP_596_2_fu_182(
     .ap_clk(ap_clk),
     .ap_rst(ap_rst),
-    .ap_start(grp_kernel_cholesky_0_Pipeline_write_strm_VITIS_LOOP_596_2_fu_218_ap_start),
-    .ap_done(grp_kernel_cholesky_0_Pipeline_write_strm_VITIS_LOOP_596_2_fu_218_ap_done),
-    .ap_idle(grp_kernel_cholesky_0_Pipeline_write_strm_VITIS_LOOP_596_2_fu_218_ap_idle),
-    .ap_ready(grp_kernel_cholesky_0_Pipeline_write_strm_VITIS_LOOP_596_2_fu_218_ap_ready),
-    .matrixLStrm_din(grp_kernel_cholesky_0_Pipeline_write_strm_VITIS_LOOP_596_2_fu_218_matrixLStrm_din),
+    .ap_start(grp_kernel_cholesky_0_Pipeline_write_strm_VITIS_LOOP_596_2_fu_182_ap_start),
+    .ap_done(grp_kernel_cholesky_0_Pipeline_write_strm_VITIS_LOOP_596_2_fu_182_ap_done),
+    .ap_idle(grp_kernel_cholesky_0_Pipeline_write_strm_VITIS_LOOP_596_2_fu_182_ap_idle),
+    .ap_ready(grp_kernel_cholesky_0_Pipeline_write_strm_VITIS_LOOP_596_2_fu_182_ap_ready),
+    .matrixLStrm_din(grp_kernel_cholesky_0_Pipeline_write_strm_VITIS_LOOP_596_2_fu_182_matrixLStrm_din),
     .matrixLStrm_full_n(matrixLStrm_full_n),
-    .matrixLStrm_write(grp_kernel_cholesky_0_Pipeline_write_strm_VITIS_LOOP_596_2_fu_218_matrixLStrm_write),
-    .L_re_load(L_re_fu_88),
-    .L_re_1_load(L_re_1_fu_92),
-    .L_re_2_load(L_re_2_fu_96),
-    .zext_ln575(L_re_3_fu_100),
-    .L_re_4_load(L_re_4_fu_104),
-    .L_re_5_load(L_re_5_fu_108),
-    .zext_ln575_1(L_re_6_fu_112),
-    .zext_ln575_2(L_re_7_fu_116),
-    .L_re_8_load(L_re_8_fu_120),
-    .L_im_load(L_im_fu_124),
-    .L_im_1_load(L_im_1_fu_128),
-    .L_im_2_load(L_im_2_fu_132),
-    .zext_ln575_3(L_im_3_fu_136),
-    .L_im_4_load(L_im_4_fu_140),
-    .L_im_5_load(L_im_5_fu_144),
-    .L_im_6_load(L_im_6_fu_148),
-    .L_im_7_load(L_im_7_fu_152),
-    .L_im_8_load(L_im_8_fu_156)
+    .matrixLStrm_write(grp_kernel_cholesky_0_Pipeline_write_strm_VITIS_LOOP_596_2_fu_182_matrixLStrm_write),
+    .L_re_load(L_re_fu_64),
+    .L_re_1_load(L_re_1_fu_68),
+    .L_re_2_load(L_re_2_fu_72),
+    .zext_ln575(L_re_3_fu_76),
+    .L_re_4_load(L_re_4_fu_80),
+    .L_re_5_load(L_re_5_fu_84),
+    .zext_ln575_1(L_re_6_fu_88),
+    .zext_ln575_2(L_re_7_fu_92),
+    .L_re_8_load(L_re_8_fu_96),
+    .zext_ln575_3(L_im_fu_100),
+    .L_im_1_load(L_im_1_fu_104),
+    .L_im_2_load(L_im_2_fu_108),
+    .zext_ln575_4(L_im_3_fu_112),
+    .zext_ln575_5(L_im_4_fu_116),
+    .L_im_5_load(L_im_5_fu_120),
+    .L_im_6_load(L_im_6_fu_124),
+    .L_im_7_load(L_im_7_fu_128),
+    .L_im_8_load(L_im_8_fu_132)
 );
 
 always @ (posedge ap_clk) begin
@@ -320,151 +290,151 @@ end
 
 always @ (posedge ap_clk) begin
     if (ap_rst == 1'b1) begin
-        grp_choleskyAlt_false_3_choleskyTraits_x_complex_x_complex_ap_fixed_s_fu_181_ap_start_reg <= 1'b0;
+        grp_choleskyAlt_false_3_choleskyTraits_x_complex_x_complex_ap_fixed_s_fu_151_ap_start_reg <= 1'b0;
     end else begin
         if ((1'b1 == ap_CS_fsm_state3)) begin
-            grp_choleskyAlt_false_3_choleskyTraits_x_complex_x_complex_ap_fixed_s_fu_181_ap_start_reg <= 1'b1;
-        end else if ((grp_choleskyAlt_false_3_choleskyTraits_x_complex_x_complex_ap_fixed_s_fu_181_ap_ready == 1'b1)) begin
-            grp_choleskyAlt_false_3_choleskyTraits_x_complex_x_complex_ap_fixed_s_fu_181_ap_start_reg <= 1'b0;
+            grp_choleskyAlt_false_3_choleskyTraits_x_complex_x_complex_ap_fixed_s_fu_151_ap_start_reg <= 1'b1;
+        end else if ((grp_choleskyAlt_false_3_choleskyTraits_x_complex_x_complex_ap_fixed_s_fu_151_ap_ready == 1'b1)) begin
+            grp_choleskyAlt_false_3_choleskyTraits_x_complex_x_complex_ap_fixed_s_fu_151_ap_start_reg <= 1'b0;
         end
     end
 end
 
 always @ (posedge ap_clk) begin
     if (ap_rst == 1'b1) begin
-        grp_kernel_cholesky_0_Pipeline_read_strm_VITIS_LOOP_583_1_fu_160_ap_start_reg <= 1'b0;
+        grp_kernel_cholesky_0_Pipeline_read_strm_VITIS_LOOP_583_1_fu_136_ap_start_reg <= 1'b0;
     end else begin
         if (((1'b1 == ap_CS_fsm_state1) & (ap_start == 1'b1))) begin
-            grp_kernel_cholesky_0_Pipeline_read_strm_VITIS_LOOP_583_1_fu_160_ap_start_reg <= 1'b1;
-        end else if ((grp_kernel_cholesky_0_Pipeline_read_strm_VITIS_LOOP_583_1_fu_160_ap_ready == 1'b1)) begin
-            grp_kernel_cholesky_0_Pipeline_read_strm_VITIS_LOOP_583_1_fu_160_ap_start_reg <= 1'b0;
+            grp_kernel_cholesky_0_Pipeline_read_strm_VITIS_LOOP_583_1_fu_136_ap_start_reg <= 1'b1;
+        end else if ((grp_kernel_cholesky_0_Pipeline_read_strm_VITIS_LOOP_583_1_fu_136_ap_ready == 1'b1)) begin
+            grp_kernel_cholesky_0_Pipeline_read_strm_VITIS_LOOP_583_1_fu_136_ap_start_reg <= 1'b0;
         end
     end
 end
 
 always @ (posedge ap_clk) begin
     if (ap_rst == 1'b1) begin
-        grp_kernel_cholesky_0_Pipeline_write_strm_VITIS_LOOP_596_2_fu_218_ap_start_reg <= 1'b0;
+        grp_kernel_cholesky_0_Pipeline_write_strm_VITIS_LOOP_596_2_fu_182_ap_start_reg <= 1'b0;
     end else begin
         if ((1'b1 == ap_CS_fsm_state5)) begin
-            grp_kernel_cholesky_0_Pipeline_write_strm_VITIS_LOOP_596_2_fu_218_ap_start_reg <= 1'b1;
-        end else if ((grp_kernel_cholesky_0_Pipeline_write_strm_VITIS_LOOP_596_2_fu_218_ap_ready == 1'b1)) begin
-            grp_kernel_cholesky_0_Pipeline_write_strm_VITIS_LOOP_596_2_fu_218_ap_start_reg <= 1'b0;
+            grp_kernel_cholesky_0_Pipeline_write_strm_VITIS_LOOP_596_2_fu_182_ap_start_reg <= 1'b1;
+        end else if ((grp_kernel_cholesky_0_Pipeline_write_strm_VITIS_LOOP_596_2_fu_182_ap_ready == 1'b1)) begin
+            grp_kernel_cholesky_0_Pipeline_write_strm_VITIS_LOOP_596_2_fu_182_ap_start_reg <= 1'b0;
         end
     end
 end
 
 always @ (posedge ap_clk) begin
-    if (((1'b1 == ap_CS_fsm_state4) & (grp_choleskyAlt_false_3_choleskyTraits_x_complex_x_complex_ap_fixed_s_fu_181_L_im_0_1_ap_vld == 1'b1))) begin
-        L_im_1_fu_128 <= grp_choleskyAlt_false_3_choleskyTraits_x_complex_x_complex_ap_fixed_s_fu_181_L_im_0_1;
+    if (((1'b1 == ap_CS_fsm_state4) & (grp_choleskyAlt_false_3_choleskyTraits_x_complex_x_complex_ap_fixed_s_fu_151_L_im_0_1_ap_vld == 1'b1))) begin
+        L_im_1_fu_104 <= grp_choleskyAlt_false_3_choleskyTraits_x_complex_x_complex_ap_fixed_s_fu_151_L_im_0_1;
     end
 end
 
 always @ (posedge ap_clk) begin
-    if (((1'b1 == ap_CS_fsm_state4) & (grp_choleskyAlt_false_3_choleskyTraits_x_complex_x_complex_ap_fixed_s_fu_181_L_im_0_2_ap_vld == 1'b1))) begin
-        L_im_2_fu_132 <= grp_choleskyAlt_false_3_choleskyTraits_x_complex_x_complex_ap_fixed_s_fu_181_L_im_0_2;
+    if (((1'b1 == ap_CS_fsm_state4) & (grp_choleskyAlt_false_3_choleskyTraits_x_complex_x_complex_ap_fixed_s_fu_151_L_im_0_2_ap_vld == 1'b1))) begin
+        L_im_2_fu_108 <= grp_choleskyAlt_false_3_choleskyTraits_x_complex_x_complex_ap_fixed_s_fu_151_L_im_0_2;
     end
 end
 
 always @ (posedge ap_clk) begin
-    if (((1'b1 == ap_CS_fsm_state4) & (grp_choleskyAlt_false_3_choleskyTraits_x_complex_x_complex_ap_fixed_s_fu_181_L_im_1_0_ap_vld == 1'b1))) begin
-        L_im_3_fu_136 <= grp_choleskyAlt_false_3_choleskyTraits_x_complex_x_complex_ap_fixed_s_fu_181_L_im_1_0;
+    if (((1'b1 == ap_CS_fsm_state4) & (grp_choleskyAlt_false_3_choleskyTraits_x_complex_x_complex_ap_fixed_s_fu_151_L_im_1_0_ap_vld == 1'b1))) begin
+        L_im_3_fu_112 <= grp_choleskyAlt_false_3_choleskyTraits_x_complex_x_complex_ap_fixed_s_fu_151_L_im_1_0;
     end
 end
 
 always @ (posedge ap_clk) begin
-    if (((1'b1 == ap_CS_fsm_state4) & (grp_choleskyAlt_false_3_choleskyTraits_x_complex_x_complex_ap_fixed_s_fu_181_L_im_1_1_ap_vld == 1'b1))) begin
-        L_im_4_fu_140 <= grp_choleskyAlt_false_3_choleskyTraits_x_complex_x_complex_ap_fixed_s_fu_181_L_im_1_1;
+    if (((1'b1 == ap_CS_fsm_state4) & (grp_choleskyAlt_false_3_choleskyTraits_x_complex_x_complex_ap_fixed_s_fu_151_L_im_1_1_ap_vld == 1'b1))) begin
+        L_im_4_fu_116 <= grp_choleskyAlt_false_3_choleskyTraits_x_complex_x_complex_ap_fixed_s_fu_151_L_im_1_1;
     end
 end
 
 always @ (posedge ap_clk) begin
-    if (((1'b1 == ap_CS_fsm_state4) & (grp_choleskyAlt_false_3_choleskyTraits_x_complex_x_complex_ap_fixed_s_fu_181_L_im_1_2_ap_vld == 1'b1))) begin
-        L_im_5_fu_144 <= grp_choleskyAlt_false_3_choleskyTraits_x_complex_x_complex_ap_fixed_s_fu_181_L_im_1_2;
+    if (((1'b1 == ap_CS_fsm_state4) & (grp_choleskyAlt_false_3_choleskyTraits_x_complex_x_complex_ap_fixed_s_fu_151_L_im_1_2_ap_vld == 1'b1))) begin
+        L_im_5_fu_120 <= grp_choleskyAlt_false_3_choleskyTraits_x_complex_x_complex_ap_fixed_s_fu_151_L_im_1_2;
     end
 end
 
 always @ (posedge ap_clk) begin
-    if (((1'b1 == ap_CS_fsm_state4) & (grp_choleskyAlt_false_3_choleskyTraits_x_complex_x_complex_ap_fixed_s_fu_181_L_im_2_0_ap_vld == 1'b1))) begin
-        L_im_6_fu_148 <= grp_choleskyAlt_false_3_choleskyTraits_x_complex_x_complex_ap_fixed_s_fu_181_L_im_2_0;
+    if (((1'b1 == ap_CS_fsm_state4) & (grp_choleskyAlt_false_3_choleskyTraits_x_complex_x_complex_ap_fixed_s_fu_151_L_im_2_0_ap_vld == 1'b1))) begin
+        L_im_6_fu_124 <= grp_choleskyAlt_false_3_choleskyTraits_x_complex_x_complex_ap_fixed_s_fu_151_L_im_2_0;
     end
 end
 
 always @ (posedge ap_clk) begin
-    if (((1'b1 == ap_CS_fsm_state4) & (grp_choleskyAlt_false_3_choleskyTraits_x_complex_x_complex_ap_fixed_s_fu_181_L_im_2_1_ap_vld == 1'b1))) begin
-        L_im_7_fu_152 <= grp_choleskyAlt_false_3_choleskyTraits_x_complex_x_complex_ap_fixed_s_fu_181_L_im_2_1;
+    if (((1'b1 == ap_CS_fsm_state4) & (grp_choleskyAlt_false_3_choleskyTraits_x_complex_x_complex_ap_fixed_s_fu_151_L_im_2_1_ap_vld == 1'b1))) begin
+        L_im_7_fu_128 <= grp_choleskyAlt_false_3_choleskyTraits_x_complex_x_complex_ap_fixed_s_fu_151_L_im_2_1;
     end
 end
 
 always @ (posedge ap_clk) begin
-    if (((1'b1 == ap_CS_fsm_state4) & (grp_choleskyAlt_false_3_choleskyTraits_x_complex_x_complex_ap_fixed_s_fu_181_L_im_2_2_ap_vld == 1'b1))) begin
-        L_im_8_fu_156 <= grp_choleskyAlt_false_3_choleskyTraits_x_complex_x_complex_ap_fixed_s_fu_181_L_im_2_2;
+    if (((1'b1 == ap_CS_fsm_state4) & (grp_choleskyAlt_false_3_choleskyTraits_x_complex_x_complex_ap_fixed_s_fu_151_L_im_2_2_ap_vld == 1'b1))) begin
+        L_im_8_fu_132 <= grp_choleskyAlt_false_3_choleskyTraits_x_complex_x_complex_ap_fixed_s_fu_151_L_im_2_2;
     end
 end
 
 always @ (posedge ap_clk) begin
-    if (((1'b1 == ap_CS_fsm_state4) & (grp_choleskyAlt_false_3_choleskyTraits_x_complex_x_complex_ap_fixed_s_fu_181_L_im_0_0_ap_vld == 1'b1))) begin
-        L_im_fu_124 <= grp_choleskyAlt_false_3_choleskyTraits_x_complex_x_complex_ap_fixed_s_fu_181_L_im_0_0;
+    if (((1'b1 == ap_CS_fsm_state4) & (grp_choleskyAlt_false_3_choleskyTraits_x_complex_x_complex_ap_fixed_s_fu_151_L_im_0_0_ap_vld == 1'b1))) begin
+        L_im_fu_100 <= grp_choleskyAlt_false_3_choleskyTraits_x_complex_x_complex_ap_fixed_s_fu_151_L_im_0_0;
     end
 end
 
 always @ (posedge ap_clk) begin
-    if (((1'b1 == ap_CS_fsm_state4) & (grp_choleskyAlt_false_3_choleskyTraits_x_complex_x_complex_ap_fixed_s_fu_181_L_re_0_1_ap_vld == 1'b1))) begin
-        L_re_1_fu_92 <= grp_choleskyAlt_false_3_choleskyTraits_x_complex_x_complex_ap_fixed_s_fu_181_L_re_0_1;
+    if (((grp_choleskyAlt_false_3_choleskyTraits_x_complex_x_complex_ap_fixed_s_fu_151_L_re_0_1_ap_vld == 1'b1) & (1'b1 == ap_CS_fsm_state4))) begin
+        L_re_1_fu_68 <= grp_choleskyAlt_false_3_choleskyTraits_x_complex_x_complex_ap_fixed_s_fu_151_L_re_0_1;
     end
 end
 
 always @ (posedge ap_clk) begin
-    if (((1'b1 == ap_CS_fsm_state4) & (grp_choleskyAlt_false_3_choleskyTraits_x_complex_x_complex_ap_fixed_s_fu_181_L_re_0_2_ap_vld == 1'b1))) begin
-        L_re_2_fu_96 <= grp_choleskyAlt_false_3_choleskyTraits_x_complex_x_complex_ap_fixed_s_fu_181_L_re_0_2;
+    if (((grp_choleskyAlt_false_3_choleskyTraits_x_complex_x_complex_ap_fixed_s_fu_151_L_re_0_2_ap_vld == 1'b1) & (1'b1 == ap_CS_fsm_state4))) begin
+        L_re_2_fu_72 <= grp_choleskyAlt_false_3_choleskyTraits_x_complex_x_complex_ap_fixed_s_fu_151_L_re_0_2;
     end
 end
 
 always @ (posedge ap_clk) begin
-    if (((1'b1 == ap_CS_fsm_state4) & (grp_choleskyAlt_false_3_choleskyTraits_x_complex_x_complex_ap_fixed_s_fu_181_L_re_1_0_ap_vld == 1'b1))) begin
-        L_re_3_fu_100 <= grp_choleskyAlt_false_3_choleskyTraits_x_complex_x_complex_ap_fixed_s_fu_181_L_re_1_0;
+    if (((grp_choleskyAlt_false_3_choleskyTraits_x_complex_x_complex_ap_fixed_s_fu_151_L_re_1_0_ap_vld == 1'b1) & (1'b1 == ap_CS_fsm_state4))) begin
+        L_re_3_fu_76 <= grp_choleskyAlt_false_3_choleskyTraits_x_complex_x_complex_ap_fixed_s_fu_151_L_re_1_0;
     end
 end
 
 always @ (posedge ap_clk) begin
-    if (((1'b1 == ap_CS_fsm_state4) & (grp_choleskyAlt_false_3_choleskyTraits_x_complex_x_complex_ap_fixed_s_fu_181_L_re_1_1_ap_vld == 1'b1))) begin
-        L_re_4_fu_104 <= grp_choleskyAlt_false_3_choleskyTraits_x_complex_x_complex_ap_fixed_s_fu_181_L_re_1_1;
+    if (((grp_choleskyAlt_false_3_choleskyTraits_x_complex_x_complex_ap_fixed_s_fu_151_L_re_1_1_ap_vld == 1'b1) & (1'b1 == ap_CS_fsm_state4))) begin
+        L_re_4_fu_80 <= grp_choleskyAlt_false_3_choleskyTraits_x_complex_x_complex_ap_fixed_s_fu_151_L_re_1_1;
     end
 end
 
 always @ (posedge ap_clk) begin
-    if (((1'b1 == ap_CS_fsm_state4) & (grp_choleskyAlt_false_3_choleskyTraits_x_complex_x_complex_ap_fixed_s_fu_181_L_re_1_2_ap_vld == 1'b1))) begin
-        L_re_5_fu_108 <= grp_choleskyAlt_false_3_choleskyTraits_x_complex_x_complex_ap_fixed_s_fu_181_L_re_1_2;
+    if (((grp_choleskyAlt_false_3_choleskyTraits_x_complex_x_complex_ap_fixed_s_fu_151_L_re_1_2_ap_vld == 1'b1) & (1'b1 == ap_CS_fsm_state4))) begin
+        L_re_5_fu_84 <= grp_choleskyAlt_false_3_choleskyTraits_x_complex_x_complex_ap_fixed_s_fu_151_L_re_1_2;
     end
 end
 
 always @ (posedge ap_clk) begin
-    if (((1'b1 == ap_CS_fsm_state4) & (grp_choleskyAlt_false_3_choleskyTraits_x_complex_x_complex_ap_fixed_s_fu_181_L_re_2_0_ap_vld == 1'b1))) begin
-        L_re_6_fu_112 <= grp_choleskyAlt_false_3_choleskyTraits_x_complex_x_complex_ap_fixed_s_fu_181_L_re_2_0;
+    if (((grp_choleskyAlt_false_3_choleskyTraits_x_complex_x_complex_ap_fixed_s_fu_151_L_re_2_0_ap_vld == 1'b1) & (1'b1 == ap_CS_fsm_state4))) begin
+        L_re_6_fu_88 <= grp_choleskyAlt_false_3_choleskyTraits_x_complex_x_complex_ap_fixed_s_fu_151_L_re_2_0;
     end
 end
 
 always @ (posedge ap_clk) begin
-    if (((1'b1 == ap_CS_fsm_state4) & (grp_choleskyAlt_false_3_choleskyTraits_x_complex_x_complex_ap_fixed_s_fu_181_L_re_2_1_ap_vld == 1'b1))) begin
-        L_re_7_fu_116 <= grp_choleskyAlt_false_3_choleskyTraits_x_complex_x_complex_ap_fixed_s_fu_181_L_re_2_1;
+    if (((grp_choleskyAlt_false_3_choleskyTraits_x_complex_x_complex_ap_fixed_s_fu_151_L_re_2_1_ap_vld == 1'b1) & (1'b1 == ap_CS_fsm_state4))) begin
+        L_re_7_fu_92 <= grp_choleskyAlt_false_3_choleskyTraits_x_complex_x_complex_ap_fixed_s_fu_151_L_re_2_1;
     end
 end
 
 always @ (posedge ap_clk) begin
-    if (((1'b1 == ap_CS_fsm_state4) & (grp_choleskyAlt_false_3_choleskyTraits_x_complex_x_complex_ap_fixed_s_fu_181_L_re_2_2_ap_vld == 1'b1))) begin
-        L_re_8_fu_120 <= grp_choleskyAlt_false_3_choleskyTraits_x_complex_x_complex_ap_fixed_s_fu_181_L_re_2_2;
+    if (((1'b1 == ap_CS_fsm_state4) & (grp_choleskyAlt_false_3_choleskyTraits_x_complex_x_complex_ap_fixed_s_fu_151_L_re_2_2_ap_vld == 1'b1))) begin
+        L_re_8_fu_96 <= grp_choleskyAlt_false_3_choleskyTraits_x_complex_x_complex_ap_fixed_s_fu_151_L_re_2_2;
     end
 end
 
 always @ (posedge ap_clk) begin
-    if (((1'b1 == ap_CS_fsm_state4) & (grp_choleskyAlt_false_3_choleskyTraits_x_complex_x_complex_ap_fixed_s_fu_181_L_re_0_0_ap_vld == 1'b1))) begin
-        L_re_fu_88 <= grp_choleskyAlt_false_3_choleskyTraits_x_complex_x_complex_ap_fixed_s_fu_181_L_re_0_0;
+    if (((grp_choleskyAlt_false_3_choleskyTraits_x_complex_x_complex_ap_fixed_s_fu_151_L_re_0_0_ap_vld == 1'b1) & (1'b1 == ap_CS_fsm_state4))) begin
+        L_re_fu_64 <= grp_choleskyAlt_false_3_choleskyTraits_x_complex_x_complex_ap_fixed_s_fu_151_L_re_0_0;
     end
 end
 
 always @ (posedge ap_clk) begin
     if ((1'b1 == ap_CS_fsm_state4)) begin
-        ret_reg_617 <= grp_choleskyAlt_false_3_choleskyTraits_x_complex_x_complex_ap_fixed_s_fu_181_ap_return;
+        ret_reg_503 <= grp_choleskyAlt_false_3_choleskyTraits_x_complex_x_complex_ap_fixed_s_fu_151_ap_return;
     end
 end
 
@@ -477,7 +447,7 @@ always @ (*) begin
 end
 
 always @ (*) begin
-    if ((grp_kernel_cholesky_0_Pipeline_read_strm_VITIS_LOOP_583_1_fu_160_ap_done == 1'b0)) begin
+    if ((grp_kernel_cholesky_0_Pipeline_read_strm_VITIS_LOOP_583_1_fu_136_ap_done == 1'b0)) begin
         ap_ST_fsm_state2_blk = 1'b1;
     end else begin
         ap_ST_fsm_state2_blk = 1'b0;
@@ -487,7 +457,7 @@ end
 assign ap_ST_fsm_state3_blk = 1'b0;
 
 always @ (*) begin
-    if ((grp_choleskyAlt_false_3_choleskyTraits_x_complex_x_complex_ap_fixed_s_fu_181_ap_done == 1'b0)) begin
+    if ((grp_choleskyAlt_false_3_choleskyTraits_x_complex_x_complex_ap_fixed_s_fu_151_ap_done == 1'b0)) begin
         ap_ST_fsm_state4_blk = 1'b1;
     end else begin
         ap_ST_fsm_state4_blk = 1'b0;
@@ -497,7 +467,7 @@ end
 assign ap_ST_fsm_state5_blk = 1'b0;
 
 always @ (*) begin
-    if ((grp_kernel_cholesky_0_Pipeline_write_strm_VITIS_LOOP_596_2_fu_218_ap_done == 1'b0)) begin
+    if ((grp_kernel_cholesky_0_Pipeline_write_strm_VITIS_LOOP_596_2_fu_182_ap_done == 1'b0)) begin
         ap_ST_fsm_state6_blk = 1'b1;
     end else begin
         ap_ST_fsm_state6_blk = 1'b0;
@@ -505,7 +475,7 @@ always @ (*) begin
 end
 
 always @ (*) begin
-    if (((1'b1 == ap_CS_fsm_state6) & (grp_kernel_cholesky_0_Pipeline_write_strm_VITIS_LOOP_596_2_fu_218_ap_done == 1'b1))) begin
+    if (((1'b1 == ap_CS_fsm_state6) & (grp_kernel_cholesky_0_Pipeline_write_strm_VITIS_LOOP_596_2_fu_182_ap_done == 1'b1))) begin
         ap_done = 1'b1;
     end else begin
         ap_done = 1'b0;
@@ -521,7 +491,7 @@ always @ (*) begin
 end
 
 always @ (*) begin
-    if (((1'b1 == ap_CS_fsm_state6) & (grp_kernel_cholesky_0_Pipeline_write_strm_VITIS_LOOP_596_2_fu_218_ap_done == 1'b1))) begin
+    if (((1'b1 == ap_CS_fsm_state6) & (grp_kernel_cholesky_0_Pipeline_write_strm_VITIS_LOOP_596_2_fu_182_ap_done == 1'b1))) begin
         ap_ready = 1'b1;
     end else begin
         ap_ready = 1'b0;
@@ -538,7 +508,7 @@ always @ (*) begin
             end
         end
         ap_ST_fsm_state2 : begin
-            if (((grp_kernel_cholesky_0_Pipeline_read_strm_VITIS_LOOP_583_1_fu_160_ap_done == 1'b1) & (1'b1 == ap_CS_fsm_state2))) begin
+            if (((grp_kernel_cholesky_0_Pipeline_read_strm_VITIS_LOOP_583_1_fu_136_ap_done == 1'b1) & (1'b1 == ap_CS_fsm_state2))) begin
                 ap_NS_fsm = ap_ST_fsm_state3;
             end else begin
                 ap_NS_fsm = ap_ST_fsm_state2;
@@ -548,7 +518,7 @@ always @ (*) begin
             ap_NS_fsm = ap_ST_fsm_state4;
         end
         ap_ST_fsm_state4 : begin
-            if (((grp_choleskyAlt_false_3_choleskyTraits_x_complex_x_complex_ap_fixed_s_fu_181_ap_done == 1'b1) & (1'b1 == ap_CS_fsm_state4))) begin
+            if (((grp_choleskyAlt_false_3_choleskyTraits_x_complex_x_complex_ap_fixed_s_fu_151_ap_done == 1'b1) & (1'b1 == ap_CS_fsm_state4))) begin
                 ap_NS_fsm = ap_ST_fsm_state5;
             end else begin
                 ap_NS_fsm = ap_ST_fsm_state4;
@@ -558,7 +528,7 @@ always @ (*) begin
             ap_NS_fsm = ap_ST_fsm_state6;
         end
         ap_ST_fsm_state6 : begin
-            if (((1'b1 == ap_CS_fsm_state6) & (grp_kernel_cholesky_0_Pipeline_write_strm_VITIS_LOOP_596_2_fu_218_ap_done == 1'b1))) begin
+            if (((1'b1 == ap_CS_fsm_state6) & (grp_kernel_cholesky_0_Pipeline_write_strm_VITIS_LOOP_596_2_fu_182_ap_done == 1'b1))) begin
                 ap_NS_fsm = ap_ST_fsm_state1;
             end else begin
                 ap_NS_fsm = ap_ST_fsm_state6;
@@ -582,18 +552,18 @@ assign ap_CS_fsm_state5 = ap_CS_fsm[32'd4];
 
 assign ap_CS_fsm_state6 = ap_CS_fsm[32'd5];
 
-assign ap_return = ret_reg_617;
+assign ap_return = ret_reg_503;
 
-assign grp_choleskyAlt_false_3_choleskyTraits_x_complex_x_complex_ap_fixed_s_fu_181_ap_start = grp_choleskyAlt_false_3_choleskyTraits_x_complex_x_complex_ap_fixed_s_fu_181_ap_start_reg;
+assign grp_choleskyAlt_false_3_choleskyTraits_x_complex_x_complex_ap_fixed_s_fu_151_ap_start = grp_choleskyAlt_false_3_choleskyTraits_x_complex_x_complex_ap_fixed_s_fu_151_ap_start_reg;
 
-assign grp_kernel_cholesky_0_Pipeline_read_strm_VITIS_LOOP_583_1_fu_160_ap_start = grp_kernel_cholesky_0_Pipeline_read_strm_VITIS_LOOP_583_1_fu_160_ap_start_reg;
+assign grp_kernel_cholesky_0_Pipeline_read_strm_VITIS_LOOP_583_1_fu_136_ap_start = grp_kernel_cholesky_0_Pipeline_read_strm_VITIS_LOOP_583_1_fu_136_ap_start_reg;
 
-assign grp_kernel_cholesky_0_Pipeline_write_strm_VITIS_LOOP_596_2_fu_218_ap_start = grp_kernel_cholesky_0_Pipeline_write_strm_VITIS_LOOP_596_2_fu_218_ap_start_reg;
+assign grp_kernel_cholesky_0_Pipeline_write_strm_VITIS_LOOP_596_2_fu_182_ap_start = grp_kernel_cholesky_0_Pipeline_write_strm_VITIS_LOOP_596_2_fu_182_ap_start_reg;
 
-assign matrixAStrm_read = grp_kernel_cholesky_0_Pipeline_read_strm_VITIS_LOOP_583_1_fu_160_matrixAStrm_read;
+assign matrixAStrm_read = grp_kernel_cholesky_0_Pipeline_read_strm_VITIS_LOOP_583_1_fu_136_matrixAStrm_read;
 
-assign matrixLStrm_din = grp_kernel_cholesky_0_Pipeline_write_strm_VITIS_LOOP_596_2_fu_218_matrixLStrm_din;
+assign matrixLStrm_din = grp_kernel_cholesky_0_Pipeline_write_strm_VITIS_LOOP_596_2_fu_182_matrixLStrm_din;
 
-assign matrixLStrm_write = grp_kernel_cholesky_0_Pipeline_write_strm_VITIS_LOOP_596_2_fu_218_matrixLStrm_write;
+assign matrixLStrm_write = grp_kernel_cholesky_0_Pipeline_write_strm_VITIS_LOOP_596_2_fu_182_matrixLStrm_write;
 
 endmodule //kernel_cholesky_0

@@ -60,7 +60,7 @@
 
 <AreaEstimates>
 <Resources>
-<FF>49</FF>
+<FF>51</FF>
 <LUT>199</LUT>
 <BRAM_18K>0</BRAM_18K>
 <DSP>0</DSP>
@@ -275,14 +275,14 @@
 <Attribute>data</Attribute>
 </RtlPorts>
 <RtlPorts>
-<name>L_im_load</name>
-<Object>L_im_load</Object>
+<name>zext_ln575_3</name>
+<Object>zext_ln575_3</Object>
 <Type>scalar</Type>
 <Scope></Scope>
 <IOProtocol>ap_none</IOProtocol>
 <IOConfig></IOConfig>
 <Dir>in</Dir>
-<Bits>16</Bits>
+<Bits>1</Bits>
 <Attribute>data</Attribute>
 </RtlPorts>
 <RtlPorts>
@@ -308,8 +308,8 @@
 <Attribute>data</Attribute>
 </RtlPorts>
 <RtlPorts>
-<name>zext_ln575_3</name>
-<Object>zext_ln575_3</Object>
+<name>zext_ln575_4</name>
+<Object>zext_ln575_4</Object>
 <Type>scalar</Type>
 <Scope></Scope>
 <IOProtocol>ap_none</IOProtocol>
@@ -319,14 +319,14 @@
 <Attribute>data</Attribute>
 </RtlPorts>
 <RtlPorts>
-<name>L_im_4_load</name>
-<Object>L_im_4_load</Object>
+<name>zext_ln575_5</name>
+<Object>zext_ln575_5</Object>
 <Type>scalar</Type>
 <Scope></Scope>
 <IOProtocol>ap_none</IOProtocol>
 <IOConfig></IOConfig>
 <Dir>in</Dir>
-<Bits>16</Bits>
+<Bits>1</Bits>
 <Attribute>data</Attribute>
 </RtlPorts>
 <RtlPorts>

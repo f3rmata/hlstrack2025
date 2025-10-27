@@ -62409,7 +62409,7 @@ init_loop:
 row_loop:
     for (int i = 0; i < RowsColsA; i++) {
 #pragma HLS LOOP_TRIPCOUNT min=1 max=16
-#pragma HLS PIPELINE II=2
+#pragma HLS UNROLL factor=2
 
 
  typename CholeskyTraits::ACCUM_T square_sum;

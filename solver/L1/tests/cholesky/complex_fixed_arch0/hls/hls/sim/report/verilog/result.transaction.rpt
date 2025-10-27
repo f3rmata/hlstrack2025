@@ -1,9 +1,9 @@
                              latency        interval
-transaction       0:             282             283
-transaction       1:             282             283
-transaction       2:             282             283
-transaction       3:             282             283
-transaction       4:             282             283
-transaction       5:             282             283
-transaction       6:             282             283
-transaction       7:             282               x
+transaction       0:             227             228
+transaction       1:             227             228
+transaction       2:             227             228
+transaction       3:             227             228
+transaction       4:             227             228
+transaction       5:             227             228
+transaction       6:             227             228
+transaction       7:             227               x

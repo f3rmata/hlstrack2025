@@ -1,7 +1,7 @@
 <profile>
 
 <section name = "Vitis HLS Report for 'choleskyAlt_false_3_choleskyTraits_x_complex_x_complex_ap_fixed_s'" level="0">
-<item name = "Date">Mon Oct 27 20:02:44 2025
+<item name = "Date">Mon Oct 27 20:38:57 2025
 </item>
 <item name = "Version">2024.2 (Build 5238294 on Nov  8 2024)</item>
 <item name = "Project">hls</item>
@@ -24,20 +24,21 @@
 <section name = "" level="1">
 <item name = "Summary"><table name="" hasTotal="0">
 <keys size="8">, min, max, min, max, min, max, Type</keys>
-<column name="">214, 322, 1.498 us, 2.254 us, 214, 322, no</column>
+<column name="">278, 278, 1.946 us, 1.946 us, 222, 222, loop auto-rewind stp (delay=0 clock cycles(s))</column>
 </table>
 </item>
 <item name = "Detail">
 <section name = "" level="1">
 <item name = "Instance"><table name="" hasTotal="0">
 <keys size="9">Instance, Module, min, max, min, max, min, max, Type</keys>
+<column name="grp_cholesky_prod_sum_mult_ap_fixed_ap_fixed_ap_fixed_34_2_4_0_0_s_fu_606">cholesky_prod_sum_mult_ap_fixed_ap_fixed_ap_fixed_34_2_4_0_0_s, 4, 4, 28.000 ns, 28.000 ns, 1, 1, yes</column>
+<column name="grp_operator_mul_assign_fu_613">operator_mul_assign, 2, 2, 14.000 ns, 14.000 ns, 1, 1, yes</column>
+<column name="grp_x_sqrt_17_2_4_0_0_s_fu_621">x_sqrt_17_2_4_0_0_s, 64, 64, 0.448 us, 0.448 us, 1, 1, yes</column>
 </table>
 </item>
 <item name = "Loop"><table name="" hasTotal="0">
 <keys size="8">Loop Name, min, max, Latency, achieved, target, Count, Pipelined</keys>
-<column name="- row_loop">213, 321, 71 ~ 107, -, -, 3, no</column>
-<column name=" + col_loop">0, 36, 13 ~ 18, -, -, 0 ~ 2, no</column>
-<column name="  ++ sum_loop">0, 5, 5, -, -, 0 ~ 1, no</column>
+<column name="- row_loop">276, 276, 130, 74, 1, 2, yes</column>
 </table>
 </item>
 </section>

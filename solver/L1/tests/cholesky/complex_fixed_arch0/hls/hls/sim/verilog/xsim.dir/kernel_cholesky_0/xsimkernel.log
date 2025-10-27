@@ -1,7 +1,7 @@
-Running: xsim.dir/kernel_cholesky_0/xsimk -simmode gui -wdb kernel_cholesky_0.wdb -simrunnum 0 -socket 50729
+Running: xsim.dir/kernel_cholesky_0/xsimk -simmode gui -wdb kernel_cholesky_0.wdb -simrunnum 0 -socket 48283
 Design successfully loaded
-Design Loading Memory Usage: 191164 KB (Peak: 191164 KB)
-Design Loading CPU Usage: 610 ms
+Design Loading Memory Usage: 191632 KB (Peak: 191632 KB)
+Design Loading CPU Usage: 600 ms
 Simulation completed
-Simulation Memory Usage: 281952 KB (Peak: 330432 KB)
-Simulation CPU Usage: 800 ms
+Simulation Memory Usage: 282424 KB (Peak: 330900 KB)
+Simulation CPU Usage: 790 ms

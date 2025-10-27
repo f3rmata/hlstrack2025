@@ -187,7 +187,7 @@
         <spirit:parameters>
           <spirit:parameter>
             <spirit:name>viewChecksum</spirit:name>
-            <spirit:value>b8473e5d</spirit:value>
+            <spirit:value>6c5db1cc</spirit:value>
           </spirit:parameter>
         </spirit:parameters>
       </spirit:view>
@@ -206,7 +206,7 @@
         <spirit:parameters>
           <spirit:parameter>
             <spirit:name>viewChecksum</spirit:name>
-            <spirit:value>97e8b3b5</spirit:value>
+            <spirit:value>a6295db4</spirit:value>
           </spirit:parameter>
         </spirit:parameters>
       </spirit:view>
@@ -225,7 +225,7 @@
         <spirit:parameters>
           <spirit:parameter>
             <spirit:name>viewChecksum</spirit:name>
-            <spirit:value>83683878</spirit:value>
+            <spirit:value>10c29070</spirit:value>
           </spirit:parameter>
         </spirit:parameters>
       </spirit:view>
@@ -244,7 +244,7 @@
         <spirit:parameters>
           <spirit:parameter>
             <spirit:name>viewChecksum</spirit:name>
-            <spirit:value>ad7a0fbe</spirit:value>
+            <spirit:value>6e2e1733</spirit:value>
           </spirit:parameter>
         </spirit:parameters>
       </spirit:view>
@@ -492,7 +492,7 @@
         <spirit:userFileType>USED_IN_out_of_context</spirit:userFileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>hdl/ip/kernel_cholesky_0_dsqrt_64ns_64ns_64_57_no_dsp_1_ip.v</spirit:name>
+        <spirit:name>hdl/ip/kernel_cholesky_0_dsqrt_64ns_64ns_64_57_no_dsp_0_ip.v</spirit:name>
         <spirit:fileType>verilogSource</spirit:fileType>
       </spirit:file>
       <spirit:file>
@@ -504,7 +504,11 @@
         <spirit:fileType>verilogSource</spirit:fileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>hdl/verilog/kernel_cholesky_0_bitselect_1ns_54ns_32s_1_1_1.v</spirit:name>
+        <spirit:name>hdl/verilog/kernel_cholesky_0_bitselect_1ns_54ns_32s_1_1_0.v</spirit:name>
+        <spirit:fileType>verilogSource</spirit:fileType>
+      </spirit:file>
+      <spirit:file>
+        <spirit:name>hdl/verilog/kernel_cholesky_0_cholesky_prod_sum_mult_ap_fixed_ap_fixed_ap_fixed_34_2_4_0_0_s.v</spirit:name>
         <spirit:fileType>verilogSource</spirit:fileType>
       </spirit:file>
       <spirit:file>
@@ -512,7 +516,7 @@
         <spirit:fileType>verilogSource</spirit:fileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>hdl/verilog/kernel_cholesky_0_ctlz_17_17_1_1.v</spirit:name>
+        <spirit:name>hdl/verilog/kernel_cholesky_0_ctlz_17_17_1_0.v</spirit:name>
         <spirit:fileType>verilogSource</spirit:fileType>
       </spirit:file>
       <spirit:file>
@@ -520,7 +524,7 @@
         <spirit:fileType>verilogSource</spirit:fileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>hdl/verilog/kernel_cholesky_0_dsqrt_64ns_64ns_64_57_no_dsp_1.v</spirit:name>
+        <spirit:name>hdl/verilog/kernel_cholesky_0_dsqrt_64ns_64ns_64_57_no_dsp_0.v</spirit:name>
         <spirit:fileType>verilogSource</spirit:fileType>
       </spirit:file>
       <spirit:file>
@@ -548,7 +552,15 @@
         <spirit:fileType>verilogSource</spirit:fileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>hdl/verilog/kernel_cholesky_0_mul_35s_33s_68_3_1.v</spirit:name>
+        <spirit:name>hdl/verilog/kernel_cholesky_0_mul_32s_33s_65_3_1.v</spirit:name>
+        <spirit:fileType>verilogSource</spirit:fileType>
+      </spirit:file>
+      <spirit:file>
+        <spirit:name>hdl/verilog/kernel_cholesky_0_operator_mul_assign.v</spirit:name>
+        <spirit:fileType>verilogSource</spirit:fileType>
+      </spirit:file>
+      <spirit:file>
+        <spirit:name>hdl/verilog/kernel_cholesky_0_sparsemux_7_2_1_1_0.v</spirit:name>
         <spirit:fileType>verilogSource</spirit:fileType>
       </spirit:file>
       <spirit:file>
@@ -556,15 +568,11 @@
         <spirit:fileType>verilogSource</spirit:fileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>hdl/verilog/kernel_cholesky_0_sparsemux_7_2_1_1_1_x.v</spirit:name>
-        <spirit:fileType>verilogSource</spirit:fileType>
-      </spirit:file>
-      <spirit:file>
         <spirit:name>hdl/verilog/kernel_cholesky_0_sparsemux_7_2_16_1_1.v</spirit:name>
         <spirit:fileType>verilogSource</spirit:fileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>hdl/verilog/kernel_cholesky_0_sparsemux_7_2_17_1_1.v</spirit:name>
+        <spirit:name>hdl/verilog/kernel_cholesky_0_sparsemux_7_2_17_1_0.v</spirit:name>
         <spirit:fileType>verilogSource</spirit:fileType>
       </spirit:file>
       <spirit:file>
@@ -572,7 +580,11 @@
         <spirit:fileType>verilogSource</spirit:fileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>hdl/verilog/kernel_cholesky_0_sparsemux_7_2_35_1_1.v</spirit:name>
+        <spirit:name>hdl/verilog/kernel_cholesky_0_sparsemux_9_3_17_1_0.v</spirit:name>
+        <spirit:fileType>verilogSource</spirit:fileType>
+      </spirit:file>
+      <spirit:file>
+        <spirit:name>hdl/verilog/kernel_cholesky_0_x_sqrt_17_2_4_0_0_s.v</spirit:name>
         <spirit:fileType>verilogSource</spirit:fileType>
       </spirit:file>
       <spirit:file>
@@ -593,7 +605,7 @@
     <spirit:fileSet>
       <spirit:name>xilinx_verilogbehavioralsimulation_view_fileset</spirit:name>
       <spirit:file>
-        <spirit:name>hdl/ip/kernel_cholesky_0_dsqrt_64ns_64ns_64_57_no_dsp_1_ip.v</spirit:name>
+        <spirit:name>hdl/ip/kernel_cholesky_0_dsqrt_64ns_64ns_64_57_no_dsp_0_ip.v</spirit:name>
         <spirit:fileType>verilogSource</spirit:fileType>
         <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
       </spirit:file>
@@ -608,7 +620,12 @@
         <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>hdl/verilog/kernel_cholesky_0_bitselect_1ns_54ns_32s_1_1_1.v</spirit:name>
+        <spirit:name>hdl/verilog/kernel_cholesky_0_bitselect_1ns_54ns_32s_1_1_0.v</spirit:name>
+        <spirit:fileType>verilogSource</spirit:fileType>
+        <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
+      </spirit:file>
+      <spirit:file>
+        <spirit:name>hdl/verilog/kernel_cholesky_0_cholesky_prod_sum_mult_ap_fixed_ap_fixed_ap_fixed_34_2_4_0_0_s.v</spirit:name>
         <spirit:fileType>verilogSource</spirit:fileType>
         <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
       </spirit:file>
@@ -618,7 +635,7 @@
         <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>hdl/verilog/kernel_cholesky_0_ctlz_17_17_1_1.v</spirit:name>
+        <spirit:name>hdl/verilog/kernel_cholesky_0_ctlz_17_17_1_0.v</spirit:name>
         <spirit:fileType>verilogSource</spirit:fileType>
         <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
       </spirit:file>
@@ -628,7 +645,7 @@
         <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>hdl/verilog/kernel_cholesky_0_dsqrt_64ns_64ns_64_57_no_dsp_1.v</spirit:name>
+        <spirit:name>hdl/verilog/kernel_cholesky_0_dsqrt_64ns_64ns_64_57_no_dsp_0.v</spirit:name>
         <spirit:fileType>verilogSource</spirit:fileType>
         <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
       </spirit:file>
@@ -663,7 +680,17 @@
         <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>hdl/verilog/kernel_cholesky_0_mul_35s_33s_68_3_1.v</spirit:name>
+        <spirit:name>hdl/verilog/kernel_cholesky_0_mul_32s_33s_65_3_1.v</spirit:name>
+        <spirit:fileType>verilogSource</spirit:fileType>
+        <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
+      </spirit:file>
+      <spirit:file>
+        <spirit:name>hdl/verilog/kernel_cholesky_0_operator_mul_assign.v</spirit:name>
+        <spirit:fileType>verilogSource</spirit:fileType>
+        <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
+      </spirit:file>
+      <spirit:file>
+        <spirit:name>hdl/verilog/kernel_cholesky_0_sparsemux_7_2_1_1_0.v</spirit:name>
         <spirit:fileType>verilogSource</spirit:fileType>
         <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
       </spirit:file>
@@ -673,17 +700,12 @@
         <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>hdl/verilog/kernel_cholesky_0_sparsemux_7_2_1_1_1_x.v</spirit:name>
-        <spirit:fileType>verilogSource</spirit:fileType>
-        <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
-      </spirit:file>
-      <spirit:file>
         <spirit:name>hdl/verilog/kernel_cholesky_0_sparsemux_7_2_16_1_1.v</spirit:name>
         <spirit:fileType>verilogSource</spirit:fileType>
         <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>hdl/verilog/kernel_cholesky_0_sparsemux_7_2_17_1_1.v</spirit:name>
+        <spirit:name>hdl/verilog/kernel_cholesky_0_sparsemux_7_2_17_1_0.v</spirit:name>
         <spirit:fileType>verilogSource</spirit:fileType>
         <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
       </spirit:file>
@@ -693,7 +715,12 @@
         <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>hdl/verilog/kernel_cholesky_0_sparsemux_7_2_35_1_1.v</spirit:name>
+        <spirit:name>hdl/verilog/kernel_cholesky_0_sparsemux_9_3_17_1_0.v</spirit:name>
+        <spirit:fileType>verilogSource</spirit:fileType>
+        <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
+      </spirit:file>
+      <spirit:file>
+        <spirit:name>hdl/verilog/kernel_cholesky_0_x_sqrt_17_2_4_0_0_s.v</spirit:name>
         <spirit:fileType>verilogSource</spirit:fileType>
         <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
       </spirit:file>
@@ -721,7 +748,7 @@
         <spirit:userFileType>USED_IN_out_of_context</spirit:userFileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>hdl/ip/kernel_cholesky_0_dsqrt_64ns_64ns_64_57_no_dsp_1_ip.v</spirit:name>
+        <spirit:name>hdl/ip/kernel_cholesky_0_dsqrt_64ns_64ns_64_57_no_dsp_0_ip.v</spirit:name>
         <spirit:fileType>verilogSource</spirit:fileType>
       </spirit:file>
       <spirit:file>
@@ -733,7 +760,11 @@
         <spirit:fileType>verilogSource</spirit:fileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>hdl/vhdl/kernel_cholesky_0_bitselect_1ns_54ns_32s_1_1_1.vhd</spirit:name>
+        <spirit:name>hdl/vhdl/kernel_cholesky_0_bitselect_1ns_54ns_32s_1_1_0.vhd</spirit:name>
+        <spirit:fileType>vhdlSource</spirit:fileType>
+      </spirit:file>
+      <spirit:file>
+        <spirit:name>hdl/vhdl/kernel_cholesky_0_cholesky_prod_sum_mult_ap_fixed_ap_fixed_ap_fixed_34_2_4_0_0_s.vhd</spirit:name>
         <spirit:fileType>vhdlSource</spirit:fileType>
       </spirit:file>
       <spirit:file>
@@ -741,7 +772,7 @@
         <spirit:fileType>vhdlSource</spirit:fileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>hdl/vhdl/kernel_cholesky_0_ctlz_17_17_1_1.vhd</spirit:name>
+        <spirit:name>hdl/vhdl/kernel_cholesky_0_ctlz_17_17_1_0.vhd</spirit:name>
         <spirit:fileType>vhdlSource</spirit:fileType>
       </spirit:file>
       <spirit:file>
@@ -749,7 +780,7 @@
         <spirit:fileType>vhdlSource</spirit:fileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>hdl/vhdl/kernel_cholesky_0_dsqrt_64ns_64ns_64_57_no_dsp_1.vhd</spirit:name>
+        <spirit:name>hdl/vhdl/kernel_cholesky_0_dsqrt_64ns_64ns_64_57_no_dsp_0.vhd</spirit:name>
         <spirit:fileType>vhdlSource</spirit:fileType>
       </spirit:file>
       <spirit:file>
@@ -777,7 +808,15 @@
         <spirit:fileType>vhdlSource</spirit:fileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>hdl/vhdl/kernel_cholesky_0_mul_35s_33s_68_3_1.vhd</spirit:name>
+        <spirit:name>hdl/vhdl/kernel_cholesky_0_mul_32s_33s_65_3_1.vhd</spirit:name>
+        <spirit:fileType>vhdlSource</spirit:fileType>
+      </spirit:file>
+      <spirit:file>
+        <spirit:name>hdl/vhdl/kernel_cholesky_0_operator_mul_assign.vhd</spirit:name>
+        <spirit:fileType>vhdlSource</spirit:fileType>
+      </spirit:file>
+      <spirit:file>
+        <spirit:name>hdl/vhdl/kernel_cholesky_0_sparsemux_7_2_1_1_0.vhd</spirit:name>
         <spirit:fileType>vhdlSource</spirit:fileType>
       </spirit:file>
       <spirit:file>
@@ -785,15 +824,11 @@
         <spirit:fileType>vhdlSource</spirit:fileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>hdl/vhdl/kernel_cholesky_0_sparsemux_7_2_1_1_1_x.vhd</spirit:name>
-        <spirit:fileType>vhdlSource</spirit:fileType>
-      </spirit:file>
-      <spirit:file>
         <spirit:name>hdl/vhdl/kernel_cholesky_0_sparsemux_7_2_16_1_1.vhd</spirit:name>
         <spirit:fileType>vhdlSource</spirit:fileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>hdl/vhdl/kernel_cholesky_0_sparsemux_7_2_17_1_1.vhd</spirit:name>
+        <spirit:name>hdl/vhdl/kernel_cholesky_0_sparsemux_7_2_17_1_0.vhd</spirit:name>
         <spirit:fileType>vhdlSource</spirit:fileType>
       </spirit:file>
       <spirit:file>
@@ -801,13 +836,17 @@
         <spirit:fileType>vhdlSource</spirit:fileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>hdl/vhdl/kernel_cholesky_0_sparsemux_7_2_35_1_1.vhd</spirit:name>
+        <spirit:name>hdl/vhdl/kernel_cholesky_0_sparsemux_9_3_17_1_0.vhd</spirit:name>
+        <spirit:fileType>vhdlSource</spirit:fileType>
+      </spirit:file>
+      <spirit:file>
+        <spirit:name>hdl/vhdl/kernel_cholesky_0_x_sqrt_17_2_4_0_0_s.vhd</spirit:name>
         <spirit:fileType>vhdlSource</spirit:fileType>
       </spirit:file>
       <spirit:file>
         <spirit:name>hdl/vhdl/kernel_cholesky_0.vhd</spirit:name>
         <spirit:fileType>vhdlSource</spirit:fileType>
-        <spirit:userFileType>CHECKSUM_fb683edd</spirit:userFileType>
+        <spirit:userFileType>CHECKSUM_c259fdd4</spirit:userFileType>
       </spirit:file>
     </spirit:fileSet>
     <spirit:fileSet>
@@ -823,7 +862,7 @@
     <spirit:fileSet>
       <spirit:name>xilinx_vhdlbehavioralsimulation_view_fileset</spirit:name>
       <spirit:file>
-        <spirit:name>hdl/ip/kernel_cholesky_0_dsqrt_64ns_64ns_64_57_no_dsp_1_ip.v</spirit:name>
+        <spirit:name>hdl/ip/kernel_cholesky_0_dsqrt_64ns_64ns_64_57_no_dsp_0_ip.v</spirit:name>
         <spirit:fileType>verilogSource</spirit:fileType>
         <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
       </spirit:file>
@@ -838,7 +877,12 @@
         <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>hdl/vhdl/kernel_cholesky_0_bitselect_1ns_54ns_32s_1_1_1.vhd</spirit:name>
+        <spirit:name>hdl/vhdl/kernel_cholesky_0_bitselect_1ns_54ns_32s_1_1_0.vhd</spirit:name>
+        <spirit:fileType>vhdlSource</spirit:fileType>
+        <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
+      </spirit:file>
+      <spirit:file>
+        <spirit:name>hdl/vhdl/kernel_cholesky_0_cholesky_prod_sum_mult_ap_fixed_ap_fixed_ap_fixed_34_2_4_0_0_s.vhd</spirit:name>
         <spirit:fileType>vhdlSource</spirit:fileType>
         <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
       </spirit:file>
@@ -848,7 +892,7 @@
         <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>hdl/vhdl/kernel_cholesky_0_ctlz_17_17_1_1.vhd</spirit:name>
+        <spirit:name>hdl/vhdl/kernel_cholesky_0_ctlz_17_17_1_0.vhd</spirit:name>
         <spirit:fileType>vhdlSource</spirit:fileType>
         <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
       </spirit:file>
@@ -858,7 +902,7 @@
         <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>hdl/vhdl/kernel_cholesky_0_dsqrt_64ns_64ns_64_57_no_dsp_1.vhd</spirit:name>
+        <spirit:name>hdl/vhdl/kernel_cholesky_0_dsqrt_64ns_64ns_64_57_no_dsp_0.vhd</spirit:name>
         <spirit:fileType>vhdlSource</spirit:fileType>
         <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
       </spirit:file>
@@ -893,7 +937,17 @@
         <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>hdl/vhdl/kernel_cholesky_0_mul_35s_33s_68_3_1.vhd</spirit:name>
+        <spirit:name>hdl/vhdl/kernel_cholesky_0_mul_32s_33s_65_3_1.vhd</spirit:name>
+        <spirit:fileType>vhdlSource</spirit:fileType>
+        <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
+      </spirit:file>
+      <spirit:file>
+        <spirit:name>hdl/vhdl/kernel_cholesky_0_operator_mul_assign.vhd</spirit:name>
+        <spirit:fileType>vhdlSource</spirit:fileType>
+        <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
+      </spirit:file>
+      <spirit:file>
+        <spirit:name>hdl/vhdl/kernel_cholesky_0_sparsemux_7_2_1_1_0.vhd</spirit:name>
         <spirit:fileType>vhdlSource</spirit:fileType>
         <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
       </spirit:file>
@@ -903,17 +957,12 @@
         <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>hdl/vhdl/kernel_cholesky_0_sparsemux_7_2_1_1_1_x.vhd</spirit:name>
-        <spirit:fileType>vhdlSource</spirit:fileType>
-        <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
-      </spirit:file>
-      <spirit:file>
         <spirit:name>hdl/vhdl/kernel_cholesky_0_sparsemux_7_2_16_1_1.vhd</spirit:name>
         <spirit:fileType>vhdlSource</spirit:fileType>
         <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>hdl/vhdl/kernel_cholesky_0_sparsemux_7_2_17_1_1.vhd</spirit:name>
+        <spirit:name>hdl/vhdl/kernel_cholesky_0_sparsemux_7_2_17_1_0.vhd</spirit:name>
         <spirit:fileType>vhdlSource</spirit:fileType>
         <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
       </spirit:file>
@@ -923,7 +972,12 @@
         <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>hdl/vhdl/kernel_cholesky_0_sparsemux_7_2_35_1_1.vhd</spirit:name>
+        <spirit:name>hdl/vhdl/kernel_cholesky_0_sparsemux_9_3_17_1_0.vhd</spirit:name>
+        <spirit:fileType>vhdlSource</spirit:fileType>
+        <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
+      </spirit:file>
+      <spirit:file>
+        <spirit:name>hdl/vhdl/kernel_cholesky_0_x_sqrt_17_2_4_0_0_s.vhd</spirit:name>
         <spirit:fileType>vhdlSource</spirit:fileType>
         <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
       </spirit:file>
@@ -995,11 +1049,11 @@
     </spirit:parameter>
     <spirit:parameter>
       <spirit:name>latency</spirit:name>
-      <spirit:value spirit:id="PARAM_VALUE.latency" spirit:order="4">242</spirit:value>
+      <spirit:value spirit:id="PARAM_VALUE.latency" spirit:order="4">307</spirit:value>
     </spirit:parameter>
     <spirit:parameter>
       <spirit:name>II</spirit:name>
-      <spirit:value spirit:id="PARAM_VALUE.II" spirit:order="5">243 ~ 351</spirit:value>
+      <spirit:value spirit:id="PARAM_VALUE.II" spirit:order="5">308</spirit:value>
     </spirit:parameter>
   </spirit:parameters>
   <spirit:vendorExtensions>
@@ -1012,8 +1066,8 @@
       </xilinx:taxonomies>
       <xilinx:displayName>Kernel_cholesky_0</xilinx:displayName>
       <xilinx:definitionSource>HLS</xilinx:definitionSource>
-      <xilinx:coreRevision>2114322362</xilinx:coreRevision>
-      <xilinx:coreCreationDateTime>2025-10-27T12:02:58Z</xilinx:coreCreationDateTime>
+      <xilinx:coreRevision>2114322398</xilinx:coreRevision>
+      <xilinx:coreCreationDateTime>2025-10-27T12:39:11Z</xilinx:coreCreationDateTime>
       <xilinx:sdxKernelAttributes>
         <xilinx:sdx_kernel>true</xilinx:sdx_kernel>
         <xilinx:sdx_kernel_type>hls</xilinx:sdx_kernel_type>
@@ -1022,9 +1076,9 @@
     <xilinx:packagingInfo>
       <xilinx:xilinxVersion>2024.2</xilinx:xilinxVersion>
       <xilinx:checksum xilinx:scope="busInterfaces" xilinx:value="90b56944"/>
-      <xilinx:checksum xilinx:scope="fileGroups" xilinx:value="a4eb290c"/>
+      <xilinx:checksum xilinx:scope="fileGroups" xilinx:value="00f68681"/>
       <xilinx:checksum xilinx:scope="ports" xilinx:value="5edbe0ef"/>
-      <xilinx:checksum xilinx:scope="parameters" xilinx:value="05317c7b"/>
+      <xilinx:checksum xilinx:scope="parameters" xilinx:value="a0593a95"/>
     </xilinx:packagingInfo>
   </spirit:vendorExtensions>
 </spirit:component>

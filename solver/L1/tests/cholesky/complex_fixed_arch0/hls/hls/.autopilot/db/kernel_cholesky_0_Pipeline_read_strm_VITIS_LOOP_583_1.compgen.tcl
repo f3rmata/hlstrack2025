@@ -26,14 +26,14 @@ eval "cg_default_interface_gen_dc { \
 if {${::AESL::PGuard_autoexp_gen}} {
 eval "cg_default_interface_gen_dc { \
     id 2 \
-    name p_0_0_0_0_i47_out \
+    name p_0_0_0_0_i50_out \
     type other \
     dir O \
     reset_level 1 \
     sync_rst true \
-    corename dc_p_0_0_0_0_i47_out \
+    corename dc_p_0_0_0_0_i50_out \
     op interface \
-    ports { p_0_0_0_0_i47_out { O 16 vector } p_0_0_0_0_i47_out_ap_vld { O 1 bit } } \
+    ports { p_0_0_0_0_i50_out { O 16 vector } p_0_0_0_0_i50_out_ap_vld { O 1 bit } } \
 } "
 }
 
@@ -41,36 +41,6 @@ eval "cg_default_interface_gen_dc { \
 if {${::AESL::PGuard_autoexp_gen}} {
 eval "cg_default_interface_gen_dc { \
     id 3 \
-    name p_0_0_0_0_i44_out \
-    type other \
-    dir O \
-    reset_level 1 \
-    sync_rst true \
-    corename dc_p_0_0_0_0_i44_out \
-    op interface \
-    ports { p_0_0_0_0_i44_out { O 16 vector } p_0_0_0_0_i44_out_ap_vld { O 1 bit } } \
-} "
-}
-
-# Direct connection:
-if {${::AESL::PGuard_autoexp_gen}} {
-eval "cg_default_interface_gen_dc { \
-    id 4 \
-    name p_0_0_0_0_i41_out \
-    type other \
-    dir O \
-    reset_level 1 \
-    sync_rst true \
-    corename dc_p_0_0_0_0_i41_out \
-    op interface \
-    ports { p_0_0_0_0_i41_out { O 16 vector } p_0_0_0_0_i41_out_ap_vld { O 1 bit } } \
-} "
-}
-
-# Direct connection:
-if {${::AESL::PGuard_autoexp_gen}} {
-eval "cg_default_interface_gen_dc { \
-    id 5 \
     name p_1_0_0_0_i36_out \
     type other \
     dir O \
@@ -85,7 +55,7 @@ eval "cg_default_interface_gen_dc { \
 # Direct connection:
 if {${::AESL::PGuard_autoexp_gen}} {
 eval "cg_default_interface_gen_dc { \
-    id 6 \
+    id 4 \
     name p_0_0_0_0_i33_out \
     type other \
     dir O \
@@ -100,22 +70,7 @@ eval "cg_default_interface_gen_dc { \
 # Direct connection:
 if {${::AESL::PGuard_autoexp_gen}} {
 eval "cg_default_interface_gen_dc { \
-    id 7 \
-    name p_1_0_0_0_i30_out \
-    type other \
-    dir O \
-    reset_level 1 \
-    sync_rst true \
-    corename dc_p_1_0_0_0_i30_out \
-    op interface \
-    ports { p_1_0_0_0_i30_out { O 16 vector } p_1_0_0_0_i30_out_ap_vld { O 1 bit } } \
-} "
-}
-
-# Direct connection:
-if {${::AESL::PGuard_autoexp_gen}} {
-eval "cg_default_interface_gen_dc { \
-    id 8 \
+    id 5 \
     name p_0_0_0_0_i27_out \
     type other \
     dir O \
@@ -130,7 +85,7 @@ eval "cg_default_interface_gen_dc { \
 # Direct connection:
 if {${::AESL::PGuard_autoexp_gen}} {
 eval "cg_default_interface_gen_dc { \
-    id 9 \
+    id 6 \
     name p_1_0_0_0_i24_out \
     type other \
     dir O \
@@ -145,7 +100,7 @@ eval "cg_default_interface_gen_dc { \
 # Direct connection:
 if {${::AESL::PGuard_autoexp_gen}} {
 eval "cg_default_interface_gen_dc { \
-    id 10 \
+    id 7 \
     name p_0_0_0_0_i21_out \
     type other \
     dir O \
@@ -160,7 +115,7 @@ eval "cg_default_interface_gen_dc { \
 # Direct connection:
 if {${::AESL::PGuard_autoexp_gen}} {
 eval "cg_default_interface_gen_dc { \
-    id 11 \
+    id 8 \
     name p_1_0_0_0_i20_out \
     type other \
     dir O \
@@ -175,7 +130,7 @@ eval "cg_default_interface_gen_dc { \
 # Direct connection:
 if {${::AESL::PGuard_autoexp_gen}} {
 eval "cg_default_interface_gen_dc { \
-    id 12 \
+    id 9 \
     name p_0_0_0_0_i17_out \
     type other \
     dir O \
@@ -190,52 +145,7 @@ eval "cg_default_interface_gen_dc { \
 # Direct connection:
 if {${::AESL::PGuard_autoexp_gen}} {
 eval "cg_default_interface_gen_dc { \
-    id 13 \
-    name p_1_0_0_0_i14_out \
-    type other \
-    dir O \
-    reset_level 1 \
-    sync_rst true \
-    corename dc_p_1_0_0_0_i14_out \
-    op interface \
-    ports { p_1_0_0_0_i14_out { O 16 vector } p_1_0_0_0_i14_out_ap_vld { O 1 bit } } \
-} "
-}
-
-# Direct connection:
-if {${::AESL::PGuard_autoexp_gen}} {
-eval "cg_default_interface_gen_dc { \
-    id 14 \
-    name p_0_0_0_0_i11_out \
-    type other \
-    dir O \
-    reset_level 1 \
-    sync_rst true \
-    corename dc_p_0_0_0_0_i11_out \
-    op interface \
-    ports { p_0_0_0_0_i11_out { O 16 vector } p_0_0_0_0_i11_out_ap_vld { O 1 bit } } \
-} "
-}
-
-# Direct connection:
-if {${::AESL::PGuard_autoexp_gen}} {
-eval "cg_default_interface_gen_dc { \
-    id 15 \
-    name p_1_0_0_0_i8_out \
-    type other \
-    dir O \
-    reset_level 1 \
-    sync_rst true \
-    corename dc_p_1_0_0_0_i8_out \
-    op interface \
-    ports { p_1_0_0_0_i8_out { O 16 vector } p_1_0_0_0_i8_out_ap_vld { O 1 bit } } \
-} "
-}
-
-# Direct connection:
-if {${::AESL::PGuard_autoexp_gen}} {
-eval "cg_default_interface_gen_dc { \
-    id 16 \
+    id 10 \
     name p_0_0_0_0_i5_out \
     type other \
     dir O \
