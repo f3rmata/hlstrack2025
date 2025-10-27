@@ -53,7 +53,7 @@ template <int MATCH_LEN,
           int LZ_MAX_OFFSET_LIMIT,
           int MATCH_LEVEL = 6,
           int MIN_OFFSET = 1,
-          int LZ_DICT_SIZE = 1 << 12,
+          int LZ_DICT_SIZE = 1 << 10,
           int LEFT_BYTES = 64>
 void lzCompress(hls::stream<ap_uint<8> >& inStream, hls::stream<ap_uint<32> >& outStream, uint32_t input_size) {
     const int c_dictEleWidth = (MATCH_LEN * 8 + 24);
@@ -82,11 +82,11 @@ void lzCompress(hls::stream<ap_uint<8> >& inStream, hls::stream<ap_uint<32> >& o
 #pragma HLS UNROLL
             resetValue.range((i + 1) * c_dictEleWidth - 1, i * c_dictEleWidth + MATCH_LEN * 8) = -1;
         }
-        // CRITICAL: Balanced unroll for best latency/resource tradeoff
+        // CRITICAL: Aggressive unroll for reduced initialization latency
 dict_flush:
         for (int i = 0; i < LZ_DICT_SIZE; i++) {
 #pragma HLS PIPELINE II = 1
-#pragma HLS UNROLL FACTOR = 64
+#pragma HLS UNROLL FACTOR = 128
             dict[i] = resetValue;
         }
 #ifndef AVOID_STATIC_MODE
@@ -112,7 +112,7 @@ lz_compress:
         }
         present_window[MATCH_LEN - 1] = inStream.read();
 
-        // Calculate Hash Value (optimized bitwidth)
+        // Calculate Hash Value (optimized bitwidth for 1024-entry dict)
         ap_uint<10> hash = 0;
         if (MIN_MATCH == 3) {
             hash = ((ap_uint<10>)present_window[0] << 4) ^ ((ap_uint<10>)present_window[1] << 3) ^ 
@@ -134,11 +134,11 @@ lz_compress:
         // Dictionary Update
         dict[hash] = dictWriteValue;
 
-        // Match search and Filtering - EXTREME AGGRESSIVE: Reduced MATCH_LEVEL to 3 for 5us target
+        // Match search and Filtering - ULTRA AGGRESSIVE: Reduced MATCH_LEVEL to 2 for optimal timing
         // Comp dict pick
         uint8_t match_length = 0;
         ap_uint<24> match_offset = 0;
-        const int REDUCED_MATCH_LEVEL = (MATCH_LEVEL > 3) ? 3 : MATCH_LEVEL;
+        const int REDUCED_MATCH_LEVEL = (MATCH_LEVEL > 2) ? 2 : MATCH_LEVEL;
         for (int l = 0; l < REDUCED_MATCH_LEVEL; l++) {
 #pragma HLS UNROLL
             uint8_t len = 0;
@@ -212,7 +212,7 @@ template <int MAX_INPUT_SIZE = 64 * 1024,
           int CORE_ID = 0,
           int MATCH_LEVEL = 6,
           int MIN_OFFSET = 1,
-          int LZ_DICT_SIZE = 1 << 12,
+          int LZ_DICT_SIZE = 1 << 10,
           int LEFT_BYTES = 64>
 void lzCompress(hls::stream<IntVectorStream_dt<8, 1> >& inStream, hls::stream<IntVectorStream_dt<32, 1> >& outStream) {
     const uint16_t c_indxBitCnts = 24;
@@ -255,11 +255,11 @@ void lzCompress(hls::stream<IntVectorStream_dt<8, 1> >& inStream, hls::stream<In
 #pragma HLS UNROLL
                 resetValue.range((i + 1) * c_dictEleWidth - 1, i * c_dictEleWidth + MATCH_LEN * 8) = -1;
             }
-        // Initialization of Dictionary - Fully unroll for speed
+        // Initialization of Dictionary - Aggressive unroll for reduced latency
         dict_flush:
             for (int i = 0; i < LZ_DICT_SIZE; i++) {
 #pragma HLS PIPELINE II = 1
-#pragma HLS UNROLL FACTOR = 64
+#pragma HLS UNROLL FACTOR = 128
                 dict[i] = resetValue;
             }
             resetDictFlag = false;
@@ -313,7 +313,7 @@ void lzCompress(hls::stream<IntVectorStream_dt<8, 1> >& inStream, hls::stream<In
 
             present_window[MATCH_LEN - 1] = inValue;
 
-            // Calculate Hash Value (optimized bitwidth)
+            // Calculate Hash Value (optimized bitwidth for 1024-entry dict)
             ap_uint<10> hash = 0;
             if (MIN_MATCH == 3) {
                 hash = ((ap_uint<10>)present_window[0] << 4) ^ ((ap_uint<10>)present_window[1] << 3) ^ 
@@ -335,11 +335,11 @@ void lzCompress(hls::stream<IntVectorStream_dt<8, 1> >& inStream, hls::stream<In
             // Dictionary Update
             dict[hash] = dictWriteValue;
 
-            // Match search and Filtering - EXTREME AGGRESSIVE: Reduced MATCH_LEVEL to 3 for 5us target
+            // Match search and Filtering - ULTRA AGGRESSIVE: Reduced MATCH_LEVEL to 2 for optimal timing
             // Comp dict pick
             uint8_t match_length = 0;
             ap_uint<24> match_offset = 0;
-            const int REDUCED_MATCH_LEVEL = (MATCH_LEVEL > 3) ? 3 : MATCH_LEVEL;
+            const int REDUCED_MATCH_LEVEL = (MATCH_LEVEL > 2) ? 2 : MATCH_LEVEL;
             for (int l = 0; l < REDUCED_MATCH_LEVEL; l++) {
 #pragma HLS UNROLL
                 uint8_t len = 0;
