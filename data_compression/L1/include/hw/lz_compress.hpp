@@ -134,11 +134,11 @@ lz_compress:
         // Dictionary Update
         dict[hash] = dictWriteValue;
 
-        // Match search and Filtering - ULTRA AGGRESSIVE: Reduced MATCH_LEVEL to 2 for optimal timing
+        // Match search and Filtering - Full baseline (6 candidates)
         // Comp dict pick
         uint8_t match_length = 0;
         ap_uint<24> match_offset = 0;
-        const int REDUCED_MATCH_LEVEL = (MATCH_LEVEL > 2) ? 2 : MATCH_LEVEL;
+        const int REDUCED_MATCH_LEVEL = MATCH_LEVEL;  // 使用全部6个候选
         for (int l = 0; l < REDUCED_MATCH_LEVEL; l++) {
 #pragma HLS UNROLL
             uint8_t len = 0;
@@ -212,7 +212,7 @@ template <int MAX_INPUT_SIZE = 64 * 1024,
           int CORE_ID = 0,
           int MATCH_LEVEL = 6,
           int MIN_OFFSET = 1,
-          int LZ_DICT_SIZE = 1 << 10,
+          int LZ_DICT_SIZE = 1 << 11,
           int LEFT_BYTES = 64>
 void lzCompress(hls::stream<IntVectorStream_dt<8, 1> >& inStream, hls::stream<IntVectorStream_dt<32, 1> >& outStream) {
     const uint16_t c_indxBitCnts = 24;
@@ -335,11 +335,11 @@ void lzCompress(hls::stream<IntVectorStream_dt<8, 1> >& inStream, hls::stream<In
             // Dictionary Update
             dict[hash] = dictWriteValue;
 
-            // Match search and Filtering - ULTRA AGGRESSIVE: Reduced MATCH_LEVEL to 2 for optimal timing
+            // Match search and Filtering - Full baseline (6 candidates)
             // Comp dict pick
             uint8_t match_length = 0;
             ap_uint<24> match_offset = 0;
-            const int REDUCED_MATCH_LEVEL = (MATCH_LEVEL > 2) ? 2 : MATCH_LEVEL;
+            const int REDUCED_MATCH_LEVEL = MATCH_LEVEL;  // 使用全部6个候选
             for (int l = 0; l < REDUCED_MATCH_LEVEL; l++) {
 #pragma HLS UNROLL
                 uint8_t len = 0;

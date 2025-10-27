@@ -9,10 +9,10 @@
 <ENTRY>
 {
  "type": "ET_CmdStep",
- "dateTimestamp": "Mon Oct 27 21:10:01 2025",
- "timestampMillis": "1761570601526",
+ "dateTimestamp": "Mon Oct 27 21:53:35 2025",
+ "timestampMillis": "1761573215343",
  "buildStep": {
-  "cmdId": "4ce37101-fb14-48c9-9722-cc8914628770",
+  "cmdId": "eb6ef605-4762-4709-a965-e1f4d9452d4a",
   "name": "v++",
   "logFile": "/home/fermata/Development/FPGA/hlstrack2025/data_compression/L1/tests/lz4_compress/hls/logs/hls.steps.log",
   "commandLine": "/home/fermata/Development/Software/Xilinx/Vitis/2024.2/bin/unwrapped/lnx64.o/v++  -c --mode hls --config /home/fermata/Development/FPGA/hlstrack2025/data_compression/L1/tests/lz4_compress/hls_config.cfg --work_dir hls --part xc7z020-clg484-1 ",
@@ -40,10 +40,10 @@
 <ENTRY>
 {
  "type": "ET_Status",
- "dateTimestamp": "Mon Oct 27 21:10:01 2025",
- "timestampMillis": "1761570601526",
+ "dateTimestamp": "Mon Oct 27 21:53:35 2025",
+ "timestampMillis": "1761573215343",
  "status": {
-  "cmdId": "4ce37101-fb14-48c9-9722-cc8914628770",
+  "cmdId": "eb6ef605-4762-4709-a965-e1f4d9452d4a",
   "state": "CS_RUNNING"
  }
 }
@@ -51,8 +51,8 @@
 <ENTRY>
 {
  "type": "ET_FlowMetaData",
- "dateTimestamp": "Mon Oct 27 21:10:06 2025",
- "timestampMillis": "1761570606242",
+ "dateTimestamp": "Mon Oct 27 21:53:41 2025",
+ "timestampMillis": "1761573221959",
  "buildSummary": {
   "hardwarePlatform": "",
   "hardwareDsa": "",
@@ -87,10 +87,10 @@
 <ENTRY>
 {
  "type": "ET_SubCmdStep",
- "dateTimestamp": "Mon Oct 27 21:10:06 2025",
- "timestampMillis": "1761570606244",
+ "dateTimestamp": "Mon Oct 27 21:53:41 2025",
+ "timestampMillis": "1761573221961",
  "buildStep": {
-  "cmdId": "60fd88c1-4d1c-4b16-b094-58ed9a1dda1f",
+  "cmdId": "e0654781-de20-468b-849a-bbcb36179507",
   "name": "",
   "logFile": "/home/fermata/Development/FPGA/hlstrack2025/data_compression/L1/tests/lz4_compress/hls/hls/hls.log",
   "commandLine": "",
@@ -103,10 +103,10 @@
 <ENTRY>
 {
  "type": "ET_Status",
- "dateTimestamp": "Mon Oct 27 21:10:06 2025",
- "timestampMillis": "1761570606245",
+ "dateTimestamp": "Mon Oct 27 21:53:41 2025",
+ "timestampMillis": "1761573221961",
  "status": {
-  "cmdId": "60fd88c1-4d1c-4b16-b094-58ed9a1dda1f",
+  "cmdId": "e0654781-de20-468b-849a-bbcb36179507",
   "state": "CS_RUNNING"
  }
 }
@@ -114,8 +114,8 @@
 <ENTRY>
 {
  "type": "ET_Report",
- "dateTimestamp": "Mon Oct 27 21:10:06 2025",
- "timestampMillis": "1761570606245",
+ "dateTimestamp": "Mon Oct 27 21:53:41 2025",
+ "timestampMillis": "1761573221962",
  "report": {
   "path": "/home/fermata/Development/FPGA/hlstrack2025/data_compression/L1/tests/lz4_compress/hls/hls/hls_data.json",
   "name": "",
@@ -128,8 +128,8 @@
 <ENTRY>
 {
  "type": "ET_Report",
- "dateTimestamp": "Mon Oct 27 21:10:06 2025",
- "timestampMillis": "1761570606245",
+ "dateTimestamp": "Mon Oct 27 21:53:41 2025",
+ "timestampMillis": "1761573221963",
  "report": {
   "path": "/home/fermata/Development/FPGA/hlstrack2025/data_compression/L1/tests/lz4_compress/hls/hls/syn/report/csynth.rpt",
   "name": "",
@@ -142,8 +142,8 @@
 <ENTRY>
 {
  "type": "ET_Report",
- "dateTimestamp": "Mon Oct 27 21:10:06 2025",
- "timestampMillis": "1761570606245",
+ "dateTimestamp": "Mon Oct 27 21:53:41 2025",
+ "timestampMillis": "1761573221963",
  "report": {
   "path": "/home/fermata/Development/FPGA/hlstrack2025/data_compression/L1/tests/lz4_compress/hls/hls/syn/report/csynth.xml",
   "name": "",
@@ -156,8 +156,8 @@
 <ENTRY>
 {
  "type": "ET_Report",
- "dateTimestamp": "Mon Oct 27 21:10:25 2025",
- "timestampMillis": "1761570625635",
+ "dateTimestamp": "Mon Oct 27 21:54:04 2025",
+ "timestampMillis": "1761573244677",
  "report": {
   "path": "/home/fermata/Development/FPGA/hlstrack2025/data_compression/L1/tests/lz4_compress/hls/hls",
   "name": "",
@@ -170,8 +170,8 @@
 <ENTRY>
 {
  "type": "ET_Report",
- "dateTimestamp": "Mon Oct 27 21:10:25 2025",
- "timestampMillis": "1761570625637",
+ "dateTimestamp": "Mon Oct 27 21:54:04 2025",
+ "timestampMillis": "1761573244677",
  "report": {
   "path": "/home/fermata/Development/FPGA/hlstrack2025/data_compression/L1/tests/lz4_compress/hls/hls",
   "name": "",
@@ -184,8 +184,8 @@
 <ENTRY>
 {
  "type": "ET_Report",
- "dateTimestamp": "Mon Oct 27 21:10:25 2025",
- "timestampMillis": "1761570625638",
+ "dateTimestamp": "Mon Oct 27 21:54:04 2025",
+ "timestampMillis": "1761573244678",
  "report": {
   "path": "/home/fermata/Development/FPGA/hlstrack2025/data_compression/L1/tests/lz4_compress/hls/hls",
   "name": "",
@@ -198,10 +198,10 @@
 <ENTRY>
 {
  "type": "ET_Status",
- "dateTimestamp": "Mon Oct 27 21:10:25 2025",
- "timestampMillis": "1761570625638",
+ "dateTimestamp": "Mon Oct 27 21:54:04 2025",
+ "timestampMillis": "1761573244678",
  "status": {
-  "cmdId": "60fd88c1-4d1c-4b16-b094-58ed9a1dda1f",
+  "cmdId": "e0654781-de20-468b-849a-bbcb36179507",
   "state": "CS_PASSED"
  }
 }
@@ -209,10 +209,10 @@
 <ENTRY>
 {
  "type": "ET_Status",
- "dateTimestamp": "Mon Oct 27 21:10:51 2025",
- "timestampMillis": "1761570651653",
+ "dateTimestamp": "Mon Oct 27 21:54:32 2025",
+ "timestampMillis": "1761573272227",
  "status": {
-  "cmdId": "4ce37101-fb14-48c9-9722-cc8914628770",
+  "cmdId": "eb6ef605-4762-4709-a965-e1f4d9452d4a",
   "state": "CS_PASSED"
  }
 }
@@ -220,8 +220,8 @@
 <ENTRY>
 {
  "type": "ET_Report",
- "dateTimestamp": "Mon Oct 27 21:10:51 2025",
- "timestampMillis": "1761570651687",
+ "dateTimestamp": "Mon Oct 27 21:54:32 2025",
+ "timestampMillis": "1761573272255",
  "report": {
   "path": "/home/fermata/Development/FPGA/hlstrack2025/data_compression/L1/tests/lz4_compress/hls/reports/v++_compile_hls_guidance.html",
   "name": "",
@@ -234,8 +234,8 @@
 <ENTRY>
 {
  "type": "ET_Report",
- "dateTimestamp": "Mon Oct 27 21:10:51 2025",
- "timestampMillis": "1761570651688",
+ "dateTimestamp": "Mon Oct 27 21:54:32 2025",
+ "timestampMillis": "1761573272256",
  "report": {
   "path": "/home/fermata/Development/FPGA/hlstrack2025/data_compression/L1/tests/lz4_compress/hls/reports/.db/v++_compile_hls_guidance.pb3",
   "name": "",
