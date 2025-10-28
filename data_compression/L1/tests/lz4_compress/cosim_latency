@@ -1,0 +1,16 @@
+NAME,AVG II,MAX II,MIN II,AVG LATENCY,MAX LATENCY,MIN LATENCY,STALLING TIME
+VITIS_LOOP_102_2,,,,6,6,6,
+lzBestMatchFilter_6_65536_s,,,,1355,1355,1355,6.77%
+lzBestMatchFilter_6_65536_Pipeline_lz_bestMatchFilter,,,,1243,1243,1243,0.00%
+lz_bestMatchFilter,,,,1244,1244,1244,
+lz_bestMatchFilter_left_over,,,,7,7,7,
+lzBooster_255_16384_64_s,,,,1355,1355,1355,7.12%
+lzBooster_255_16384_64_Pipeline_lz_booster,,,,1191,1191,1191,0.00%
+lz_booster,,,,1192,1192,1192,
+lz4Compress_4096_1_s,,,,1426,1426,1426,58.94%
+lz4CompressPart1_4096_1_s,,,,1426,1426,1426,63.69%
+lz4CompressPart1_4096_1_Pipeline_lz4_divide,,,,1247,1247,1247,0.00%
+lz4_divide,,,,1248,1248,1248,
+lz4CompressPart2,,,,1425,1425,1425,57.68%
+lz4CompressPart2_Pipeline_lz4_compress,,,,1315,1315,1315,0.00%
+lz4_compress,,,,1316,1316,1316,
