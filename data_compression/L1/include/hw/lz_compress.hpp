@@ -66,8 +66,11 @@ void lzCompress(hls::stream<ap_uint<8> >& inStream, hls::stream<ap_uint<32> >& o
 #ifndef AVOID_STATIC_MODE
     static bool dict_initialized = false;
     static uintDictV_t dict[LZ_DICT_SIZE];
+
 #pragma HLS BIND_STORAGE variable = dict type = RAM_T2P impl = BRAM
-#pragma HLS ARRAY_PARTITION variable = dict cyclic factor = 8
+#pragma HLS ARRAY_PARTITION variable = dict cyclic factor = 7
+// #pragma HLS ARRAY_PARTITION variable = dict type = block factor = 7
+
 #else
     uintDictV_t dict[LZ_DICT_SIZE];
 #pragma HLS BIND_STORAGE variable = dict type = RAM_T2P impl = BRAM
@@ -86,7 +89,7 @@ void lzCompress(hls::stream<ap_uint<8> >& inStream, hls::stream<ap_uint<32> >& o
 dict_flush:
         for (int i = 0; i < LZ_DICT_SIZE; i++) {
 #pragma HLS PIPELINE II = 1
-#pragma HLS UNROLL FACTOR = 128
+#pragma HLS UNROLL FACTOR = LZ_DICT_SIZE
             dict[i] = resetValue;
         }
 #ifndef AVOID_STATIC_MODE
@@ -138,8 +141,8 @@ lz_compress:
         // Comp dict pick
         uint8_t match_length = 0;
         ap_uint<24> match_offset = 0;
-        const int REDUCED_MATCH_LEVEL = MATCH_LEVEL;  // 使用全部6个候选
-        for (int l = 0; l < REDUCED_MATCH_LEVEL; l++) {
+        // const int REDUCED_MATCH_LEVEL = MATCH_LEVEL;  // 使用全部6个候选
+        for (int l = 0; l < MATCH_LEVEL; l++) {
 #pragma HLS UNROLL
             uint8_t len = 0;
             bool done = 0;
@@ -183,8 +186,9 @@ lz_compress_leftover:
     }
 lz_left_bytes:
     for (int l = 0; l < LEFT_BYTES; l++) {
-#pragma HLS PIPELINE II = 1
-#pragma HLS UNROLL FACTOR = 8
+// #pragma HLS PIPELINE II = 1
+// #pragma HLS UNROLL FACTOR = 8
+#pragma HLS UNROLL
         ap_uint<32> outValue = 0;
         outValue.range(7, 0) = inStream.read();
         outStream << outValue;
@@ -212,7 +216,7 @@ template <int MAX_INPUT_SIZE = 64 * 1024,
           int CORE_ID = 0,
           int MATCH_LEVEL = 6,
           int MIN_OFFSET = 1,
-          int LZ_DICT_SIZE = 1 << 11,
+          int LZ_DICT_SIZE = 1 << 10,
           int LEFT_BYTES = 64>
 void lzCompress(hls::stream<IntVectorStream_dt<8, 1> >& inStream, hls::stream<IntVectorStream_dt<32, 1> >& outStream) {
     const uint16_t c_indxBitCnts = 24;
@@ -230,8 +234,9 @@ void lzCompress(hls::stream<IntVectorStream_dt<8, 1> >& inStream, hls::stream<In
 #endif
 
     uintDictV_t dict[LZ_DICT_SIZE];
-#pragma HLS RESOURCE variable = dict core = XPM_MEMORY uram
-#pragma HLS ARRAY_PARTITION variable = dict cyclic factor = 8
+// #pragma HLS RESOURCE variable = dict core = XPM_MEMORY uram
+#pragma HLS BIND_STORAGE variable = dict type = RAM_T2P impl = BRAM latency = 1
+#pragma HLS ARRAY_PARTITION variable = dict cyclic factor = 4
 
     // local buffers for each block
     uint8_t present_window[MATCH_LEN];
@@ -385,8 +390,9 @@ void lzCompress(hls::stream<IntVectorStream_dt<8, 1> >& inStream, hls::stream<In
         }
     lz_left_bytes:
         for (uint16_t l = 0; l < LEFT_BYTES; ++l) {
-#pragma HLS PIPELINE II = 1
-#pragma HLS UNROLL FACTOR = 8
+// #pragma HLS PIPELINE II = 1
+// #pragma HLS UNROLL FACTOR = 8
+#pragma HLS UNROLL
             outValue.data[0].range(7, 0) = lclBufStream.read();
             outStream << outValue;
         }

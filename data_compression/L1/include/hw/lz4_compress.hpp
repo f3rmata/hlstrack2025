@@ -127,10 +127,6 @@ static void lz4CompressPart2(hls::stream<uint8_t>& in_lit_inStream,
 lz4_compress:
     for (ap_uint<17> inIdx = 0; (inIdx < input_size) || (!readOffsetFlag);) {
 #pragma HLS PIPELINE II = 1
-#pragma HLS DEPENDENCE variable = match_offset inter false
-#pragma HLS DEPENDENCE variable = lit_length inter false
-#pragma HLS DEPENDENCE variable = match_length inter false
-#pragma HLS DEPENDENCE variable = inIdx inter false
         ap_uint<8> outValue = 0;
 
         if (readOffsetFlag) {
