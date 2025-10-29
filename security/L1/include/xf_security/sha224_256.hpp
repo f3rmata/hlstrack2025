@@ -20,6 +20,7 @@
 #include <ap_int.h>
 #include <hls_stream.h>
 
+#include "xf_security/types.hpp"
 #include "xf_security/utils.hpp"
 
 // For debug
@@ -49,6 +50,7 @@
 namespace xf {
 namespace security {
 namespace internal {
+
 /// Processing block
 struct SHA256Block {
     uint32_t M[16];
@@ -73,68 +75,6 @@ template <>
 struct sha256_digest_config<false> {
     static const short numH = 8;
 };
-
-struct Sha256RoundState {
-    uint32_t a;
-    uint32_t b;
-    uint32_t c;
-    uint32_t d;
-    uint32_t e;
-    uint32_t f;
-    uint32_t g;
-    uint32_t h;
-};
-
-struct Sha256RoundPrecalc {
-    uint32_t bsig1_e;
-    uint32_t ch_val;
-    uint32_t bsig0_a;
-    uint32_t maj_val;
-};
-
-static inline Sha256RoundPrecalc sha256_make_precalc(const Sha256RoundState& state) {
-#pragma HLS INLINE
-    Sha256RoundPrecalc precalc;
-#pragma HLS aggregate variable = precalc compact = bit
-    precalc.bsig1_e = BSIG1(state.e);
-    precalc.ch_val = CH(state.e, state.f, state.g);
-    precalc.bsig0_a = BSIG0(state.a);
-    precalc.maj_val = MAJ(state.a, state.b, state.c);
-    return precalc;
-}
-
-static inline Sha256RoundState sha256_apply_round(const Sha256RoundState& curr_state,
-                                                  const Sha256RoundPrecalc& precalc,
-                                                  uint32_t W_cur,
-                                                  uint32_t K_cur) {
-#pragma HLS INLINE
-    Sha256RoundState next_state;
-#pragma HLS aggregate variable = next_state compact = bit
-    uint32_t pair_h = curr_state.h + precalc.bsig1_e;
-#pragma HLS BIND_OP variable = pair_h op = add impl = dsp
-    uint32_t sum_kw = W_cur + K_cur;
-#pragma HLS BIND_OP variable = sum_kw op = add impl = dsp
-    uint32_t pair_kw = precalc.ch_val + sum_kw;
-#pragma HLS BIND_OP variable = pair_kw op = add impl = dsp
-    uint32_t T1 = pair_h + pair_kw;
-#pragma HLS BIND_OP variable = T1 op = add impl = dsp
-    uint32_t e_next = curr_state.d + T1;
-#pragma HLS BIND_OP variable = e_next op = add impl = dsp
-    uint32_t T2 = precalc.bsig0_a + precalc.maj_val;
-#pragma HLS BIND_OP variable = T2 op = add impl = dsp
-    uint32_t a_next = T1 + T2;
-#pragma HLS BIND_OP variable = a_next op = add impl = dsp
-
-    next_state.h = curr_state.g;
-    next_state.g = curr_state.f;
-    next_state.f = curr_state.e;
-    next_state.e = e_next;
-    next_state.d = curr_state.c;
-    next_state.c = curr_state.b;
-    next_state.b = curr_state.a;
-    next_state.a = a_next;
-    return next_state;
-}
 
 /// @brief Generate 512bit processing blocks for SHA224/SHA256 (pipeline)
 /// with const width.
@@ -170,7 +110,7 @@ LOOP_SHA256_GENENERATE_MAIN:
 #pragma HLS loop_tripcount min = 0 max = 1
             /// message block.
             SHA256Block b0;
-#pragma HLS array_partition variable = b0.M complete // Provide parallel access to all 16 message words.
+#pragma HLS array_partition variable = b0.M complete
         // this block will hold 64 byte of message.
         LOOP_SHA256_GEN_ONE_FULL_BLK:
             for (int i = 0; i < 16; ++i) {
@@ -204,7 +144,7 @@ LOOP_SHA256_GENENERATE_MAIN:
 
             /// last block
             SHA256Block b;
-#pragma HLS array_partition variable = b.M complete // Enable simultaneous word updates during padding.
+#pragma HLS array_partition variable = b.M complete
             // pad 1
             b.M[0] = 0x80000000UL;
             _XF_SECURITY_PRINT("DEBUG: M[0] =\t%08x (pad 1)\n", b.M[0]);
@@ -231,7 +171,6 @@ LOOP_SHA256_GENENERATE_MAIN:
 
         LOOP_SHA256_GEN_COPY_TAIL_AND_ONE:
             for (int i = 0; i < 14; ++i) {
-                // Stream the remaining words while sustaining one word per cycle.
 #pragma HLS pipeline
                 if (i < (left >> 2)) {
                     uint32_t l = msg_strm.read();
@@ -390,12 +329,11 @@ LOOP_SHA256_GENENERATE_MAIN:
 #pragma HLS loop_tripcount min = 0 max = 1
             /// message block.
             SHA256Block b0;
-#pragma HLS array_partition variable = b0.M complete // Allow concurrent access to the 16×32-bit words.
+#pragma HLS array_partition variable = b0.M complete
 
         // this block will hold 64 byte of message.
         LOOP_SHA256_GEN_ONE_FULL_BLK:
             for (int i = 0; i < 16; i += 2) {
-                // Unroll across the packed 64-bit words for immediate big-endian conversion.
 #pragma HLS unroll
                 uint64_t ll = msg_strm.read().to_uint64();
                 // low
@@ -464,7 +402,6 @@ LOOP_SHA256_GENENERATE_MAIN:
 
         LOOP_SHA256_GEN_COPY_TAIL_PAD_ONE:
             for (int i = 0; i < ((left < 56) ? 7 : 8); ++i) {
-                // Pipeline the tail copy to keep one 64-bit word per cycle throughput.
 #pragma HLS pipeline
                 if (i < (left >> 3)) {
                     // pad 1 not in this 64b word, and need to copy
