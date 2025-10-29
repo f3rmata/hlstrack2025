@@ -39,7 +39,6 @@ class HLSPromptBuilder:
 2. ✅ Adjust clock period in hls_config.cfg or run_hls.tcl
 3. ❌ NEVER modify test.cpp or test*.cpp files
 4. ❌ Functional correctness MUST match baseline (csim/cosim must PASS)
-5. ❌ Do NOT change algorithm logic, only add pragmas and optimize structure
 """
 
     # 系统角色提示
@@ -49,6 +48,7 @@ Target: {ALGO_NAME} - {FUNCTION_DESCRIPTION}
 Device: Zynq-7000 (xc7z020-clg484-1), Vitis HLS 2024.2
 
 Your goal: Minimize T_exec = Estimated_Clock_Period × Cosim_Latency while maintaining functional correctness.
+You can use `make run TARGET=cosim XPART=xc7z020-clg484-1` to test preformance
 """
 
     # Pragma知识库 (精简版，包含最关键的优化指令)
@@ -551,7 +551,7 @@ complex_fixed conj(complex_fixed x) {
 1. Add appropriate HLS pragmas to optimize performance
 2. Focus on reducing critical path (clock period) and latency
 3. Consider resource constraints (LUT, DSP, BRAM)
-4. DO NOT change the algorithm logic or function interfaces
+4. DO NOT change the function interfaces
 5. Add comments explaining why each pragma is used
 6. Return COMPLETE code with pragmas
 

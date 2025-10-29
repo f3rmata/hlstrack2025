@@ -11,13 +11,6 @@ This is a **Vitis HLS L1 algorithm optimization competition** targeting Zynq-700
 
 ## Critical Architecture Patterns
 
-### Two-Track Build System
-Each test has **dual configuration paths** (choose one, **NOT both**):
-- **Legacy**: `run_hls.tcl` (used with `vitis_hls -f run_hls.tcl`)
-- **Modern** ✅: `hls_config.cfg` (used with `vitis_hls --config hls_config.cfg`)
-
-⚠️ **The active config is determined by how you invoke Vitis HLS**, not by which file exists. Check `hls/hls/config.cmdline` to see which was actually used.
-
 ### Clock Configuration Rules
 - Modify clock period in the **active config file** (not both)
 - Clock uncertainty is **fixed at 10%** of target period (cannot modify)
@@ -43,11 +36,6 @@ Score = 100 × (T_baseline - T_student) / (T_baseline - T_best) - timing_penalty
 3. **Array partitioning**: `#pragma HLS ARRAY_PARTITION variable=W complete` for parallel access
 4. **Loop pipelining**: `#pragma HLS PIPELINE II=1` for throughput
 5. **Dependence directives**: `#pragma HLS DEPENDENCE variable=X inter false` when safe
-
-### SHA-256 Specific Optimizations (Example)
-- Message schedule uses **modulo-indexed ring buffer** (16-word window, not shift array)
-- Round function arithmetic staged into 5-8 DSP adders (see `sha256_iter`)
-- `generateMsgSchedule` must avoid latency constraints (`#latency max=65` removed)
 
 ## Development Workflow
 
@@ -97,7 +85,6 @@ Must fit in xc7z020:
 ## Pragmas & Patterns to Avoid
 
 ### Anti-Patterns
-- `#pragma HLS latency max=N` in tight loops (removes scheduling freedom)
 - Long combinational chains (split with registers)
 - Nested loops without `PIPELINE` or `UNROLL`
 - Reading streams multiple times (use local copy)
@@ -113,7 +100,7 @@ Check `csynth_design_size.rpt` for module instruction counts to identify hotspot
 ### Functional Verification
 ```bash
 # In test directory after synthesis
-make run CSIM=1 CSYNTH=1 COSIM=1 VIVADO_SYN=0
+make run TARGET=cosim XPART=xc7z020-clg484-1 
 ```
 
 ### Check Reports
@@ -136,4 +123,3 @@ awk '/Estimated/{print $3}' hls/hls/syn/report/*_csynth.rpt
 ## Key Files to Reference
 - Scoring rules: `命题式基础赛道初赛评分细则.md`
 - Report template: `命题式基础赛道报告模板.md`
-- Performance analysis: `security/L1/tests/hmac/sha256/PERFORMANCE_ANALYSIS.md` (example)

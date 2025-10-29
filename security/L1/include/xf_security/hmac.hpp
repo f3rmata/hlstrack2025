@@ -56,9 +56,9 @@ void genPad(hls::stream<ap_uint<hshW> >& keyHashStrm,
             hls::stream<bool>& eKipadStrm) {
     while (!ekeyHashStrm.read()) {
 #pragma HLS pipeline II = 1
-        ap_uint<blockSize* 8> kipad = 0;
-        ap_uint<blockSize* 8> kopad = 0;
-        ap_uint<blockSize* 8> k1 = 0;
+        ap_uint<blockSize * 8> kipad = 0;
+        ap_uint<blockSize * 8> kopad = 0;
+        ap_uint<blockSize * 8> k1 = 0;
 
         ap_uint<hshW> keyHash = keyHashStrm.read();
         for (int i = 0; i < hshW / dataW; i++) {
@@ -88,16 +88,23 @@ void kpadHash(hls::stream<ap_uint<dataW> >& keyStrm,
 
     hls::stream<bool> eKeyStrm;
 #pragma HLS stream variable = eKeyStrm depth = 4
-#pragma HLS resource variable = eKeyStrm core = FIFO_LUTRAM
+// #pragma HLS resource variable = eKeyStrm core = FIFO_LUTRAM
+#pragma HLS BIND_STORAGE variable = eKeyStrm type = fifo impl = lutram
+
     hls::stream<ap_uint<lW> > keyLenStrm;
 #pragma HLS stream variable = keyLenStrm depth = 4
-#pragma HLS resource variable = keyLenStrm core = FIFO_LUTRAM
+// #pragma HLS resource variable = keyLenStrm core = FIFO_LUTRAM
+#pragma HLS BIND_STORAGE variable = keyLenStrm type = fifo impl = lutram
+
     hls::stream<ap_uint<hshW> > keyHashStrm;
 #pragma HLS stream variable = keyHashStrm depth = 4
-#pragma HLS resource variable = keyHashStrm core = FIFO_LUTRAM
+// #pragma HLS resource variable = keyHashStrm core = FIFO_LUTRAM
+#pragma HLS BIND_STORAGE variable = keyHashStrm type = fifo impl = lutram
+
     hls::stream<bool> ekeyHashStrm;
 #pragma HLS stream variable = ekeyHashStrm depth = 4
-#pragma HLS resource variable = ekeyHashStrm core = FIFO_LUTRAM
+// #pragma HLS resource variable = ekeyHashStrm core = FIFO_LUTRAM
+#pragma HLS BIND_STORAGE variable = ekeyHashStrm type = fifo impl = lutram
 
     expandStrm<lW, keyLen>(eStrm, eKeyStrm, keyLenStrm);
 
@@ -116,7 +123,7 @@ void kpad(hls::stream<ap_uint<dataW> >& keyStrm,
         kpadHash<dataW, lW, hshW, keyLen, blockSize, F>(keyStrm, eStrm, kipadStrm, kopadStrm, eKipadStrm);
     } else {
         while (!eStrm.read()) {
-            ap_uint<blockSize* 8> k1 = 0;
+            ap_uint<blockSize * 8> k1 = 0;
             for (int i = 0; i < ((keyLen * 8 + dataW - 1) / dataW); i++) {
 #pragma HLS pipeline II = 1
                 ap_uint<dataW> tmp = keyStrm.read();
@@ -124,8 +131,8 @@ void kpad(hls::stream<ap_uint<dataW> >& keyStrm,
                 k1.range(dataW - 1 + ((blockSize - keyLen) * 8), ((blockSize - keyLen) * 8)) = tmp;
                 // k1.range(blockSize * 8 - 1 - i * dataW, blockSize * 8 - (i + 1) * dataW) = tmp;
             }
-            ap_uint<blockSize* 8> kipad = 0;
-            ap_uint<blockSize* 8> kopad = 0;
+            ap_uint<blockSize * 8> kipad = 0;
+            ap_uint<blockSize * 8> kopad = 0;
             for (int i = 0; i < blockSize; i++) {
 #pragma HLS unroll
                 kipad(i * 8 + 7, i * 8) = 0x36 ^ k1.range(i * 8 + 7, i * 8);
@@ -157,7 +164,7 @@ void mergeKipad(hls::stream<ap_uint<blockSize * 8> >& kipadStrm,
 
         mergeKipadLenStrm.write(mergeKipadLen);
 
-        ap_uint<blockSize* 8> kipad = kipadStrm.read();
+        ap_uint<blockSize * 8> kipad = kipadStrm.read();
 
         for (int i = 0; i < ((blockSize * 8 + dataW - 1) / dataW); i++) {
 #pragma HLS pipeline II = 1
@@ -189,13 +196,18 @@ void msgHash(hls::stream<ap_uint<blockSize * 8> >& kipadStrm,
 
     hls::stream<ap_uint<dataW> > mergeKipadStrm;
 #pragma HLS stream variable = mergeKipadStrm depth = 128
-#pragma HLS resource variable = mergeKipadStrm core = FIFO_BRAM
+// #pragma HLS resource variable = mergeKipadStrm core = FIFO_BRAM
+#pragma HLS BIND_STORAGE variable = mergeKipadStrm type = fifo impl = lutram
+
     hls::stream<ap_uint<lW> > mergeKipadLenStrm;
 #pragma HLS stream variable = mergeKipadLenStrm depth = 4
-#pragma HLS resource variable = mergeKipadLenStrm core = FIFO_LUTRAM
+// #pragma HLS resource variable = mergeKipadLenStrm core = FIFO_LUTRAM
+#pragma HLS BIND_STORAGE variable = mergeKipadLenStrm type = fifo impl = lutram
+
     hls::stream<bool> eMergeKipadLenStrm;
 #pragma HLS stream variable = eMergeKipadLenStrm depth = 4
-#pragma HLS resource variable = eMergeKipadLenStrm core = FIFO_LUTRAM
+// #pragma HLS resource variable = eMergeKipadLenStrm core = FIFO_LUTRAM
+#pragma HLS BIND_STORAGE variable = eMergeKipadLenStrm type = fifo impl = lutram
 
     mergeKipad<dataW, lW, hshW, blockSize>(kipadStrm, kopadInStrm, msgStrm, msgLenStrm, eLenStrm, mergeKipadStrm,
                                            mergeKipadLenStrm, eMergeKipadLenStrm, kopadOutStrm);
@@ -214,7 +226,7 @@ void mergeKopad(hls::stream<ap_uint<blockSize * 8> >& kopadStrm,
         eMergeKopadLenStrm.write(false);
         mergeKopadLenStrm.write(ap_uint<lW>(blockSize + hshW / 8));
 
-        ap_uint<blockSize* 8> kopad = kopadStrm.read();
+        ap_uint<blockSize * 8> kopad = kopadStrm.read();
         ap_uint<hshW> msgHash = msgHashStrm.read();
 
         for (int i = 0; i < ((blockSize * 8 + dataW - 1) / dataW); i++) {
@@ -242,13 +254,18 @@ void resHash(hls::stream<ap_uint<blockSize * 8> >& kopadStrm,
 
     hls::stream<ap_uint<dataW> > mergeKopadStrm;
 #pragma HLS stream variable = mergeKopadStrm depth = 4
-#pragma HLS resource variable = mergeKopadStrm core = FIFO_LUTRAM
+// #pragma HLS resource variable = mergeKopadStrm core = FIFO_LUTRAM
+#pragma HLS BIND_STORAGE variable = mergeKopadStrm type = fifo impl = lutram
+
     hls::stream<ap_uint<lW> > mergeKopadLenStrm;
 #pragma HLS stream variable = mergeKopadLenStrm depth = 4
-#pragma HLS resource variable = mergeKopadLenStrm core = FIFO_LUTRAM
+// #pragma HLS resource variable = mergeKopadLenStrm core = FIFO_LUTRAM
+#pragma HLS BIND_STORAGE variable = mergeKopadLenStrm type = fifo impl = lutram
+
     hls::stream<bool> eMergeKopadLenStrm;
 #pragma HLS stream variable = eMergeKopadLenStrm depth = 4
-#pragma HLS resource variable = eMergeKopadLenStrm core = FIFO_LUTRAM
+// #pragma HLS resource variable = eMergeKopadLenStrm core = FIFO_LUTRAM
+#pragma HLS BIND_STORAGE variable = eMergeKopadLenStrm type = fifo impl = lutram
 
     mergeKopad<dataW, lW, hshW, keyLen, blockSize>(kopadStrm, msgHashStrm, eMsgHashStrm, mergeKopadStrm,
                                                    mergeKopadLenStrm, eMergeKopadLenStrm);
@@ -266,24 +283,33 @@ void hmacDataflow(hls::stream<ap_uint<dataW> >& keyStrm,
 #pragma HLS dataflow
     hls::stream<bool> eKipadStrm;
 #pragma HLS stream variable = eKipadStrm depth = 4
-#pragma HLS resource variable = eKipadStrm core = FIFO_LUTRAM
+// #pragma HLS resource variable = eKipadStrm core = FIFO_LUTRAM
+#pragma HLS BIND_STORAGE variable = eKipadStrm type = fifo impl = lutram
 
     hls::stream<ap_uint<blockSize * 8> > kipadStrm;
 #pragma HLS stream variable = kipadStrm depth = 4
-#pragma HLS resource variable = kipadStrm core = FIFO_LUTRAM
+// #pragma HLS resource variable = kipadStrm core = FIFO_LUTRAM
+#pragma HLS BIND_STORAGE variable = kipadStrm type = fifo impl = lutram
+
     hls::stream<ap_uint<blockSize * 8> > kopadStrm;
 #pragma HLS stream variable = kopadStrm depth = 4
-#pragma HLS resource variable = kopadStrm core = FIFO_LUTRAM
+// #pragma HLS resource variable = kopadStrm core = FIFO_LUTRAM
+#pragma HLS BIND_STORAGE variable = kopadStrm type = fifo impl = lutram
+
     hls::stream<ap_uint<blockSize * 8> > kopad2Strm;
 #pragma HLS stream variable = kopad2Strm depth = 4
-#pragma HLS resource variable = kopad2Strm core = FIFO_LUTRAM
+// #pragma HLS resource variable = kopad2Strm core = FIFO_LUTRAM
+#pragma HLS BIND_STORAGE variable = kopad2Strm type = fifo impl = lutram
 
     hls::stream<ap_uint<hshW> > msgHashStrm;
 #pragma HLS stream variable = msgHashStrm depth = 4
-#pragma HLS resource variable = msgHashStrm core = FIFO_LUTRAM
+// #pragma HLS resource variable = msgHashStrm core = FIFO_LUTRAM
+#pragma HLS BIND_STORAGE variable = msgHashStrm type = fifo impl = lutram
+
     hls::stream<bool> eMsgHashStrm;
 #pragma HLS stream variable = eMsgHashStrm depth = 4
-#pragma HLS resource variable = eMsgHashStrm core = FIFO_LUTRAM
+// #pragma HLS resource variable = eMsgHashStrm core = FIFO_LUTRAM
+#pragma HLS BIND_STORAGE variable = eMsgHashStrm type = fifo impl = lutram
 
     kpad<dataW, lW, hshW, keyLen, blockSize, F>(keyStrm, eLenStrm, kipadStrm, kopadStrm, eKipadStrm);
 

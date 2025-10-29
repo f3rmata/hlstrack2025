@@ -1,0 +1,9 @@
+g++
+clang++
+Makefile.*
+*.log
+*.exe
+*.sh
+*.prj
+hls/hls
+hls_config.cfg
