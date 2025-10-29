@@ -3407,16 +3407,16 @@ window.onload = function () { addSorting(); }
 <center><h1>Design Guidance Report</h1></center><center><table class="header" border="0">
 <tr><td><b>Copyright</b></td><td>Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2024 Advanced Micro Devices, Inc. All Rights Reserved.</td></tr>
 <tr><td><b>Tool Version</b></td><td>xcd v.2024.2 (lin64) Build 0 </td></tr>
-<tr><td><b>Date</b></td><td>Sat Oct 25 16:56:54 2025</td></tr>
-<tr><td><b>Host</b></td><td>Fmaj9 running 64-bit Gentoo Linux</td></tr>
-<tr><td><b>Command</b></td><td>/home/fermata/Development/Software/Xilinx/Vitis/2024.2/bin/unwrapped/lnx64.o/v++  -c --mode hls --config /home/fermata/Development/FPGA/hlstrack2025/solver/L1/tests/cholesky/complex_fixed_arch0/hls_config.cfg --work_dir hls --part xc7z020-clg484-1 </td></tr>
+<tr><td><b>Date</b></td><td>Mon Oct 27 20:39:14 2025</td></tr>
+<tr><td><b>Host</b></td><td>vivado-virtual-machine running 64-bit Ubuntu 22.04.5 LTS</td></tr>
+<tr><td><b>Command</b></td><td>/tools/Xilinx/Vitis/2024.2/bin/unwrapped/lnx64.o/v++  -c --mode hls --config /home/vivado/vitis/2/hlstrack2025-43967/solver/L1/tests/cholesky/complex_fixed_arch0/hls_config.cfg --work_dir hls --part xc7z020-clg484-1 </td></tr>
 </table></center><br>
 <table class="toc" border="1"><tr><td><b>Table of Contents</b></td></tr>
 <tr><td><a href="#REPORT SUMMARY">1 REPORT SUMMARY</a></tr></td>
 <tr><td><a href="#VIOLATION DETAILS">2 VIOLATION DETAILS</a></tr></td>
 </table>
 <a name="REPORT SUMMARY"></a><h1>1 REPORT SUMMARY</h1>
-<pre>Violations found: 9
+<pre>Violations found: 16
 </pre>
 <pre>Rule Specs Violated: 2
 </pre>
@@ -3434,68 +3434,13 @@ window.onload = function () { addSorting(); }
 <th align="left" width="380">Resolution</th>
 </tr>
 <tr>
-<td align="left">5</td>
-<td align="left">Throughput</td>
-<td align="left">WARNING</td>
-<td align="left"><undefined></td>
-<td align="left">HLS Throughput Related</td>
-<td align="left">Accelerator.kernel_cholesky_0.Throughput</td>
-<td align="left">The II Violation in module 'kernel_cholesky_0_Pipeline_VITIS_LOOP_720_3' (loop 'VITIS_LOOP_720_3'): Unable to enforce a carried dependence constraint (II = 1, distance = 1, offset = 1) between fifo write operation ('matrixLStrm_write_ln723', <a href="file:///home/fermata/Development/FPGA/hlstrack2025/solver/L1/include/hw/cholesky.hpp#line=723">cholesky.hpp</a>-><a href="file:///home/fermata/Development/FPGA/hlstrack2025/solver/L1/tests/cholesky/complex_fixed_arch0/../kernel/kernel_cholesky_0.cpp#line=26">kernel_cholesky_0.cpp</a>) on port 'matrixLStrm' (<a href="file:///home/fermata/Development/FPGA/hlstrack2025/solver/L1/include/hw/cholesky.hpp#line=723">cholesky.hpp</a>-><a href="file:///home/fermata/Development/FPGA/hlstrack2025/solver/L1/tests/cholesky/complex_fixed_arch0/../kernel/kernel_cholesky_0.cpp#line=26">kernel_cholesky_0.cpp</a>) and fifo write operation ('matrixLStrm_write_ln723', <a href="file:///home/fermata/Development/FPGA/hlstrack2025/solver/L1/include/hw/cholesky.hpp#line=723">cholesky.hpp</a>-><a href="file:///home/fermata/Development/FPGA/hlstrack2025/solver/L1/tests/cholesky/complex_fixed_arch0/../kernel/kernel_cholesky_0.cpp#line=26">kernel_cholesky_0.cpp</a>) on port 'matrixLStrm' (<a href="file:///home/fermata/Development/FPGA/hlstrack2025/solver/L1/include/hw/cholesky.hpp#line=723">cholesky.hpp</a>-><a href="file:///home/fermata/Development/FPGA/hlstrack2025/solver/L1/tests/cholesky/complex_fixed_arch0/../kernel/kernel_cholesky_0.cpp#line=26">kernel_cholesky_0.cpp</a>).
-</td>
-<td align="left"><a href="http:///docs.xilinx.com/access/sources/dita/map?Doc_Version=2024.2%20English&url=ug1399-vitis-hls">Vitis HLS User Guide (UG1399)</a></td>
-</tr>
-<tr>
-<td align="left">9</td>
+<td align="left">16</td>
 <td align="left">Kernel</td>
 <td align="left">ADVISORY</td>
 <td align="left"><undefined></td>
 <td align="left">HLS Kernel Related</td>
 <td align="left">Accelerator.kernel_cholesky_0.Kernel</td>
-<td align="left">**** Estimated Fmax: 159.35 MHz
-</td>
-<td align="left"><a href="http:///docs.xilinx.com/access/sources/dita/map?Doc_Version=2024.2%20English&url=ug1399-vitis-hls">Vitis HLS User Guide (UG1399)</a></td>
-</tr>
-<tr>
-<td align="left">7</td>
-<td align="left">Throughput</td>
-<td align="left">ADVISORY</td>
-<td align="left"><undefined></td>
-<td align="left">HLS Throughput Related</td>
-<td align="left">Accelerator.kernel_cholesky_0.Throughput</td>
-<td align="left">Pipelining result : Target II = NA, Final II = 3, Depth = 4, loop 'VITIS_LOOP_720_3'
-</td>
-<td align="left"><a href="http:///docs.xilinx.com/access/sources/dita/map?Doc_Version=2024.2%20English&url=ug1399-vitis-hls">Vitis HLS User Guide (UG1399)</a></td>
-</tr>
-<tr>
-<td align="left">2</td>
-<td align="left">Throughput</td>
-<td align="left">WARNING</td>
-<td align="left"><undefined></td>
-<td align="left">HLS Throughput Related</td>
-<td align="left">Accelerator.kernel_cholesky_0.Throughput</td>
-<td align="left">The II Violation in module 'kernel_cholesky_0_Pipeline_VITIS_LOOP_710_1' (loop 'VITIS_LOOP_710_1'): Unable to enforce a carried dependence constraint (II = 2, distance = 1, offset = 1) between fifo read operation ('matrixAStrm_read_2', <a href="file:///home/fermata/Development/FPGA/hlstrack2025/solver/L1/include/hw/cholesky.hpp#line=713">cholesky.hpp</a>-><a href="file:///home/fermata/Development/FPGA/hlstrack2025/solver/L1/tests/cholesky/complex_fixed_arch0/../kernel/kernel_cholesky_0.cpp#line=26">kernel_cholesky_0.cpp</a>) on port 'matrixAStrm' (<a href="file:///home/fermata/Development/FPGA/hlstrack2025/solver/L1/include/hw/cholesky.hpp#line=713">cholesky.hpp</a>-><a href="file:///home/fermata/Development/FPGA/hlstrack2025/solver/L1/tests/cholesky/complex_fixed_arch0/../kernel/kernel_cholesky_0.cpp#line=26">kernel_cholesky_0.cpp</a>) and fifo read operation ('matrixAStrm_read', <a href="file:///home/fermata/Development/FPGA/hlstrack2025/solver/L1/include/hw/cholesky.hpp#line=713">cholesky.hpp</a>-><a href="file:///home/fermata/Development/FPGA/hlstrack2025/solver/L1/tests/cholesky/complex_fixed_arch0/../kernel/kernel_cholesky_0.cpp#line=26">kernel_cholesky_0.cpp</a>) on port 'matrixAStrm' (<a href="file:///home/fermata/Development/FPGA/hlstrack2025/solver/L1/include/hw/cholesky.hpp#line=713">cholesky.hpp</a>-><a href="file:///home/fermata/Development/FPGA/hlstrack2025/solver/L1/tests/cholesky/complex_fixed_arch0/../kernel/kernel_cholesky_0.cpp#line=26">kernel_cholesky_0.cpp</a>).
-</td>
-<td align="left"><a href="http:///docs.xilinx.com/access/sources/dita/map?Doc_Version=2024.2%20English&url=ug1399-vitis-hls">Vitis HLS User Guide (UG1399)</a></td>
-</tr>
-<tr>
-<td align="left">1</td>
-<td align="left">Throughput</td>
-<td align="left">WARNING</td>
-<td align="left"><undefined></td>
-<td align="left">HLS Throughput Related</td>
-<td align="left">Accelerator.kernel_cholesky_0.Throughput</td>
-<td align="left">The II Violation in module 'kernel_cholesky_0_Pipeline_VITIS_LOOP_710_1' (loop 'VITIS_LOOP_710_1'): Unable to enforce a carried dependence constraint (II = 1, distance = 1, offset = 1) between fifo read operation ('matrixAStrm_read_1', <a href="file:///home/fermata/Development/FPGA/hlstrack2025/solver/L1/include/hw/cholesky.hpp#line=713">cholesky.hpp</a>-><a href="file:///home/fermata/Development/FPGA/hlstrack2025/solver/L1/tests/cholesky/complex_fixed_arch0/../kernel/kernel_cholesky_0.cpp#line=26">kernel_cholesky_0.cpp</a>) on port 'matrixAStrm' (<a href="file:///home/fermata/Development/FPGA/hlstrack2025/solver/L1/include/hw/cholesky.hpp#line=713">cholesky.hpp</a>-><a href="file:///home/fermata/Development/FPGA/hlstrack2025/solver/L1/tests/cholesky/complex_fixed_arch0/../kernel/kernel_cholesky_0.cpp#line=26">kernel_cholesky_0.cpp</a>) and fifo read operation ('matrixAStrm_read', <a href="file:///home/fermata/Development/FPGA/hlstrack2025/solver/L1/include/hw/cholesky.hpp#line=713">cholesky.hpp</a>-><a href="file:///home/fermata/Development/FPGA/hlstrack2025/solver/L1/tests/cholesky/complex_fixed_arch0/../kernel/kernel_cholesky_0.cpp#line=26">kernel_cholesky_0.cpp</a>) on port 'matrixAStrm' (<a href="file:///home/fermata/Development/FPGA/hlstrack2025/solver/L1/include/hw/cholesky.hpp#line=713">cholesky.hpp</a>-><a href="file:///home/fermata/Development/FPGA/hlstrack2025/solver/L1/tests/cholesky/complex_fixed_arch0/../kernel/kernel_cholesky_0.cpp#line=26">kernel_cholesky_0.cpp</a>).
-</td>
-<td align="left"><a href="http:///docs.xilinx.com/access/sources/dita/map?Doc_Version=2024.2%20English&url=ug1399-vitis-hls">Vitis HLS User Guide (UG1399)</a></td>
-</tr>
-<tr>
-<td align="left">3</td>
-<td align="left">Throughput</td>
-<td align="left">ADVISORY</td>
-<td align="left"><undefined></td>
-<td align="left">HLS Throughput Related</td>
-<td align="left">Accelerator.kernel_cholesky_0.Throughput</td>
-<td align="left">Pipelining result : Target II = NA, Final II = 3, Depth = 4, loop 'VITIS_LOOP_710_1'
+<td align="left">**** Estimated Fmax: 159.13 MHz
 </td>
 <td align="left"><a href="http:///docs.xilinx.com/access/sources/dita/map?Doc_Version=2024.2%20English&url=ug1399-vitis-hls">Vitis HLS User Guide (UG1399)</a></td>
 </tr>
@@ -3506,18 +3451,73 @@ window.onload = function () { addSorting(); }
 <td align="left"><undefined></td>
 <td align="left">HLS Throughput Related</td>
 <td align="left">Accelerator.kernel_cholesky_0.Throughput</td>
-<td align="left">Pipelining result : Target II = 1, Final II = 1, Depth = 6, loop 'sum_loop'
+<td align="left">Pipelining result : Target II = NA, Final II = 1, Depth = 65, function 'x_sqrt<17, 2, 4, 0, 0>'
 </td>
 <td align="left"><a href="http:///docs.xilinx.com/access/sources/dita/map?Doc_Version=2024.2%20English&url=ug1399-vitis-hls">Vitis HLS User Guide (UG1399)</a></td>
 </tr>
 <tr>
-<td align="left">8</td>
-<td align="left">Kernel</td>
+<td align="left">1</td>
+<td align="left">Throughput</td>
 <td align="left">ADVISORY</td>
 <td align="left"><undefined></td>
-<td align="left">HLS Kernel Related</td>
-<td align="left">Accelerator.kernel_cholesky_0.Kernel</td>
-<td align="left">**** Loop Constraint Status: All loop constraints were NOT satisfied.
+<td align="left">HLS Throughput Related</td>
+<td align="left">Accelerator.kernel_cholesky_0.Throughput</td>
+<td align="left">Pipelining result : Target II = 1, Final II = 1, Depth = 3, loop 'read_strm_VITIS_LOOP_583_1'
+</td>
+<td align="left"><a href="http:///docs.xilinx.com/access/sources/dita/map?Doc_Version=2024.2%20English&url=ug1399-vitis-hls">Vitis HLS User Guide (UG1399)</a></td>
+</tr>
+<tr>
+<td align="left">14</td>
+<td align="left">Throughput</td>
+<td align="left">ADVISORY</td>
+<td align="left"><undefined></td>
+<td align="left">HLS Throughput Related</td>
+<td align="left">Accelerator.kernel_cholesky_0.Throughput</td>
+<td align="left">Pipelining result : Target II = 1, Final II = 1, Depth = 3, loop 'write_strm_VITIS_LOOP_596_2'
+</td>
+<td align="left"><a href="http:///docs.xilinx.com/access/sources/dita/map?Doc_Version=2024.2%20English&url=ug1399-vitis-hls">Vitis HLS User Guide (UG1399)</a></td>
+</tr>
+<tr>
+<td align="left">11</td>
+<td align="left">Throughput</td>
+<td align="left">WARNING</td>
+<td align="left"><undefined></td>
+<td align="left">HLS Throughput Related</td>
+<td align="left">Accelerator.kernel_cholesky_0.Throughput</td>
+<td align="left">The II Violation in module 'choleskyAlt_false_3_choleskyTraits_x_complex_x_complex_ap_fixed_s' (loop 'row_loop'): Unable to enforce a carried dependence constraint (II = 72, distance = 1, offset = 1) between 'or' operation 1 bit ('deleted_ones_0_i851', <a href="file:///home/vivado/vitis/2/hlstrack2025-43967/solver/L1/include/hw/cholesky.hpp#line=520">cholesky.hpp</a>) and 'call' operation 68 bit ('call_ret6', <a href="file:///home/vivado/vitis/2/hlstrack2025-43967/solver/L1/include/hw/cholesky.hpp#line=475">cholesky.hpp</a>) to 'cholesky_prod_sum_mult<ap_fixed,ap_fixed,ap_fixed<34,2,4,0,0>>'.
+</td>
+<td align="left"><a href="http:///docs.xilinx.com/access/sources/dita/map?Doc_Version=2024.2%20English&url=ug1399-vitis-hls">Vitis HLS User Guide (UG1399)</a></td>
+</tr>
+<tr>
+<td align="left">7</td>
+<td align="left">Throughput</td>
+<td align="left">WARNING</td>
+<td align="left"><undefined></td>
+<td align="left">HLS Throughput Related</td>
+<td align="left">Accelerator.kernel_cholesky_0.Throughput</td>
+<td align="left">The II Violation in module 'choleskyAlt_false_3_choleskyTraits_x_complex_x_complex_ap_fixed_s' (loop 'row_loop'): Unable to enforce a carried dependence constraint (II = 3, distance = 1, offset = 1) between 'and' operation 1 bit ('and_ln59_33', <a href="file:///tools/Xilinx/Vitis/2024.2/common/technology/autopilot/hls_x_complex.h#line=59">hls_x_complex.h</a>-><a href="file:///home/vivado/vitis/2/hlstrack2025-43967/solver/L1/include/hw/cholesky.hpp#line=478">cholesky.hpp</a>) and 'mul' operation 32 bit ('mul_ln99', <a href="file:///tools/Xilinx/Vitis/2024.2/common/technology/autopilot/hls_x_complex.h#line=99">hls_x_complex.h</a>-><a href="file:///tools/Xilinx/Vitis/2024.2/common/technology/autopilot/hls_x_complex.h#line=121">hls_x_complex.h</a>-><a href="file:///home/vivado/vitis/2/hlstrack2025-43967/solver/L1/include/hw/cholesky.hpp#line=468">cholesky.hpp</a>).
+</td>
+<td align="left"><a href="http:///docs.xilinx.com/access/sources/dita/map?Doc_Version=2024.2%20English&url=ug1399-vitis-hls">Vitis HLS User Guide (UG1399)</a></td>
+</tr>
+<tr>
+<td align="left">10</td>
+<td align="left">Throughput</td>
+<td align="left">WARNING</td>
+<td align="left"><undefined></td>
+<td align="left">HLS Throughput Related</td>
+<td align="left">Accelerator.kernel_cholesky_0.Throughput</td>
+<td align="left">The II Violation in module 'choleskyAlt_false_3_choleskyTraits_x_complex_x_complex_ap_fixed_s' (loop 'row_loop'): Unable to enforce a carried dependence constraint (II = 70, distance = 1, offset = 1) between 'icmp' operation 1 bit ('icmp_ln520_27', <a href="file:///home/vivado/vitis/2/hlstrack2025-43967/solver/L1/include/hw/cholesky.hpp#line=520">cholesky.hpp</a>) and 'call' operation 68 bit ('call_ret6', <a href="file:///home/vivado/vitis/2/hlstrack2025-43967/solver/L1/include/hw/cholesky.hpp#line=475">cholesky.hpp</a>) to 'cholesky_prod_sum_mult<ap_fixed,ap_fixed,ap_fixed<34,2,4,0,0>>'.
+</td>
+<td align="left"><a href="http:///docs.xilinx.com/access/sources/dita/map?Doc_Version=2024.2%20English&url=ug1399-vitis-hls">Vitis HLS User Guide (UG1399)</a></td>
+</tr>
+<tr>
+<td align="left">3</td>
+<td align="left">Throughput</td>
+<td align="left">ADVISORY</td>
+<td align="left"><undefined></td>
+<td align="left">HLS Throughput Related</td>
+<td align="left">Accelerator.kernel_cholesky_0.Throughput</td>
+<td align="left">Pipelining result : Target II = NA, Final II = 1, Depth = 3, function 'operator*='
 </td>
 <td align="left"><a href="http:///docs.xilinx.com/access/sources/dita/map?Doc_Version=2024.2%20English&url=ug1399-vitis-hls">Vitis HLS User Guide (UG1399)</a></td>
 </tr>
@@ -3528,7 +3528,84 @@ window.onload = function () { addSorting(); }
 <td align="left"><undefined></td>
 <td align="left">HLS Throughput Related</td>
 <td align="left">Accelerator.kernel_cholesky_0.Throughput</td>
-<td align="left">The II Violation in module 'kernel_cholesky_0_Pipeline_VITIS_LOOP_720_3' (loop 'VITIS_LOOP_720_3'): Unable to enforce a carried dependence constraint (II = 2, distance = 1, offset = 1) between fifo write operation ('matrixLStrm_write_ln723', <a href="file:///home/fermata/Development/FPGA/hlstrack2025/solver/L1/include/hw/cholesky.hpp#line=723">cholesky.hpp</a>-><a href="file:///home/fermata/Development/FPGA/hlstrack2025/solver/L1/tests/cholesky/complex_fixed_arch0/../kernel/kernel_cholesky_0.cpp#line=26">kernel_cholesky_0.cpp</a>) on port 'matrixLStrm' (<a href="file:///home/fermata/Development/FPGA/hlstrack2025/solver/L1/include/hw/cholesky.hpp#line=723">cholesky.hpp</a>-><a href="file:///home/fermata/Development/FPGA/hlstrack2025/solver/L1/tests/cholesky/complex_fixed_arch0/../kernel/kernel_cholesky_0.cpp#line=26">kernel_cholesky_0.cpp</a>) and fifo write operation ('matrixLStrm_write_ln723', <a href="file:///home/fermata/Development/FPGA/hlstrack2025/solver/L1/include/hw/cholesky.hpp#line=723">cholesky.hpp</a>-><a href="file:///home/fermata/Development/FPGA/hlstrack2025/solver/L1/tests/cholesky/complex_fixed_arch0/../kernel/kernel_cholesky_0.cpp#line=26">kernel_cholesky_0.cpp</a>) on port 'matrixLStrm' (<a href="file:///home/fermata/Development/FPGA/hlstrack2025/solver/L1/include/hw/cholesky.hpp#line=723">cholesky.hpp</a>-><a href="file:///home/fermata/Development/FPGA/hlstrack2025/solver/L1/tests/cholesky/complex_fixed_arch0/../kernel/kernel_cholesky_0.cpp#line=26">kernel_cholesky_0.cpp</a>).
+<td align="left">The II Violation in module 'choleskyAlt_false_3_choleskyTraits_x_complex_x_complex_ap_fixed_s' (loop 'row_loop'): Unable to enforce a carried dependence constraint (II = 2, distance = 1, offset = 1) between 'and' operation 1 bit ('and_ln59_33', <a href="file:///tools/Xilinx/Vitis/2024.2/common/technology/autopilot/hls_x_complex.h#line=59">hls_x_complex.h</a>-><a href="file:///home/vivado/vitis/2/hlstrack2025-43967/solver/L1/include/hw/cholesky.hpp#line=478">cholesky.hpp</a>) and 'mul' operation 32 bit ('mul_ln99', <a href="file:///tools/Xilinx/Vitis/2024.2/common/technology/autopilot/hls_x_complex.h#line=99">hls_x_complex.h</a>-><a href="file:///tools/Xilinx/Vitis/2024.2/common/technology/autopilot/hls_x_complex.h#line=121">hls_x_complex.h</a>-><a href="file:///home/vivado/vitis/2/hlstrack2025-43967/solver/L1/include/hw/cholesky.hpp#line=468">cholesky.hpp</a>).
+</td>
+<td align="left"><a href="http:///docs.xilinx.com/access/sources/dita/map?Doc_Version=2024.2%20English&url=ug1399-vitis-hls">Vitis HLS User Guide (UG1399)</a></td>
+</tr>
+<tr>
+<td align="left">13</td>
+<td align="left">Throughput</td>
+<td align="left">ADVISORY</td>
+<td align="left"><undefined></td>
+<td align="left">HLS Throughput Related</td>
+<td align="left">Accelerator.kernel_cholesky_0.Throughput</td>
+<td align="left">Pipelining result : Target II = NA, Final II = 74, Depth = 130, loop 'row_loop'
+</td>
+<td align="left"><a href="http:///docs.xilinx.com/access/sources/dita/map?Doc_Version=2024.2%20English&url=ug1399-vitis-hls">Vitis HLS User Guide (UG1399)</a></td>
+</tr>
+<tr>
+<td align="left">2</td>
+<td align="left">Throughput</td>
+<td align="left">ADVISORY</td>
+<td align="left"><undefined></td>
+<td align="left">HLS Throughput Related</td>
+<td align="left">Accelerator.kernel_cholesky_0.Throughput</td>
+<td align="left">Pipelining result : Target II = NA, Final II = 1, Depth = 5, function 'cholesky_prod_sum_mult<ap_fixed,ap_fixed,ap_fixed<34,2,4,0,0>>'
+</td>
+<td align="left"><a href="http:///docs.xilinx.com/access/sources/dita/map?Doc_Version=2024.2%20English&url=ug1399-vitis-hls">Vitis HLS User Guide (UG1399)</a></td>
+</tr>
+<tr>
+<td align="left">12</td>
+<td align="left">Throughput</td>
+<td align="left">WARNING</td>
+<td align="left"><undefined></td>
+<td align="left">HLS Throughput Related</td>
+<td align="left">Accelerator.kernel_cholesky_0.Throughput</td>
+<td align="left">The II Violation in module 'choleskyAlt_false_3_choleskyTraits_x_complex_x_complex_ap_fixed_s' (loop 'row_loop'): Unable to enforce a carried dependence constraint (II = 73, distance = 1, offset = 1) between 'store' operation 0 bit ('diag_internal_1_write_ln524', <a href="file:///home/vivado/vitis/2/hlstrack2025-43967/solver/L1/include/hw/cholesky.hpp#line=524">cholesky.hpp</a>) of variable 'diag_internal', <a href="file:///home/vivado/vitis/2/hlstrack2025-43967/solver/L1/include/hw/cholesky.hpp#line=520">cholesky.hpp</a> on local variable 'diag_internal', <a href="file:///home/vivado/vitis/2/hlstrack2025-43967/solver/L1/include/hw/cholesky.hpp#line=419">cholesky.hpp</a> and 'call' operation 68 bit ('call_ret6', <a href="file:///home/vivado/vitis/2/hlstrack2025-43967/solver/L1/include/hw/cholesky.hpp#line=475">cholesky.hpp</a>) to 'cholesky_prod_sum_mult<ap_fixed,ap_fixed,ap_fixed<34,2,4,0,0>>'.
+</td>
+<td align="left"><a href="http:///docs.xilinx.com/access/sources/dita/map?Doc_Version=2024.2%20English&url=ug1399-vitis-hls">Vitis HLS User Guide (UG1399)</a></td>
+</tr>
+<tr>
+<td align="left">9</td>
+<td align="left">Throughput</td>
+<td align="left">WARNING</td>
+<td align="left"><undefined></td>
+<td align="left">HLS Throughput Related</td>
+<td align="left">Accelerator.kernel_cholesky_0.Throughput</td>
+<td align="left">The II Violation in module 'choleskyAlt_false_3_choleskyTraits_x_complex_x_complex_ap_fixed_s' (loop 'row_loop'): Unable to enforce a carried dependence constraint (II = 67, distance = 1, offset = 1) between 'icmp' operation 1 bit ('icmp_ln520_27', <a href="file:///home/vivado/vitis/2/hlstrack2025-43967/solver/L1/include/hw/cholesky.hpp#line=520">cholesky.hpp</a>) and 'call' operation 68 bit ('call_ret6', <a href="file:///home/vivado/vitis/2/hlstrack2025-43967/solver/L1/include/hw/cholesky.hpp#line=475">cholesky.hpp</a>) to 'cholesky_prod_sum_mult<ap_fixed,ap_fixed,ap_fixed<34,2,4,0,0>>'.
+</td>
+<td align="left"><a href="http:///docs.xilinx.com/access/sources/dita/map?Doc_Version=2024.2%20English&url=ug1399-vitis-hls">Vitis HLS User Guide (UG1399)</a></td>
+</tr>
+<tr>
+<td align="left">5</td>
+<td align="left">Throughput</td>
+<td align="left">WARNING</td>
+<td align="left"><undefined></td>
+<td align="left">HLS Throughput Related</td>
+<td align="left">Accelerator.kernel_cholesky_0.Throughput</td>
+<td align="left">The II Violation in module 'choleskyAlt_false_3_choleskyTraits_x_complex_x_complex_ap_fixed_s' (loop 'row_loop'): Unable to enforce a carried dependence constraint (II = 1, distance = 1, offset = 1) between 'and' operation 1 bit ('and_ln59_33', <a href="file:///tools/Xilinx/Vitis/2024.2/common/technology/autopilot/hls_x_complex.h#line=59">hls_x_complex.h</a>-><a href="file:///home/vivado/vitis/2/hlstrack2025-43967/solver/L1/include/hw/cholesky.hpp#line=478">cholesky.hpp</a>) and 'mul' operation 32 bit ('mul_ln99', <a href="file:///tools/Xilinx/Vitis/2024.2/common/technology/autopilot/hls_x_complex.h#line=99">hls_x_complex.h</a>-><a href="file:///tools/Xilinx/Vitis/2024.2/common/technology/autopilot/hls_x_complex.h#line=121">hls_x_complex.h</a>-><a href="file:///home/vivado/vitis/2/hlstrack2025-43967/solver/L1/include/hw/cholesky.hpp#line=468">cholesky.hpp</a>).
+</td>
+<td align="left"><a href="http:///docs.xilinx.com/access/sources/dita/map?Doc_Version=2024.2%20English&url=ug1399-vitis-hls">Vitis HLS User Guide (UG1399)</a></td>
+</tr>
+<tr>
+<td align="left">8</td>
+<td align="left">Throughput</td>
+<td align="left">WARNING</td>
+<td align="left"><undefined></td>
+<td align="left">HLS Throughput Related</td>
+<td align="left">Accelerator.kernel_cholesky_0.Throughput</td>
+<td align="left">The II Violation in module 'choleskyAlt_false_3_choleskyTraits_x_complex_x_complex_ap_fixed_s' (loop 'row_loop'): Unable to enforce a carried dependence constraint (II = 4, distance = 1, offset = 1) between 'and' operation 1 bit ('and_ln59_33', <a href="file:///tools/Xilinx/Vitis/2024.2/common/technology/autopilot/hls_x_complex.h#line=59">hls_x_complex.h</a>-><a href="file:///home/vivado/vitis/2/hlstrack2025-43967/solver/L1/include/hw/cholesky.hpp#line=478">cholesky.hpp</a>) and 'mul' operation 32 bit ('mul_ln99', <a href="file:///tools/Xilinx/Vitis/2024.2/common/technology/autopilot/hls_x_complex.h#line=99">hls_x_complex.h</a>-><a href="file:///tools/Xilinx/Vitis/2024.2/common/technology/autopilot/hls_x_complex.h#line=121">hls_x_complex.h</a>-><a href="file:///home/vivado/vitis/2/hlstrack2025-43967/solver/L1/include/hw/cholesky.hpp#line=468">cholesky.hpp</a>).
+</td>
+<td align="left"><a href="http:///docs.xilinx.com/access/sources/dita/map?Doc_Version=2024.2%20English&url=ug1399-vitis-hls">Vitis HLS User Guide (UG1399)</a></td>
+</tr>
+<tr>
+<td align="left">15</td>
+<td align="left">Kernel</td>
+<td align="left">ADVISORY</td>
+<td align="left"><undefined></td>
+<td align="left">HLS Kernel Related</td>
+<td align="left">Accelerator.kernel_cholesky_0.Kernel</td>
+<td align="left">**** Loop Constraint Status: All loop constraints were NOT satisfied.
 </td>
 <td align="left"><a href="http:///docs.xilinx.com/access/sources/dita/map?Doc_Version=2024.2%20English&url=ug1399-vitis-hls">Vitis HLS User Guide (UG1399)</a></td>
 </tr>

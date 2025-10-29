@@ -1,6 +1,6 @@
 <ENTRY>
 {
- "thisFile": "/home/fermata/Development/FPGA/hlstrack2025/solver/L1/tests/cholesky/complex_fixed_arch0/hls/hls.hlscompile_summary",
+ "thisFile": "/home/vivado/vitis/2/hlstrack2025-43967/solver/L1/tests/cholesky/complex_fixed_arch0/hls/hls.hlscompile_summary",
  "connectId": "",
  "serverToken": "",
  "timestamp": "0"
@@ -9,19 +9,19 @@
 <ENTRY>
 {
  "type": "ET_CmdStep",
- "dateTimestamp": "Sat Oct 25 16:55:47 2025",
- "timestampMillis": "1761382547324",
+ "dateTimestamp": "Mon Oct 27 20:38:31 2025",
+ "timestampMillis": "1761568711719",
  "buildStep": {
-  "cmdId": "5e2ecd97-53cc-4451-af32-6ba57728d5e6",
+  "cmdId": "832e4ce4-a8a5-4d9c-aa4a-f3c98339df31",
   "name": "v++",
-  "logFile": "/home/fermata/Development/FPGA/hlstrack2025/solver/L1/tests/cholesky/complex_fixed_arch0/hls/logs/hls.steps.log",
-  "commandLine": "/home/fermata/Development/Software/Xilinx/Vitis/2024.2/bin/unwrapped/lnx64.o/v++  -c --mode hls --config /home/fermata/Development/FPGA/hlstrack2025/solver/L1/tests/cholesky/complex_fixed_arch0/hls_config.cfg --work_dir hls --part xc7z020-clg484-1 ",
+  "logFile": "/home/vivado/vitis/2/hlstrack2025-43967/solver/L1/tests/cholesky/complex_fixed_arch0/hls/logs/hls.steps.log",
+  "commandLine": "/tools/Xilinx/Vitis/2024.2/bin/unwrapped/lnx64.o/v++  -c --mode hls --config /home/vivado/vitis/2/hlstrack2025-43967/solver/L1/tests/cholesky/complex_fixed_arch0/hls_config.cfg --work_dir hls --part xc7z020-clg484-1 ",
   "args": [
    "-c",
    "--mode",
    "hls",
    "--config",
-   "/home/fermata/Development/FPGA/hlstrack2025/solver/L1/tests/cholesky/complex_fixed_arch0/hls_config.cfg",
+   "/home/vivado/vitis/2/hlstrack2025-43967/solver/L1/tests/cholesky/complex_fixed_arch0/hls_config.cfg",
    "--work_dir",
    "hls",
    "--part",
@@ -29,21 +29,21 @@
   ],
   "iniFiles": [
    {
-    "path": "/home/fermata/Development/FPGA/hlstrack2025/solver/L1/tests/cholesky/complex_fixed_arch0/hls_config.cfg",
-    "content": "[hls]\n\nclock=7.0\nclock_uncertainty=10%\nflow_target=vivado\nsyn.file=/home/fermata/Development/FPGA/hlstrack2025/solver/L1/tests/cholesky/kernel/kernel_cholesky_0.cpp\nsyn.file_cflags=/home/fermata/Development/FPGA/hlstrack2025/solver/L1/tests/cholesky/kernel/kernel_cholesky_0.cpp,-DMATRIX_DIM=3 -DMATRIX_LOWER_TRIANGULAR=0 -DSEL_ARCH=0 -D_DATA_PATH=/home/fermata/Development/FPGA/hlstrack2025/solver/L1/tests/cholesky/datas/ -I./ -I/home/fermata/Development/FPGA/hlstrack2025/solver/L1/tests/cholesky/host/ -I/home/fermata/Development/FPGA/hlstrack2025/solver/L1/tests/cholesky/kernel/ -I/home/fermata/Development/FPGA/hlstrack2025/solver/L1/tests/cholesky/ -I/home/fermata/Development/FPGA/hlstrack2025/solver/L1/tests/ -I/home/fermata/Development/FPGA/hlstrack2025/solver/L1/include/ -I/home/fermata/Development/FPGA/hlstrack2025/solver/L1/include/hw -I/home/fermata/Development/FPGA/hlstrack2025/solver/L2/include -I/home/fermata/Development/FPGA/hlstrack2025/solver/../utils/L1/include/\nsyn.top=kernel_cholesky_0\ntb.file=/home/fermata/Development/FPGA/hlstrack2025/solver/L1/tests/cholesky/host/test_cholesky.cpp\ntb.file_cflags=/home/fermata/Development/FPGA/hlstrack2025/solver/L1/tests/cholesky/host/test_cholesky.cpp,-DMATRIX_DIM=3 -DMATRIX_LOWER_TRIANGULAR=0 -DSEL_ARCH=0 -D_DATA_PATH=/home/fermata/Development/FPGA/hlstrack2025/solver/L1/tests/cholesky/datas/ -I./ -I/home/fermata/Development/FPGA/hlstrack2025/solver/L1/tests/cholesky/host/ -I/home/fermata/Development/FPGA/hlstrack2025/solver/L1/tests/cholesky/kernel/ -I/home/fermata/Development/FPGA/hlstrack2025/solver/L1/tests/cholesky/ -I/home/fermata/Development/FPGA/hlstrack2025/solver/L1/tests/ -I/home/fermata/Development/FPGA/hlstrack2025/solver/L1/include/ -I/home/fermata/Development/FPGA/hlstrack2025/solver/L1/include/hw -I ./host -I/home/fermata/Development/FPGA/hlstrack2025/solver/../utils/L1/include/\n\n\n\n\n\nvivado.flow=impl\nvivado.rtl=verilog\n\n\n"
+    "path": "/home/vivado/vitis/2/hlstrack2025-43967/solver/L1/tests/cholesky/complex_fixed_arch0/hls_config.cfg",
+    "content": "[hls]\n\nclock=7.0\nclock_uncertainty=10%\nflow_target=vivado\nsyn.file=/home/vivado/vitis/2/hlstrack2025-43967/solver/L1/tests/cholesky/kernel/kernel_cholesky_0.cpp\nsyn.file_cflags=/home/vivado/vitis/2/hlstrack2025-43967/solver/L1/tests/cholesky/kernel/kernel_cholesky_0.cpp,-DMATRIX_DIM=3 -DMATRIX_LOWER_TRIANGULAR=0 -DSEL_ARCH=0 -D_DATA_PATH=/home/vivado/vitis/2/hlstrack2025-43967/solver/L1/tests/cholesky/datas/ -I./ -I/home/vivado/vitis/2/hlstrack2025-43967/solver/L1/tests/cholesky/host/ -I/home/vivado/vitis/2/hlstrack2025-43967/solver/L1/tests/cholesky/kernel/ -I/home/vivado/vitis/2/hlstrack2025-43967/solver/L1/tests/cholesky/ -I/home/vivado/vitis/2/hlstrack2025-43967/solver/L1/tests/ -I/home/vivado/vitis/2/hlstrack2025-43967/solver/L1/include/ -I/home/vivado/vitis/2/hlstrack2025-43967/solver/L1/include/hw -I/home/vivado/vitis/2/hlstrack2025-43967/solver/L2/include -I/home/vivado/vitis/2/hlstrack2025-43967/solver/../utils/L1/include/\nsyn.top=kernel_cholesky_0\ntb.file=/home/vivado/vitis/2/hlstrack2025-43967/solver/L1/tests/cholesky/host/test_cholesky.cpp\ntb.file_cflags=/home/vivado/vitis/2/hlstrack2025-43967/solver/L1/tests/cholesky/host/test_cholesky.cpp,-DMATRIX_DIM=3 -DMATRIX_LOWER_TRIANGULAR=0 -DSEL_ARCH=0 -D_DATA_PATH=/home/vivado/vitis/2/hlstrack2025-43967/solver/L1/tests/cholesky/datas/ -I./ -I/home/vivado/vitis/2/hlstrack2025-43967/solver/L1/tests/cholesky/host/ -I/home/vivado/vitis/2/hlstrack2025-43967/solver/L1/tests/cholesky/kernel/ -I/home/vivado/vitis/2/hlstrack2025-43967/solver/L1/tests/cholesky/ -I/home/vivado/vitis/2/hlstrack2025-43967/solver/L1/tests/ -I/home/vivado/vitis/2/hlstrack2025-43967/solver/L1/include/ -I/home/vivado/vitis/2/hlstrack2025-43967/solver/L1/include/hw -I ./host -I/home/vivado/vitis/2/hlstrack2025-43967/solver/../utils/L1/include/\n\n\n\n\n\nvivado.flow=impl\nvivado.rtl=verilog\n\n\n"
    }
   ],
-  "cwd": "/home/fermata/Development/FPGA/hlstrack2025/solver/L1/tests/cholesky/complex_fixed_arch0"
+  "cwd": "/home/vivado/vitis/2/hlstrack2025-43967/solver/L1/tests/cholesky/complex_fixed_arch0"
  }
 }
 </ENTRY>
 <ENTRY>
 {
  "type": "ET_Status",
- "dateTimestamp": "Sat Oct 25 16:55:47 2025",
- "timestampMillis": "1761382547324",
+ "dateTimestamp": "Mon Oct 27 20:38:31 2025",
+ "timestampMillis": "1761568711719",
  "status": {
-  "cmdId": "5e2ecd97-53cc-4451-af32-6ba57728d5e6",
+  "cmdId": "832e4ce4-a8a5-4d9c-aa4a-f3c98339df31",
   "state": "CS_RUNNING"
  }
 }
@@ -51,8 +51,8 @@
 <ENTRY>
 {
  "type": "ET_FlowMetaData",
- "dateTimestamp": "Sat Oct 25 16:55:53 2025",
- "timestampMillis": "1761382553216",
+ "dateTimestamp": "Mon Oct 27 20:38:35 2025",
+ "timestampMillis": "1761568715026",
  "buildSummary": {
   "hardwarePlatform": "",
   "hardwareDsa": "",
@@ -66,12 +66,12 @@
     "base": {
      "type": "KERNEL",
      "name": "kernel_cholesky_0",
-     "file": "/home/fermata/Development/FPGA/hlstrack2025/solver/L1/tests/cholesky/complex_fixed_arch0/hls/kernel_cholesky_0.zip",
+     "file": "/home/vivado/vitis/2/hlstrack2025-43967/solver/L1/tests/cholesky/complex_fixed_arch0/hls/kernel_cholesky_0.zip",
      "reports": [],
      "uuid": ""
     },
     "sources": [
-     "/home/fermata/Development/FPGA/hlstrack2025/solver/L1/tests/cholesky/kernel/kernel_cholesky_0.cpp"
+     "/home/vivado/vitis/2/hlstrack2025-43967/solver/L1/tests/cholesky/kernel/kernel_cholesky_0.cpp"
     ],
     "psSources": [],
     "cuNames": [],
@@ -87,26 +87,26 @@
 <ENTRY>
 {
  "type": "ET_SubCmdStep",
- "dateTimestamp": "Sat Oct 25 16:55:53 2025",
- "timestampMillis": "1761382553217",
+ "dateTimestamp": "Mon Oct 27 20:38:35 2025",
+ "timestampMillis": "1761568715027",
  "buildStep": {
-  "cmdId": "00f9c7da-0839-48e6-ace9-12bc6feb859a",
+  "cmdId": "cecf96ed-487a-4c75-9b81-704229ac9582",
   "name": "",
-  "logFile": "/home/fermata/Development/FPGA/hlstrack2025/solver/L1/tests/cholesky/complex_fixed_arch0/hls/hls/hls.log",
+  "logFile": "/home/vivado/vitis/2/hlstrack2025-43967/solver/L1/tests/cholesky/complex_fixed_arch0/hls/hls/hls.log",
   "commandLine": "",
   "args": [],
   "iniFiles": [],
-  "cwd": "/home/fermata/Development/FPGA/hlstrack2025/solver/L1/tests/cholesky/complex_fixed_arch0"
+  "cwd": "/home/vivado/vitis/2/hlstrack2025-43967/solver/L1/tests/cholesky/complex_fixed_arch0"
  }
 }
 </ENTRY>
 <ENTRY>
 {
  "type": "ET_Status",
- "dateTimestamp": "Sat Oct 25 16:55:53 2025",
- "timestampMillis": "1761382553217",
+ "dateTimestamp": "Mon Oct 27 20:38:35 2025",
+ "timestampMillis": "1761568715028",
  "status": {
-  "cmdId": "00f9c7da-0839-48e6-ace9-12bc6feb859a",
+  "cmdId": "cecf96ed-487a-4c75-9b81-704229ac9582",
   "state": "CS_RUNNING"
  }
 }
@@ -114,10 +114,10 @@
 <ENTRY>
 {
  "type": "ET_Report",
- "dateTimestamp": "Sat Oct 25 16:55:53 2025",
- "timestampMillis": "1761382553217",
+ "dateTimestamp": "Mon Oct 27 20:38:35 2025",
+ "timestampMillis": "1761568715028",
  "report": {
-  "path": "/home/fermata/Development/FPGA/hlstrack2025/solver/L1/tests/cholesky/complex_fixed_arch0/hls/hls/hls_data.json",
+  "path": "/home/vivado/vitis/2/hlstrack2025-43967/solver/L1/tests/cholesky/complex_fixed_arch0/hls/hls/hls_data.json",
   "name": "",
   "fileType": "JSON",
   "reportType": "HLS_SYNTHESIS",
@@ -128,10 +128,10 @@
 <ENTRY>
 {
  "type": "ET_Report",
- "dateTimestamp": "Sat Oct 25 16:55:53 2025",
- "timestampMillis": "1761382553218",
+ "dateTimestamp": "Mon Oct 27 20:38:35 2025",
+ "timestampMillis": "1761568715029",
  "report": {
-  "path": "/home/fermata/Development/FPGA/hlstrack2025/solver/L1/tests/cholesky/complex_fixed_arch0/hls/hls/syn/report/csynth.rpt",
+  "path": "/home/vivado/vitis/2/hlstrack2025-43967/solver/L1/tests/cholesky/complex_fixed_arch0/hls/hls/syn/report/csynth.rpt",
   "name": "",
   "fileType": "TEXT",
   "reportType": "HLS_SYNTHESIS",
@@ -142,10 +142,10 @@
 <ENTRY>
 {
  "type": "ET_Report",
- "dateTimestamp": "Sat Oct 25 16:55:53 2025",
- "timestampMillis": "1761382553218",
+ "dateTimestamp": "Mon Oct 27 20:38:35 2025",
+ "timestampMillis": "1761568715029",
  "report": {
-  "path": "/home/fermata/Development/FPGA/hlstrack2025/solver/L1/tests/cholesky/complex_fixed_arch0/hls/hls/syn/report/csynth.xml",
+  "path": "/home/vivado/vitis/2/hlstrack2025-43967/solver/L1/tests/cholesky/complex_fixed_arch0/hls/hls/syn/report/csynth.xml",
   "name": "",
   "fileType": "XML",
   "reportType": "HLS_SYNTHESIS",
@@ -156,10 +156,10 @@
 <ENTRY>
 {
  "type": "ET_Report",
- "dateTimestamp": "Sat Oct 25 16:56:29 2025",
- "timestampMillis": "1761382589044",
+ "dateTimestamp": "Mon Oct 27 20:38:59 2025",
+ "timestampMillis": "1761568739493",
  "report": {
-  "path": "/home/fermata/Development/FPGA/hlstrack2025/solver/L1/tests/cholesky/complex_fixed_arch0/hls/hls",
+  "path": "/home/vivado/vitis/2/hlstrack2025-43967/solver/L1/tests/cholesky/complex_fixed_arch0/hls/hls",
   "name": "",
   "fileType": "DIR",
   "reportType": "HLS_DATAFLOW",
@@ -170,10 +170,10 @@
 <ENTRY>
 {
  "type": "ET_Report",
- "dateTimestamp": "Sat Oct 25 16:56:29 2025",
- "timestampMillis": "1761382589045",
+ "dateTimestamp": "Mon Oct 27 20:38:59 2025",
+ "timestampMillis": "1761568739494",
  "report": {
-  "path": "/home/fermata/Development/FPGA/hlstrack2025/solver/L1/tests/cholesky/complex_fixed_arch0/hls/hls",
+  "path": "/home/vivado/vitis/2/hlstrack2025-43967/solver/L1/tests/cholesky/complex_fixed_arch0/hls/hls",
   "name": "",
   "fileType": "DIR",
   "reportType": "HLS_FUNCTION_CALL_GRAPH",
@@ -184,10 +184,10 @@
 <ENTRY>
 {
  "type": "ET_Report",
- "dateTimestamp": "Sat Oct 25 16:56:29 2025",
- "timestampMillis": "1761382589045",
+ "dateTimestamp": "Mon Oct 27 20:38:59 2025",
+ "timestampMillis": "1761568739495",
  "report": {
-  "path": "/home/fermata/Development/FPGA/hlstrack2025/solver/L1/tests/cholesky/complex_fixed_arch0/hls/hls",
+  "path": "/home/vivado/vitis/2/hlstrack2025-43967/solver/L1/tests/cholesky/complex_fixed_arch0/hls/hls",
   "name": "",
   "fileType": "DIR",
   "reportType": "HLS_SCHEDULE",
@@ -198,10 +198,10 @@
 <ENTRY>
 {
  "type": "ET_Status",
- "dateTimestamp": "Sat Oct 25 16:56:29 2025",
- "timestampMillis": "1761382589045",
+ "dateTimestamp": "Mon Oct 27 20:38:59 2025",
+ "timestampMillis": "1761568739496",
  "status": {
-  "cmdId": "00f9c7da-0839-48e6-ace9-12bc6feb859a",
+  "cmdId": "cecf96ed-487a-4c75-9b81-704229ac9582",
   "state": "CS_PASSED"
  }
 }
@@ -209,10 +209,10 @@
 <ENTRY>
 {
  "type": "ET_Status",
- "dateTimestamp": "Sat Oct 25 16:56:54 2025",
- "timestampMillis": "1761382614499",
+ "dateTimestamp": "Mon Oct 27 20:39:14 2025",
+ "timestampMillis": "1761568754971",
  "status": {
-  "cmdId": "5e2ecd97-53cc-4451-af32-6ba57728d5e6",
+  "cmdId": "832e4ce4-a8a5-4d9c-aa4a-f3c98339df31",
   "state": "CS_PASSED"
  }
 }
@@ -220,10 +220,10 @@
 <ENTRY>
 {
  "type": "ET_Report",
- "dateTimestamp": "Sat Oct 25 16:56:54 2025",
- "timestampMillis": "1761382614529",
+ "dateTimestamp": "Mon Oct 27 20:39:15 2025",
+ "timestampMillis": "1761568755028",
  "report": {
-  "path": "/home/fermata/Development/FPGA/hlstrack2025/solver/L1/tests/cholesky/complex_fixed_arch0/hls/reports/v++_compile_hls_guidance.html",
+  "path": "/home/vivado/vitis/2/hlstrack2025-43967/solver/L1/tests/cholesky/complex_fixed_arch0/hls/reports/v++_compile_hls_guidance.html",
   "name": "",
   "fileType": "HTML",
   "reportType": "GLOBAL_RULECHECK_GUIDANCE",
@@ -234,10 +234,10 @@
 <ENTRY>
 {
  "type": "ET_Report",
- "dateTimestamp": "Sat Oct 25 16:56:54 2025",
- "timestampMillis": "1761382614530",
+ "dateTimestamp": "Mon Oct 27 20:39:15 2025",
+ "timestampMillis": "1761568755028",
  "report": {
-  "path": "/home/fermata/Development/FPGA/hlstrack2025/solver/L1/tests/cholesky/complex_fixed_arch0/hls/reports/.db/v++_compile_hls_guidance.pb3",
+  "path": "/home/vivado/vitis/2/hlstrack2025-43967/solver/L1/tests/cholesky/complex_fixed_arch0/hls/reports/.db/v++_compile_hls_guidance.pb3",
   "name": "",
   "fileType": "BINARY_PROTOBUF",
   "reportType": "GLOBAL_RULECHECK_GUIDANCE",

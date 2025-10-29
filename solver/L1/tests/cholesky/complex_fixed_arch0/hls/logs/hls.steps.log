@@ -8,203 +8,174 @@
 # The following environment variables are set when running v++
 Environment variables :
 ------------------------------------------
-SHELL=/bin/zsh
-LSCOLORS=Gxfxcxdxbxegedabagacad
-USER_ZDOTDIR=/home/fermata
-__EGL_VENDOR_LIBRARY_DIRS=/home/fermata/Development/Software/miniconda3/share/glvnd/egl_vendor.d
-QT_SCREEN_SCALE_FACTORS=1
+SHELL=/bin/bash
+SESSION_MANAGER=local/vivado-virtual-machine:@/tmp/.ICE-unix/2422,unix/vivado-virtual-machine:/tmp/.ICE-unix/2422
+QT_ACCESSIBILITY=1
 COLORTERM=truecolor
-PYENV_SHELL=zsh
-HYPRLAND_CMD=Hyprland
-GDK_DPI_SCALE=1
-XDG_CONFIG_DIRS=/etc/xdg
-VSCODE_DEBUGPY_ADAPTER_ENDPOINTS=/home/fermata/.vscode/extensions/ms-python.debugpy-2025.14.1-linux-x64/.noConfigDebugAdapterEndpoints/endpoint-59c153cf3786da36.txt
-LESS=-R -M --shift 5
-TERM_PROGRAM_VERSION=1.105.0
-JDK_HOME=/etc/java-config-2/current-system-vm
-CONDA_EXE=/home/fermata/Development/Software/miniconda3/bin/conda
-_CE_M=
-RDI_APPROOT=/home/fermata/Development/Software/Xilinx/Vitis/2024.2
-QT_IM_MODULES=wayland;fcitx;ibus
-XDG_BACKEND=wayland
-CONFIG_PROTECT_MASK=/etc/sandbox.d /etc/fonts/fonts.conf /etc/gentoo-release /etc/dconf /etc/ca-certificates.conf /etc/texmf/web2c /etc/texmf/language.dat.d /etc/texmf/language.def.d /etc/texmf/updmap.d /etc/revdep-rebuild
+XDG_CONFIG_DIRS=/etc/xdg/xdg-ubuntu:/etc/xdg
+SSH_AGENT_LAUNCHER=gnome-keyring
+XDG_MENU_PREFIX=gnome-
+TERM_PROGRAM_VERSION=1.105.1
+XDG_CONFIG_DIRS_VSCODE_SNAP_ORIG=/etc/xdg/xdg-ubuntu:/etc/xdg
+GTK_IM_MODULE=fcitx
+RDI_APPROOT=/tools/Xilinx/Vitis/2024.2
 RDI_JAVA_PLATFORM=
-QT_WAYLAND_DISABLE_WINDOWDECORATION=1
+GDK_BACKEND_VSCODE_SNAP_ORIG=
+FONTCONFIG_PATH=/etc/fonts
 LANGUAGE=en_US:en
-_P9K_TTY=/dev/pts/5
-MATHEMATICA_HOME=/opt/Wolfram/Mathematica/14.0
-MAKE_TERMOUT=/dev/pts/5
+MAKE_TERMOUT=/dev/pts/17
 XIL_SUPPRESS_OVERRIDE_WARNINGS=1
-RDI_BINROOT=/home/fermata/Development/Software/Xilinx/Vitis/2024.2/bin
-JAVA_HOME=/etc/java-config-2/current-system-vm
-XILINX_VIVADO=/home/fermata/Development/Software/Xilinx/Vivado/2024.2
-DOTNET_ROOT=/opt/dotnet-sdk-bin-6.0
+RDI_BINROOT=/tools/Xilinx/Vitis/2024.2/bin
+LC_ADDRESS=zh_CN.UTF-8
+XILINX_VIVADO=/tools/Xilinx/Vivado/2024.2
+GNOME_SHELL_SESSION_MODE=ubuntu
+GIO_MODULE_DIR_VSCODE_SNAP_ORIG=
+LC_NAME=zh_CN.UTF-8
+SSH_AUTH_SOCK=/run/user/1000/keyring/ssh
 RDI_OPT_EXT=.o
+XDG_DATA_HOME=/home/vivado/snap/code/211/.local/share
 RDI_INSTALLVER=2024.2
-RDI_INSTALLROOT=/home/fermata/Development/Software/Xilinx
-P9K_TTY=old
-XDG_CONFIG_HOME=/home/fermata/.config
-PYDEVD_DISABLE_FILE_VALIDATION=1
+RDI_INSTALLROOT=/tools/Xilinx
 XMODIFIERS=@im=fcitx
 RDI_PATCHROOT=
-NO_AT_BRIDGE=1
-XCURSOR_SIZE=20
-EDITOR=vim
-XDG_SEAT=seat0
+DESKTOP_SESSION=ubuntu
+LC_MONETARY=zh_CN.UTF-8
+GTK_MODULES=gail:atk-bridge
 XIL_NO_OVERRIDE=0
-RDI_LIBDIR=/home/fermata/Development/Software/Xilinx/Vitis/2024.2/lib/lnx64.o/Default:/home/fermata/Development/Software/Xilinx/Vitis/2024.2/lib/lnx64.o
-PWD=/home/fermata/Development/FPGA/hlstrack2025/solver/L1/tests/cholesky/complex_fixed_arch0
-PYENV_VIRTUALENV_INIT=1
-CONFIG_PROTECT=/var/bind /usr/share/gnupg/qualified.txt /usr/share/config
-GSETTINGS_SCHEMA_DIR=/home/fermata/Development/Software/miniconda3/share/glib-2.0/schemas
-LOGNAME=fermata
-QSYS_ROOTDIR=/home/fermata/Developmet/Software/intelFPGA_lite/23.1std/quartus/sopc_builder/bin
-QT_QPA_PLATFORMTHEME=qt5ct
+RDI_LIBDIR=/tools/Xilinx/Vitis/2024.2/lib/lnx64.o/Ubuntu/22:/tools/Xilinx/Vitis/2024.2/lib/lnx64.o/Ubuntu:/tools/Xilinx/Vitis/2024.2/lib/lnx64.o
+PWD=/home/vivado/vitis/2/hlstrack2025-43967/solver/L1/tests/cholesky/complex_fixed_arch0
+GSETTINGS_SCHEMA_DIR=/home/vivado/snap/code/211/.local/share/glib-2.0/schemas
+XDG_SESSION_DESKTOP=ubuntu
+LOGNAME=vivado
+GTK_EXE_PREFIX=/snap/code/211/usr
 XDG_SESSION_TYPE=wayland
-CONDA_PREFIX=/home/fermata/Development/Software/miniconda3
 _RDI_DONT_SET_XILINX_AS_PATH=True
 VIVADO_FLOW=impl
-MANPATH=/etc/java-config-2/current-system-vm/man:/usr/share/gcc-data/x86_64-pc-linux-gnu/15/man:/usr/share/binutils-data/x86_64-pc-linux-gnu/2.45/man:/etc/java-config-2/current-system-vm/man/:/usr/local/share/man:/usr/share/man:/usr/lib/rust/man-bin-1.86.0:/usr/lib/rust/man-bin-1.89.0:/usr/lib/llvm/20/share/man:/usr/lib/llvm/19/share/man:/usr/share/bcc/man:/etc/eselect/wine/share/man
-TESSDATA_PREFIX=/home/fermata/Development/Software/miniconda3/share/tessdata/
-GSETTINGS_SCHEMA_DIR_CONDA_BACKUP=
-BUNDLED_DEBUGPY_PATH=/home/fermata/.vscode/extensions/ms-python.debugpy-2025.14.1-linux-x64/bundled/libs/debugpy
-VSCODE_GIT_ASKPASS_NODE=/opt/vscode/code
-RDI_PREPEND_PATH=/home/fermata/Development/Software/Xilinx/Vitis/2024.2/bin
+SYSTEMD_EXEC_PID=2449
+MAKEOVERRIDES=${-*-command-variables-*-}
+XAUTHORITY=/run/user/1000/.mutter-Xwaylandauth.H4ZQE3
+VSCODE_GIT_ASKPASS_NODE=/snap/code/211/usr/share/code/code
+RDI_PREPEND_PATH=/tools/Xilinx/Vitis/2024.2/bin
+IM_CONFIG_CHECK_ENV=1
 XILINX_DSP=
-DMS_SOCKET=/run/user/1000/danklinux-4294.sock
-NEMU_HOME=/home/fermata/Development/ysyx-workbench/nemu
-MOTD_SHOWN=pam
-VSCODE_INJECTION=1
-HOME=/home/fermata
-NPC_HOME=/home/fermata/Development/ysyx-workbench/npc
-SYNTH_COMMON=/home/fermata/Development/Software/Xilinx/Vitis/2024.2/scripts/rt/data
+GJS_DEBUG_TOPICS=JS ERROR;JS LOG
+HOME=/home/vivado
+USERNAME=vivado
+IM_CONFIG_PHASE=1
+SYNTH_COMMON=/tools/Xilinx/Vitis/2024.2/scripts/rt/data
 LANG=en_US.UTF-8
-_JAVA_AWT_WM_NONREPARENTING=1
-LS_COLORS=rs=0:di=01;34:ln=01;36:mh=00:pi=40;33:so=01;35:do=01;35:bd=40;33;01:cd=40;33;01:or=01;05;37;41:mi=01;05;37;41:su=37;41:sg=30;43:ca=00:tw=30;42:ow=34;42:st=37;44:ex=01;32:*.7z=01;31:*.ace=01;31:*.alz=01;31:*.apk=01;31:*.arc=01;31:*.arj=01;31:*.bz=01;31:*.bz2=01;31:*.cab=01;31:*.cpio=01;31:*.crate=01;31:*.deb=01;31:*.drpm=01;31:*.dwm=01;31:*.dz=01;31:*.ear=01;31:*.egg=01;31:*.esd=01;31:*.gz=01;31:*.jar=01;31:*.lha=01;31:*.lrz=01;31:*.lz=01;31:*.lz4=01;31:*.lzh=01;31:*.lzma=01;31:*.lzo=01;31:*.pyz=01;31:*.rar=01;31:*.rpm=01;31:*.rz=01;31:*.sar=01;31:*.swm=01;31:*.t7z=01;31:*.tar=01;31:*.taz=01;31:*.tbz=01;31:*.tbz2=01;31:*.tgz=01;31:*.tlz=01;31:*.txz=01;31:*.tz=01;31:*.tzo=01;31:*.tzst=01;31:*.udeb=01;31:*.war=01;31:*.whl=01;31:*.wim=01;31:*.xz=01;31:*.z=01;31:*.zip=01;31:*.zoo=01;31:*.zst=01;31:*.avif=01;35:*.jpg=01;35:*.jpeg=01;35:*.jxl=01;35:*.mjpg=01;35:*.mjpeg=01;35:*.gif=01;35:*.bmp=01;35:*.pbm=01;35:*.pgm=01;35:*.ppm=01;35:*.tga=01;35:*.xbm=01;35:*.xpm=01;35:*.tif=01;35:*.tiff=01;35:*.png=01;35:*.svg=01;35:*.svgz=01;35:*.mng=01;35:*.pcx=01;35:*.mov=01;35:*.mpg=01;35:*.mpeg=01;35:*.m2v=01;35:*.mkv=01;35:*.webm=01;35:*.webp=01;35:*.ogm=01;35:*.mp4=01;35:*.m4v=01;35:*.mp4v=01;35:*.vob=01;35:*.qt=01;35:*.nuv=01;35:*.wmv=01;35:*.asf=01;35:*.rm=01;35:*.rmvb=01;35:*.flc=01;35:*.avi=01;35:*.fli=01;35:*.flv=01;35:*.gl=01;35:*.dl=01;35:*.xcf=01;35:*.xwd=01;35:*.yuv=01;35:*.cgm=01;35:*.emf=01;35:*.ogv=01;35:*.ogx=01;35:*.cfg=00;32:*.conf=00;32:*.diff=00;32:*.doc=00;32:*.ini=00;32:*.log=00;32:*.patch=00;32:*.pdf=00;32:*.ps=00;32:*.tex=00;32:*.txt=00;32:*.aac=00;36:*.au=00;36:*.flac=00;36:*.m4a=00;36:*.mid=00;36:*.midi=00;36:*.mka=00;36:*.mp3=00;36:*.mpc=00;36:*.ogg=00;36:*.ra=00;36:*.wav=00;36:*.oga=00;36:*.opus=00;36:*.spx=00;36:*.xspf=00;36:*~=00;90:*#=00;90:*.bak=00;90:*.crdownload=00;90:*.dpkg-dist=00;90:*.dpkg-new=00;90:*.dpkg-old=00;90:*.dpkg-tmp=00;90:*.old=00;90:*.orig=00;90:*.part=00;90:*.rej=00;90:*.rpmnew=00;90:*.rpmorig=00;90:*.rpmsave=00;90:*.swp=00;90:*.tmp=00;90:*.ucf-dist=00;90:*.ucf-new=00;90:*.ucf-old=00;90:
-XDG_CURRENT_DESKTOP=Hyprland
+LC_PAPER=zh_CN.UTF-8
+LS_COLORS=rs=0:di=01;34:ln=01;36:mh=00:pi=40;33:so=01;35:do=01;35:bd=40;33;01:cd=40;33;01:or=40;31;01:mi=00:su=37;41:sg=30;43:ca=30;41:tw=30;42:ow=34;42:st=37;44:ex=01;32:*.tar=01;31:*.tgz=01;31:*.arc=01;31:*.arj=01;31:*.taz=01;31:*.lha=01;31:*.lz4=01;31:*.lzh=01;31:*.lzma=01;31:*.tlz=01;31:*.txz=01;31:*.tzo=01;31:*.t7z=01;31:*.zip=01;31:*.z=01;31:*.dz=01;31:*.gz=01;31:*.lrz=01;31:*.lz=01;31:*.lzo=01;31:*.xz=01;31:*.zst=01;31:*.tzst=01;31:*.bz2=01;31:*.bz=01;31:*.tbz=01;31:*.tbz2=01;31:*.tz=01;31:*.deb=01;31:*.rpm=01;31:*.jar=01;31:*.war=01;31:*.ear=01;31:*.sar=01;31:*.rar=01;31:*.alz=01;31:*.ace=01;31:*.zoo=01;31:*.cpio=01;31:*.7z=01;31:*.rz=01;31:*.cab=01;31:*.wim=01;31:*.swm=01;31:*.dwm=01;31:*.esd=01;31:*.jpg=01;35:*.jpeg=01;35:*.mjpg=01;35:*.mjpeg=01;35:*.gif=01;35:*.bmp=01;35:*.pbm=01;35:*.pgm=01;35:*.ppm=01;35:*.tga=01;35:*.xbm=01;35:*.xpm=01;35:*.tif=01;35:*.tiff=01;35:*.png=01;35:*.svg=01;35:*.svgz=01;35:*.mng=01;35:*.pcx=01;35:*.mov=01;35:*.mpg=01;35:*.mpeg=01;35:*.m2v=01;35:*.mkv=01;35:*.webm=01;35:*.webp=01;35:*.ogm=01;35:*.mp4=01;35:*.m4v=01;35:*.mp4v=01;35:*.vob=01;35:*.qt=01;35:*.nuv=01;35:*.wmv=01;35:*.asf=01;35:*.rm=01;35:*.rmvb=01;35:*.flc=01;35:*.avi=01;35:*.fli=01;35:*.flv=01;35:*.gl=01;35:*.dl=01;35:*.xcf=01;35:*.xwd=01;35:*.yuv=01;35:*.cgm=01;35:*.emf=01;35:*.ogv=01;35:*.ogx=01;35:*.aac=00;36:*.au=00;36:*.flac=00;36:*.m4a=00;36:*.mid=00;36:*.midi=00;36:*.mka=00;36:*.mp3=00;36:*.mpc=00;36:*.ogg=00;36:*.ra=00;36:*.wav=00;36:*.oga=00;36:*.opus=00;36:*.spx=00;36:*.xspf=00;36:
+XDG_CURRENT_DESKTOP=Unity
 XPART=xc7z020-clg484-1
-PYTHONSTARTUP=/home/fermata/.config/Code/User/workspaceStorage/3a8ca5b86af253b92b09abecae5c1142/ms-python.python/pythonrc.py
-WAYLAND_DISPLAY=wayland-1
-XILINX_HLS=/home/fermata/Development/Software/Xilinx/Vitis/2024.2
-CONDA_PROMPT_MODIFIER=(base) 
-GIT_ASKPASS=/opt/vscode/resources/app/extensions/git/dist/askpass.sh
+WAYLAND_DISPLAY=wayland-0
+XILINX_HLS=/tools/Xilinx/Vitis/2024.2
+GIT_ASKPASS=/snap/code/211/usr/share/code/resources/app/extensions/git/dist/askpass.sh
 HDI_PROCESSOR=x86_64
 RDI_BUILD=yes
-RDI_PROG=/home/fermata/Development/Software/Xilinx/Vitis/2024.2/bin/unwrapped/lnx64.o/v++
+RDI_PROG=/tools/Xilinx/Vitis/2024.2/bin/unwrapped/lnx64.o/v++
 CONFIG_GEN_PY=import os, string
-with open('/home/fermata/Development/FPGA/hlstrack2025/solver/L1/tests/cholesky/complex_fixed_arch0/hls_config.tmpl', 'r') as fr:
+with open('/home/vivado/vitis/2/hlstrack2025-43967/solver/L1/tests/cholesky/complex_fixed_arch0/hls_config.tmpl', 'r') as fr:
 	t = fr.read()
-with open('/home/fermata/Development/FPGA/hlstrack2025/solver/L1/tests/cholesky/complex_fixed_arch0/hls_config.cfg', 'w') as f:
+with open('/home/vivado/vitis/2/hlstrack2025-43967/solver/L1/tests/cholesky/complex_fixed_arch0/hls_config.cfg', 'w') as f:
 	f.write(string.Template(t).substitute(**dict(os.environ)))
-RDI_SESSION_INFO=/home/fermata/Development/FPGA/hlstrack2025/solver/L1/tests/cholesky/complex_fixed_arch0:Fmaj9_1761382543_9601
+INVOCATION_ID=3e0c499955c947638c45269b9a8864f8
+MANAGERPID=2268
+RDI_SESSION_INFO=/home/vivado/vitis/2/hlstrack2025-43967/solver/L1/tests/cholesky/complex_fixed_arch0:vivado-virtual-machine_1761568708_54440
 CHROME_DESKTOP=code.desktop
-RT_TCL_PATH=/home/fermata/Development/Software/Xilinx/Vitis/2024.2/scripts/rt/base_tcl/tcl
-QT_QPA_PLATFORM=wayland;xcb
+RT_TCL_PATH=/tools/Xilinx/Vitis/2024.2/scripts/rt/base_tcl/tcl
 MFLAGS=
-INFOPATH=/usr/share/gcc-data/x86_64-pc-linux-gnu/15/info:/usr/share/binutils-data/x86_64-pc-linux-gnu/2.45/info:/usr/share/autoconf-2.72/info:/usr/share/autoconf-2.13/info:/usr/share/automake-1.18.1/info:/usr/share/automake-1.17/info:/usr/share/info:/usr/share/info/emacs-30
-XILINX_SDK=/home/fermata/Development/Software/Xilinx/Vitis/2024.2
+GJS_DEBUG_OUTPUT=stderr
+XILINX_SDK=/tools/Xilinx/Vitis/2024.2
 VSCODE_GIT_ASKPASS_EXTRA_ARGS=
-RDI_SHARED_DATA=/home/fermata/Development/Software/Xilinx/SharedData/2024.2/data
+GNOME_SETUP_DISPLAY=:1
+RDI_SHARED_DATA=/tools/Xilinx/SharedData/2024.2/data
 VSCODE_PYTHON_AUTOACTIVATE_GUARD=1
-AM_HOME=/home/fermata/Development/ysyx-workbench/abstract-machine
-JAVAC=/etc/java-config-2/current-system-vm/bin/javac
-_CONDA_EXE=/home/fermata/Development/Software/miniconda3/bin/conda
-MAKEFLAGS= -- XPART=xc7z020-clg484-1 TARGET=cosim
-_CONDA_ROOT=/home/fermata/Development/Software/miniconda3
-VBOX_SDK_PATH=/usr/lib64/virtualbox/sdk
-PYTHONPATH=/home/fermata/Development/Software/Xilinx/Vitis/2024.2/vfs/python:/home/fermata/Development/Software/Xilinx/Vitis/2024.2/vfs/python
+GSETTINGS_SCHEMA_DIR_VSCODE_SNAP_ORIG=
+GTK_IM_MODULE_FILE_VSCODE_SNAP_ORIG=
+LESSCLOSE=/usr/bin/lesspipe %s %s
+MAKEFLAGS= -- TARGET=cosim XPART=xc7z020-clg484-1
+XDG_SESSION_CLASS=user
 TERM=xterm-256color
-PYTHON_BASIC_REPL=1
-ZSH=/home/fermata/.oh-my-zsh
-_CE_CONDA=
-VSCODE_NONCE=ac50c266-ac38-4504-9273-48a668f610da
-VBOX_INSTALL_PATH=/usr/lib64/virtualbox
-ZDOTDIR=/home/fermata
-LESSOPEN=|lesspipe %s
-NVBOARD_HOME=/home/fermata/Development/ysyx-workbench/nvboard
-USER=fermata
-MAKE_TERMERR=/dev/pts/5
-XILINX_PLANAHEAD=/home/fermata/Development/Software/Xilinx/Vitis/2024.2
-VSCODE_GIT_IPC_HANDLE=/run/user/1000/vscode-git-4fe2283af7.sock
-CONDA_SHLVL=1
-RDI_BASEROOT=/home/fermata/Development/Software/Xilinx/Vitis
-RDI_TPS_ROOT=/home/fermata/Development/Software/Xilinx/Vivado/2024.2/tps/lnx64
+LC_IDENTIFICATION=zh_CN.UTF-8
+GTK_PATH=/snap/code/211/usr/lib/x86_64-linux-gnu/gtk-3.0
+LESSOPEN=| /usr/bin/lesspipe %s
+USER=vivado
+GIT_PAGER=cat
+GTK_PATH_VSCODE_SNAP_ORIG=
+MAKE_TERMERR=/dev/pts/17
+XILINX_PLANAHEAD=/tools/Xilinx/Vitis/2024.2
+VSCODE_GIT_IPC_HANDLE=/run/user/1000/vscode-git-043983c350.sock
+RDI_BASEROOT=/tools/Xilinx/Vitis
+RDI_TPS_ROOT=/tools/Xilinx/Vivado/2024.2/tps/lnx64
 RDI_JAVA_VERSION=21.0.1_12
-HYPRLAND_INSTANCE_SIGNATURE=71a1216abcc7031776630a6d88f105605c4dc1c9_1761363906_1216356681
-MANPAGER=sh -c 'col -bx | bat -l man -p'
-RDI_DATADIR=/home/fermata/Development/Software/Xilinx/SharedData/2024.2/data:/home/fermata/Development/Software/Xilinx/Vitis/2024.2/data
-NPM_CONFIG_GLOBALCONFIG=/etc/npm/npmrc
+RDI_DATADIR=/tools/Xilinx/SharedData/2024.2/data:/tools/Xilinx/Vitis/2024.2/data
 DISPLAY=:0
-SHLVL=4
-MOZ_ENABLE_WAYLAND=1
+SHLVL=3
+LOCPATH=/snap/code/211/usr/lib/locale
 XILINX_VITIS_HLS_ENCAPSULATED=1
-PAGER=/usr/bin/less
 MAKELEVEL=1
-LEX=flex
-QT_IM_MODULE=wayland
-_P9K_SSH_TTY=/dev/pts/5
-XDG_VTNR=7
-STM32CubeMX_PATH=/home/fermata/Development/Software/STM32Cube/STM32CubeMX
-SBCL_HOME=/usr/lib64/sbcl
+LC_TELEPHONE=zh_CN.UTF-8
+QT_IM_MODULE=fcitx
+XDG_DATA_HOME_VSCODE_SNAP_ORIG=
+LC_MEASUREMENT=zh_CN.UTF-8
+GTK_EXE_PREFIX_VSCODE_SNAP_ORIG=
 XIL_CHECK_TCL_DEBUG=False
-XDG_SESSION_ID=2
-CONDA_PYTHON_EXE=/home/fermata/Development/Software/miniconda3/bin/python
-LD_LIBRARY_PATH=/home/fermata/Development/Software/Xilinx/Vitis/2024.2/lib/lnx64.o/Default:/home/fermata/Development/Software/Xilinx/Vitis/2024.2/lib/lnx64.o:/home/fermata/Development/Software/Xilinx/Vitis/2024.2/tps/lnx64/jre21.0.1_12/lib/:/home/fermata/Development/Software/Xilinx/Vitis/2024.2/tps/lnx64/jre21.0.1_12/lib//server:/home/fermata/Development/Software/Xilinx/Vitis/2024.2/lib/lnx64.o/Default:/home/fermata/Development/Software/Xilinx/Vitis/2024.2/lib/lnx64.o:/home/fermata/Development/Software/Xilinx/Vitis/2024.2/lib/lnx64.o/Default:/home/fermata/Development/Software/Xilinx/Vitis/2024.2/lib/lnx64.o:
-HDIPRELDPATH=/home/fermata/Development/Software/Xilinx/Vitis/2024.2/lib/lnx64.o/Default:/home/fermata/Development/Software/Xilinx/Vitis/2024.2/lib/lnx64.o:/home/fermata/Development/Software/Xilinx/Vitis/2024.2/lib/lnx64.o/Default:/home/fermata/Development/Software/Xilinx/Vitis/2024.2/lib/lnx64.o:
+PAPERSIZE=a4
+LD_LIBRARY_PATH=/tools/Xilinx/Vitis/2024.2/lib/lnx64.o/Ubuntu/22:/tools/Xilinx/Vitis/2024.2/lib/lnx64.o/Ubuntu:/tools/Xilinx/Vitis/2024.2/lib/lnx64.o:/tools/Xilinx/Vitis/2024.2/tps/lnx64/jre21.0.1_12/lib/:/tools/Xilinx/Vitis/2024.2/tps/lnx64/jre21.0.1_12/lib//server:/tools/Xilinx/Vitis/2024.2/lib/lnx64.o/Ubuntu/22:/tools/Xilinx/Vitis/2024.2/lib/lnx64.o/Ubuntu:/tools/Xilinx/Vitis/2024.2/lib/lnx64.o:/tools/Xilinx/Vitis/2024.2/lib/lnx64.o/Ubuntu/22:/tools/Xilinx/Vitis/2024.2/lib/lnx64.o/Ubuntu:/tools/Xilinx/Vitis/2024.2/lib/lnx64.o:
+HDIPRELDPATH=/tools/Xilinx/Vitis/2024.2/lib/lnx64.o/Ubuntu/22:/tools/Xilinx/Vitis/2024.2/lib/lnx64.o/Ubuntu:/tools/Xilinx/Vitis/2024.2/lib/lnx64.o:/tools/Xilinx/Vitis/2024.2/lib/lnx64.o/Ubuntu/22:/tools/Xilinx/Vitis/2024.2/lib/lnx64.o/Ubuntu:/tools/Xilinx/Vitis/2024.2/lib/lnx64.o:
 XDG_RUNTIME_DIR=/run/user/1000
-GCC_SPECS=
-GSETTINGS_BACKEND=dconf
 TCMALLOC_LARGE_ALLOC_REPORT_THRESHOLD=4294967296
-CONDA_DEFAULT_ENV=base
-PYENV_ROOT=/home/fermata/.pyenv
-TCL_LIBRARY=/home/fermata/Development/Software/Xilinx/Vitis/2024.2/tps/tcl/tcl8.6
-P9K_SSH=0
-CUR_DIR=/home/fermata/Development/FPGA/hlstrack2025/solver/L1/tests/cholesky/complex_fixed_arch0
+XDG_DATA_DIRS_VSCODE_SNAP_ORIG=/usr/share/ubuntu:/usr/local/share/:/usr/share/:/var/lib/snapd/desktop
+LC_TIME=zh_CN.UTF-8
+TCL_LIBRARY=/tools/Xilinx/Vitis/2024.2/tps/tcl/tcl8.6
+CUR_DIR=/home/vivado/vitis/2/hlstrack2025-43967/solver/L1/tests/cholesky/complex_fixed_arch0
 LC_ALL=en_US.UTF-8
-HYPRCURSOR_THEME=Bibata
-VSCODE_GIT_ASKPASS_MAIN=/opt/vscode/resources/app/extensions/git/dist/askpass-main.js
-XDG_DATA_DIRS=/home/fermata/.local/share/flatpak/exports/share:/var/lib/flatpak/exports/share:/usr/local/share:/usr/share:/etc/eselect/wine/share:/var/lib/flatpak/exports/share:/home/fermata/.local/share/flatpak/exports/share
-GDK_BACKEND=wayland
-PATH=/home/fermata/Development/Software/Xilinx/Vivado/2024.2/tps/lnx64/binutils-2.26/bin:/home/fermata/Development/Software/Xilinx/Vitis/2024.2/bin/../gnu/aarch64/lin/aarch64-linux/bin:/home/fermata/Development/Software/Xilinx/Vitis/2024.2/bin/../gnu/ppc64le/4.9.3/lnx64/bin:/home/fermata/Development/Software/Xilinx/Vitis/2024.2/bin/../gnu/aarch32/lin/gcc-arm-linux-gnueabi/bin:/home/fermata/Development/Software/Xilinx/Vivado/2024.2/tps/lnx64/gcc-8.3.0/bin:/home/fermata/Development/Software/Xilinx/Vivado/2024.2/gnu/microblaze/lin/bin:/home/fermata/Development/Software/Xilinx/Vitis/2024.2/bin:/home/fermata/Development/Software/Xilinx/Vitis/2024.2/tps/lnx64/jre21.0.1_12/bin:/home/fermata/Development/Software/Xilinx/Vivado/2024.2/bin:/home/fermata/.pyenv/plugins/pyenv-virtualenv/shims:/home/fermata/.pyenv/shims:/home/fermata/.pyenv/bin:/home/fermata/Development/Software/Xilinx/Vitis_HLS/2024.2/bin:/home/fermata/Development/Software/Xilinx/Model_Composer/2024.2/bin:/home/fermata/Development/Software/Xilinx/Vitis/2024.2/gnu/microblaze/lin/bin:/home/fermata/Development/Software/Xilinx/Vitis/2024.2/gnu/microblaze/linux_toolchain/lin64_le/bin:/home/fermata/Development/Software/Xilinx/Vitis/2024.2/gnu/aarch32/lin/gcc-arm-linux-gnueabi/bin:/home/fermata/Development/Software/Xilinx/Vitis/2024.2/gnu/aarch32/lin/gcc-arm-none-eabi/bin:/home/fermata/Development/Software/Xilinx/Vitis/2024.2/gnu/aarch64/lin/aarch64-linux/bin:/home/fermata/Development/Software/Xilinx/Vitis/2024.2/gnu/aarch64/lin/aarch64-none/bin:/home/fermata/Development/Software/Xilinx/Vitis/2024.2/gnu/armr5/lin/gcc-arm-none-eabi/bin:/home/fermata/Development/Software/Xilinx/Vitis/2024.2/aietools/bin:/home/fermata/Development/Software/Xilinx/Vitis/2024.2/gnu/riscv/lin/riscv64-unknown-elf/bin:/home/fermata/Development/Software/miniconda3/bin:/home/fermata/Development/Software/miniconda3/condabin:/home/fermata/.cargo/bin:/usr/local/sbin:/usr/local/bin:/usr/bin:/opt/bin:/usr/lib/llvm/20/bin:/usr/lib/llvm/19/bin:/etc/eselect/wine/bin:node_modules/.bin:/home/fermata/.local/share/coursier/bin:/home/fermata/.local/share/JetBrains/Toolbox/scripts:home/fermata/Development/Software/Node/node_modules/.bin:/home/fermata/.local/bin:/home/fermata/.vscode/extensions/ms-python.debugpy-2025.14.1-linux-x64/bundled/scripts/noConfigScripts:/home/fermata/.config/Code/User/globalStorage/github.copilot-chat/debugCommand
-VBOX_APP_HOME=/usr/lib64/virtualbox
-GDK_SCALE=1.8
-RT_LIBPATH=/home/fermata/Development/Software/Xilinx/Vitis/2024.2/scripts/rt/data
-XF_PROJ_ROOT=/home/fermata/Development/FPGA/hlstrack2025/solver
-ORIGINAL_XDG_CURRENT_DESKTOP=Hyprland
-HDI_APPROOT=/home/fermata/Development/Software/Xilinx/Vitis/2024.2
-DBUS_SESSION_BUS_ADDRESS=unix:path=/tmp/dbus-PFBttOyiwx,guid=c8e418a8f7319ccf89194e4268fc47c2
+FONTCONFIG_FILE=/etc/fonts/fonts.conf
+VSCODE_GIT_ASKPASS_MAIN=/snap/code/211/usr/share/code/resources/app/extensions/git/dist/askpass-main.js
+JOURNAL_STREAM=8:25253
+XDG_DATA_DIRS=/home/vivado/snap/code/211/.local/share:/home/vivado/snap/code/211:/snap/code/211/usr/share:/usr/share/ubuntu:/usr/local/share/:/usr/share/:/var/lib/snapd/desktop
+GDK_BACKEND=x11
+PATH=/tools/Xilinx/Vivado/2024.2/tps/lnx64/binutils-2.26/bin:/tools/Xilinx/Vitis/2024.2/bin/../gnu/aarch64/lin/aarch64-linux/bin:/tools/Xilinx/Vitis/2024.2/bin/../gnu/ppc64le/4.9.3/lnx64/bin:/tools/Xilinx/Vitis/2024.2/bin/../gnu/aarch32/lin/gcc-arm-linux-gnueabi/bin:/tools/Xilinx/Vivado/2024.2/tps/lnx64/gcc-8.3.0/bin:/tools/Xilinx/Vivado/2024.2/gnu/microblaze/lin/bin:/tools/Xilinx/Vitis/2024.2/bin:/tools/Xilinx/Vitis/2024.2/tps/lnx64/jre21.0.1_12/bin:/tools/Xilinx/Vivado/2024.2/bin:/tools/Xilinx/Vitis_HLS/2024.2/bin:/tools/Xilinx/Model_Composer/2024.2/bin:/tools/Xilinx/DocNav:/tools/Xilinx/PDM/2024.2/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin:/home/vivado/.config/Code/User/globalStorage/github.copilot-chat/debugCommand
+RT_LIBPATH=/tools/Xilinx/Vitis/2024.2/scripts/rt/data
+GDMSESSION=ubuntu
+XF_PROJ_ROOT=/home/vivado/vitis/2/hlstrack2025-43967/solver
+ORIGINAL_XDG_CURRENT_DESKTOP=ubuntu:GNOME
+HDI_APPROOT=/tools/Xilinx/Vitis/2024.2
+DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1000/bus
+GTK_IM_MODULE_FILE=/home/vivado/snap/code/common/.cache/immodules/immodules.cache
 RDI_PLATFORM=lnx64
-LV2_PATH=/usr/lib64/lv2
 MYVIVADO=
-MAIL=/var/mail/fermata
-ISL_IOSTREAMS_RSA=/home/fermata/Development/Software/Xilinx/Vitis/2024.2/tps/isl
-SBCL_SOURCE_ROOT=/usr/lib64/sbcl/src
-XILINX_VITIS=/home/fermata/Development/Software/Xilinx/Vitis/2024.2
-OLDPWD=/home/fermata/Development/Software/Xilinx/Vitis/2024.2/bin
-HYPRCURSOR_SIZE=20
+LOCPATH_VSCODE_SNAP_ORIG=
+ISL_IOSTREAMS_RSA=/tools/Xilinx/Vitis/2024.2/tps/isl
+GIO_MODULE_DIR=/home/vivado/snap/code/common/.cache/gio-modules
+GIO_LAUNCHED_DESKTOP_FILE_PID=36772
+GIO_LAUNCHED_DESKTOP_FILE=/var/lib/snapd/desktop/applications/code_code.desktop
+LC_NUMERIC=zh_CN.UTF-8
+XILINX_VITIS=/tools/Xilinx/Vitis/2024.2
+OLDPWD=/tools/Xilinx/Vitis/2024.2/bin
 TARGET=cosim
-LADSPA_PATH=/usr/lib64/ladspa
 TERM_PROGRAM=vscode
-_=/home/fermata/Development/Software/Xilinx/Vitis/2024.2/bin/unwrapped/lnx64.o/v++
-XILINX_CD_CONNECT_ID=35357
-XILINX_CD_SESSION=6cf7a5de-373a-4f26-8c00-bbe9264e2722
+_=/tools/Xilinx/Vitis/2024.2/bin/unwrapped/lnx64.o/v++
+XILINX_CD_CONNECT_ID=42917
+XILINX_CD_SESSION=3080dda0-3d41-414e-9d7a-32ea66650b84
 
 
 V++ command line:
 ------------------------------------------
-/home/fermata/Development/Software/Xilinx/Vitis/2024.2/bin/unwrapped/lnx64.o/v++ -c --mode hls --config /home/fermata/Development/FPGA/hlstrack2025/solver/L1/tests/cholesky/complex_fixed_arch0/hls_config.cfg --work_dir hls --part xc7z020-clg484-1 
+/tools/Xilinx/Vitis/2024.2/bin/unwrapped/lnx64.o/v++ -c --mode hls --config /home/vivado/vitis/2/hlstrack2025-43967/solver/L1/tests/cholesky/complex_fixed_arch0/hls_config.cfg --work_dir hls --part xc7z020-clg484-1 
 
 FINAL PROGRAM OPTIONS
 --compile
---config /home/fermata/Development/FPGA/hlstrack2025/solver/L1/tests/cholesky/complex_fixed_arch0/hls_config.cfg
+--config /home/vivado/vitis/2/hlstrack2025-43967/solver/L1/tests/cholesky/complex_fixed_arch0/hls_config.cfg
 --hls.clock 7.0
 --hls.clock_uncertainty 10%
 --hls.flow_target vivado
---hls.syn.file /home/fermata/Development/FPGA/hlstrack2025/solver/L1/tests/cholesky/kernel/kernel_cholesky_0.cpp
---hls.syn.file_cflags /home/fermata/Development/FPGA/hlstrack2025/solver/L1/tests/cholesky/kernel/kernel_cholesky_0.cpp,-DMATRIX_DIM=3 -DMATRIX_LOWER_TRIANGULAR=0 -DSEL_ARCH=0 -D_DATA_PATH=/home/fermata/Development/FPGA/hlstrack2025/solver/L1/tests/cholesky/datas/ -I./ -I/home/fermata/Development/FPGA/hlstrack2025/solver/L1/tests/cholesky/host/ -I/home/fermata/Development/FPGA/hlstrack2025/solver/L1/tests/cholesky/kernel/ -I/home/fermata/Development/FPGA/hlstrack2025/solver/L1/tests/cholesky/ -I/home/fermata/Development/FPGA/hlstrack2025/solver/L1/tests/ -I/home/fermata/Development/FPGA/hlstrack2025/solver/L1/include/ -I/home/fermata/Development/FPGA/hlstrack2025/solver/L1/include/hw -I/home/fermata/Development/FPGA/hlstrack2025/solver/L2/include -I/home/fermata/Development/FPGA/hlstrack2025/solver/../utils/L1/include/
+--hls.syn.file /home/vivado/vitis/2/hlstrack2025-43967/solver/L1/tests/cholesky/kernel/kernel_cholesky_0.cpp
+--hls.syn.file_cflags /home/vivado/vitis/2/hlstrack2025-43967/solver/L1/tests/cholesky/kernel/kernel_cholesky_0.cpp,-DMATRIX_DIM=3 -DMATRIX_LOWER_TRIANGULAR=0 -DSEL_ARCH=0 -D_DATA_PATH=/home/vivado/vitis/2/hlstrack2025-43967/solver/L1/tests/cholesky/datas/ -I./ -I/home/vivado/vitis/2/hlstrack2025-43967/solver/L1/tests/cholesky/host/ -I/home/vivado/vitis/2/hlstrack2025-43967/solver/L1/tests/cholesky/kernel/ -I/home/vivado/vitis/2/hlstrack2025-43967/solver/L1/tests/cholesky/ -I/home/vivado/vitis/2/hlstrack2025-43967/solver/L1/tests/ -I/home/vivado/vitis/2/hlstrack2025-43967/solver/L1/include/ -I/home/vivado/vitis/2/hlstrack2025-43967/solver/L1/include/hw -I/home/vivado/vitis/2/hlstrack2025-43967/solver/L2/include -I/home/vivado/vitis/2/hlstrack2025-43967/solver/../utils/L1/include/
 --hls.syn.top kernel_cholesky_0
---hls.tb.file /home/fermata/Development/FPGA/hlstrack2025/solver/L1/tests/cholesky/host/test_cholesky.cpp
---hls.tb.file_cflags /home/fermata/Development/FPGA/hlstrack2025/solver/L1/tests/cholesky/host/test_cholesky.cpp,-DMATRIX_DIM=3 -DMATRIX_LOWER_TRIANGULAR=0 -DSEL_ARCH=0 -D_DATA_PATH=/home/fermata/Development/FPGA/hlstrack2025/solver/L1/tests/cholesky/datas/ -I./ -I/home/fermata/Development/FPGA/hlstrack2025/solver/L1/tests/cholesky/host/ -I/home/fermata/Development/FPGA/hlstrack2025/solver/L1/tests/cholesky/kernel/ -I/home/fermata/Development/FPGA/hlstrack2025/solver/L1/tests/cholesky/ -I/home/fermata/Development/FPGA/hlstrack2025/solver/L1/tests/ -I/home/fermata/Development/FPGA/hlstrack2025/solver/L1/include/ -I/home/fermata/Development/FPGA/hlstrack2025/solver/L1/include/hw -I ./host -I/home/fermata/Development/FPGA/hlstrack2025/solver/../utils/L1/include/
+--hls.tb.file /home/vivado/vitis/2/hlstrack2025-43967/solver/L1/tests/cholesky/host/test_cholesky.cpp
+--hls.tb.file_cflags /home/vivado/vitis/2/hlstrack2025-43967/solver/L1/tests/cholesky/host/test_cholesky.cpp,-DMATRIX_DIM=3 -DMATRIX_LOWER_TRIANGULAR=0 -DSEL_ARCH=0 -D_DATA_PATH=/home/vivado/vitis/2/hlstrack2025-43967/solver/L1/tests/cholesky/datas/ -I./ -I/home/vivado/vitis/2/hlstrack2025-43967/solver/L1/tests/cholesky/host/ -I/home/vivado/vitis/2/hlstrack2025-43967/solver/L1/tests/cholesky/kernel/ -I/home/vivado/vitis/2/hlstrack2025-43967/solver/L1/tests/cholesky/ -I/home/vivado/vitis/2/hlstrack2025-43967/solver/L1/tests/ -I/home/vivado/vitis/2/hlstrack2025-43967/solver/L1/include/ -I/home/vivado/vitis/2/hlstrack2025-43967/solver/L1/include/hw -I ./host -I/home/vivado/vitis/2/hlstrack2025-43967/solver/../utils/L1/include/
 --hls.vivado.flow impl
 --hls.vivado.rtl verilog
 --mode hls
@@ -215,36 +186,36 @@ FINAL PROGRAM OPTIONS
 PARSED COMMAND LINE OPTIONS
 -c 
 --mode hls 
---config /home/fermata/Development/FPGA/hlstrack2025/solver/L1/tests/cholesky/complex_fixed_arch0/hls_config.cfg 
+--config /home/vivado/vitis/2/hlstrack2025-43967/solver/L1/tests/cholesky/complex_fixed_arch0/hls_config.cfg 
 --work_dir hls 
 --part xc7z020-clg484-1 
 
 PARSED CONFIG FILE (1) OPTIONS
-file: /home/fermata/Development/FPGA/hlstrack2025/solver/L1/tests/cholesky/complex_fixed_arch0/hls_config.cfg
+file: /home/vivado/vitis/2/hlstrack2025-43967/solver/L1/tests/cholesky/complex_fixed_arch0/hls_config.cfg
 hls.clock 7.0 
 hls.clock_uncertainty 10% 
 hls.flow_target vivado 
-hls.syn.file /home/fermata/Development/FPGA/hlstrack2025/solver/L1/tests/cholesky/kernel/kernel_cholesky_0.cpp 
-hls.syn.file_cflags /home/fermata/Development/FPGA/hlstrack2025/solver/L1/tests/cholesky/kernel/kernel_cholesky_0.cpp,-DMATRIX_DIM=3 -DMATRIX_LOWER_TRIANGULAR=0 -DSEL_ARCH=0 -D_DATA_PATH=/home/fermata/Development/FPGA/hlstrack2025/solver/L1/tests/cholesky/datas/ -I./ -I/home/fermata/Development/FPGA/hlstrack2025/solver/L1/tests/cholesky/host/ -I/home/fermata/Development/FPGA/hlstrack2025/solver/L1/tests/cholesky/kernel/ -I/home/fermata/Development/FPGA/hlstrack2025/solver/L1/tests/cholesky/ -I/home/fermata/Development/FPGA/hlstrack2025/solver/L1/tests/ -I/home/fermata/Development/FPGA/hlstrack2025/solver/L1/include/ -I/home/fermata/Development/FPGA/hlstrack2025/solver/L1/include/hw -I/home/fermata/Development/FPGA/hlstrack2025/solver/L2/include -I/home/fermata/Development/FPGA/hlstrack2025/solver/../utils/L1/include/ 
+hls.syn.file /home/vivado/vitis/2/hlstrack2025-43967/solver/L1/tests/cholesky/kernel/kernel_cholesky_0.cpp 
+hls.syn.file_cflags /home/vivado/vitis/2/hlstrack2025-43967/solver/L1/tests/cholesky/kernel/kernel_cholesky_0.cpp,-DMATRIX_DIM=3 -DMATRIX_LOWER_TRIANGULAR=0 -DSEL_ARCH=0 -D_DATA_PATH=/home/vivado/vitis/2/hlstrack2025-43967/solver/L1/tests/cholesky/datas/ -I./ -I/home/vivado/vitis/2/hlstrack2025-43967/solver/L1/tests/cholesky/host/ -I/home/vivado/vitis/2/hlstrack2025-43967/solver/L1/tests/cholesky/kernel/ -I/home/vivado/vitis/2/hlstrack2025-43967/solver/L1/tests/cholesky/ -I/home/vivado/vitis/2/hlstrack2025-43967/solver/L1/tests/ -I/home/vivado/vitis/2/hlstrack2025-43967/solver/L1/include/ -I/home/vivado/vitis/2/hlstrack2025-43967/solver/L1/include/hw -I/home/vivado/vitis/2/hlstrack2025-43967/solver/L2/include -I/home/vivado/vitis/2/hlstrack2025-43967/solver/../utils/L1/include/ 
 hls.syn.top kernel_cholesky_0 
-hls.tb.file /home/fermata/Development/FPGA/hlstrack2025/solver/L1/tests/cholesky/host/test_cholesky.cpp 
-hls.tb.file_cflags /home/fermata/Development/FPGA/hlstrack2025/solver/L1/tests/cholesky/host/test_cholesky.cpp,-DMATRIX_DIM=3 -DMATRIX_LOWER_TRIANGULAR=0 -DSEL_ARCH=0 -D_DATA_PATH=/home/fermata/Development/FPGA/hlstrack2025/solver/L1/tests/cholesky/datas/ -I./ -I/home/fermata/Development/FPGA/hlstrack2025/solver/L1/tests/cholesky/host/ -I/home/fermata/Development/FPGA/hlstrack2025/solver/L1/tests/cholesky/kernel/ -I/home/fermata/Development/FPGA/hlstrack2025/solver/L1/tests/cholesky/ -I/home/fermata/Development/FPGA/hlstrack2025/solver/L1/tests/ -I/home/fermata/Development/FPGA/hlstrack2025/solver/L1/include/ -I/home/fermata/Development/FPGA/hlstrack2025/solver/L1/include/hw -I ./host -I/home/fermata/Development/FPGA/hlstrack2025/solver/../utils/L1/include/ 
+hls.tb.file /home/vivado/vitis/2/hlstrack2025-43967/solver/L1/tests/cholesky/host/test_cholesky.cpp 
+hls.tb.file_cflags /home/vivado/vitis/2/hlstrack2025-43967/solver/L1/tests/cholesky/host/test_cholesky.cpp,-DMATRIX_DIM=3 -DMATRIX_LOWER_TRIANGULAR=0 -DSEL_ARCH=0 -D_DATA_PATH=/home/vivado/vitis/2/hlstrack2025-43967/solver/L1/tests/cholesky/datas/ -I./ -I/home/vivado/vitis/2/hlstrack2025-43967/solver/L1/tests/cholesky/host/ -I/home/vivado/vitis/2/hlstrack2025-43967/solver/L1/tests/cholesky/kernel/ -I/home/vivado/vitis/2/hlstrack2025-43967/solver/L1/tests/cholesky/ -I/home/vivado/vitis/2/hlstrack2025-43967/solver/L1/tests/ -I/home/vivado/vitis/2/hlstrack2025-43967/solver/L1/include/ -I/home/vivado/vitis/2/hlstrack2025-43967/solver/L1/include/hw -I ./host -I/home/vivado/vitis/2/hlstrack2025-43967/solver/../utils/L1/include/ 
 hls.vivado.flow impl 
 hls.vivado.rtl verilog 
 
 
 ==========================================
 new:  steps log generated by v++ for new launch 
-timestamp: 25 Oct 2025 16:55:47
+timestamp: 27 Oct 2025 20:38:31
 
 ------------------------------------------
 VITIS-RUN command line :
 ------------------------------------------
-/home/fermata/Development/Software/Xilinx/Vitis/2024.2/bin/unwrapped/lnx64.o/vitis-run --mode hls --config /home/fermata/Development/FPGA/hlstrack2025/solver/L1/tests/cholesky/complex_fixed_arch0/hls_config.cfg --cosim --work_dir hls --part xc7z020-clg484-1 
+/tools/Xilinx/Vitis/2024.2/bin/unwrapped/lnx64.o/vitis-run --mode hls --config /home/vivado/vitis/2/hlstrack2025-43967/solver/L1/tests/cholesky/complex_fixed_arch0/hls_config.cfg --cosim --work_dir hls --part xc7z020-clg484-1 
   Options from -O    : 
   Options from *.ini : 
   Options from Hw Platform : 
 
 ==========================================
 new:  steps log generated by v++ for new launch 
-timestamp: 25 Oct 2025 16:56:59
+timestamp: 27 Oct 2025 20:39:18

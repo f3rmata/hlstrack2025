@@ -18,7 +18,7 @@
 #include "xf_solver_L1.hpp"
 
 struct my_cholesky_traits : xf::solver::choleskyTraits<LOWER_TRIANGULAR, DIM, MATRIX_IN_T, MATRIX_OUT_T> {
-    static const int ARCH = SEL_ARCH;
+    static const int ARCH = 1;  // Use choleskyAlt for better latency
 };
 
 extern int kernel_cholesky_0(hls::stream<MATRIX_IN_T>& matrixAStrm, hls::stream<MATRIX_OUT_T>& matrixLStrm) {
