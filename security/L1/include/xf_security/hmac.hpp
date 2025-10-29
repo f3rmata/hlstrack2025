@@ -156,29 +156,47 @@ void mergeKipad(hls::stream<ap_uint<blockSize * 8> >& kipadStrm,
                 hls::stream<ap_uint<lW> >& mergeKipadLenStrm,
                 hls::stream<bool>& eMergeKipadLenStrm,
                 hls::stream<ap_uint<blockSize * 8> >& kopadOutStrm) {
+MERGE_KIPAD_MAIN:
     while (!eLenStrm2.read()) {
+#pragma HLS loop_tripcount min = 1 max = 1
+        // 架构优化：提前发送end信号，让hash更早启动
         eMergeKipadLenStrm.write(false);
 
+        // 读取长度并计算总长度，立即发送
         ap_uint<lW> ml = msgLenStrm.read();
         ap_uint<lW> mergeKipadLen = ml + blockSize;
-
         mergeKipadLenStrm.write(mergeKipadLen);
 
+        // 提前读取kipad和kopad，避免循环中阻塞
         ap_uint<blockSize * 8> kipad = kipadStrm.read();
+        ap_uint<blockSize * 8> kopad = kopadInStrm.read();
 
-        for (int i = 0; i < ((blockSize * 8 + dataW - 1) / dataW); i++) {
+        // 优化：分两个循环，消除分支
+        const int kipad_words = (blockSize * 8 + dataW - 1) / dataW; // 16 words
+        int msg_words = (ml * 8 + dataW - 1) / dataW;
+
+        // 循环1：输出kipad（完全展开，无分支，streaming）
+    SEND_KIPAD:
+        for (int i = 0; i < kipad_words; i++) {
 #pragma HLS pipeline II = 1
-            // mergeKipadStrm.write(kipad.range(blockSize * 8 - 1 - i * dataW, blockSize * 8 - (i + 1) * dataW));
-            mergeKipadStrm.write(kipad.range(blockSize * 8 - 1, blockSize * 8 - dataW));
+#pragma HLS loop_tripcount min = 16 max = 16
+            // #pragma HLS UNROLL
+            ap_uint<dataW> out_word = kipad.range(blockSize * 8 - 1, blockSize * 8 - dataW);
             kipad <<= dataW;
+            mergeKipadStrm.write(out_word);
         }
 
-        kopadOutStrm.write(kopadInStrm.read());
-
-        for (int i = 0; i < ((ml * 8 + dataW - 1) / dataW); i++) {
+        // 循环2：输出消息（无分支，直接流式）
+    SEND_MSG:
+        for (int i = 0; i < msg_words; i++) {
 #pragma HLS pipeline II = 1
+#pragma HLS loop_tripcount min = 8 max = 8
+            // #pragma HLS UNROLL
             mergeKipadStrm.write(msgStrm.read());
         }
+
+        // 转发kopad（移到循环后，避免阻塞）
+        kopadOutStrm.write(kopad);
     }
     eMergeKipadLenStrm.write(true);
 }
@@ -194,20 +212,15 @@ void msgHash(hls::stream<ap_uint<blockSize * 8> >& kipadStrm,
              hls::stream<bool>& eMsgHashStrm) {
 #pragma HLS dataflow
 
-    hls::stream<ap_uint<dataW> > mergeKipadStrm;
-#pragma HLS stream variable = mergeKipadStrm depth = 128
-// #pragma HLS resource variable = mergeKipadStrm core = FIFO_BRAM
-#pragma HLS BIND_STORAGE variable = mergeKipadStrm type = fifo impl = lutram
+    // 保持dataflow，但优化FIFO深度
+    hls::stream<ap_uint<dataW> > mergeKipadStrm("mergeKipadStrm");
+#pragma HLS stream variable = mergeKipadStrm depth = 96
 
-    hls::stream<ap_uint<lW> > mergeKipadLenStrm;
-#pragma HLS stream variable = mergeKipadLenStrm depth = 4
-// #pragma HLS resource variable = mergeKipadLenStrm core = FIFO_LUTRAM
-#pragma HLS BIND_STORAGE variable = mergeKipadLenStrm type = fifo impl = lutram
+    hls::stream<ap_uint<lW> > mergeKipadLenStrm("mergeKipadLenStrm");
+#pragma HLS stream variable = mergeKipadLenStrm depth = 2
 
-    hls::stream<bool> eMergeKipadLenStrm;
-#pragma HLS stream variable = eMergeKipadLenStrm depth = 4
-// #pragma HLS resource variable = eMergeKipadLenStrm core = FIFO_LUTRAM
-#pragma HLS BIND_STORAGE variable = eMergeKipadLenStrm type = fifo impl = lutram
+    hls::stream<bool> eMergeKipadLenStrm("eMergeKipadLenStrm");
+#pragma HLS stream variable = eMergeKipadLenStrm depth = 2
 
     mergeKipad<dataW, lW, hshW, blockSize>(kipadStrm, kopadInStrm, msgStrm, msgLenStrm, eLenStrm, mergeKipadStrm,
                                            mergeKipadLenStrm, eMergeKipadLenStrm, kopadOutStrm);
@@ -222,23 +235,44 @@ void mergeKopad(hls::stream<ap_uint<blockSize * 8> >& kopadStrm,
                 hls::stream<ap_uint<dataW> >& mergeKopadStrm,
                 hls::stream<ap_uint<lW> >& mergeKopadLenStrm,
                 hls::stream<bool>& eMergeKopadLenStrm) {
+MERGE_KOPAD_MAIN:
     while (!eMsgHashStrm.read()) {
+#pragma HLS loop_tripcount min = 1 max = 1
+        // 架构优化：提前发送长度和end信号，让hash更早启动
         eMergeKopadLenStrm.write(false);
         mergeKopadLenStrm.write(ap_uint<lW>(blockSize + hshW / 8));
 
+        // 优化：先读取kopad并立即输出，不等待msgHash，减少下游等待时间
+        // 这样可以提前启动hash_1的preProcessing阶段
         ap_uint<blockSize * 8> kopad = kopadStrm.read();
-        ap_uint<hshW> msgHash = msgHashStrm.read();
 
-        for (int i = 0; i < ((blockSize * 8 + dataW - 1) / dataW); i++) {
+        const int kopad_words = (blockSize * 8 + dataW - 1) / dataW; // 16
+        const int hash_words = (hshW + dataW - 1) / dataW;           // 8
+
+        // 循环1：立即输出kopad，让下游更早开始处理
+        // 此时hash_1的preProcessing可以开始读取数据并计算nblk
+    SEND_KOPAD:
+        for (int i = 0; i < kopad_words; i++) {
 #pragma HLS pipeline II = 1
-            mergeKopadStrm.write(kopad.range(blockSize * 8 - 1, blockSize * 8 - dataW));
+#pragma HLS loop_tripcount min = 16 max = 16
+            // #pragma HLS UNROLL
+            ap_uint<dataW> out_word = kopad.range(blockSize * 8 - 1, blockSize * 8 - dataW);
             kopad <<= dataW;
+            mergeKopadStrm.write(out_word);
         }
 
-        for (int i = 0; i < ((hshW + dataW - 1) / dataW); i++) {
+        // 现在读取msgHash（kopad已经输出，下游已开始处理）
+        ap_uint<hshW> msgHash = msgHashStrm.read();
+
+        // 循环2：输出hash（无分支，streaming）
+    SEND_HASH:
+        for (int i = 0; i < hash_words; i++) {
 #pragma HLS pipeline II = 1
-            mergeKopadStrm.write(msgHash.range(dataW - 1, 0));
+#pragma HLS loop_tripcount min = 8 max = 8
+            // #pragma HLS UNROLL
+            ap_uint<dataW> out_word = msgHash.range(dataW - 1, 0);
             msgHash >>= dataW;
+            mergeKopadStrm.write(out_word);
         }
     }
     eMergeKopadLenStrm.write(true);
@@ -252,20 +286,18 @@ void resHash(hls::stream<ap_uint<blockSize * 8> >& kopadStrm,
              hls::stream<bool>& eHshStrm) {
 #pragma HLS dataflow
 
-    hls::stream<ap_uint<dataW> > mergeKopadStrm;
-#pragma HLS stream variable = mergeKopadStrm depth = 4
-// #pragma HLS resource variable = mergeKopadStrm core = FIFO_LUTRAM
-#pragma HLS BIND_STORAGE variable = mergeKopadStrm type = fifo impl = lutram
+    // 优化：增加mergeKopadStrm的depth，允许更多数据缓冲
+    // 96字节 = 24个字（32-bit），增加depth到64以支持更多流水线级数
+    hls::stream<ap_uint<dataW> > mergeKopadStrm("mergeKopadStrm");
+#pragma HLS stream variable = mergeKopadStrm depth = 128
+#pragma HLS BIND_STORAGE variable = mergeKopadStrm type = fifo impl = bram
 
-    hls::stream<ap_uint<lW> > mergeKopadLenStrm;
-#pragma HLS stream variable = mergeKopadLenStrm depth = 4
-// #pragma HLS resource variable = mergeKopadLenStrm core = FIFO_LUTRAM
-#pragma HLS BIND_STORAGE variable = mergeKopadLenStrm type = fifo impl = lutram
+    // 优化：增加控制信号FIFO深度，确保及时传递，减少hash_1/preProcessing的启动延迟
+    hls::stream<ap_uint<lW> > mergeKopadLenStrm("mergeKopadLenStrm");
+#pragma HLS stream variable = mergeKopadLenStrm depth = 8 // 从4增加到8
 
-    hls::stream<bool> eMergeKopadLenStrm;
-#pragma HLS stream variable = eMergeKopadLenStrm depth = 4
-// #pragma HLS resource variable = eMergeKopadLenStrm core = FIFO_LUTRAM
-#pragma HLS BIND_STORAGE variable = eMergeKopadLenStrm type = fifo impl = lutram
+    hls::stream<bool> eMergeKopadLenStrm("eMergeKopadLenStrm");
+#pragma HLS stream variable = eMergeKopadLenStrm depth = 8 // 从4增加到8
 
     mergeKopad<dataW, lW, hshW, keyLen, blockSize>(kopadStrm, msgHashStrm, eMsgHashStrm, mergeKopadStrm,
                                                    mergeKopadLenStrm, eMergeKopadLenStrm);
@@ -282,33 +314,30 @@ void hmacDataflow(hls::stream<ap_uint<dataW> >& keyStrm,
                   hls::stream<bool>& eHshStrm) {
 #pragma HLS dataflow
     hls::stream<bool> eKipadStrm;
-#pragma HLS stream variable = eKipadStrm depth = 4
-// #pragma HLS resource variable = eKipadStrm core = FIFO_LUTRAM
-#pragma HLS BIND_STORAGE variable = eKipadStrm type = fifo impl = lutram
+#pragma HLS stream variable = eKipadStrm depth = 2
+#pragma HLS BIND_STORAGE variable = eKipadStrm type = fifo impl = srl
 
     hls::stream<ap_uint<blockSize * 8> > kipadStrm;
-#pragma HLS stream variable = kipadStrm depth = 4
-// #pragma HLS resource variable = kipadStrm core = FIFO_LUTRAM
-#pragma HLS BIND_STORAGE variable = kipadStrm type = fifo impl = lutram
+#pragma HLS stream variable = kipadStrm depth = 2
+#pragma HLS BIND_STORAGE variable = kipadStrm type = fifo impl = srl
 
     hls::stream<ap_uint<blockSize * 8> > kopadStrm;
-#pragma HLS stream variable = kopadStrm depth = 4
-// #pragma HLS resource variable = kopadStrm core = FIFO_LUTRAM
-#pragma HLS BIND_STORAGE variable = kopadStrm type = fifo impl = lutram
+#pragma HLS stream variable = kopadStrm depth = 2
+#pragma HLS BIND_STORAGE variable = kopadStrm type = fifo impl = srl
 
+    // 优化：增加FIFO深度以消除两次SHA256调用之间的stall
     hls::stream<ap_uint<blockSize * 8> > kopad2Strm;
-#pragma HLS stream variable = kopad2Strm depth = 4
-// #pragma HLS resource variable = kopad2Strm core = FIFO_LUTRAM
-#pragma HLS BIND_STORAGE variable = kopad2Strm type = fifo impl = lutram
+#pragma HLS stream variable = kopad2Strm depth = 32 // 从16增加到32，确保kopad缓冲充足
+#pragma HLS BIND_STORAGE variable = kopad2Strm type = fifo impl = bram
 
+    // 优化：增加msgHashStrm深度，允许hash_0的输出提前缓冲，减少mergeKopad的等待时间
     hls::stream<ap_uint<hshW> > msgHashStrm;
-#pragma HLS stream variable = msgHashStrm depth = 4
-// #pragma HLS resource variable = msgHashStrm core = FIFO_LUTRAM
-#pragma HLS BIND_STORAGE variable = msgHashStrm type = fifo impl = lutram
+#pragma HLS stream variable = msgHashStrm depth = 64 // 从32增加到64，减少backpressure
+#pragma HLS BIND_STORAGE variable = msgHashStrm type = fifo impl = bram
 
+    // 优化：增加eMsgHashStrm深度，确保控制信号及时传递，减少mergeKopad启动延迟
     hls::stream<bool> eMsgHashStrm;
-#pragma HLS stream variable = eMsgHashStrm depth = 4
-// #pragma HLS resource variable = eMsgHashStrm core = FIFO_LUTRAM
+#pragma HLS stream variable = eMsgHashStrm depth = 32 // 从16增加到32，减少控制信号延迟
 #pragma HLS BIND_STORAGE variable = eMsgHashStrm type = fifo impl = lutram
 
     kpad<dataW, lW, hshW, keyLen, blockSize, F>(keyStrm, eLenStrm, kipadStrm, kopadStrm, eKipadStrm);

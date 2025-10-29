@@ -9,10 +9,10 @@
 <ENTRY>
 {
  "type": "ET_CmdStep",
- "dateTimestamp": "Sun Oct 26 12:23:50 2025",
- "timestampMillis": "1761452630585",
+ "dateTimestamp": "Wed Oct 29 21:30:14 2025",
+ "timestampMillis": "1761744614525",
  "buildStep": {
-  "cmdId": "bcee2969-da9e-4249-b730-e99bc70e5beb",
+  "cmdId": "e1844fe5-d958-43c0-8c81-4ea06040e5ab",
   "name": "vitis-run",
   "logFile": "/home/fermata/Development/FPGA/hlstrack2025/security/L1/tests/hmac/sha256/hls/logs/hls.steps.log",
   "commandLine": "/home/fermata/Development/Software/Xilinx/Vitis/2024.2/bin/unwrapped/lnx64.o/vitis-run  --mode hls --config /home/fermata/Development/FPGA/hlstrack2025/security/L1/tests/hmac/sha256/hls_config.cfg --cosim --work_dir hls --part xc7z020-clg484-1 ",
@@ -35,10 +35,10 @@
 <ENTRY>
 {
  "type": "ET_Status",
- "dateTimestamp": "Sun Oct 26 12:23:50 2025",
- "timestampMillis": "1761452630586",
+ "dateTimestamp": "Wed Oct 29 21:30:14 2025",
+ "timestampMillis": "1761744614525",
  "status": {
-  "cmdId": "bcee2969-da9e-4249-b730-e99bc70e5beb",
+  "cmdId": "e1844fe5-d958-43c0-8c81-4ea06040e5ab",
   "state": "CS_RUNNING"
  }
 }
@@ -46,8 +46,8 @@
 <ENTRY>
 {
  "type": "ET_FlowMetaData",
- "dateTimestamp": "Sun Oct 26 12:23:57 2025",
- "timestampMillis": "1761452637548",
+ "dateTimestamp": "Wed Oct 29 21:30:20 2025",
+ "timestampMillis": "1761744620503",
  "buildSummary": {
   "hardwarePlatform": "",
   "hardwareDsa": "",
@@ -82,10 +82,10 @@
 <ENTRY>
 {
  "type": "ET_SubCmdStep",
- "dateTimestamp": "Sun Oct 26 12:23:57 2025",
- "timestampMillis": "1761452637550",
+ "dateTimestamp": "Wed Oct 29 21:30:20 2025",
+ "timestampMillis": "1761744620504",
  "buildStep": {
-  "cmdId": "9ce63af2-2b6e-4587-acf3-ceb7c22baf4b",
+  "cmdId": "e2957f2b-754d-442b-8953-18504696482d",
   "name": "",
   "logFile": "/home/fermata/Development/FPGA/hlstrack2025/security/L1/tests/hmac/sha256/hls/hls/hls.log",
   "commandLine": "",
@@ -98,10 +98,10 @@
 <ENTRY>
 {
  "type": "ET_Status",
- "dateTimestamp": "Sun Oct 26 12:23:57 2025",
- "timestampMillis": "1761452637551",
+ "dateTimestamp": "Wed Oct 29 21:30:20 2025",
+ "timestampMillis": "1761744620504",
  "status": {
-  "cmdId": "9ce63af2-2b6e-4587-acf3-ceb7c22baf4b",
+  "cmdId": "e2957f2b-754d-442b-8953-18504696482d",
   "state": "CS_RUNNING"
  }
 }
@@ -109,8 +109,8 @@
 <ENTRY>
 {
  "type": "ET_Report",
- "dateTimestamp": "Sun Oct 26 12:23:57 2025",
- "timestampMillis": "1761452637552",
+ "dateTimestamp": "Wed Oct 29 21:30:20 2025",
+ "timestampMillis": "1761744620504",
  "report": {
   "path": "/home/fermata/Development/FPGA/hlstrack2025/security/L1/tests/hmac/sha256/hls/hls/sim/report/test_hmac_sha256_cosim.rpt",
   "name": "",
@@ -123,8 +123,8 @@
 <ENTRY>
 {
  "type": "ET_Report",
- "dateTimestamp": "Sun Oct 26 12:23:57 2025",
- "timestampMillis": "1761452637552",
+ "dateTimestamp": "Wed Oct 29 21:30:20 2025",
+ "timestampMillis": "1761744620504",
  "report": {
   "path": "/home/fermata/Development/FPGA/hlstrack2025/security/L1/tests/hmac/sha256/hls/hls",
   "name": "",
@@ -137,8 +137,8 @@
 <ENTRY>
 {
  "type": "ET_Report",
- "dateTimestamp": "Sun Oct 26 12:23:57 2025",
- "timestampMillis": "1761452637553",
+ "dateTimestamp": "Wed Oct 29 21:30:20 2025",
+ "timestampMillis": "1761744620505",
  "report": {
   "path": "/home/fermata/Development/FPGA/hlstrack2025/security/L1/tests/hmac/sha256/hls/hls",
   "name": "",
@@ -151,8 +151,8 @@
 <ENTRY>
 {
  "type": "ET_Report",
- "dateTimestamp": "Sun Oct 26 12:23:57 2025",
- "timestampMillis": "1761452637553",
+ "dateTimestamp": "Wed Oct 29 21:30:20 2025",
+ "timestampMillis": "1761744620505",
  "report": {
   "path": "/home/fermata/Development/FPGA/hlstrack2025/security/L1/tests/hmac/sha256/hls/hls",
   "name": "",
@@ -165,8 +165,8 @@
 <ENTRY>
 {
  "type": "ET_Report",
- "dateTimestamp": "Sun Oct 26 12:23:57 2025",
- "timestampMillis": "1761452637554",
+ "dateTimestamp": "Wed Oct 29 21:30:20 2025",
+ "timestampMillis": "1761744620505",
  "report": {
   "path": "/home/fermata/Development/FPGA/hlstrack2025/security/L1/tests/hmac/sha256/hls/hls",
   "name": "",
@@ -179,10 +179,10 @@
 <ENTRY>
 {
  "type": "ET_Status",
- "dateTimestamp": "Sun Oct 26 12:24:39 2025",
- "timestampMillis": "1761452679889",
+ "dateTimestamp": "Wed Oct 29 21:30:56 2025",
+ "timestampMillis": "1761744656273",
  "status": {
-  "cmdId": "9ce63af2-2b6e-4587-acf3-ceb7c22baf4b",
+  "cmdId": "e2957f2b-754d-442b-8953-18504696482d",
   "state": "CS_PASSED"
  }
 }
@@ -190,10 +190,10 @@
 <ENTRY>
 {
  "type": "ET_Status",
- "dateTimestamp": "Sun Oct 26 12:24:40 2025",
- "timestampMillis": "1761452680312",
+ "dateTimestamp": "Wed Oct 29 21:30:56 2025",
+ "timestampMillis": "1761744656482",
  "status": {
-  "cmdId": "bcee2969-da9e-4249-b730-e99bc70e5beb",
+  "cmdId": "e1844fe5-d958-43c0-8c81-4ea06040e5ab",
   "state": "CS_PASSED"
  }
 }
@@ -201,8 +201,8 @@
 <ENTRY>
 {
  "type": "ET_Report",
- "dateTimestamp": "Sun Oct 26 12:24:40 2025",
- "timestampMillis": "1761452680314",
+ "dateTimestamp": "Wed Oct 29 21:30:56 2025",
+ "timestampMillis": "1761744656483",
  "report": {
   "path": "",
   "name": "",
@@ -215,8 +215,8 @@
 <ENTRY>
 {
  "type": "ET_Report",
- "dateTimestamp": "Sun Oct 26 12:24:40 2025",
- "timestampMillis": "1761452680315",
+ "dateTimestamp": "Wed Oct 29 21:30:56 2025",
+ "timestampMillis": "1761744656483",
  "report": {
   "path": "",
   "name": "",

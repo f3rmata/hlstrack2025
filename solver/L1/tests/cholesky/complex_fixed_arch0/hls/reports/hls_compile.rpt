@@ -4,7 +4,7 @@
 == Synthesis Summary Report of 'kernel_cholesky_0'
 ================================================================
 + General Information: 
-    * Date:           Mon Oct 27 20:38:58 2025
+    * Date:           Wed Oct 29 12:23:02 2025
     * Version:        2024.2 (Build 5238294 on Nov  8 2024)
     * Project:        hls
     * Solution:       hls (Vivado IP Flow Target)
