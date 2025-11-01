@@ -64,3 +64,69 @@ Mon Oct 27 20:40:10 2025: SERVER: destructor for server bound to port 39823
 Mon Oct 27 20:40:10 2025: XCD main fifo: Good unlink of /tmp/xcdmaind03d90b0-37cb-415b-9942-a3e127386589
 Mon Oct 27 20:40:10 2025: Server exiting with status 0.
 Mon Oct 27 20:40:10 2025: Closing log file.
+Wed Oct 29 12:22:26 2025: Running xcd server. This server was built by gradle.
+Wed Oct 29 12:22:26 2025: Server was asked to start on port: '39313'
+Wed Oct 29 12:22:26 2025: Server is using token UUID: 'f0570ce9-30ef-4b34-91ac-83ab80e513d3'
+Wed Oct 29 12:22:26 2025: SESSION_MGR: creating session with session uuid: '6d04a3e9-ade5-4ab9-8d63-1f78fcd2ec76' and name 'default'
+Wed Oct 29 12:22:26 2025: Attempting to start server on port '39313'
+Wed Oct 29 12:22:26 2025: XCD main fifo: created main fifo '/tmp/xcdmainf0570ce9-30ef-4b34-91ac-83ab80e513d3', fd read = 13
+Wed Oct 29 12:22:26 2025: Running Dispatch Server
+Wed Oct 29 12:22:26 2025: Version 2.2.0
+Wed Oct 29 12:22:28 2025: Dispatch Server: Accepted socket connection from client
+Wed Oct 29 12:22:28 2025: Starting Socket connection
+Wed Oct 29 12:22:28 2025: EXCHANGE_TOKEN received, server token: f0570ce9-30ef-4b34-91ac-83ab80e513d3, passed token: f0570ce9-30ef-4b34-91ac-83ab80e513d3
+Wed Oct 29 12:22:28 2025: DISPATCH_HANDLER: Adding handler from function makeHandler in library libxv_system_diagram
+Wed Oct 29 12:22:28 2025: SESSION_MGR: creating session with session uuid: 'eda9cf80-7417-4ce3-9995-4f83843b2237' and name 'v++_compile_hls'
+Wed Oct 29 12:22:28 2025: KERNEL_SVC: creating session with uuid: 'eda9cf80-7417-4ce3-9995-4f83843b2237' and name 'v++_compile_hls'
+Wed Oct 29 12:22:28 2025: GUIDANCE_SMGR: creating guidance session with uuid: 'eda9cf80-7417-4ce3-9995-4f83843b2237' and name 'v++_compile_hls'
+Wed Oct 29 12:22:28 2025: SYSTEM_DIAGRAM: creating session with uuid: 'eda9cf80-7417-4ce3-9995-4f83843b2237' and name 'v++_compile_hls'
+Wed Oct 29 12:22:32 2025: Dispatch Server: Accepted socket connection from client
+Wed Oct 29 12:22:32 2025: Starting Socket connection
+Wed Oct 29 12:23:27 2025: SESSION_MGR: closing session for UUID 'eda9cf80-7417-4ce3-9995-4f83843b2237' with name 'v++_compile_hls'
+Wed Oct 29 12:23:27 2025: KERNEL_SVC: closing session for UUID 'eda9cf80-7417-4ce3-9995-4f83843b2237' with name 'v++_compile_hls'
+Wed Oct 29 12:23:27 2025: GUIDANCE_SMGR: closing session for UUID 'eda9cf80-7417-4ce3-9995-4f83843b2237' with name 'v++_compile_hls'
+Wed Oct 29 12:23:27 2025: SYSTEM_DIAGRAM: closing session for UUID 'eda9cf80-7417-4ce3-9995-4f83843b2237' with name 'v++_compile_hls'
+Wed Oct 29 12:23:27 2025: STOP_SERVER received, server token: f0570ce9-30ef-4b34-91ac-83ab80e513d3, passed token: f0570ce9-30ef-4b34-91ac-83ab80e513d3
+Wed Oct 29 12:23:27 2025: Socket received request to stop server.
+Wed Oct 29 12:23:27 2025: Dispatch Server: do_await_stop
+Wed Oct 29 12:23:27 2025: Dispatch Server: stopping mainFifo_
+Wed Oct 29 12:23:27 2025: XCD main fifo: Stopping
+Wed Oct 29 12:23:27 2025: XCD main fifo: do_read error code: Operation canceled
+Wed Oct 29 12:23:27 2025: XCD main fifo: bytes_transferred: 0
+Wed Oct 29 12:23:27 2025: SERVER: destructor for server bound to port 39313
+Wed Oct 29 12:23:27 2025: XCD main fifo: Good unlink of /tmp/xcdmainf0570ce9-30ef-4b34-91ac-83ab80e513d3
+Wed Oct 29 12:23:27 2025: Server exiting with status 0.
+Wed Oct 29 12:23:27 2025: Closing log file.
+Wed Oct 29 12:23:29 2025: Running xcd server. This server was built by gradle.
+Wed Oct 29 12:23:29 2025: Server was asked to start on port: '42415'
+Wed Oct 29 12:23:29 2025: Server is using token UUID: 'b992ee60-8971-4dbd-a8dd-ce38bd4ff49e'
+Wed Oct 29 12:23:29 2025: SESSION_MGR: creating session with session uuid: '6d04a3e9-ade5-4ab9-8d63-1f78fcd2ec76' and name 'default'
+Wed Oct 29 12:23:29 2025: Attempting to start server on port '42415'
+Wed Oct 29 12:23:29 2025: XCD main fifo: created main fifo '/tmp/xcdmainb992ee60-8971-4dbd-a8dd-ce38bd4ff49e', fd read = 13
+Wed Oct 29 12:23:29 2025: Running Dispatch Server
+Wed Oct 29 12:23:29 2025: Version 2.2.0
+Wed Oct 29 12:23:31 2025: Dispatch Server: Accepted socket connection from client
+Wed Oct 29 12:23:31 2025: Starting Socket connection
+Wed Oct 29 12:23:31 2025: EXCHANGE_TOKEN received, server token: b992ee60-8971-4dbd-a8dd-ce38bd4ff49e, passed token: b992ee60-8971-4dbd-a8dd-ce38bd4ff49e
+Wed Oct 29 12:23:31 2025: DISPATCH_HANDLER: Adding handler from function makeHandler in library libxv_system_diagram
+Wed Oct 29 12:23:31 2025: SESSION_MGR: creating session with session uuid: '11e9799e-ac6a-4419-b8e6-c62a973e5878' and name 'vitis-run_compile_hls'
+Wed Oct 29 12:23:31 2025: KERNEL_SVC: creating session with uuid: '11e9799e-ac6a-4419-b8e6-c62a973e5878' and name 'vitis-run_compile_hls'
+Wed Oct 29 12:23:31 2025: GUIDANCE_SMGR: creating guidance session with uuid: '11e9799e-ac6a-4419-b8e6-c62a973e5878' and name 'vitis-run_compile_hls'
+Wed Oct 29 12:23:31 2025: SYSTEM_DIAGRAM: creating session with uuid: '11e9799e-ac6a-4419-b8e6-c62a973e5878' and name 'vitis-run_compile_hls'
+Wed Oct 29 12:23:35 2025: Dispatch Server: Accepted socket connection from client
+Wed Oct 29 12:23:35 2025: Starting Socket connection
+Wed Oct 29 12:24:45 2025: SESSION_MGR: closing session for UUID '11e9799e-ac6a-4419-b8e6-c62a973e5878' with name 'vitis-run_compile_hls'
+Wed Oct 29 12:24:45 2025: KERNEL_SVC: closing session for UUID '11e9799e-ac6a-4419-b8e6-c62a973e5878' with name 'vitis-run_compile_hls'
+Wed Oct 29 12:24:45 2025: GUIDANCE_SMGR: closing session for UUID '11e9799e-ac6a-4419-b8e6-c62a973e5878' with name 'vitis-run_compile_hls'
+Wed Oct 29 12:24:45 2025: SYSTEM_DIAGRAM: closing session for UUID '11e9799e-ac6a-4419-b8e6-c62a973e5878' with name 'vitis-run_compile_hls'
+Wed Oct 29 12:24:45 2025: STOP_SERVER received, server token: b992ee60-8971-4dbd-a8dd-ce38bd4ff49e, passed token: b992ee60-8971-4dbd-a8dd-ce38bd4ff49e
+Wed Oct 29 12:24:45 2025: Socket received request to stop server.
+Wed Oct 29 12:24:45 2025: Dispatch Server: do_await_stop
+Wed Oct 29 12:24:45 2025: Dispatch Server: stopping mainFifo_
+Wed Oct 29 12:24:45 2025: XCD main fifo: Stopping
+Wed Oct 29 12:24:45 2025: XCD main fifo: do_read error code: Operation canceled
+Wed Oct 29 12:24:45 2025: XCD main fifo: bytes_transferred: 0
+Wed Oct 29 12:24:45 2025: SERVER: destructor for server bound to port 42415
+Wed Oct 29 12:24:45 2025: XCD main fifo: Good unlink of /tmp/xcdmainb992ee60-8971-4dbd-a8dd-ce38bd4ff49e
+Wed Oct 29 12:24:45 2025: Server exiting with status 0.
+Wed Oct 29 12:24:45 2025: Closing log file.

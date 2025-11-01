@@ -93,28 +93,33 @@ inline void preProcessing(hls::stream<ap_uint<32> >& msg_strm,
                           hls::stream<bool>& end_nblk_strm) {
 LOOP_SHA256_GENENERATE_MAIN:
     for (bool end_flag = end_len_strm.read(); !end_flag; end_flag = end_len_strm.read()) {
+        // 架构优化：立即读取长度，先发送控制信号，延迟L的计算
         /// message length in byte.
         uint64_t len = len_strm.read();
-        /// message length in bit.
-        uint64_t L = 8 * len;
-        /// total number blocks to digest.
+
+        // 优化：立即计算blk_num并发送控制信号，让sha256Digest_merged立即启动
+        // blk_num的计算只需要len，不需要L，所以可以提前发送
         uint64_t blk_num = (len >> 6) + 1 + ((len & 0x3f) > 55);
-        // inform digest function.
         nblk_strm.write(blk_num);
         end_nblk_strm.write(false);
 
+        // 优化：L的计算延迟到真正需要时（只在最后append L时使用）
+        // message length in bit（延迟计算，减少关键路径）
+        uint64_t L = 8 * len;
+
     LOOP_SHA256_GEN_FULL_BLKS:
         for (uint64_t j = 0; j < uint64_t(len >> 6); ++j) {
-            // Restore outer pipeline to target II = 16
-#pragma HLS pipeline II = 16
 #pragma HLS loop_tripcount min = 0 max = 1
+#pragma HLS pipeline II = 1 // 优化：设置II=1，每个周期处理一个block
             /// message block.
             SHA256Block b0;
 #pragma HLS array_partition variable = b0.M complete
         // this block will hold 64 byte of message.
+        // 优化：完全展开循环，并行读取所有16个字，减少循环启动延迟
         LOOP_SHA256_GEN_ONE_FULL_BLK:
             for (int i = 0; i < 16; ++i) {
 #pragma HLS unroll
+                // 优化：并行读取，不等待序列化读取
                 uint32_t l = msg_strm.read();
 
                 // 优化：将 endian-swap 拆分成多个较浅的组合逻辑，降低单周期路径深度
@@ -128,7 +133,7 @@ LOOP_SHA256_GENENERATE_MAIN:
                 b0.M[i] = l;
                 _XF_SECURITY_PRINT("DEBUG: M[%d] =\t%08x (32bx16)\n", i, b0.M[i]);
             }
-            // send block
+            // 优化：立即发送block，让下游W_SCHEDULE更早启动
             blk_strm.write(b0);
             _XF_SECURITY_PRINT("DEBUG: block sent\n");
             // shift the buffer. high will be zero.
@@ -171,12 +176,12 @@ LOOP_SHA256_GENENERATE_MAIN:
 
         LOOP_SHA256_GEN_COPY_TAIL_AND_ONE:
             for (int i = 0; i < 14; ++i) {
-#pragma HLS pipeline
+#pragma HLS pipeline II = 1
+#pragma HLS loop_tripcount min = 14 max = 14
                 if (i < (left >> 2)) {
                     uint32_t l = msg_strm.read();
                     // pad 1 byte not in this word
                     // XXX algorithm assumes big-endian.
-                    // 优化：将 endian-swap 拆分成多个较浅的组合逻辑，降低单周期路径深度
                     uint32_t l_s1 = ((0x000000ffUL & l) << 24);
                     uint32_t l_s2 = ((0x0000ff00UL & l) << 8);
                     uint32_t l_s3 = ((0x00ff0000UL & l) >> 8);
@@ -216,7 +221,7 @@ LOOP_SHA256_GENENERATE_MAIN:
             b.M[15] = (uint32_t)(0xffffffffUL & (L));
             _XF_SECURITY_PRINT("DEBUG: M[%d] =\t%08x (append L)\n", 14, b.M[14]);
             _XF_SECURITY_PRINT("DEBUG: M[%d] =\t%08x (append L)\n", 15, b.M[15]);
-
+            // emit
             blk_strm.write(b);
             _XF_SECURITY_PRINT("DEBUG: block sent\n");
         } else {
@@ -234,7 +239,6 @@ LOOP_SHA256_GENENERATE_MAIN:
                     // pad 1 byte not in this word
                     uint32_t l = msg_strm.read();
                     // XXX algorithm assumes big-endian.
-                    // 优化：将 endian-swap 拆分成多个较浅的组合逻辑，降低单周期路径深度
                     uint32_t l_s1 = ((0x000000ffUL & l) << 24);
                     uint32_t l_s2 = ((0x0000ff00UL & l) << 8);
                     uint32_t l_s3 = ((0x00ff0000UL & l) >> 8);
@@ -269,6 +273,7 @@ LOOP_SHA256_GENENERATE_MAIN:
                     _XF_SECURITY_PRINT("DEBUG: M[%d] =\t%08x (pad 1)\n", i, b.M[i]);
                 }
             }
+            // emit
             blk_strm.write(b);
             _XF_SECURITY_PRINT("DEBUG: block sent\n");
 
@@ -286,7 +291,7 @@ LOOP_SHA256_GENENERATE_MAIN:
             b1.M[15] = (uint32_t)(0xffffffffUL & (L));
             _XF_SECURITY_PRINT("DEBUG: M[%d] =\t%08x (append L)\n", 14, b1.M[14]);
             _XF_SECURITY_PRINT("DEBUG: M[%d] =\t%08x (append L)\n", 15, b1.M[15]);
-
+            // emit
             blk_strm.write(b1);
             _XF_SECURITY_PRINT("DEBUG: block sent\n");
         }
@@ -541,14 +546,81 @@ LOOP_SHA256_GENENERATE_MAIN:
 
 } // preProcessing (64bit ver)
 
-/// @brief MERGED Digest and Message Schedule function.
-/// EXTREME LOGIC DECOMPOSITION - breaks all complex operations into basic components
+/// @brief Stage 1: Message Schedule Pipeline
+/// Generates W[0..63] from input block and streams them out
+inline void sha256_w_schedule(hls::stream<SHA256Block>& blk_strm,
+                              hls::stream<uint64_t>& nblk_in_strm,
+                              hls::stream<bool>& end_nblk_in_strm,
+                              hls::stream<uint32_t>& wt_strm,
+                              hls::stream<uint64_t>& nblk_out_strm,
+                              hls::stream<bool>& end_nblk_out_strm) {
+W_SCHEDULE_MAIN:
+    for (bool end_flag = end_nblk_in_strm.read(); !end_flag; end_flag = end_nblk_in_strm.read()) {
+        // 架构优化：提前读取blk_num并发送控制信号，让DIGEST_UPDATE更早启动
+        uint64_t blk_num = nblk_in_strm.read();
+
+        // 立即发送控制信号，无需等待读取block
+        nblk_out_strm.write(blk_num);
+        end_nblk_out_strm.write(false); // Signal this message is starting (not end yet)
+
+    W_SCHEDULE_NBLK:
+        for (uint64_t n = 0; n < blk_num; ++n) {
+#pragma HLS loop_tripcount min = 1 max = 1
+
+            // 方案1优化：读取block后立即准备处理，无需等待
+            SHA256Block blk = blk_strm.read();
+#pragma HLS array_partition variable = blk.M complete
+
+            uint32_t W[16];
+#pragma HLS array_partition variable = W complete
+
+        W_SCHEDULE_64_ROUNDS:
+            for (short t = 0; t < 64; t++) {
+#pragma HLS pipeline II = 1
+#pragma HLS dependence variable = W inter false
+#pragma HLS loop_tripcount min = 64 max = 64
+
+                const short t_mod = t & 0xf;
+                uint32_t Wt;
+
+                if (t < 16) {
+                    // 优化：t<16时直接使用blk.M[t]，第一个Wt值可以立即输出
+                    // 这些值无依赖，可以立即让DIGEST_UPDATE开始处理
+                    Wt = blk.M[t];
+                } else {
+                    // t>=16：需要计算，但有流水线优化，依赖已被克服
+                    const uint32_t w_t_15 = W[(t_mod + 1) & 0xf];
+                    const uint32_t w_t_2 = W[(t_mod + 14) & 0xf];
+                    const uint32_t w_t_16 = W[t_mod];
+                    const uint32_t w_t_7 = W[(t_mod + 9) & 0xf];
+
+                    // 优化：SSIG0和SSIG1可以并行计算，因为它们没有依赖
+                    uint32_t s0 = SSIG0(w_t_15);
+                    uint32_t s1 = SSIG1(w_t_2);
+                    // 优化：sum1和sum2可以并行计算
+                    uint32_t sum1 = s1 + w_t_7;
+                    uint32_t sum2 = s0 + w_t_16;
+                    Wt = sum1 + sum2;
+                }
+
+                W[t_mod] = Wt;
+                // 优化：立即输出Wt值，配合depth=256的wt_strm，DIGEST_UPDATE可以立即开始处理
+                // 当W[0..3]输出后，DIGEST_UPDATE的第一个group就可以开始
+                wt_strm.write(Wt);
+            }
+        }
+    }
+    end_nblk_out_strm.write(true);
+}
+
+/// @brief Stage 2: Digest Update Pipeline
+/// Consumes W stream and computes hash
 template <int h_width>
-void sha256Digest_merged(hls::stream<uint64_t>& nblk_strm,
-                         hls::stream<bool>& end_nblk_strm,
-                         hls::stream<SHA256Block>& blk_strm,
-                         hls::stream<ap_uint<h_width> >& hash_strm,
-                         hls::stream<bool>& end_hash_strm) {
+void sha256_digest_update(hls::stream<uint32_t>& wt_strm,
+                          hls::stream<uint64_t>& nblk_strm,
+                          hls::stream<bool>& end_nblk_strm,
+                          hls::stream<ap_uint<h_width> >& hash_strm,
+                          hls::stream<bool>& end_hash_strm) {
     XF_SECURITY_STATIC_ASSERT((h_width == 256) || (h_width == 224),
                               "Unsupported hash stream width, must be 224 or 256");
 
@@ -564,10 +636,10 @@ void sha256Digest_merged(hls::stream<uint64_t>& nblk_strm,
 #pragma HLS array_partition variable = K complete
 #pragma HLS bind_storage variable = K type = rom_1p impl = lutram
 
-LOOP_SHA256_DIGEST_MAIN:
+DIGEST_UPDATE_MAIN:
     for (bool end_flag = end_nblk_strm.read(); !end_flag; end_flag = end_nblk_strm.read()) {
-        uint64_t blk_num = nblk_strm.read();
-
+        // 架构优化：立即初始化H[8]，不等待blk_num，减少启动延迟
+        // H[8]的初始化值与blk_num无关，可以提前执行
         uint32_t H[8];
 #pragma HLS array_partition variable = H complete
 
@@ -591,16 +663,14 @@ LOOP_SHA256_DIGEST_MAIN:
             H[7] = 0x5be0cd19UL;
         }
 
-    LOOP_SHA256_DIGEST_NBLK:
+        // 现在读取blk_num（H已经初始化好，可以与读取blk_num并行）
+        uint64_t blk_num = nblk_strm.read();
+
+    DIGEST_UPDATE_NBLK:
         for (uint64_t n = 0; n < blk_num; ++n) {
 #pragma HLS loop_tripcount min = 1 max = 1
 
-            SHA256Block blk = blk_strm.read();
-#pragma HLS array_partition variable = blk.M complete
-
-            uint32_t W[16];
-#pragma HLS array_partition variable = W complete
-
+            // 方案1优化：提前初始化状态，减少循环启动延迟
             uint32_t a = H[0];
             uint32_t b = H[1];
             uint32_t c = H[2];
@@ -610,108 +680,114 @@ LOOP_SHA256_DIGEST_MAIN:
             uint32_t g = H[6];
             uint32_t h = H[7];
 
-        LOOP_SHA256_UPDATE_MERGED:
-            for (short t_base = 0; t_base < 64; t_base += 2) {
-#pragma HLS pipeline II = 2
-#pragma HLS dependence variable = W inter false
+        DIGEST_UPDATE_16_GROUPS:
+            for (short group = 0; group < 16; group++) {
+#pragma HLS pipeline II = 4
+#pragma HLS loop_tripcount min = 16 max = 16
 
-                // --- Declare variables for TWO rounds ---
-                uint32_t Wt0, Wt1;
-                uint32_t T1_0, T2_0, T1_1, T2_1;
+                short t_base = group * 4;
+                uint32_t Wt0 = wt_strm.read();
+                uint32_t Wt1 = wt_strm.read();
+                uint32_t Wt2 = wt_strm.read();
+                uint32_t Wt3 = wt_strm.read();
 
-                // --- ROUND t0 = t_base ---
-                const short t0 = t_base;
-                const short t0_mod = t0 & 0xf;
+                // Save current state before 4-round processing
+                uint32_t a_in = a, b_in = b, c_in = c, d_in = d;
+                uint32_t e_in = e, f_in = f, g_in = g, h_in = h;
 
-                // Calculate Wt0
-                if (t0 < 16) { 
-                    Wt0 = blk.M[t0]; 
-                } else {
-                    const uint32_t w_t0_15 = W[(t0_mod + 1) & 0xf];
-                    const uint32_t w_t0_2  = W[(t0_mod + 14) & 0xf];
-                    const uint32_t w_t0_16 = W[t0_mod];
-                    const uint32_t w_t0_7  = W[(t0_mod + 9) & 0xf];
-                    
-                    uint32_t s0_0 = SSIG0(w_t0_15); 
-                    uint32_t s1_0 = SSIG1(w_t0_2);
-                    uint32_t sum1_0 = s1_0 + w_t0_7; 
-                    uint32_t sum2_0 = s0_0 + w_t0_16;
-                    Wt0 = sum1_0 + sum2_0;
-                }
-                W[t0_mod] = Wt0; // Update W immediately
+                // ===== Round 0 (优化：拆分关键路径，使用流水线寄存器) =====
+                uint32_t bsig1_e0 = BSIG1(e_in);
+                uint32_t ch_efg0 = CH(e_in, f_in, g_in);
+                uint32_t wt_kt0 = Wt0 + K[t_base + 0];
+#pragma HLS latency min = 1 max = 1
+                uint32_t h_bsig1_0 = h_in + bsig1_e0; // Stage 1: 第一个加法
+#pragma HLS latency min = 1 max = 1
+                uint32_t t1_partial_0 = h_bsig1_0 + ch_efg0; // Stage 2: 第二个加法
+#pragma HLS latency min = 1 max = 1
+                uint32_t T1_0 = t1_partial_0 + wt_kt0; // Stage 3: 第三个加法
 
-                // Calculate T1_0 components (optimized adder tree)
-                const uint32_t Kt0 = K[t0];
-                uint32_t bsig1_e0 = BSIG1(e);
-                uint32_t ch_efg0 = CH(e, f, g);
-                uint32_t T1_0_term1 = h + bsig1_e0;      // State dependent part 1
-                uint32_t T1_0_term2 = ch_efg0 + Kt0;     // State/Const dependent part 2
-                uint32_t T1_0_sum_terms = T1_0_term1 + T1_0_term2;
-                T1_0 = T1_0_sum_terms + Wt0;             // Add Wt0 last
+                uint32_t bsig0_a0 = BSIG0(a_in);
+                uint32_t maj_abc0 = MAJ(a_in, b_in, c_in);
+#pragma HLS latency min = 1 max = 1
+                uint32_t T2_0 = bsig0_a0 + maj_abc0; // Stage 2: 并行计算
 
-                // Calculate T2_0 components
-                uint32_t bsig0_a0 = BSIG0(a);
-                uint32_t maj_abc0 = MAJ(a, b, c);
-                T2_0 = bsig0_a0 + maj_abc0;
+#pragma HLS latency min = 1 max = 1
+                uint32_t a1 = T1_0 + T2_0; // Stage 4: 最终a1计算
+                uint32_t e1 = d_in + T1_0; // Stage 4: 最终e1计算（使用T1_0从Stage 3）
 
-                // --- Calculate intermediate state after t0 ---
-                uint32_t a_mid = T1_0 + T2_0;
-                uint32_t b_mid = a;
-                uint32_t c_mid = b;
-                uint32_t d_mid = c;
-                uint32_t e_mid = d + T1_0;
-                uint32_t f_mid = e;
-                uint32_t g_mid = f;
-                uint32_t h_mid = g;
+                // ===== Round 1 (继续流水线化) =====
+                uint32_t bsig1_e1 = BSIG1(e1);
+                uint32_t ch_efg1 = CH(e1, e_in, f_in);
+                uint32_t wt_kt1 = Wt1 + K[t_base + 1];
+#pragma HLS latency min = 1 max = 1
+                uint32_t h_bsig1_1 = g_in + bsig1_e1;
+#pragma HLS latency min = 1 max = 1
+                uint32_t t1_partial_1 = h_bsig1_1 + ch_efg1;
+#pragma HLS latency min = 1 max = 1
+                uint32_t T1_1 = t1_partial_1 + wt_kt1;
 
-                // --- ROUND t1 = t_base + 1 ---
-                const short t1 = t_base + 1;
-                const short t1_mod = t1 & 0xf;
+                uint32_t bsig0_a1 = BSIG0(a1);
+                uint32_t maj_abc1 = MAJ(a1, a_in, b_in);
+#pragma HLS latency min = 1 max = 1
+                uint32_t T2_1 = bsig0_a1 + maj_abc1;
 
-                // Calculate Wt1 (reads potentially updated W)
-                if (t1 < 16) { 
-                    Wt1 = blk.M[t1]; 
-                } else {
-                    // Critical Reads: Ensure correct values from W are used
-                    const uint32_t w_t1_15 = W[(t1_mod + 1) & 0xf];
-                    const uint32_t w_t1_2  = W[(t1_mod + 14) & 0xf];
-                    const uint32_t w_t1_16 = W[t1_mod];
-                    const uint32_t w_t1_7  = W[(t1_mod + 9) & 0xf];
-                    
-                    uint32_t s0_1 = SSIG0(w_t1_15); 
-                    uint32_t s1_1 = SSIG1(w_t1_2);
-                    uint32_t sum1_1 = s1_1 + w_t1_7; 
-                    uint32_t sum2_1 = s0_1 + w_t1_16;
-                    Wt1 = sum1_1 + sum2_1;
-                }
-                W[t1_mod] = Wt1; // Update W for t1
+#pragma HLS latency min = 1 max = 1
+                uint32_t a2 = T1_1 + T2_1;
+                uint32_t e2 = c_in + T1_1;
 
-                // Calculate T1_1 components using intermediate state
-                const uint32_t Kt1 = K[t1];
-                uint32_t bsig1_e1 = BSIG1(e_mid); // Use e_mid
-                uint32_t ch_efg1 = CH(e_mid, f_mid, g_mid); // Use mid states
-                uint32_t T1_1_term1 = h_mid + bsig1_e1;
-                uint32_t T1_1_term2 = ch_efg1 + Kt1;
-                uint32_t T1_1_sum_terms = T1_1_term1 + T1_1_term2;
-                T1_1 = T1_1_sum_terms + Wt1;
+                // ===== Round 2 =====
+                uint32_t bsig1_e2 = BSIG1(e2);
+                uint32_t ch_efg2 = CH(e2, e1, e_in);
+                uint32_t wt_kt2 = Wt2 + K[t_base + 2];
+#pragma HLS latency min = 1 max = 1
+                uint32_t h_bsig1_2 = f_in + bsig1_e2;
+#pragma HLS latency min = 1 max = 1
+                uint32_t t1_partial_2 = h_bsig1_2 + ch_efg2;
+#pragma HLS latency min = 1 max = 1
+                uint32_t T1_2 = t1_partial_2 + wt_kt2;
 
-                // Calculate T2_1 components using intermediate state
-                uint32_t bsig0_a1 = BSIG0(a_mid); // Use a_mid
-                uint32_t maj_abc1 = MAJ(a_mid, b_mid, c_mid); // Use mid states
-                T2_1 = bsig0_a1 + maj_abc1;
+                uint32_t bsig0_a2 = BSIG0(a2);
+                uint32_t maj_abc2 = MAJ(a2, a1, a_in);
+#pragma HLS latency min = 1 max = 1
+                uint32_t T2_2 = bsig0_a2 + maj_abc2;
 
-                // --- Final State Update for the iteration ---
-                a = T1_1 + T2_1;
-                b = a_mid;
-                c = b_mid;
-                d = c_mid;
-                e = d_mid + T1_1;
-                f = e_mid;
-                g = f_mid;
-                h = g_mid;
-            } // end loop t_base
+#pragma HLS latency min = 1 max = 1
+                uint32_t a3 = T1_2 + T2_2;
+                uint32_t e3 = b_in + T1_2;
 
-            // H accumulation (optimized - unrolled)
+                // ===== Round 3 =====
+                uint32_t bsig1_e3 = BSIG1(e3);
+                uint32_t ch_efg3 = CH(e3, e2, e1);
+                uint32_t wt_kt3 = Wt3 + K[t_base + 3];
+#pragma HLS latency min = 1 max = 1
+                uint32_t h_bsig1_3 = e_in + bsig1_e3;
+#pragma HLS latency min = 1 max = 1
+                uint32_t t1_partial_3 = h_bsig1_3 + ch_efg3;
+#pragma HLS latency min = 1 max = 1
+                uint32_t T1_3 = t1_partial_3 + wt_kt3;
+
+                uint32_t bsig0_a3 = BSIG0(a3);
+                uint32_t maj_abc3 = MAJ(a3, a2, a1);
+#pragma HLS latency min = 1 max = 1
+                uint32_t T2_3 = bsig0_a3 + maj_abc3;
+
+#pragma HLS latency min = 1 max = 1
+                uint32_t a4 = T1_3 + T2_3;
+                uint32_t e4 = a_in + T1_3;
+
+                // ===== Update state after 4 rounds =====
+                // 4-round rotation: (a,b,c,d,e,f,g,h) -> (a4,a3,a2,a1,e4,e3,e2,e1)
+                a = a4;
+                b = a3;
+                c = a2;
+                d = a1;
+                e = e4;
+                f = e3;
+                g = e2;
+                h = e1;
+            }
+
+            // H accumulation (优化：展开为8个独立的并行加法，消除循环开销)
             H[0] += a;
             H[1] += b;
             H[2] += c;
@@ -722,39 +798,70 @@ LOOP_SHA256_DIGEST_MAIN:
             H[7] += h;
         }
 
-        // Emit digest (unchanged)
+        // Output hash (优化：完全展开循环，并行执行所有转换)
         if (h_width == 224) {
             ap_uint<224> w224;
-        LOOP_SHA256_EMIT_H224:
+            // 展开循环，并行处理所有7个字
             for (short i = 0; i < 7; ++i) {
 #pragma HLS UNROLL
                 uint32_t l = H[i];
+                // 优化：并行提取所有字节
                 uint8_t t0 = (l >> 24) & 0xff;
                 uint8_t t1 = (l >> 16) & 0xff;
                 uint8_t t2 = (l >> 8) & 0xff;
                 uint8_t t3 = l & 0xff;
-                w224.range(32 * i + 31, 32 * i) = ((uint32_t)t0) | ((uint32_t)t1 << 8) | ((uint32_t)t2 << 16) | ((uint32_t)t3 << 24);
+                w224.range(32 * i + 31, 32 * i) =
+                    ((uint32_t)t0) | ((uint32_t)t1 << 8) | ((uint32_t)t2 << 16) | ((uint32_t)t3 << 24);
             }
             hash_strm.write(w224);
         } else {
             ap_uint<256> w256;
-        LOOP_SHA256_EMIT_H256:
+            // 展开循环，并行处理所有8个字
             for (short i = 0; i < 8; ++i) {
 #pragma HLS UNROLL
                 uint32_t l = H[i];
+                // 优化：并行提取所有字节
                 uint8_t t0 = (l >> 24) & 0xff;
                 uint8_t t1 = (l >> 16) & 0xff;
                 uint8_t t2 = (l >> 8) & 0xff;
                 uint8_t t3 = l & 0xff;
-                w256.range(32 * i + 31, 32 * i) = ((uint32_t)t0) | ((uint32_t)t1 << 8) | ((uint32_t)t2 << 16) | ((uint32_t)t3 << 24);
+                w256.range(32 * i + 31, 32 * i) =
+                    ((uint32_t)t0) | ((uint32_t)t1 << 8) | ((uint32_t)t2 << 16) | ((uint32_t)t3 << 24);
             }
             hash_strm.write(w256);
         }
         end_hash_strm.write(false);
     }
     end_hash_strm.write(true);
+}
 
-} // sha256Digest_merged
+/// @brief Top-level dataflow wrapper for 2-stage pipeline
+template <int h_width>
+void sha256Digest_merged(hls::stream<uint64_t>& nblk_strm,
+                         hls::stream<bool>& end_nblk_strm,
+                         hls::stream<SHA256Block>& blk_strm,
+                         hls::stream<ap_uint<h_width> >& hash_strm,
+                         hls::stream<bool>& end_hash_strm) {
+#pragma HLS dataflow
+
+    // 方案1优化：增加wt_strm depth到64，允许DIGEST_UPDATE等待更多Wt值，减少backpressure
+    // 对于3个block的场景，64可以缓冲更多Wt值，让W_SCHEDULE和DIGEST_UPDATE更好地并行
+    hls::stream<uint32_t> wt_strm("wt_strm");
+#pragma HLS stream variable = wt_strm depth = 256
+#pragma HLS bind_storage variable = wt_strm type = fifo impl = bram
+
+    hls::stream<uint64_t> nblk_dup_strm("nblk_dup_strm");
+#pragma HLS stream variable = nblk_dup_strm depth = 8
+
+    hls::stream<bool> end_nblk_dup_strm("end_nblk_dup_strm");
+#pragma HLS stream variable = end_nblk_dup_strm depth = 8
+
+    // Stage 1: W Schedule
+    sha256_w_schedule(blk_strm, nblk_strm, end_nblk_strm, wt_strm, nblk_dup_strm, end_nblk_dup_strm);
+
+    // Stage 2: Digest Update
+    sha256_digest_update<h_width>(wt_strm, nblk_dup_strm, end_nblk_dup_strm, hash_strm, end_hash_strm);
+}
 
 /// @brief SHA-256/224 implementation top overload for ap_uint input.
 /// @tparam m_width the input message stream width.
@@ -772,23 +879,21 @@ inline void sha256_top(hls::stream<ap_uint<m_width> >& msg_strm,
                        hls::stream<bool>& end_hash_strm) {
 #pragma HLS DATAFLOW
 
-    // Stage 1: Preprocessing
+    // Stage 1: Preprocessing (optimized for max 3 blocks)
     hls::stream<SHA256Block> blk_strm("blk_strm");
-#pragma HLS STREAM variable = blk_strm depth = 128
+#pragma HLS STREAM variable = blk_strm depth = 256
 #pragma HLS RESOURCE variable = blk_strm core = FIFO_BRAM
 
     hls::stream<uint64_t> nblk_strm("nblk_strm");
-#pragma HLS STREAM variable = nblk_strm depth = 16
+#pragma HLS STREAM variable = nblk_strm depth = 8
 
     hls::stream<bool> end_nblk_strm("end_nblk_strm");
-#pragma HLS STREAM variable = end_nblk_strm depth = 16
+#pragma HLS STREAM variable = end_nblk_strm depth = 8
 
-    preProcessing(msg_strm, len_strm, end_len_strm,
-                  blk_strm, nblk_strm, end_nblk_strm);
+    preProcessing(msg_strm, len_strm, end_len_strm, blk_strm, nblk_strm, end_nblk_strm);
 
     // Stage 2: Merged Digest (combines message schedule and digest)
-    sha256Digest_merged<h_width>(nblk_strm, end_nblk_strm, blk_strm,
-                                 hash_strm, end_hash_strm);
+    sha256Digest_merged<h_width>(nblk_strm, end_nblk_strm, blk_strm, hash_strm, end_hash_strm);
 }
 
 } // namespace internal
