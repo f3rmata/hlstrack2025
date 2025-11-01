@@ -1,0 +1,158 @@
+<ENTRY>
+{
+ "thisFile": "/home/fermata/Development/FPGA/hlstrack2025/data_compression/L1/tests/lz4_compress/hls/hls.hlsrun_csim_summary",
+ "connectId": "",
+ "serverToken": "",
+ "timestamp": "0"
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_CmdStep",
+ "dateTimestamp": "Sat Nov  1 13:18:51 2025",
+ "timestampMillis": "1761974331339",
+ "buildStep": {
+  "cmdId": "5d1a80a3-73a4-4d28-8cad-a65ce28aa819",
+  "name": "vitis-run",
+  "logFile": "/home/fermata/Development/FPGA/hlstrack2025/data_compression/L1/tests/lz4_compress/hls/logs/hls.steps.log",
+  "commandLine": "/home/fermata/Development/Software/Xilinx/Vitis/2024.2/bin/unwrapped/lnx64.o/vitis-run  --mode hls --config /home/fermata/Development/FPGA/hlstrack2025/data_compression/L1/tests/lz4_compress/hls_config.cfg --csim --work_dir hls --part xc7z020-clg484-1 ",
+  "args": [
+   "--mode",
+   "hls",
+   "--config",
+   "/home/fermata/Development/FPGA/hlstrack2025/data_compression/L1/tests/lz4_compress/hls_config.cfg",
+   "--csim",
+   "--work_dir",
+   "hls",
+   "--part",
+   "xc7z020-clg484-1"
+  ],
+  "iniFiles": [],
+  "cwd": "/home/fermata/Development/FPGA/hlstrack2025/data_compression/L1/tests/lz4_compress"
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Status",
+ "dateTimestamp": "Sat Nov  1 13:18:51 2025",
+ "timestampMillis": "1761974331339",
+ "status": {
+  "cmdId": "5d1a80a3-73a4-4d28-8cad-a65ce28aa819",
+  "state": "CS_RUNNING"
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_FlowMetaData",
+ "dateTimestamp": "Sat Nov  1 13:18:58 2025",
+ "timestampMillis": "1761974338088",
+ "buildSummary": {
+  "hardwarePlatform": "",
+  "hardwareDsa": "",
+  "platformDirectory": "",
+  "runtime": "",
+  "systemConfig": "",
+  "flow": "BF_RUN",
+  "target": "TT_HLS_C_SIM",
+  "kernels": [
+   {
+    "base": {
+     "type": "KERNEL",
+     "name": "lz4CompressEngineRun",
+     "file": "",
+     "reports": [],
+     "uuid": ""
+    },
+    "sources": [
+     "/home/fermata/Development/FPGA/hlstrack2025/data_compression/L1/tests/lz4_compress/lz4_compress_test.cpp"
+    ],
+    "psSources": [],
+    "cuNames": [],
+    "type": "HLS",
+    "frequency": 0,
+    "freqUnits": ""
+   }
+  ],
+  "toolVersion": "2024.2"
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_SubCmdStep",
+ "dateTimestamp": "Sat Nov  1 13:18:58 2025",
+ "timestampMillis": "1761974338089",
+ "buildStep": {
+  "cmdId": "48cd1df5-0703-43f6-9d8e-08b4db014ed4",
+  "name": "",
+  "logFile": "/home/fermata/Development/FPGA/hlstrack2025/data_compression/L1/tests/lz4_compress/hls/hls/hls.log",
+  "commandLine": "",
+  "args": [],
+  "iniFiles": [],
+  "cwd": "/home/fermata/Development/FPGA/hlstrack2025/data_compression/L1/tests/lz4_compress"
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Status",
+ "dateTimestamp": "Sat Nov  1 13:18:58 2025",
+ "timestampMillis": "1761974338089",
+ "status": {
+  "cmdId": "48cd1df5-0703-43f6-9d8e-08b4db014ed4",
+  "state": "CS_RUNNING"
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Status",
+ "dateTimestamp": "Sat Nov  1 13:19:02 2025",
+ "timestampMillis": "1761974342663",
+ "status": {
+  "cmdId": "48cd1df5-0703-43f6-9d8e-08b4db014ed4",
+  "state": "CS_PASSED"
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Status",
+ "dateTimestamp": "Sat Nov  1 13:19:02 2025",
+ "timestampMillis": "1761974342928",
+ "status": {
+  "cmdId": "5d1a80a3-73a4-4d28-8cad-a65ce28aa819",
+  "state": "CS_PASSED"
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Sat Nov  1 13:19:02 2025",
+ "timestampMillis": "1761974342929",
+ "report": {
+  "path": "",
+  "name": "",
+  "fileType": "HTML",
+  "reportType": "GLOBAL_RULECHECK_GUIDANCE",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Sat Nov  1 13:19:02 2025",
+ "timestampMillis": "1761974342930",
+ "report": {
+  "path": "",
+  "name": "",
+  "fileType": "BINARY_PROTOBUF",
+  "reportType": "GLOBAL_RULECHECK_GUIDANCE",
+  "cmdId": ""
+ }
+}
+</ENTRY>

@@ -64,11 +64,12 @@ INFO: [COSIM 212-12] Generating RTL test bench ...
   **** SW Build 5239630 on Fri Nov 08 22:34:34 MST 2024
   **** IP Build 5239520 on Sun Nov 10 16:12:51 MST 2024
   **** SharedData Build 5239561 on Fri Nov 08 14:39:27 MST 2024
-  **** Start of session at: Wed Oct 29 12:24:02 2025
+  **** Start of session at: Sat Nov  1 13:37:33 2025
     ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
     ** Copyright 2022-2024 Advanced Micro Devices, Inc. All Rights Reserved.
 
 source run_vivado_gen_ip.tcl -notrace
+create_project: Time (s): cpu = 00:00:07 ; elapsed = 00:00:07 . Memory (MB): peak = 1491.121 ; gain = 44.836 ; free physical = 8093 ; free virtual = 54111
 INFO: [IP_Flow 19-234] Refreshing IP repositories
 INFO: [IP_Flow 19-1704] No user IP repositories specified
 INFO: [IP_Flow 19-2313] Loaded Vivado IP repository '/home/fermata/Development/Software/Xilinx/Vivado/2024.2/data/ip'.
@@ -78,7 +79,7 @@ INFO: [IP_Flow 19-1686] Generating 'Synthesis' target for IP 'kernel_cholesky_0_
 INFO: [IP_Flow 19-1686] Generating 'Simulation' target for IP 'kernel_cholesky_0_fpext_32ns_64_2_no_dsp_1_ip'...
 INFO: [IP_Flow 19-1686] Generating 'Synthesis' target for IP 'kernel_cholesky_0_frsqrt_32ns_32ns_32_15_full_dsp_1_ip'...
 INFO: [IP_Flow 19-1686] Generating 'Simulation' target for IP 'kernel_cholesky_0_frsqrt_32ns_32ns_32_15_full_dsp_1_ip'...
-INFO: [Common 17-206] Exiting Vivado at Wed Oct 29 12:24:14 2025...
+INFO: [Common 17-206] Exiting Vivado at Sat Nov  1 13:37:54 2025...
 INFO: [COSIM 212-1] *** C/RTL co-simulation file generation completed. ***
 INFO: [COSIM 212-323] Starting verilog simulation. 
 INFO: [COSIM 212-15] Starting XSIM ...
@@ -765,7 +766,7 @@ Built simulation snapshot kernel_cholesky_0
   **** SW Build 5239630 on Fri Nov 08 22:34:34 MST 2024
   **** IP Build 5239520 on Sun Nov 10 16:12:51 MST 2024
   **** SharedData Build 5239561 on Fri Nov 08 14:39:27 MST 2024
-  **** Start of session at: Wed Oct 29 12:24:42 2025
+  **** Start of session at: Sat Nov  1 13:38:31 2025
     ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
     ** Copyright 2022-2024 Advanced Micro Devices, Inc. All Rights Reserved.
 
@@ -792,7 +793,7 @@ source kernel_cholesky_0.tcl
 ////////////////////////////////////////////////////////////////////////////////////
 $finish called at time : 12932500 ps : File "/home/fermata/Development/FPGA/hlstrack2025/solver/L1/tests/cholesky/complex_fixed_arch0/hls/hls/sim/verilog/kernel_cholesky_0.autotb.v" Line 311
 ## quit
-INFO: [Common 17-206] Exiting xsim at Wed Oct 29 12:24:44 2025...
+INFO: [Common 17-206] Exiting xsim at Sat Nov  1 13:38:35 2025...
 INFO: [COSIM 212-316] Starting C post checking ...
 Running 1 fixed point tests per matrix type on 3 x 3 matrices with LowerTriangular set to 0
 RESULTS_TABLE,Test,IMAT,L Matching,DUT Ratio,LAPACK Ratio,Relative Ratio Difference
@@ -819,5 +820,5 @@ TB:Pass
 
 INFO [HLS SIM]: The maximum depth reached by any hls::stream() instance in the design is 9
 INFO: [COSIM 212-1000] *** C/RTL co-simulation finished: PASS ***
-INFO: [HLS 200-112] Total CPU user time: 87.52 seconds. Total CPU system time: 4.81 seconds. Total elapsed time: 72.78 seconds; peak allocated memory: 733.691 MB.
-INFO: [vitis-run 60-791] Total elapsed time: 0h 1m 16s
+INFO: [HLS 200-112] Total CPU user time: 132.19 seconds. Total CPU system time: 7.01 seconds. Total elapsed time: 109.42 seconds; peak allocated memory: 733.750 MB.
+INFO: [vitis-run 60-791] Total elapsed time: 0h 1m 54s
