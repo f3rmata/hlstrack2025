@@ -1,0 +1,740 @@
+  **** HLS Build v2024.2 5238294
+INFO: [HLS 200-2005] Using work_dir /home/fermata/Development/FPGA/hlstrack2025/security/L1/tests/hmac/sha256/hls 
+INFO: [HLS 200-1505] Using default flow_target 'vivado'
+Resolution: For help on HLS 200-1505 see docs.xilinx.com/access/sources/dita/topic?Doc_Version=2024.2%20English&url=ug1448-hls-guidance&resourceid=200-1505.html
+INFO: [HLS 200-1465] Applying ini 'syn.file=test.cpp' from /home/fermata/Development/FPGA/hlstrack2025/security/L1/tests/hmac/sha256/hls_config.cfg(6)
+INFO: [HLS 200-10] Adding design file '/home/fermata/Development/FPGA/hlstrack2025/security/L1/tests/hmac/sha256/test.cpp' to the project
+INFO: [HLS 200-1465] Applying ini 'syn.file_cflags=test.cpp,-I/home/fermata/Development/FPGA/hlstrack2025/security/L1/include' from /home/fermata/Development/FPGA/hlstrack2025/security/L1/tests/hmac/sha256/hls_config.cfg(7)
+INFO: [HLS 200-1465] Applying ini 'tb.file=test.cpp' from /home/fermata/Development/FPGA/hlstrack2025/security/L1/tests/hmac/sha256/hls_config.cfg(9)
+INFO: [HLS 200-10] Adding test bench file '/home/fermata/Development/FPGA/hlstrack2025/security/L1/tests/hmac/sha256/test.cpp' to the project
+INFO: [HLS 200-1465] Applying ini 'tb.file=gld.dat' from /home/fermata/Development/FPGA/hlstrack2025/security/L1/tests/hmac/sha256/hls_config.cfg(11)
+INFO: [HLS 200-10] Adding test bench file '/home/fermata/Development/FPGA/hlstrack2025/security/L1/tests/hmac/sha256/gld.dat' to the project
+INFO: [HLS 200-1465] Applying ini 'tb.file_cflags=test.cpp,-I/home/fermata/Development/FPGA/hlstrack2025/security/L1/include' from /home/fermata/Development/FPGA/hlstrack2025/security/L1/tests/hmac/sha256/hls_config.cfg(10)
+INFO: [HLS 200-1465] Applying ini 'tb.file_cflags=gld.dat,-I/home/fermata/Development/FPGA/hlstrack2025/security/L1/include' from /home/fermata/Development/FPGA/hlstrack2025/security/L1/tests/hmac/sha256/hls_config.cfg(12)
+INFO: [HLS 200-1465] Applying ini 'syn.top=test_hmac_sha256' from /home/fermata/Development/FPGA/hlstrack2025/security/L1/tests/hmac/sha256/hls_config.cfg(8)
+INFO: [HLS 200-1465] Applying ini 'flow_target=vivado' from /home/fermata/Development/FPGA/hlstrack2025/security/L1/tests/hmac/sha256/hls_config.cfg(5)
+INFO: [HLS 200-1505] Using flow_target 'vivado'
+Resolution: For help on HLS 200-1505 see docs.xilinx.com/access/sources/dita/topic?Doc_Version=2024.2%20English&url=ug1448-hls-guidance&resourceid=200-1505.html
+INFO: [HLS 200-1465] Applying ini 'clock=12.0' from /home/fermata/Development/FPGA/hlstrack2025/security/L1/tests/hmac/sha256/hls_config.cfg(3)
+INFO: [SYN 201-201] Setting up clock 'default' with a period of 12ns.
+INFO: [HLS 200-1465] Applying ini 'clock_uncertainty=10%' from /home/fermata/Development/FPGA/hlstrack2025/security/L1/tests/hmac/sha256/hls_config.cfg(4)
+INFO: [SYN 201-201] Setting up clock 'default' with an uncertainty of 1.2ns.
+INFO: [HLS 200-1465] Applying ini 'vivado.flow=impl' from /home/fermata/Development/FPGA/hlstrack2025/security/L1/tests/hmac/sha256/hls_config.cfg(18)
+INFO: [HLS 200-1465] Applying ini 'vivado.rtl=verilog' from /home/fermata/Development/FPGA/hlstrack2025/security/L1/tests/hmac/sha256/hls_config.cfg(19)
+INFO: [HLS 200-1465] Applying ini 'part=xc7z020-clg484-1' from /home/fermata/Development/FPGA/hlstrack2025/security/L1/tests/hmac/sha256/hls/hls/config.cmdline(1)
+INFO: [HLS 200-1611] Setting target device to 'xc7z020-clg484-1'
+INFO: [HLS 200-111] Finished File checks and directory preparation: CPU user time: 4.47 seconds. CPU system time: 0.48 seconds. Elapsed time: 4.64 seconds; current allocated memory: 660.008 MB.
+INFO: [HLS 200-10] Analyzing design file 'test.cpp' ... 
+INFO: [HLS 200-111] Finished Source Code Analysis and Preprocessing: CPU user time: 5.94 seconds. CPU system time: 0.69 seconds. Elapsed time: 6.66 seconds; current allocated memory: 664.230 MB.
+INFO: [HLS 200-777] Using interface defaults for 'Vivado' flow target.
+INFO: [HLS 200-1995] There were 8,427 instructions in the design after the 'Compile/Link' phase of compilation. See the Design Size Report for more details: /home/fermata/Development/FPGA/hlstrack2025/security/L1/tests/hmac/sha256/hls/hls/syn/report/csynth_design_size.rpt
+INFO: [HLS 200-1995] There were 5,793 instructions in the design after the 'Unroll/Inline (step 1)' phase of compilation. See the Design Size Report for more details: /home/fermata/Development/FPGA/hlstrack2025/security/L1/tests/hmac/sha256/hls/hls/syn/report/csynth_design_size.rpt
+INFO: [HLS 200-1995] There were 4,041 instructions in the design after the 'Unroll/Inline (step 2)' phase of compilation. See the Design Size Report for more details: /home/fermata/Development/FPGA/hlstrack2025/security/L1/tests/hmac/sha256/hls/hls/syn/report/csynth_design_size.rpt
+INFO: [HLS 200-1995] There were 3,532 instructions in the design after the 'Unroll/Inline (step 3)' phase of compilation. See the Design Size Report for more details: /home/fermata/Development/FPGA/hlstrack2025/security/L1/tests/hmac/sha256/hls/hls/syn/report/csynth_design_size.rpt
+INFO: [HLS 200-1995] There were 3,532 instructions in the design after the 'Unroll/Inline (step 4)' phase of compilation. See the Design Size Report for more details: /home/fermata/Development/FPGA/hlstrack2025/security/L1/tests/hmac/sha256/hls/hls/syn/report/csynth_design_size.rpt
+INFO: [HLS 200-1995] There were 3,431 instructions in the design after the 'Array/Struct (step 1)' phase of compilation. See the Design Size Report for more details: /home/fermata/Development/FPGA/hlstrack2025/security/L1/tests/hmac/sha256/hls/hls/syn/report/csynth_design_size.rpt
+INFO: [HLS 200-1995] There were 2,731 instructions in the design after the 'Array/Struct (step 2)' phase of compilation. See the Design Size Report for more details: /home/fermata/Development/FPGA/hlstrack2025/security/L1/tests/hmac/sha256/hls/hls/syn/report/csynth_design_size.rpt
+INFO: [HLS 200-1995] There were 2,743 instructions in the design after the 'Array/Struct (step 3)' phase of compilation. See the Design Size Report for more details: /home/fermata/Development/FPGA/hlstrack2025/security/L1/tests/hmac/sha256/hls/hls/syn/report/csynth_design_size.rpt
+INFO: [HLS 200-1995] There were 3,477 instructions in the design after the 'Array/Struct (step 4)' phase of compilation. See the Design Size Report for more details: /home/fermata/Development/FPGA/hlstrack2025/security/L1/tests/hmac/sha256/hls/hls/syn/report/csynth_design_size.rpt
+INFO: [HLS 200-1995] There were 3,761 instructions in the design after the 'Array/Struct (step 5)' phase of compilation. See the Design Size Report for more details: /home/fermata/Development/FPGA/hlstrack2025/security/L1/tests/hmac/sha256/hls/hls/syn/report/csynth_design_size.rpt
+INFO: [HLS 200-1995] There were 3,689 instructions in the design after the 'Performance (step 1)' phase of compilation. See the Design Size Report for more details: /home/fermata/Development/FPGA/hlstrack2025/security/L1/tests/hmac/sha256/hls/hls/syn/report/csynth_design_size.rpt
+INFO: [HLS 200-1995] There were 3,522 instructions in the design after the 'Performance (step 2)' phase of compilation. See the Design Size Report for more details: /home/fermata/Development/FPGA/hlstrack2025/security/L1/tests/hmac/sha256/hls/hls/syn/report/csynth_design_size.rpt
+INFO: [HLS 200-1995] There were 3,515 instructions in the design after the 'Performance (step 3)' phase of compilation. See the Design Size Report for more details: /home/fermata/Development/FPGA/hlstrack2025/security/L1/tests/hmac/sha256/hls/hls/syn/report/csynth_design_size.rpt
+INFO: [HLS 200-1995] There were 3,515 instructions in the design after the 'Performance (step 4)' phase of compilation. See the Design Size Report for more details: /home/fermata/Development/FPGA/hlstrack2025/security/L1/tests/hmac/sha256/hls/hls/syn/report/csynth_design_size.rpt
+INFO: [HLS 200-1995] There were 3,519 instructions in the design after the 'HW Transforms (step 1)' phase of compilation. See the Design Size Report for more details: /home/fermata/Development/FPGA/hlstrack2025/security/L1/tests/hmac/sha256/hls/hls/syn/report/csynth_design_size.rpt
+INFO: [HLS 200-1995] There were 4,012 instructions in the design after the 'HW Transforms (step 2)' phase of compilation. See the Design Size Report for more details: /home/fermata/Development/FPGA/hlstrack2025/security/L1/tests/hmac/sha256/hls/hls/syn/report/csynth_design_size.rpt
+INFO: [HLS 214-131] Inlining function 'xf::security::internal::sha256_apply_round(xf::security::internal::Sha256RoundState const&, xf::security::internal::Sha256RoundPrecalc const&, unsigned int, unsigned int)' into 'void xf::security::internal::sha256Digest<256>(hls::stream<unsigned long, 0>&, hls::stream<bool, 0>&, hls::stream<ap_uint<64>, 0>&, hls::stream<ap_uint<256>, 0>&, hls::stream<bool, 0>&)' (/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp:791:33)
+INFO: [HLS 214-131] Inlining function 'xf::security::internal::sha256_make_precalc(xf::security::internal::Sha256RoundState const&)' into 'void xf::security::internal::sha256Digest<256>(hls::stream<unsigned long, 0>&, hls::stream<bool, 0>&, hls::stream<ap_uint<64>, 0>&, hls::stream<ap_uint<256>, 0>&, hls::stream<bool, 0>&)' (/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp:780:36)
+INFO: [HLS 214-377] Adding 'b1' into disaggregation list because there's array-partition pragma applied on the struct field (/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp:318:9)
+INFO: [HLS 214-377] Adding 'b225' into disaggregation list because there's array-partition pragma applied on the struct field (/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp:273:9)
+INFO: [HLS 214-377] Adding 'b81' into disaggregation list because there's array-partition pragma applied on the struct field (/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp:219:9)
+INFO: [HLS 214-377] Adding 'b' into disaggregation list because there's array-partition pragma applied on the struct field (/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp:196:9)
+INFO: [HLS 214-377] Adding 'b0' into disaggregation list because there's array-partition pragma applied on the struct field (/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp:168:9)
+INFO: [HLS 214-377] Adding 'blk' into disaggregation list because there's array-partition pragma applied on the struct field (/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp:598:9)
+INFO: [HLS 214-210] Disaggregating variable 'b1' (/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp:317:25)
+Resolution: For help on HLS 214-210 see docs.xilinx.com/access/sources/dita/topic?Doc_Version=2024.2%20English&url=ug1448-hls-guidance&resourceid=214-210.html
+INFO: [HLS 214-210] Disaggregating variable 'b225' (/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp:272:25)
+Resolution: For help on HLS 214-210 see docs.xilinx.com/access/sources/dita/topic?Doc_Version=2024.2%20English&url=ug1448-hls-guidance&resourceid=214-210.html
+INFO: [HLS 214-210] Disaggregating variable 'b81' (/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp:218:25)
+Resolution: For help on HLS 214-210 see docs.xilinx.com/access/sources/dita/topic?Doc_Version=2024.2%20English&url=ug1448-hls-guidance&resourceid=214-210.html
+INFO: [HLS 214-210] Disaggregating variable 'b' (/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp:195:25)
+Resolution: For help on HLS 214-210 see docs.xilinx.com/access/sources/dita/topic?Doc_Version=2024.2%20English&url=ug1448-hls-guidance&resourceid=214-210.html
+INFO: [HLS 214-210] Disaggregating variable 'b0' (/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp:167:14)
+Resolution: For help on HLS 214-210 see docs.xilinx.com/access/sources/dita/topic?Doc_Version=2024.2%20English&url=ug1448-hls-guidance&resourceid=214-210.html
+INFO: [HLS 214-210] Disaggregating variable 'blk' (/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp:597:25)
+Resolution: For help on HLS 214-210 see docs.xilinx.com/access/sources/dita/topic?Doc_Version=2024.2%20English&url=ug1448-hls-guidance&resourceid=214-210.html
+INFO: [HLS 214-291] Loop 'LOOP_SHA256_GEN_ONE_FULL_BLK' is marked as complete unroll implied by the pipeline pragma (/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp:171:13)
+INFO: [HLS 214-186] Unrolling loop 'LOOP_SHA256_EMIT_H256' (/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp:834:13) in function 'xf::security::internal::sha256Digest<256>' completely with a factor of 8 (/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp:683:0)
+INFO: [HLS 214-186] Unrolling loop 'LOOP_SHA256_GEN_ONE_FULL_BLK' (/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp:171:13) in function 'xf::security::internal::preProcessing' completely with a factor of 16 (/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp:148:0)
+INFO: [HLS 214-186] Unrolling loop 'LOOP_SHA256_GEN_COPY_TAIL_ONLY' (/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp:276:13) in function 'xf::security::internal::preProcessing' completely with a factor of 16 (/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp:148:0)
+INFO: [HLS 214-186] Unrolling loop 'LOOP_SHA256_GEN_L_ONLY_BLK' (/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp:320:13) in function 'xf::security::internal::preProcessing' completely with a factor of 14 (/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp:148:0)
+INFO: [HLS 214-186] Unrolling loop 'LOOP_SHA256_GEN_PAD_13_ZEROS' (/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp:202:13) in function 'xf::security::internal::preProcessing' completely with a factor of 13 (/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp:148:0)
+INFO: [HLS 214-186] Unrolling loop 'VITIS_LOOP_136_3' (/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/hmac.hpp:136:31) in function 'xf::security::internal::kpad<32, 64, 256, 32, 64, sha256_wrapper>' completely with a factor of 64 (/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/hmac.hpp:121:0)
+INFO: [HLS 214-178] Inlining function 'void xf::security::sha256<32>(hls::stream<ap_uint<32>, 0>&, hls::stream<ap_uint<64>, 0>&, hls::stream<bool, 0>&, hls::stream<ap_uint<256>, 0>&, hls::stream<bool, 0>&) (.24.38.50.72.85)' into 'sha256_wrapper<32, 64, 256>::hash(hls::stream<ap_uint<32>, 0>&, hls::stream<ap_uint<64>, 0>&, hls::stream<bool, 0>&, hls::stream<ap_uint<256>, 0>&, hls::stream<bool, 0>&)' (test.cpp:60:0)
+INFO: [HLS 214-178] Inlining function 'void xf::security::hmac<32, 64, 256, 32, 64, sha256_wrapper>(hls::stream<ap_uint<32>, 0>&, hls::stream<ap_uint<32>, 0>&, hls::stream<ap_uint<64>, 0>&, hls::stream<bool, 0>&, hls::stream<ap_uint<256>, 0>&, hls::stream<bool, 0>&)' into 'test_hmac_sha256(hls::stream<ap_uint<32>, 0>&, hls::stream<ap_uint<32>, 0>&, hls::stream<ap_uint<64>, 0>&, hls::stream<bool, 0>&, hls::stream<ap_uint<256>, 0>&, hls::stream<bool, 0>&)' (test.cpp:70:0)
+INFO: [HLS 214-248] Applying array_partition to 'b81': Complete partitioning on dimension 1. (/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp:218:25)
+INFO: [HLS 214-248] Applying array_partition to 'blk': Complete partitioning on dimension 1. (/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp:597:25)
+INFO: [HLS 214-248] Applying array_partition to 'W_buf': Complete partitioning on dimension 1. (/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp:601:11)
+WARNING: [HLS 214-358] Array transformation on index using bit extension logic may lead to poor performance. Please use int or long for array index computation to benefit from optimizations. (/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp:622:47)
+WARNING: [HLS 214-358] Array transformation on index using bit extension logic may lead to poor performance. Please use int or long for array index computation to benefit from optimizations. (/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp:623:47)
+WARNING: [HLS 214-358] Array transformation on index using bit extension logic may lead to poor performance. Please use int or long for array index computation to benefit from optimizations. (/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp:624:49)
+WARNING: [HLS 214-358] Array transformation on index using bit extension logic may lead to poor performance. Please use int or long for array index computation to benefit from optimizations. (/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp:621:25)
+WARNING: [HLS 214-358] Array transformation on index using bit extension logic may lead to poor performance. Please use int or long for array index computation to benefit from optimizations. (/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp:643:48)
+WARNING: [HLS 214-358] Array transformation on index using bit extension logic may lead to poor performance. Please use int or long for array index computation to benefit from optimizations. (/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp:644:48)
+WARNING: [HLS 214-358] Array transformation on index using bit extension logic may lead to poor performance. Please use int or long for array index computation to benefit from optimizations. (/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp:645:50)
+INFO: [HLS 214-248] Applying array_partition to 'H': Complete partitioning on dimension 1. (/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp:707:18)
+INFO: [HLS 214-241] Aggregating fifo (hls::stream) variable 'blk_strm' with compact=bit mode in 512-bits (/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp:870:27)
+INFO: [HLS 214-437] Automatically disabling loop flattening for loop 'LOOP_SHA256_DIGEST_MAIN'. (/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp:701:5)
+INFO: [HLS 200-111] Finished Compiling Optimization and Transform: CPU user time: 4.72 seconds. CPU system time: 0.73 seconds. Elapsed time: 8.52 seconds; current allocated memory: 666.984 MB.
+INFO: [HLS 200-111] Finished Checking Pragmas: CPU user time: 0.01 seconds. CPU system time: 0 seconds. Elapsed time: 0 seconds; current allocated memory: 666.984 MB.
+INFO: [HLS 200-10] Starting code transformations ...
+INFO: [HLS 200-111] Finished Standard Transforms: CPU user time: 0.16 seconds. CPU system time: 0 seconds. Elapsed time: 0.17 seconds; current allocated memory: 670.480 MB.
+INFO: [HLS 200-10] Checking synthesizability ...
+INFO: [HLS 200-111] Finished Checking Synthesizability: CPU user time: 0.23 seconds. CPU system time: 0.01 seconds. Elapsed time: 0.25 seconds; current allocated memory: 674.500 MB.
+INFO: [XFORM 203-712] Applying dataflow to function 'xf::security::internal::sha256_top<32, 256>' (/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp:868:1), detected/extracted 4 process function(s): 
+	 'xf::security::internal::preProcessing'
+	 'xf::security::internal::dup_strm'
+	 'xf::security::internal::generateMsgSchedule'
+	 'xf::security::internal::sha256Digest<256>'.
+INFO: [XFORM 203-712] Applying dataflow to function 'xf::security::internal::msgHash<32, 64, 256, 32, 64, sha256_wrapper>' (/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/hmac.hpp:195:1), detected/extracted 2 process function(s): 
+	 'xf::security::internal::mergeKipad<32, 64, 256, 64>'
+	 'sha256_wrapper<32, 64, 256>::hash'.
+INFO: [XFORM 203-712] Applying dataflow to function 'xf::security::internal::resHash<32, 64, 256, 32, 64, sha256_wrapper>' (/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/hmac.hpp:253:1), detected/extracted 2 process function(s): 
+	 'xf::security::internal::mergeKopad<32, 64, 256, 32, 64>'
+	 'sha256_wrapper<32, 64, 256>::hash.1'.
+INFO: [XFORM 203-712] Applying dataflow to function 'xf::security::internal::hmacDataflow<32, 64, 256, 32, 64, sha256_wrapper>' (/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/hmac.hpp:283:1), detected/extracted 3 process function(s): 
+	 'xf::security::internal::kpad<32, 64, 256, 32, 64, sha256_wrapper>'
+	 'xf::security::internal::msgHash<32, 64, 256, 32, 64, sha256_wrapper>'
+	 'xf::security::internal::resHash<32, 64, 256, 32, 64, sha256_wrapper>'.
+INFO: [XFORM 203-401] Performing if-conversion on hyperblock from (/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp:761:41) to (/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp:761:13) in function 'xf::security::internal::sha256Digest<256>'... converting 3 basic blocks.
+INFO: [HLS 200-111] Finished Loop, function and other optimizations: CPU user time: 0.79 seconds. CPU system time: 0.02 seconds. Elapsed time: 0.81 seconds; current allocated memory: 700.758 MB.
+INFO: [HLS 200-2061] Successfully converted nested loops 'LOOP_SHA256_DIGEST_NBLK'(/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp:732:9) and 'LOOP_SHA256_UPDATE_ROUNDS'(/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp:761:13) in function 'xf::security::internal::sha256Digest<256>' into perfectly nested loops.
+WARNING: [HLS 200-960] Cannot flatten loop 'LOOP_SHA256_DIGEST_NBLK' (/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp:732:9) in function 'xf::security::internal::sha256Digest<256>' the outer loop is not a perfect loop because there is nontrivial logic in the loop latch.
+Resolution: For help on HLS 200-960 see docs.xilinx.com/access/sources/dita/topic?Doc_Version=2024.2%20English&url=ug1448-hls-guidance&resourceid=200-960.html
+WARNING: [HLS 200-960] Cannot flatten loop 'VITIS_LOOP_125_1' (/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/hmac.hpp:125:27) in function 'xf::security::internal::kpad<32, 64, 256, 32, 64, sha256_wrapper>' the outer loop is not a perfect loop because there is nontrivial logic in the loop latch.
+Resolution: For help on HLS 200-960 see docs.xilinx.com/access/sources/dita/topic?Doc_Version=2024.2%20English&url=ug1448-hls-guidance&resourceid=200-960.html
+WARNING: [ANALYSIS 214-52] Found false inter dependency for variable 'W_buf.15' (/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp:601).
+WARNING: [ANALYSIS 214-52] Found false inter dependency for variable 'W_buf.14' (/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp:601).
+WARNING: [ANALYSIS 214-52] Found false inter dependency for variable 'W_buf.13' (/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp:601).
+WARNING: [ANALYSIS 214-52] Found false inter dependency for variable 'W_buf.12' (/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp:601).
+WARNING: [ANALYSIS 214-52] Found false inter dependency for variable 'W_buf.11' (/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp:601).
+WARNING: [ANALYSIS 214-52] Found false inter dependency for variable 'W_buf.10' (/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp:601).
+WARNING: [ANALYSIS 214-52] Found false inter dependency for variable 'W_buf.9' (/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp:601).
+WARNING: [ANALYSIS 214-52] Found false inter dependency for variable 'W_buf.8' (/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp:601).
+WARNING: [ANALYSIS 214-52] Found false inter dependency for variable 'W_buf.7' (/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp:601).
+WARNING: [ANALYSIS 214-52] Found false inter dependency for variable 'W_buf.6' (/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp:601).
+WARNING: [ANALYSIS 214-52] Found false inter dependency for variable 'W_buf.5' (/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp:601).
+WARNING: [ANALYSIS 214-52] Found false inter dependency for variable 'W_buf.4' (/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp:601).
+WARNING: [ANALYSIS 214-52] Found false inter dependency for variable 'W_buf.3' (/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp:601).
+WARNING: [ANALYSIS 214-52] Found false inter dependency for variable 'W_buf.2' (/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp:601).
+WARNING: [ANALYSIS 214-52] Found false inter dependency for variable 'W_buf.1' (/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp:601).
+WARNING: [ANALYSIS 214-52] Found false inter dependency for variable 'W_buf' (/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp:601).
+WARNING: [HLS 200-765] Process mergeKipad<32, 64, 256, 64> is made part of the output synchronization in its dataflow region, because it has an external FIFO output and no PIPO output
+Resolution: For help on HLS 200-765 see docs.xilinx.com/access/sources/dita/topic?Doc_Version=2024.2%20English&url=ug1448-hls-guidance&resourceid=200-765.html
+WARNING: [HLS 200-1450] Process mergeKipad<32, 64, 256, 64> has both a successor and writes an output to its caller (see the GUI dataflow viewer). This may lead to lower throughput. Consider copying this output via a successor process.
+Resolution: For help on HLS 200-1450 see docs.xilinx.com/access/sources/dita/topic?Doc_Version=2024.2%20English&url=ug1448-hls-guidance&resourceid=200-1450.html
+WARNING: [HLS 200-1614] Cosimulation may deadlock if process msgHash<32, 64, 256, 32, 64, sha256_wrapper> has a streamed top-level array input and has predecessor processes. If a deadlock occurs, please consider converting the streamed array into an hls::stream
+INFO: [HLS 200-111] Finished Architecture Synthesis: CPU user time: 0.8 seconds. CPU system time: 0.08 seconds. Elapsed time: 0.91 seconds; current allocated memory: 930.992 MB.
+INFO: [HLS 200-10] Starting hardware synthesis ...
+INFO: [HLS 200-10] Synthesizing 'test_hmac_sha256' ...
+WARNING: [SYN 201-103] Legalizing function name 'kpad<32, 64, 256, 32, 64, sha256_wrapper>_Pipeline_VITIS_LOOP_127_2' to 'kpad_32_64_256_32_64_sha256_wrapper_Pipeline_VITIS_LOOP_127_2'.
+WARNING: [SYN 201-103] Legalizing function name 'kpad<32, 64, 256, 32, 64, sha256_wrapper>' to 'kpad_32_64_256_32_64_sha256_wrapper_s'.
+WARNING: [SYN 201-103] Legalizing function name 'mergeKipad<32, 64, 256, 64>_Pipeline_VITIS_LOOP_169_2' to 'mergeKipad_32_64_256_64_Pipeline_VITIS_LOOP_169_2'.
+WARNING: [SYN 201-103] Legalizing function name 'mergeKipad<32, 64, 256, 64>_Pipeline_VITIS_LOOP_178_3' to 'mergeKipad_32_64_256_64_Pipeline_VITIS_LOOP_178_3'.
+WARNING: [SYN 201-103] Legalizing function name 'mergeKipad<32, 64, 256, 64>' to 'mergeKipad_32_64_256_64_s'.
+WARNING: [SYN 201-103] Legalizing function name 'sha256Digest<256>_Pipeline_LOOP_SHA256_UPDATE_ROUNDS' to 'sha256Digest_256_Pipeline_LOOP_SHA256_UPDATE_ROUNDS'.
+WARNING: [SYN 201-103] Legalizing function name 'sha256Digest<256>' to 'sha256Digest_256_s'.
+WARNING: [SYN 201-103] Legalizing function name 'sha256_top<32, 256>' to 'sha256_top_32_256_s'.
+WARNING: [SYN 201-103] Legalizing function name 'msgHash<32, 64, 256, 32, 64, sha256_wrapper>' to 'msgHash_32_64_256_32_64_sha256_wrapper_s'.
+WARNING: [SYN 201-103] Legalizing function name 'mergeKopad<32, 64, 256, 32, 64>_Pipeline_VITIS_LOOP_232_2' to 'mergeKopad_32_64_256_32_64_Pipeline_VITIS_LOOP_232_2'.
+WARNING: [SYN 201-103] Legalizing function name 'mergeKopad<32, 64, 256, 32, 64>_Pipeline_VITIS_LOOP_238_3' to 'mergeKopad_32_64_256_32_64_Pipeline_VITIS_LOOP_238_3'.
+WARNING: [SYN 201-103] Legalizing function name 'mergeKopad<32, 64, 256, 32, 64>' to 'mergeKopad_32_64_256_32_64_s'.
+WARNING: [SYN 201-103] Legalizing function name 'hash.1' to 'hash_1'.
+WARNING: [SYN 201-103] Legalizing function name 'resHash<32, 64, 256, 32, 64, sha256_wrapper>' to 'resHash_32_64_256_32_64_sha256_wrapper_s'.
+WARNING: [SYN 201-103] Legalizing function name 'hmacDataflow<32, 64, 256, 32, 64, sha256_wrapper>' to 'hmacDataflow_32_64_256_32_64_sha256_wrapper_s'.
+WARNING: [SYN 201-303] Cannot apply functional unit assignment of 'AddSub_DSP' (/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp:109->/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp:791) on 'alloca' operation 32 bit ('pair_h23_loc') due to incompatible operation sets.
+WARNING: [SYN 201-303] Cannot apply functional unit assignment of 'AddSub_DSP' (/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp:111->/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp:791) on 'alloca' operation 32 bit ('sum_kw22_loc') due to incompatible operation sets.
+WARNING: [SYN 201-303] Cannot apply functional unit assignment of 'AddSub_DSP' (/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp:113->/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp:791) on 'alloca' operation 32 bit ('pair_kw21_loc') due to incompatible operation sets.
+WARNING: [SYN 201-303] Cannot apply functional unit assignment of 'AddSub_DSP' (/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp:115->/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp:791) on 'alloca' operation 32 bit ('T120_loc') due to incompatible operation sets.
+WARNING: [SYN 201-303] Cannot apply functional unit assignment of 'AddSub_DSP' (/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp:117->/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp:791) on 'alloca' operation 32 bit ('e_next_619_loc') due to incompatible operation sets.
+WARNING: [SYN 201-303] Cannot apply functional unit assignment of 'AddSub_DSP' (/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp:119->/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp:791) on 'alloca' operation 32 bit ('T218_loc') due to incompatible operation sets.
+WARNING: [SYN 201-303] Cannot apply functional unit assignment of 'AddSub_DSP' (/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp:121->/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp:791) on 'alloca' operation 32 bit ('a_next_617_loc') due to incompatible operation sets.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'kpad_32_64_256_32_64_sha256_wrapper_Pipeline_VITIS_LOOP_127_2' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [SCHED 204-61] Pipelining loop 'VITIS_LOOP_127_2'.
+INFO: [HLS 200-1470] Pipelining result : Target II = 1, Final II = 1, Depth = 2, loop 'VITIS_LOOP_127_2'
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0.16 seconds. CPU system time: 0.09 seconds. Elapsed time: 0.25 seconds; current allocated memory: 933.020 MB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0.02 seconds. CPU system time: 0 seconds. Elapsed time: 0.02 seconds; current allocated memory: 933.020 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'kpad_32_64_256_32_64_sha256_wrapper_s' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0.09 seconds. CPU system time: 0.01 seconds. Elapsed time: 0.09 seconds; current allocated memory: 934.660 MB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0.05 seconds. CPU system time: 0 seconds. Elapsed time: 0.05 seconds; current allocated memory: 934.660 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'mergeKipad_32_64_256_64_Pipeline_VITIS_LOOP_169_2' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [SCHED 204-61] Pipelining loop 'VITIS_LOOP_169_2'.
+INFO: [HLS 200-1470] Pipelining result : Target II = 1, Final II = 1, Depth = 2, loop 'VITIS_LOOP_169_2'
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0.05 seconds. CPU system time: 0 seconds. Elapsed time: 0.06 seconds; current allocated memory: 934.992 MB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0.03 seconds. CPU system time: 0 seconds. Elapsed time: 0.03 seconds; current allocated memory: 934.992 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'mergeKipad_32_64_256_64_Pipeline_VITIS_LOOP_178_3' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [SCHED 204-61] Pipelining loop 'VITIS_LOOP_178_3'.
+INFO: [HLS 200-1470] Pipelining result : Target II = 1, Final II = 1, Depth = 3, loop 'VITIS_LOOP_178_3'
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0.03 seconds. CPU system time: 0.01 seconds. Elapsed time: 0.04 seconds; current allocated memory: 935.348 MB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0.03 seconds. CPU system time: 0 seconds. Elapsed time: 0.03 seconds; current allocated memory: 935.348 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'mergeKipad_32_64_256_64_s' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0.03 seconds. CPU system time: 0.01 seconds. Elapsed time: 0.04 seconds; current allocated memory: 935.543 MB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0.02 seconds. CPU system time: 0 seconds. Elapsed time: 0.03 seconds; current allocated memory: 935.543 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'preProcessing_Pipeline_LOOP_SHA256_GEN_FULL_BLKS' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [SCHED 204-61] Pipelining loop 'LOOP_SHA256_GEN_FULL_BLKS'.
+INFO: [HLS 200-1470] Pipelining result : Target II = 16, Final II = 16, Depth = 18, loop 'LOOP_SHA256_GEN_FULL_BLKS'
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0.09 seconds. CPU system time: 0 seconds. Elapsed time: 0.1 seconds; current allocated memory: 937.227 MB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0.03 seconds. CPU system time: 0.01 seconds. Elapsed time: 0.04 seconds; current allocated memory: 937.227 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'preProcessing_Pipeline_LOOP_SHA256_GEN_COPY_TAIL_AND_ONE' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [SCHED 204-61] Pipelining loop 'LOOP_SHA256_GEN_COPY_TAIL_AND_ONE'.
+INFO: [HLS 200-1470] Pipelining result : Target II = NA, Final II = 1, Depth = 2, loop 'LOOP_SHA256_GEN_COPY_TAIL_AND_ONE'
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0.21 seconds. CPU system time: 0.01 seconds. Elapsed time: 0.22 seconds; current allocated memory: 940.863 MB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0.05 seconds. CPU system time: 0.01 seconds. Elapsed time: 0.06 seconds; current allocated memory: 940.863 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'preProcessing' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0.12 seconds. CPU system time: 0 seconds. Elapsed time: 0.12 seconds; current allocated memory: 940.863 MB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0.05 seconds. CPU system time: 0 seconds. Elapsed time: 0.05 seconds; current allocated memory: 940.863 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'dup_strm_Pipeline_VITIS_LOOP_572_1' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [SCHED 204-61] Pipelining loop 'VITIS_LOOP_572_1'.
+INFO: [HLS 200-1470] Pipelining result : Target II = 1, Final II = 1, Depth = 2, loop 'VITIS_LOOP_572_1'
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0.05 seconds. CPU system time: 0 seconds. Elapsed time: 0.06 seconds; current allocated memory: 940.863 MB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0.03 seconds. CPU system time: 0 seconds. Elapsed time: 0.03 seconds; current allocated memory: 940.863 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'dup_strm' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0.03 seconds. CPU system time: 0 seconds. Elapsed time: 0.03 seconds; current allocated memory: 940.863 MB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0.02 seconds. CPU system time: 0 seconds. Elapsed time: 0.02 seconds; current allocated memory: 940.863 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'generateMsgSchedule_Pipeline_LOOP_SHA256_PREPARE_WT0_15_PAIRS' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [SCHED 204-61] Pipelining loop 'LOOP_SHA256_PREPARE_WT0_15_PAIRS'.
+INFO: [HLS 200-1470] Pipelining result : Target II = 1, Final II = 1, Depth = 2, loop 'LOOP_SHA256_PREPARE_WT0_15_PAIRS'
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0.06 seconds. CPU system time: 0 seconds. Elapsed time: 0.06 seconds; current allocated memory: 941.301 MB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0.03 seconds. CPU system time: 0.01 seconds. Elapsed time: 0.03 seconds; current allocated memory: 941.301 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'generateMsgSchedule_Pipeline_LOOP_SHA256_PREPARE_WT16_63_PAIRS' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [SCHED 204-61] Pipelining loop 'LOOP_SHA256_PREPARE_WT16_63_PAIRS'.
+INFO: [HLS 200-1470] Pipelining result : Target II = 1, Final II = 1, Depth = 3, loop 'LOOP_SHA256_PREPARE_WT16_63_PAIRS'
+WARNING: [HLS 200-871] Estimated clock period (17.992 ns) exceeds the target (target clock period: 12.000 ns, clock uncertainty: 1.200 ns, effective delay budget: 10.800 ns).
+Resolution: For help on HLS 200-871 see docs.xilinx.com/access/sources/dita/topic?Doc_Version=2024.2%20English&url=ug1448-hls-guidance&resourceid=200-871.html
+WARNING: [HLS 200-1016] The critical path in module 'generateMsgSchedule_Pipeline_LOOP_SHA256_PREPARE_WT16_63_PAIRS' consists of the following:
+	'load' operation 32 bit ('mux_case_010617_load', /home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp:630) on local variable 'mux_case_010617' [76]  (0.000 ns)
+	'sparsemux' operation 32 bit ('w_tm2_0', /home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp:627) [100]  (2.304 ns)
+	'xor' operation 32 bit ('xor_ln635', /home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp:635) [127]  (0.000 ns)
+	'xor' operation 32 bit ('xor_ln635_1', /home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp:635) [128]  (0.000 ns)
+	'add' operation 32 bit ('sum_sigma1', /home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp:635) [129]  (2.552 ns)
+	'add' operation 32 bit ('Wt', /home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp:637) [133]  (2.552 ns)
+	'store' operation 0 bit ('mux_case_010617_write_ln637', /home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp:637) of variable 'Wt', /home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp:637 on local variable 'mux_case_010617' [171]  (1.588 ns)
+	'load' operation 32 bit ('mux_case_010617_load_1', /home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp:650) on local variable 'mux_case_010617' [177]  (0.000 ns)
+	'sparsemux' operation 32 bit ('w_tm7_1', /home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp:649) [185]  (2.304 ns)
+	'add' operation 32 bit ('sum_sigma1_b', /home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp:656) [186]  (2.552 ns)
+	'add' operation 32 bit ('Wt1', /home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp:658) [201]  (2.552 ns)
+	'store' operation 0 bit ('add11660_write_ln658', /home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp:658) of variable 'Wt1', /home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp:658 on local variable 'add11660' [205]  (1.588 ns)
+
+Resolution: For help on HLS 200-1016 see docs.xilinx.com/access/sources/dita/topic?Doc_Version=2024.2%20English&url=ug1448-hls-guidance&resourceid=200-1016.html
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0.16 seconds. CPU system time: 0 seconds. Elapsed time: 0.16 seconds; current allocated memory: 944.367 MB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0.05 seconds. CPU system time: 0 seconds. Elapsed time: 0.05 seconds; current allocated memory: 944.367 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'generateMsgSchedule' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0.07 seconds. CPU system time: 0 seconds. Elapsed time: 0.07 seconds; current allocated memory: 944.367 MB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0.04 seconds. CPU system time: 0 seconds. Elapsed time: 0.04 seconds; current allocated memory: 944.367 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'sha256Digest_256_Pipeline_LOOP_SHA256_UPDATE_ROUNDS' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [SCHED 204-61] Pipelining loop 'LOOP_SHA256_UPDATE_ROUNDS'.
+INFO: [HLS 200-1470] Pipelining result : Target II = 1, Final II = 1, Depth = 4, loop 'LOOP_SHA256_UPDATE_ROUNDS'
+WARNING: [HLS 200-871] Estimated clock period (29.005 ns) exceeds the target (target clock period: 12.000 ns, clock uncertainty: 1.200 ns, effective delay budget: 10.800 ns).
+Resolution: For help on HLS 200-871 see docs.xilinx.com/access/sources/dita/topic?Doc_Version=2024.2%20English&url=ug1448-hls-guidance&resourceid=200-871.html
+WARNING: [HLS 200-1016] The critical path in module 'sha256Digest_256_Pipeline_LOOP_SHA256_UPDATE_ROUNDS' consists of the following:
+	'load' operation 32 bit ('p_load43') on local variable 'empty_79' [102]  (0.000 ns)
+	multiplexor before 'phi' operation 32 bit ('xor_ln94_17', /home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp:94->/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp:751) with incoming values : ('p_load43') ('xor_ln94_1', /home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp:94->/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp:751) [147]  (1.588 ns)
+	'phi' operation 32 bit ('xor_ln94_17', /home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp:94->/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp:751) with incoming values : ('p_load43') ('xor_ln94_1', /home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp:94->/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp:751) [147]  (0.000 ns)
+	'add' operation 32 bit ('pair_h', /home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp:108->/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp:772) [186]  (4.023 ns)
+	'add' operation 32 bit ('T1', /home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp:114->/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp:772) [198]  (4.023 ns)
+	'add' operation 32 bit ('e_next', /home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp:116->/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp:772) [202]  (4.023 ns)
+	'and' operation 32 bit ('and_ln95_1', /home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp:95->/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp:775) [225]  (0.000 ns)
+	'xor' operation 32 bit ('xor_ln95_3', /home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp:95->/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp:775) [226]  (0.993 ns)
+	'select' operation 32 bit ('p_124129', /home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp:95->/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp:775) [244]  (0.698 ns)
+	'add' operation 32 bit ('pair_kw', /home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp:112->/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp:778) [263]  (4.023 ns)
+	'add' operation 32 bit ('T1', /home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp:114->/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp:778) [267]  (4.023 ns)
+	'add' operation 32 bit ('a_next', /home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp:120->/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp:778) [279]  (4.023 ns)
+	'store' operation 0 bit ('empty_78_write_ln120', /home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp:120->/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp:778) of variable 'a_next', /home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp:120->/home/fermata/Development/FPGA/hlstrack2025/security/L1/include/xf_security/sha224_256.hpp:778 on local variable 'empty_78' [359]  (1.588 ns)
+
+Resolution: For help on HLS 200-1016 see docs.xilinx.com/access/sources/dita/topic?Doc_Version=2024.2%20English&url=ug1448-hls-guidance&resourceid=200-1016.html
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0.25 seconds. CPU system time: 0 seconds. Elapsed time: 0.26 seconds; current allocated memory: 947.094 MB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0.06 seconds. CPU system time: 0.01 seconds. Elapsed time: 0.07 seconds; current allocated memory: 947.094 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'sha256Digest_256_s' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0.08 seconds. CPU system time: 0.01 seconds. Elapsed time: 0.09 seconds; current allocated memory: 947.445 MB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0.04 seconds. CPU system time: 0 seconds. Elapsed time: 0.04 seconds; current allocated memory: 947.445 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'sha256_top_32_256_s' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [SCHED 204-11] Finished scheduling.
+WARNING: [HLS 200-1020] Increasing the depth of FIFO start_for_generateMsgSchedule_U0 (from preProcessing_U0 to generateMsgSchedule_U0) to 3 to improve performance and/or avoid deadlocks.
+WARNING: [HLS 200-1020] Increasing the depth of FIFO start_for_sha256Digest_256_U0 (from dup_strm_U0 to sha256Digest_256_U0) to 3 to improve performance and/or avoid deadlocks.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0.06 seconds. CPU system time: 0 seconds. Elapsed time: 0.06 seconds; current allocated memory: 947.586 MB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0.04 seconds. CPU system time: 0 seconds. Elapsed time: 0.03 seconds; current allocated memory: 947.594 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'hash' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0.05 seconds. CPU system time: 0 seconds. Elapsed time: 0.05 seconds; current allocated memory: 947.758 MB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0.04 seconds. CPU system time: 0 seconds. Elapsed time: 0.04 seconds; current allocated memory: 947.879 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'msgHash_32_64_256_32_64_sha256_wrapper_s' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0.04 seconds. CPU system time: 0 seconds. Elapsed time: 0.05 seconds; current allocated memory: 948.055 MB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0.03 seconds. CPU system time: 0 seconds. Elapsed time: 0.04 seconds; current allocated memory: 948.195 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'mergeKopad_32_64_256_32_64_Pipeline_VITIS_LOOP_232_2' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [SCHED 204-61] Pipelining loop 'VITIS_LOOP_232_2'.
+INFO: [HLS 200-1470] Pipelining result : Target II = 1, Final II = 1, Depth = 2, loop 'VITIS_LOOP_232_2'
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0.06 seconds. CPU system time: 0 seconds. Elapsed time: 0.06 seconds; current allocated memory: 949.090 MB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0.03 seconds. CPU system time: 0.01 seconds. Elapsed time: 0.04 seconds; current allocated memory: 949.090 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'mergeKopad_32_64_256_32_64_Pipeline_VITIS_LOOP_238_3' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [SCHED 204-61] Pipelining loop 'VITIS_LOOP_238_3'.
+INFO: [HLS 200-1470] Pipelining result : Target II = 1, Final II = 1, Depth = 2, loop 'VITIS_LOOP_238_3'
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0.06 seconds. CPU system time: 0 seconds. Elapsed time: 0.05 seconds; current allocated memory: 949.355 MB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0.03 seconds. CPU system time: 0 seconds. Elapsed time: 0.04 seconds; current allocated memory: 949.355 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'mergeKopad_32_64_256_32_64_s' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0.04 seconds. CPU system time: 0.01 seconds. Elapsed time: 0.05 seconds; current allocated memory: 949.641 MB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0.04 seconds. CPU system time: 0 seconds. Elapsed time: 0.04 seconds; current allocated memory: 949.641 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'hash_1' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0.04 seconds. CPU system time: 0 seconds. Elapsed time: 0.04 seconds; current allocated memory: 949.641 MB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0.04 seconds. CPU system time: 0.01 seconds. Elapsed time: 0.04 seconds; current allocated memory: 949.641 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'resHash_32_64_256_32_64_sha256_wrapper_s' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0.05 seconds. CPU system time: 0 seconds. Elapsed time: 0.05 seconds; current allocated memory: 949.641 MB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0.03 seconds. CPU system time: 0 seconds. Elapsed time: 0.03 seconds; current allocated memory: 949.641 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'hmacDataflow_32_64_256_32_64_sha256_wrapper_s' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0.05 seconds. CPU system time: 0 seconds. Elapsed time: 0.05 seconds; current allocated memory: 949.934 MB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0.04 seconds. CPU system time: 0 seconds. Elapsed time: 0.05 seconds; current allocated memory: 950.039 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'test_hmac_sha256' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0.06 seconds. CPU system time: 0 seconds. Elapsed time: 0.06 seconds; current allocated memory: 950.219 MB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0.05 seconds. CPU system time: 0 seconds. Elapsed time: 0.05 seconds; current allocated memory: 950.340 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'kpad_32_64_256_32_64_sha256_wrapper_Pipeline_VITIS_LOOP_127_2' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-1030] Apply Unified Pipeline Control on module 'kpad_32_64_256_32_64_sha256_wrapper_Pipeline_VITIS_LOOP_127_2' pipeline 'VITIS_LOOP_127_2' pipeline type 'loop pipeline'
+INFO: [RTGEN 206-100] Finished creating RTL model for 'kpad_32_64_256_32_64_sha256_wrapper_Pipeline_VITIS_LOOP_127_2'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0.09 seconds. CPU system time: 0.01 seconds. Elapsed time: 0.1 seconds; current allocated memory: 950.598 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'kpad_32_64_256_32_64_sha256_wrapper_s' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [RTGEN 206-100] Finished creating RTL model for 'kpad_32_64_256_32_64_sha256_wrapper_s'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0.11 seconds. CPU system time: 0 seconds. Elapsed time: 0.11 seconds; current allocated memory: 953.137 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'mergeKipad_32_64_256_64_Pipeline_VITIS_LOOP_169_2' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-1030] Apply Unified Pipeline Control on module 'mergeKipad_32_64_256_64_Pipeline_VITIS_LOOP_169_2' pipeline 'VITIS_LOOP_169_2' pipeline type 'loop pipeline'
+INFO: [RTGEN 206-100] Finished creating RTL model for 'mergeKipad_32_64_256_64_Pipeline_VITIS_LOOP_169_2'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0.16 seconds. CPU system time: 0.01 seconds. Elapsed time: 0.17 seconds; current allocated memory: 957.125 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'mergeKipad_32_64_256_64_Pipeline_VITIS_LOOP_178_3' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-1030] Apply Unified Pipeline Control on module 'mergeKipad_32_64_256_64_Pipeline_VITIS_LOOP_178_3' pipeline 'VITIS_LOOP_178_3' pipeline type 'loop pipeline'
+INFO: [RTGEN 206-100] Finished creating RTL model for 'mergeKipad_32_64_256_64_Pipeline_VITIS_LOOP_178_3'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0.09 seconds. CPU system time: 0 seconds. Elapsed time: 0.09 seconds; current allocated memory: 957.844 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'mergeKipad_32_64_256_64_s' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [RTGEN 206-100] Finished creating RTL model for 'mergeKipad_32_64_256_64_s'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0.07 seconds. CPU system time: 0.01 seconds. Elapsed time: 0.08 seconds; current allocated memory: 958.719 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'preProcessing_Pipeline_LOOP_SHA256_GEN_FULL_BLKS' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-1030] Apply Unified Pipeline Control on module 'preProcessing_Pipeline_LOOP_SHA256_GEN_FULL_BLKS' pipeline 'LOOP_SHA256_GEN_FULL_BLKS' pipeline type 'loop pipeline'
+INFO: [RTGEN 206-100] Finished creating RTL model for 'preProcessing_Pipeline_LOOP_SHA256_GEN_FULL_BLKS'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0.12 seconds. CPU system time: 0 seconds. Elapsed time: 0.12 seconds; current allocated memory: 960.715 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'preProcessing_Pipeline_LOOP_SHA256_GEN_COPY_TAIL_AND_ONE' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-1030] Apply Unified Pipeline Control on module 'preProcessing_Pipeline_LOOP_SHA256_GEN_COPY_TAIL_AND_ONE' pipeline 'LOOP_SHA256_GEN_COPY_TAIL_AND_ONE' pipeline type 'loop pipeline'
+INFO: [RTGEN 206-100] Finished creating RTL model for 'preProcessing_Pipeline_LOOP_SHA256_GEN_COPY_TAIL_AND_ONE'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0.15 seconds. CPU system time: 0.01 seconds. Elapsed time: 0.15 seconds; current allocated memory: 963.555 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'preProcessing' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [RTGEN 206-100] Finished creating RTL model for 'preProcessing'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0.17 seconds. CPU system time: 0.01 seconds. Elapsed time: 0.17 seconds; current allocated memory: 969.262 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'dup_strm_Pipeline_VITIS_LOOP_572_1' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-1030] Apply Unified Pipeline Control on module 'dup_strm_Pipeline_VITIS_LOOP_572_1' pipeline 'VITIS_LOOP_572_1' pipeline type 'loop pipeline'
+INFO: [RTGEN 206-100] Finished creating RTL model for 'dup_strm_Pipeline_VITIS_LOOP_572_1'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0.15 seconds. CPU system time: 0.02 seconds. Elapsed time: 0.17 seconds; current allocated memory: 972.895 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'dup_strm' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [RTGEN 206-100] Finished creating RTL model for 'dup_strm'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0.07 seconds. CPU system time: 0 seconds. Elapsed time: 0.08 seconds; current allocated memory: 973.688 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'generateMsgSchedule_Pipeline_LOOP_SHA256_PREPARE_WT0_15_PAIRS' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-1030] Apply Unified Pipeline Control on module 'generateMsgSchedule_Pipeline_LOOP_SHA256_PREPARE_WT0_15_PAIRS' pipeline 'LOOP_SHA256_PREPARE_WT0_15_PAIRS' pipeline type 'loop pipeline'
+INFO: [RTGEN 206-100] Generating core module 'sparsemux_17_4_32_1_1': 2 instance(s).
+INFO: [RTGEN 206-100] Finished creating RTL model for 'generateMsgSchedule_Pipeline_LOOP_SHA256_PREPARE_WT0_15_PAIRS'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0.1 seconds. CPU system time: 0.01 seconds. Elapsed time: 0.1 seconds; current allocated memory: 974.805 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'generateMsgSchedule_Pipeline_LOOP_SHA256_PREPARE_WT16_63_PAIRS' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-1030] Apply Unified Pipeline Control on module 'generateMsgSchedule_Pipeline_LOOP_SHA256_PREPARE_WT16_63_PAIRS' pipeline 'LOOP_SHA256_PREPARE_WT16_63_PAIRS' pipeline type 'loop pipeline'
+INFO: [RTGEN 206-100] Generating core module 'sparsemux_17_4_32_1_1': 7 instance(s).
+INFO: [RTGEN 206-100] Finished creating RTL model for 'generateMsgSchedule_Pipeline_LOOP_SHA256_PREPARE_WT16_63_PAIRS'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0.14 seconds. CPU system time: 0 seconds. Elapsed time: 0.14 seconds; current allocated memory: 977.895 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'generateMsgSchedule' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [RTGEN 206-100] Finished creating RTL model for 'generateMsgSchedule'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0.13 seconds. CPU system time: 0.01 seconds. Elapsed time: 0.14 seconds; current allocated memory: 981.727 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'sha256Digest_256_Pipeline_LOOP_SHA256_UPDATE_ROUNDS' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-1030] Apply Unified Pipeline Control on module 'sha256Digest_256_Pipeline_LOOP_SHA256_UPDATE_ROUNDS' pipeline 'LOOP_SHA256_UPDATE_ROUNDS' pipeline type 'loop pipeline'
+INFO: [RTGEN 206-100] Generating core module 'add_32ns_32ns_32_1_1': 14 instance(s).
+INFO: [RTGEN 206-100] Finished creating RTL model for 'sha256Digest_256_Pipeline_LOOP_SHA256_UPDATE_ROUNDS'.
+INFO: [RTMG 210-279] Implementing memory 'test_hmac_sha256_sha256Digest_256_Pipeline_LOOP_SHA256_UPDATE_ROUNDS_K_PAIR_ROM_1P_LUTRAM_1R' using distributed ROMs.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0.16 seconds. CPU system time: 0.01 seconds. Elapsed time: 0.17 seconds; current allocated memory: 985.105 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'sha256Digest_256_s' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [RTGEN 206-100] Finished creating RTL model for 'sha256Digest_256_s'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0.18 seconds. CPU system time: 0.01 seconds. Elapsed time: 0.2 seconds; current allocated memory: 991.191 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'sha256_top_32_256_s' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [RTGEN 206-100] Finished creating RTL model for 'sha256_top_32_256_s'.
+INFO: [RTMG 210-285] Implementing FIFO 'blk_strm_U(test_hmac_sha256_fifo_w512_d32_D)' using Distributed RAMs.
+INFO: [RTMG 210-285] Implementing FIFO 'nblk_strm_U(test_hmac_sha256_fifo_w64_d32_D)' using Distributed RAMs.
+INFO: [RTMG 210-285] Implementing FIFO 'end_nblk_strm_U(test_hmac_sha256_fifo_w1_d32_D)' using Distributed RAMs.
+INFO: [RTMG 210-285] Implementing FIFO 'nblk_strm1_U(test_hmac_sha256_fifo_w64_d32_D)' using Distributed RAMs.
+INFO: [RTMG 210-285] Implementing FIFO 'end_nblk_strm1_U(test_hmac_sha256_fifo_w1_d32_D)' using Distributed RAMs.
+INFO: [RTMG 210-285] Implementing FIFO 'nblk_strm2_U(test_hmac_sha256_fifo_w64_d32_D)' using Distributed RAMs.
+INFO: [RTMG 210-285] Implementing FIFO 'end_nblk_strm2_U(test_hmac_sha256_fifo_w1_d32_D)' using Distributed RAMs.
+INFO: [RTMG 210-285] Implementing FIFO 'w_pair_strm_U(test_hmac_sha256_fifo_w64_d64_D)' using Distributed RAMs.
+INFO: [RTMG 210-285] Implementing FIFO 'start_for_dup_strm_U0_U(test_hmac_sha256_start_for_dup_strm_U0)' using Shift Registers.
+INFO: [RTMG 210-285] Implementing FIFO 'start_for_generateMsgSchedule_U0_U(test_hmac_sha256_start_for_generateMsgSchedule_U0)' using Shift Registers.
+INFO: [RTMG 210-285] Implementing FIFO 'start_for_sha256Digest_256_U0_U(test_hmac_sha256_start_for_sha256Digest_256_U0)' using Shift Registers.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0.14 seconds. CPU system time: 0.02 seconds. Elapsed time: 0.16 seconds; current allocated memory: 993.613 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'hash' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [RTGEN 206-100] Finished creating RTL model for 'hash'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0.09 seconds. CPU system time: 0 seconds. Elapsed time: 0.1 seconds; current allocated memory: 994.422 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'msgHash_32_64_256_32_64_sha256_wrapper_s' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [RTGEN 206-100] Finished creating RTL model for 'msgHash_32_64_256_32_64_sha256_wrapper_s'.
+INFO: [RTMG 210-285] Implementing FIFO 'mergeKipadStrm_U(test_hmac_sha256_fifo_w32_d128_D)' using Distributed RAMs.
+INFO: [RTMG 210-285] Implementing FIFO 'mergeKipadLenStrm_U(test_hmac_sha256_fifo_w64_d4_D)' using Distributed RAMs.
+INFO: [RTMG 210-285] Implementing FIFO 'eMergeKipadLenStrm_U(test_hmac_sha256_fifo_w1_d4_D)' using Distributed RAMs.
+INFO: [RTMG 210-285] Implementing FIFO 'start_for_hash_U0_U(test_hmac_sha256_start_for_hash_U0)' using Shift Registers.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0.1 seconds. CPU system time: 0.01 seconds. Elapsed time: 0.11 seconds; current allocated memory: 995.273 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'mergeKopad_32_64_256_32_64_Pipeline_VITIS_LOOP_232_2' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-1030] Apply Unified Pipeline Control on module 'mergeKopad_32_64_256_32_64_Pipeline_VITIS_LOOP_232_2' pipeline 'VITIS_LOOP_232_2' pipeline type 'loop pipeline'
+INFO: [RTGEN 206-100] Finished creating RTL model for 'mergeKopad_32_64_256_32_64_Pipeline_VITIS_LOOP_232_2'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0.1 seconds. CPU system time: 0.01 seconds. Elapsed time: 0.11 seconds; current allocated memory: 995.934 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'mergeKopad_32_64_256_32_64_Pipeline_VITIS_LOOP_238_3' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-1030] Apply Unified Pipeline Control on module 'mergeKopad_32_64_256_32_64_Pipeline_VITIS_LOOP_238_3' pipeline 'VITIS_LOOP_238_3' pipeline type 'loop pipeline'
+INFO: [RTGEN 206-100] Finished creating RTL model for 'mergeKopad_32_64_256_32_64_Pipeline_VITIS_LOOP_238_3'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0.08 seconds. CPU system time: 0 seconds. Elapsed time: 0.1 seconds; current allocated memory: 996.719 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'mergeKopad_32_64_256_32_64_s' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [RTGEN 206-100] Finished creating RTL model for 'mergeKopad_32_64_256_32_64_s'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0.07 seconds. CPU system time: 0.01 seconds. Elapsed time: 0.08 seconds; current allocated memory: 997.598 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'hash_1' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [RTGEN 206-100] Finished creating RTL model for 'hash_1'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0.08 seconds. CPU system time: 0.01 seconds. Elapsed time: 0.08 seconds; current allocated memory: 998.387 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'resHash_32_64_256_32_64_sha256_wrapper_s' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+WARNING: [RTGEN 206-101] RTL name 'fifo_w64_d4_D' is changed to 'fifo_w64_d4_D_x' due to conflict.
+WARNING: [RTGEN 206-101] RTL name 'fifo_w1_d4_D' is changed to 'fifo_w1_d4_D_x' due to conflict.
+INFO: [RTGEN 206-100] Finished creating RTL model for 'resHash_32_64_256_32_64_sha256_wrapper_s'.
+INFO: [RTMG 210-285] Implementing FIFO 'mergeKopadStrm_U(test_hmac_sha256_fifo_w32_d4_D)' using Distributed RAMs.
+INFO: [RTMG 210-285] Implementing FIFO 'mergeKopadLenStrm_U(test_hmac_sha256_fifo_w64_d4_D_x)' using Distributed RAMs.
+INFO: [RTMG 210-285] Implementing FIFO 'eMergeKopadLenStrm_U(test_hmac_sha256_fifo_w1_d4_D_x)' using Distributed RAMs.
+INFO: [RTMG 210-285] Implementing FIFO 'start_for_hash_1_U0_U(test_hmac_sha256_start_for_hash_1_U0)' using Shift Registers.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0.11 seconds. CPU system time: 0 seconds. Elapsed time: 0.12 seconds; current allocated memory: 999.309 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'hmacDataflow_32_64_256_32_64_sha256_wrapper_s' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+WARNING: [RTGEN 206-101] RTL name 'fifo_w1_d4_D' is changed to 'fifo_w1_d4_D_x0' due to conflict.
+INFO: [RTGEN 206-100] Finished creating RTL model for 'hmacDataflow_32_64_256_32_64_sha256_wrapper_s'.
+INFO: [RTMG 210-285] Implementing FIFO 'kipadStrm_U(test_hmac_sha256_fifo_w512_d4_D)' using Distributed RAMs.
+INFO: [RTMG 210-285] Implementing FIFO 'kopadStrm_U(test_hmac_sha256_fifo_w512_d4_D)' using Distributed RAMs.
+INFO: [RTMG 210-285] Implementing FIFO 'eKipadStrm_U(test_hmac_sha256_fifo_w1_d4_D_x0)' using Distributed RAMs.
+INFO: [RTMG 210-285] Implementing FIFO 'kopad2Strm_U(test_hmac_sha256_fifo_w512_d4_D)' using Distributed RAMs.
+INFO: [RTMG 210-285] Implementing FIFO 'msgHashStrm_U(test_hmac_sha256_fifo_w256_d4_D)' using Distributed RAMs.
+INFO: [RTMG 210-285] Implementing FIFO 'eMsgHashStrm_U(test_hmac_sha256_fifo_w1_d4_D_x0)' using Distributed RAMs.
+INFO: [RTMG 210-285] Implementing FIFO 'start_for_msgHash_32_64_256_32_64_sha256_wrapper_U0_U(test_hmac_sha256_start_for_msgHash_32_64_256_32_64_sha256_wrapper_U0)' using Shift Registers.
+INFO: [RTMG 210-285] Implementing FIFO 'start_for_resHash_32_64_256_32_64_sha256_wrapper_U0_U(test_hmac_sha256_start_for_resHash_32_64_256_32_64_sha256_wrapper_U0)' using Shift Registers.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0.16 seconds. CPU system time: 0.02 seconds. Elapsed time: 0.18 seconds; current allocated memory: 1000.434 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'test_hmac_sha256' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [RTGEN 206-500] Setting interface mode on port 'test_hmac_sha256/keyStrm' to 'ap_fifo'.
+INFO: [RTGEN 206-500] Setting interface mode on port 'test_hmac_sha256/msgStrm' to 'ap_fifo'.
+INFO: [RTGEN 206-500] Setting interface mode on port 'test_hmac_sha256/lenStrm' to 'ap_fifo'.
+INFO: [RTGEN 206-500] Setting interface mode on port 'test_hmac_sha256/eLenStrm' to 'ap_fifo'.
+INFO: [RTGEN 206-500] Setting interface mode on port 'test_hmac_sha256/hshStrm' to 'ap_fifo'.
+INFO: [RTGEN 206-500] Setting interface mode on port 'test_hmac_sha256/eHshStrm' to 'ap_fifo'.
+INFO: [RTGEN 206-500] Setting interface mode on function 'test_hmac_sha256' to 'ap_ctrl_hs'.
+INFO: [RTGEN 206-100] Finished creating RTL model for 'test_hmac_sha256'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0.14 seconds. CPU system time: 0 seconds. Elapsed time: 0.14 seconds; current allocated memory: 1001.297 MB.
+INFO: [HLS 200-111] Finished Generating all RTL models: CPU user time: 0.3 seconds. CPU system time: 0.04 seconds. Elapsed time: 0.35 seconds; current allocated memory: 1003.031 MB.
+INFO: [HLS 200-111] Finished Updating report files: CPU user time: 1.03 seconds. CPU system time: 0.03 seconds. Elapsed time: 1.07 seconds; current allocated memory: 1015.887 MB.
+INFO: [VHDL 208-304] Generating VHDL RTL for test_hmac_sha256.
+INFO: [VLOG 209-307] Generating Verilog RTL for test_hmac_sha256.
+INFO: [HLS 200-789] **** Estimated Fmax: 34.48 MHz
+INFO: [IMPL 213-8] Exporting RTL as a Vivado IP.
+
+****** Vivado v2024.2 (64-bit)
+  **** SW Build 5239630 on Fri Nov 08 22:34:34 MST 2024
+  **** IP Build 5239520 on Sun Nov 10 16:12:51 MST 2024
+  **** SharedData Build 5239561 on Fri Nov 08 14:39:27 MST 2024
+  **** Start of session at: Sat Nov  1 11:57:44 2025
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2024 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source run_ippack.tcl -notrace
+INFO: calling package_hls_ip ip_types=vitis sysgen json_file=/home/fermata/Development/FPGA/hlstrack2025/security/L1/tests/hmac/sha256/hls/hls/hls_data.json outdir=/home/fermata/Development/FPGA/hlstrack2025/security/L1/tests/hmac/sha256/hls/hls/impl/ip srcdir=/home/fermata/Development/FPGA/hlstrack2025/security/L1/tests/hmac/sha256/hls/hls sort_interfaces_ports=false
+INFO: Copied 1 ipmisc file(s) to /home/fermata/Development/FPGA/hlstrack2025/security/L1/tests/hmac/sha256/hls/hls/impl/ip/misc
+INFO: Copied 53 verilog file(s) to /home/fermata/Development/FPGA/hlstrack2025/security/L1/tests/hmac/sha256/hls/hls/impl/ip/hdl/verilog
+INFO: Copied 49 vhdl file(s) to /home/fermata/Development/FPGA/hlstrack2025/security/L1/tests/hmac/sha256/hls/hls/impl/ip/hdl/vhdl
+ipx::create_core: Time (s): cpu = 00:00:07 ; elapsed = 00:00:07 . Memory (MB): peak = 1533.461 ; gain = 16.867 ; free physical = 2372 ; free virtual = 56874
+INFO: Import ports from HDL: /home/fermata/Development/FPGA/hlstrack2025/security/L1/tests/hmac/sha256/hls/hls/impl/ip/hdl/vhdl/test_hmac_sha256.vhd (test_hmac_sha256)
+INFO: Add clock interface ap_clk
+INFO: Add reset interface ap_rst
+INFO: Add ap_ctrl interface ap_ctrl
+INFO: Add ap_fifo interface keyStrm
+INFO: [IP_Flow 19-234] Refreshing IP repositories
+INFO: [IP_Flow 19-1704] No user IP repositories specified
+INFO: [IP_Flow 19-2313] Loaded Vivado IP repository '/home/fermata/Development/Software/Xilinx/Vivado/2024.2/data/ip'.
+INFO: Add ap_fifo interface msgStrm
+INFO: Add ap_fifo interface lenStrm
+INFO: Add ap_fifo interface eLenStrm
+INFO: Add ap_fifo interface hshStrm
+INFO: Add ap_fifo interface eHshStrm
+INFO: Calling post_process_vitis to specialize IP
+INFO: Calling post_process_sysgen to specialize IP
+Generating sysgen info xml from json file
+INFO: Created IP /home/fermata/Development/FPGA/hlstrack2025/security/L1/tests/hmac/sha256/hls/hls/impl/ip/component.xml
+INFO: Created IP archive /home/fermata/Development/FPGA/hlstrack2025/security/L1/tests/hmac/sha256/hls/hls/impl/ip/xilinx_com_hls_test_hmac_sha256_1_0.zip
+INFO: [Common 17-206] Exiting Vivado at Sat Nov  1 11:57:58 2025...
+INFO: [HLS 200-802] Generated output file hls/test_hmac_sha256.zip
+INFO: [HLS 200-112] Total CPU user time: 47.85 seconds. Total CPU system time: 3.2 seconds. Total elapsed time: 62.4 seconds; peak allocated memory: 1021.402 MB.
+INFO: [v++ 60-791] Total elapsed time: 0h 1m 7s

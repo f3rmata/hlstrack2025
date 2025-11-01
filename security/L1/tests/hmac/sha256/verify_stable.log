@@ -1,0 +1,16 @@
+
+****** Vitis HLS - High-Level Synthesis from C, C++ and OpenCL v2024.2 (64-bit)
+  **** SW Build 5238294 on Nov  8 2024
+  **** IP Build 5239520 on Sun Nov 10 16:12:51 MST 2024
+  **** SharedData Build 5239561 on Fri Nov 08 14:39:27 MST 2024
+  **** Start of session at: Wed Oct 29 20:14:00 2025
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2024 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source /home/fermata/Development/Software/Xilinx/Vitis/2024.2/scripts/vitis_hls/hls.tcl -notrace
+INFO: [HLS 200-10] For user 'fermata' on host 'Fmaj9' (Linux_x86_64 version 6.13.7-gentoo-dist) on Wed Oct 29 20:14:01 CST 2025
+INFO: [HLS 200-10] On os "Gentoo Linux"
+INFO: [HLS 200-10] In directory '/home/fermata/Development/FPGA/hlstrack2025/security/L1/tests/hmac/sha256'
+WARNING: [HLS 200-2053] The vitis_hls executable is deprecated. Consider using vitis-run --mode hls --tcl
+ERROR: HLS Tcl script does not exist: script.tcl
+INFO: [HLS 200-112] Total CPU user time: 1.36 seconds. Total CPU system time: 0.14 seconds. Total elapsed time: 1.35 seconds; peak allocated memory: 109.355 MB.

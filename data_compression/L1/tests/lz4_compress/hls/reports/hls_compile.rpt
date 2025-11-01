@@ -1,0 +1,749 @@
+
+
+================================================================
+== Synthesis Summary Report of 'lz4CompressEngineRun'
+================================================================
++ General Information: 
+    * Date:           Sat Nov  1 13:22:24 2025
+    * Version:        2024.2 (Build 5238294 on Nov  8 2024)
+    * Project:        hls
+    * Solution:       hls (Vivado IP Flow Target)
+    * Product family: zynq
+    * Target device:  xc7z020-clg484-1
+    
+
++ Performance & Resource Estimates: 
+    
+    PS: '+' for module; 'o' for loop; '*' for dataflow
+    +-----------------------------------------------------------+------+-------+---------+--------+----------+---------+------+----------+-----------+----+-----------+------------+-----+
+    |                          Modules                          | Issue|       | Latency | Latency| Iteration|         | Trip |          |           |    |           |            |     |
+    |                          & Loops                          | Type | Slack | (cycles)|  (ns)  |  Latency | Interval| Count| Pipelined|   BRAM    | DSP|     FF    |     LUT    | URAM|
+    +-----------------------------------------------------------+------+-------+---------+--------+----------+---------+------+----------+-----------+----+-----------+------------+-----+
+    |+ lz4CompressEngineRun*                                    |     -|   0.06|        -|       -|         -|        -|     -|  dataflow|  104 (37%)|   -|  3984 (3%)|  8368 (15%)|    -|
+    | + lzCompress_6_4_65536_6_1_1024_64_s                      |     -|   0.15|        -|       -|         -|        -|     -|        no|   96 (34%)|   -|  1532 (1%)|   3697 (6%)|    -|
+    |  + lzCompress_6_4_65536_6_1_1024_64_Pipeline_lz_compress  |     -|   0.15|        -|       -|         -|        -|     -|        no|   96 (34%)|   -|  1309 (1%)|   2841 (5%)|    -|
+    |   o lz_compress                                           |     -|  12.15|        -|       -|         6|        1|     -|       yes|          -|   -|          -|           -|    -|
+    |  o VITIS_LOOP_111_2                                       |     -|  12.15|        5|  67.500|         1|        -|     5|        no|          -|   -|          -|           -|    -|
+    | + lzBestMatchFilter_6_65536_s                             |     -|   1.55|        -|       -|         -|        -|     -|        no|          -|   -|  471 (~0%)|    616 (1%)|    -|
+    |  + lzBestMatchFilter_6_65536_Pipeline_lz_bestMatchFilter  |     -|   1.55|        -|       -|         -|        -|     -|        no|          -|   -|  229 (~0%)|   389 (~0%)|    -|
+    |   o lz_bestMatchFilter                                    |     -|  12.15|        -|       -|         2|        1|     -|       yes|          -|   -|          -|           -|    -|
+    | + lzBooster_255_16384_64_s                                |     -|   4.88|        -|       -|         -|        -|     -|        no|     8 (2%)|   -|  526 (~0%)|   1144 (2%)|    -|
+    |  + lzBooster_255_16384_64_Pipeline_lz_booster             |     -|   5.21|        -|       -|         -|        -|     -|        no|     8 (2%)|   -|  390 (~0%)|    651 (1%)|    -|
+    |   o lz_booster                                            |     -|  12.15|        -|       -|         4|        1|     -|       yes|          -|   -|          -|           -|    -|
+    | + lz4Compress_4096_1_s*                                   |     -|   0.06|        -|       -|         -|        -|     -|  dataflow|          -|   -|  861 (~0%)|   2504 (4%)|    -|
+    |  + lz4CompressPart1_4096_1_s                              |     -|   2.42|        -|       -|         -|        -|     -|        no|          -|   -|  305 (~0%)|    579 (1%)|    -|
+    |   + lz4CompressPart1_4096_1_Pipeline_lz4_divide           |     -|   6.05|        -|       -|         -|        -|     -|        no|          -|   -|  169 (~0%)|   328 (~0%)|    -|
+    |    o lz4_divide                                           |     -|  12.15|        -|       -|         2|        1|     -|       yes|          -|   -|          -|           -|    -|
+    |  + lz4CompressPart2                                       |     -|   0.06|        -|       -|         -|        -|     -|        no|          -|   -|  247 (~0%)|   1113 (2%)|    -|
+    |   + lz4CompressPart2_Pipeline_lz4_compress                |     -|   0.06|        -|       -|         -|        -|     -|        no|          -|   -|  192 (~0%)|    993 (1%)|    -|
+    |    o lz4_compress                                         |     -|  12.15|        -|       -|         2|        1|     -|       yes|          -|   -|          -|           -|    -|
+    +-----------------------------------------------------------+------+-------+---------+--------+----------+---------+------+----------+-----------+----+-----------+------------+-----+
+
++ Performance Pragma Report: 
+    
+    PS: '+' for module; 'o' for loop; '*' for dataflow
+    +-----------------------------------------------------------+----------+------------+-------+----------+------------+-------+
+    |                          Modules                          | Target TI| Achieved TI|       | Target TL| Achieved TL|       |
+    |                          & Loops                          | (cycles) |  (cycles)  | TI met| (cycles) |  (cycles)  | TL met|
+    +-----------------------------------------------------------+----------+------------+-------+----------+------------+-------+
+    |+ lz4CompressEngineRun*                                    |         -|           -|      -|         -|           -|      -|
+    | + lzCompress_6_4_65536_6_1_1024_64_s                      |         -|           -|      -|         -|           -|      -|
+    |  + lzCompress_6_4_65536_6_1_1024_64_Pipeline_lz_compress  |         -|           -|      -|         -|           -|      -|
+    |   o lz_compress                                           |         -|           -|      -|         -|           -|      -|
+    |  o VITIS_LOOP_111_2                                       |         -|           -|      -|         -|           -|      -|
+    | + lzBestMatchFilter_6_65536_s                             |         -|           -|      -|         -|           -|      -|
+    |  + lzBestMatchFilter_6_65536_Pipeline_lz_bestMatchFilter  |         -|           -|      -|         -|           -|      -|
+    |   o lz_bestMatchFilter                                    |         -|           -|      -|         -|           -|      -|
+    | + lzBooster_255_16384_64_s                                |         -|           -|      -|         -|           -|      -|
+    |  + lzBooster_255_16384_64_Pipeline_lz_booster             |         -|           -|      -|         -|           -|      -|
+    |   o lz_booster                                            |         -|           -|      -|         -|           -|      -|
+    | + lz4Compress_4096_1_s*                                   |         -|           -|      -|         -|           -|      -|
+    |  + lz4CompressPart1_4096_1_s                              |         -|           -|      -|         -|           -|      -|
+    |   + lz4CompressPart1_4096_1_Pipeline_lz4_divide           |         -|           -|      -|         -|           -|      -|
+    |    o lz4_divide                                           |         1|           -|    yes|         -|           -|      -|
+    |  + lz4CompressPart2                                       |         -|           -|      -|         -|           -|      -|
+    |   + lz4CompressPart2_Pipeline_lz4_compress                |         -|           -|      -|         -|           -|      -|
+    |    o lz4_compress                                         |         1|           -|    yes|         -|           -|      -|
+    +-----------------------------------------------------------+----------+------------+-------+----------+------------+-------+
+
+
+================================================================
+== HW Interfaces
+================================================================
+* AP_FIFO
++------------+-----------+------------+
+| Interface  | Direction | Data Width |
++------------+-----------+------------+
+| inStream   | in        | 8          |
+| lz4Out     | out       | 8          |
+| lz4OutSize | out       | 32         |
+| lz4Out_eos | out       | 1          |
++------------+-----------+------------+
+
+* Other Ports
++---------------+---------+-----------+----------+
+| Port          | Mode    | Direction | Bitwidth |
++---------------+---------+-----------+----------+
+| core_idx      | ap_none | in        | 32       |
+| input_size    | ap_none | in        | 32       |
+| max_lit_limit | ap_vld  | out       | 32       |
++---------------+---------+-----------+----------+
+
+* TOP LEVEL CONTROL
++-----------+------------+-----------------------------------+
+| Interface | Type       | Ports                             |
++-----------+------------+-----------------------------------+
+| ap_clk    | clock      | ap_clk                            |
+| ap_rst    | reset      | ap_rst                            |
+| ap_ctrl   | ap_ctrl_hs | ap_done ap_idle ap_ready ap_start |
++-----------+------------+-----------------------------------+
+
+
+================================================================
+== SW I/O Information
+================================================================
+* Top Function Arguments
++---------------+-----------+--------------------------+
+| Argument      | Direction | Datatype                 |
++---------------+-----------+--------------------------+
+| inStream      | in        | stream<ap_uint<8>, 0>&   |
+| lz4Out        | out       | stream<ap_uint<8>, 0>&   |
+| lz4Out_eos    | out       | stream<bool, 0>&         |
+| lz4OutSize    | out       | stream<unsigned int, 0>& |
+| max_lit_limit | out       | unsigned int*            |
+| input_size    | in        | unsigned int             |
+| core_idx      | in        | unsigned int             |
++---------------+-----------+--------------------------+
+
+* SW-to-HW Mapping
++---------------+----------------------+-----------+
+| Argument      | HW Interface         | HW Type   |
++---------------+----------------------+-----------+
+| inStream      | inStream             | interface |
+| lz4Out        | lz4Out               | interface |
+| lz4Out_eos    | lz4Out_eos           | interface |
+| lz4OutSize    | lz4OutSize           | interface |
+| max_lit_limit | max_lit_limit        | port      |
+| max_lit_limit | max_lit_limit_ap_vld | port      |
+| input_size    | input_size           | port      |
+| core_idx      | core_idx             | port      |
++---------------+----------------------+-----------+
+
+
+================================================================
+== M_AXI Burst Information
+================================================================
+ Note: All burst requests might be further partitioned into multiple requests during RTL generation based on max_read_burst_length or max_write_burst_length settings.
+
+
+================================================================
+== Bind Op Report
+================================================================
++-----------------------------------------------------------+-----+--------+-------------------------+-----------+--------------------------+---------+
+| Name                                                      | DSP | Pragma | Variable                | Op        | Impl                     | Latency |
++-----------------------------------------------------------+-----+--------+-------------------------+-----------+--------------------------+---------+
+| + lz4CompressEngineRun                                    | 0   |        |                         |           |                          |         |
+|  + lzCompress_6_4_65536_6_1_1024_64_s                     | 0   |        |                         |           |                          |         |
+|    icmp_ln68_fu_198_p2                                    |     |        | icmp_ln68               | seteq     | auto                     | 0       |
+|    icmp_ln111_fu_212_p2                                   |     |        | icmp_ln111              | seteq     | auto                     | 0       |
+|    add_ln111_fu_243_p2                                    |     |        | add_ln111               | add       | fabric                   | 0       |
+|    sub29_fu_274_p2                                        |     |        | sub29                   | add       | fabric                   | 0       |
+|   + lzCompress_6_4_65536_6_1_1024_64_Pipeline_lz_compress | 0   |        |                         |           |                          |         |
+|     icmp_ln116_fu_609_p2                                  |     |        | icmp_ln116              | setlt     | auto                     | 0       |
+|     currIdx_fu_745_p2                                     |     |        | currIdx                 | add       | fabric                   | 0       |
+|     xor_ln132_fu_677_p2                                   |     |        | xor_ln132               | xor       | auto                     | 0       |
+|     xor_ln132_1_fu_683_p2                                 |     |        | xor_ln132_1             | xor       | auto                     | 0       |
+|     hash_fu_689_p2                                        |     |        | hash                    | xor       | auto                     | 0       |
+|     xor_ln136_fu_764_p2                                   |     |        | xor_ln136               | xor       | auto                     | 0       |
+|     sparsemux_17_3_432_1_1_U1                             |     |        | dictReadValue           | sparsemux | compactencoding_dontcare | 0       |
+|     len_fu_848_p2                                         |     |        | len                     | seteq     | auto                     | 0       |
+|     done_fu_853_p2                                        |     |        | done                    | xor       | auto                     | 0       |
+|     icmp_ln162_fu_873_p2                                  |     |        | icmp_ln162              | setne     | auto                     | 0       |
+|     done_1_fu_878_p2                                      |     |        | done_1                  | or        | auto                     | 0       |
+|     select_ln164_fu_884_p3                                |     |        | select_ln164            | select    | auto_sel                 | 0       |
+|     len_1_fu_892_p3                                       |     |        | len_1                   | select    | auto_sel                 | 0       |
+|     icmp_ln162_1_fu_910_p2                                |     |        | icmp_ln162_1            | setne     | auto                     | 0       |
+|     done_2_fu_915_p2                                      |     |        | done_2                  | or        | auto                     | 0       |
+|     add_ln164_fu_921_p2                                   |     |        | add_ln164               | add       | fabric                   | 0       |
+|     len_2_fu_927_p3                                       |     |        | len_2                   | select    | auto_sel                 | 0       |
+|     icmp_ln162_2_fu_945_p2                                |     |        | icmp_ln162_2            | setne     | auto                     | 0       |
+|     done_3_fu_950_p2                                      |     |        | done_3                  | or        | auto                     | 0       |
+|     add_ln164_1_fu_1741_p2                                |     |        | add_ln164_1             | add       | fabric                   | 0       |
+|     len_3_fu_1747_p3                                      |     |        | len_3                   | select    | auto_sel                 | 0       |
+|     icmp_ln162_3_fu_966_p2                                |     |        | icmp_ln162_3            | setne     | auto                     | 0       |
+|     done_4_fu_1754_p2                                     |     |        | done_4                  | or        | auto                     | 0       |
+|     add_ln164_2_fu_1758_p2                                |     |        | add_ln164_2             | add       | fabric                   | 0       |
+|     len_4_fu_1764_p3                                      |     |        | len_4                   | select    | auto_sel                 | 0       |
+|     icmp_ln162_4_fu_981_p2                                |     |        | icmp_ln162_4            | setne     | auto                     | 0       |
+|     or_ln162_fu_1772_p2                                   |     |        | or_ln162                | or        | auto                     | 0       |
+|     len_5_fu_1777_p2                                      |     |        | len_5                   | add       | fabric                   | 0       |
+|     len_6_fu_1783_p3                                      |     |        | len_6                   | select    | auto_sel                 | 0       |
+|     icmp_ln169_fu_1803_p2                                 |     |        | icmp_ln169              | setgt     | auto                     | 0       |
+|     sub_ln170_fu_1812_p2                                  |     |        | sub_ln170               | sub       | fabric                   | 0       |
+|     icmp_ln170_fu_1828_p2                                 |     |        | icmp_ln170              | setlt     | auto                     | 0       |
+|     add_ln171_fu_1838_p2                                  |     |        | add_ln171               | add       | fabric                   | 0       |
+|     icmp_ln171_fu_1844_p2                                 |     |        | icmp_ln171              | setgt     | auto                     | 0       |
+|     select_ln169_fu_1850_p3                               |     |        | select_ln169            | select    | auto_sel                 | 0       |
+|     and_ln170_fu_1858_p2                                  |     |        | and_ln170               | and       | auto                     | 0       |
+|     and_ln170_1_fu_1864_p2                                |     |        | and_ln170_1             | and       | auto                     | 0       |
+|     len_48_fu_1870_p3                                     |     |        | len_48                  | select    | auto_sel                 | 0       |
+|     icmp_ln178_fu_1878_p2                                 |     |        | icmp_ln178              | setne     | auto                     | 0       |
+|     add_ln180_fu_2698_p2                                  |     |        | add_ln180               | add       | fabric                   | 0       |
+|     len_8_fu_996_p2                                       |     |        | len_8                   | seteq     | auto                     | 0       |
+|     done_5_fu_1001_p2                                     |     |        | done_5                  | xor       | auto                     | 0       |
+|     icmp_ln162_6_fu_1021_p2                               |     |        | icmp_ln162_6            | setne     | auto                     | 0       |
+|     done_6_fu_1026_p2                                     |     |        | done_6                  | or        | auto                     | 0       |
+|     select_ln164_1_fu_1032_p3                             |     |        | select_ln164_1          | select    | auto_sel                 | 0       |
+|     len_9_fu_1040_p3                                      |     |        | len_9                   | select    | auto_sel                 | 0       |
+|     icmp_ln162_7_fu_1058_p2                               |     |        | icmp_ln162_7            | setne     | auto                     | 0       |
+|     done_7_fu_1063_p2                                     |     |        | done_7                  | or        | auto                     | 0       |
+|     add_ln164_4_fu_1069_p2                                |     |        | add_ln164_4             | add       | fabric                   | 0       |
+|     len_10_fu_1075_p3                                     |     |        | len_10                  | select    | auto_sel                 | 0       |
+|     icmp_ln162_8_fu_1093_p2                               |     |        | icmp_ln162_8            | setne     | auto                     | 0       |
+|     done_8_fu_1098_p2                                     |     |        | done_8                  | or        | auto                     | 0       |
+|     add_ln164_5_fu_1896_p2                                |     |        | add_ln164_5             | add       | fabric                   | 0       |
+|     len_11_fu_1902_p3                                     |     |        | len_11                  | select    | auto_sel                 | 0       |
+|     icmp_ln162_9_fu_1114_p2                               |     |        | icmp_ln162_9            | setne     | auto                     | 0       |
+|     done_9_fu_1909_p2                                     |     |        | done_9                  | or        | auto                     | 0       |
+|     add_ln164_6_fu_1913_p2                                |     |        | add_ln164_6             | add       | fabric                   | 0       |
+|     len_12_fu_1919_p3                                     |     |        | len_12                  | select    | auto_sel                 | 0       |
+|     icmp_ln162_10_fu_1129_p2                              |     |        | icmp_ln162_10           | setne     | auto                     | 0       |
+|     or_ln162_5_fu_1927_p2                                 |     |        | or_ln162_5              | or        | auto                     | 0       |
+|     len_13_fu_1932_p2                                     |     |        | len_13                  | add       | fabric                   | 0       |
+|     len_14_fu_1938_p3                                     |     |        | len_14                  | select    | auto_sel                 | 0       |
+|     icmp_ln169_1_fu_1958_p2                               |     |        | icmp_ln169_1            | setgt     | auto                     | 0       |
+|     sub_ln170_1_fu_1967_p2                                |     |        | sub_ln170_1             | sub       | fabric                   | 0       |
+|     icmp_ln170_1_fu_1983_p2                               |     |        | icmp_ln170_1            | setlt     | auto                     | 0       |
+|     add_ln171_1_fu_1993_p2                                |     |        | add_ln171_1             | add       | fabric                   | 0       |
+|     icmp_ln171_1_fu_1999_p2                               |     |        | icmp_ln171_1            | setgt     | auto                     | 0       |
+|     select_ln169_1_fu_2005_p3                             |     |        | select_ln169_1          | select    | auto_sel                 | 0       |
+|     and_ln170_2_fu_2013_p2                                |     |        | and_ln170_2             | and       | auto                     | 0       |
+|     and_ln170_3_fu_2019_p2                                |     |        | and_ln170_3             | and       | auto                     | 0       |
+|     len_49_fu_2025_p3                                     |     |        | len_49                  | select    | auto_sel                 | 0       |
+|     icmp_ln178_1_fu_2033_p2                               |     |        | icmp_ln178_1            | setgt     | auto                     | 0       |
+|     match_length_2_fu_2039_p3                             |     |        | match_length_2          | select    | auto_sel                 | 0       |
+|     len_16_fu_1144_p2                                     |     |        | len_16                  | seteq     | auto                     | 0       |
+|     done_10_fu_1149_p2                                    |     |        | done_10                 | xor       | auto                     | 0       |
+|     icmp_ln162_12_fu_1169_p2                              |     |        | icmp_ln162_12           | setne     | auto                     | 0       |
+|     done_11_fu_1174_p2                                    |     |        | done_11                 | or        | auto                     | 0       |
+|     select_ln164_2_fu_1180_p3                             |     |        | select_ln164_2          | select    | auto_sel                 | 0       |
+|     len_17_fu_1188_p3                                     |     |        | len_17                  | select    | auto_sel                 | 0       |
+|     icmp_ln162_13_fu_1206_p2                              |     |        | icmp_ln162_13           | setne     | auto                     | 0       |
+|     done_12_fu_1211_p2                                    |     |        | done_12                 | or        | auto                     | 0       |
+|     add_ln164_8_fu_1217_p2                                |     |        | add_ln164_8             | add       | fabric                   | 0       |
+|     len_18_fu_1223_p3                                     |     |        | len_18                  | select    | auto_sel                 | 0       |
+|     icmp_ln162_14_fu_1241_p2                              |     |        | icmp_ln162_14           | setne     | auto                     | 0       |
+|     done_13_fu_1246_p2                                    |     |        | done_13                 | or        | auto                     | 0       |
+|     add_ln164_9_fu_2059_p2                                |     |        | add_ln164_9             | add       | fabric                   | 0       |
+|     len_19_fu_2065_p3                                     |     |        | len_19                  | select    | auto_sel                 | 0       |
+|     icmp_ln162_15_fu_1262_p2                              |     |        | icmp_ln162_15           | setne     | auto                     | 0       |
+|     done_14_fu_2072_p2                                    |     |        | done_14                 | or        | auto                     | 0       |
+|     add_ln164_10_fu_2076_p2                               |     |        | add_ln164_10            | add       | fabric                   | 0       |
+|     len_20_fu_2082_p3                                     |     |        | len_20                  | select    | auto_sel                 | 0       |
+|     icmp_ln162_16_fu_1277_p2                              |     |        | icmp_ln162_16           | setne     | auto                     | 0       |
+|     or_ln162_10_fu_2090_p2                                |     |        | or_ln162_10             | or        | auto                     | 0       |
+|     len_21_fu_2095_p2                                     |     |        | len_21                  | add       | fabric                   | 0       |
+|     len_22_fu_2101_p3                                     |     |        | len_22                  | select    | auto_sel                 | 0       |
+|     icmp_ln169_2_fu_2121_p2                               |     |        | icmp_ln169_2            | setgt     | auto                     | 0       |
+|     sub_ln170_2_fu_2130_p2                                |     |        | sub_ln170_2             | sub       | fabric                   | 0       |
+|     icmp_ln170_2_fu_2146_p2                               |     |        | icmp_ln170_2            | setlt     | auto                     | 0       |
+|     add_ln171_2_fu_2156_p2                                |     |        | add_ln171_2             | add       | fabric                   | 0       |
+|     icmp_ln171_2_fu_2162_p2                               |     |        | icmp_ln171_2            | setgt     | auto                     | 0       |
+|     select_ln169_2_fu_2168_p3                             |     |        | select_ln169_2          | select    | auto_sel                 | 0       |
+|     and_ln170_4_fu_2176_p2                                |     |        | and_ln170_4             | and       | auto                     | 0       |
+|     and_ln170_5_fu_2182_p2                                |     |        | and_ln170_5             | and       | auto                     | 0       |
+|     len_50_fu_2188_p3                                     |     |        | len_50                  | select    | auto_sel                 | 0       |
+|     icmp_ln178_2_fu_2643_p2                               |     |        | icmp_ln178_2            | setgt     | auto                     | 0       |
+|     match_length_4_fu_2647_p3                             |     |        | match_length_4          | select    | auto_sel                 | 0       |
+|     len_24_fu_1292_p2                                     |     |        | len_24                  | seteq     | auto                     | 0       |
+|     done_15_fu_1297_p2                                    |     |        | done_15                 | xor       | auto                     | 0       |
+|     icmp_ln162_18_fu_1317_p2                              |     |        | icmp_ln162_18           | setne     | auto                     | 0       |
+|     done_16_fu_1322_p2                                    |     |        | done_16                 | or        | auto                     | 0       |
+|     select_ln164_3_fu_1328_p3                             |     |        | select_ln164_3          | select    | auto_sel                 | 0       |
+|     len_25_fu_1336_p3                                     |     |        | len_25                  | select    | auto_sel                 | 0       |
+|     icmp_ln162_19_fu_1354_p2                              |     |        | icmp_ln162_19           | setne     | auto                     | 0       |
+|     done_17_fu_1359_p2                                    |     |        | done_17                 | or        | auto                     | 0       |
+|     add_ln164_12_fu_1365_p2                               |     |        | add_ln164_12            | add       | fabric                   | 0       |
+|     len_26_fu_1371_p3                                     |     |        | len_26                  | select    | auto_sel                 | 0       |
+|     icmp_ln162_20_fu_1389_p2                              |     |        | icmp_ln162_20           | setne     | auto                     | 0       |
+|     done_18_fu_1394_p2                                    |     |        | done_18                 | or        | auto                     | 0       |
+|     add_ln164_13_fu_2208_p2                               |     |        | add_ln164_13            | add       | fabric                   | 0       |
+|     len_27_fu_2214_p3                                     |     |        | len_27                  | select    | auto_sel                 | 0       |
+|     icmp_ln162_21_fu_1410_p2                              |     |        | icmp_ln162_21           | setne     | auto                     | 0       |
+|     done_19_fu_2221_p2                                    |     |        | done_19                 | or        | auto                     | 0       |
+|     add_ln164_14_fu_2225_p2                               |     |        | add_ln164_14            | add       | fabric                   | 0       |
+|     len_28_fu_2231_p3                                     |     |        | len_28                  | select    | auto_sel                 | 0       |
+|     icmp_ln162_22_fu_1425_p2                              |     |        | icmp_ln162_22           | setne     | auto                     | 0       |
+|     or_ln162_15_fu_2239_p2                                |     |        | or_ln162_15             | or        | auto                     | 0       |
+|     len_29_fu_2244_p2                                     |     |        | len_29                  | add       | fabric                   | 0       |
+|     len_30_fu_2250_p3                                     |     |        | len_30                  | select    | auto_sel                 | 0       |
+|     icmp_ln169_3_fu_2270_p2                               |     |        | icmp_ln169_3            | setgt     | auto                     | 0       |
+|     sub_ln170_3_fu_2279_p2                                |     |        | sub_ln170_3             | sub       | fabric                   | 0       |
+|     icmp_ln170_3_fu_2295_p2                               |     |        | icmp_ln170_3            | setlt     | auto                     | 0       |
+|     add_ln171_3_fu_2305_p2                                |     |        | add_ln171_3             | add       | fabric                   | 0       |
+|     icmp_ln171_3_fu_2311_p2                               |     |        | icmp_ln171_3            | setgt     | auto                     | 0       |
+|     select_ln169_3_fu_2317_p3                             |     |        | select_ln169_3          | select    | auto_sel                 | 0       |
+|     and_ln170_6_fu_2325_p2                                |     |        | and_ln170_6             | and       | auto                     | 0       |
+|     and_ln170_7_fu_2331_p2                                |     |        | and_ln170_7             | and       | auto                     | 0       |
+|     len_51_fu_2337_p3                                     |     |        | len_51                  | select    | auto_sel                 | 0       |
+|     icmp_ln178_3_fu_2653_p2                               |     |        | icmp_ln178_3            | setgt     | auto                     | 0       |
+|     match_length_6_fu_2658_p3                             |     |        | match_length_6          | select    | auto_sel                 | 0       |
+|     len_32_fu_1440_p2                                     |     |        | len_32                  | seteq     | auto                     | 0       |
+|     done_20_fu_1445_p2                                    |     |        | done_20                 | xor       | auto                     | 0       |
+|     icmp_ln162_24_fu_1465_p2                              |     |        | icmp_ln162_24           | setne     | auto                     | 0       |
+|     done_21_fu_1470_p2                                    |     |        | done_21                 | or        | auto                     | 0       |
+|     select_ln164_4_fu_1476_p3                             |     |        | select_ln164_4          | select    | auto_sel                 | 0       |
+|     len_33_fu_1484_p3                                     |     |        | len_33                  | select    | auto_sel                 | 0       |
+|     icmp_ln162_25_fu_1502_p2                              |     |        | icmp_ln162_25           | setne     | auto                     | 0       |
+|     done_22_fu_1507_p2                                    |     |        | done_22                 | or        | auto                     | 0       |
+|     add_ln164_16_fu_1513_p2                               |     |        | add_ln164_16            | add       | fabric                   | 0       |
+|     len_34_fu_1519_p3                                     |     |        | len_34                  | select    | auto_sel                 | 0       |
+|     icmp_ln162_26_fu_1537_p2                              |     |        | icmp_ln162_26           | setne     | auto                     | 0       |
+|     done_23_fu_1542_p2                                    |     |        | done_23                 | or        | auto                     | 0       |
+|     add_ln164_17_fu_2357_p2                               |     |        | add_ln164_17            | add       | fabric                   | 0       |
+|     len_35_fu_2363_p3                                     |     |        | len_35                  | select    | auto_sel                 | 0       |
+|     icmp_ln162_27_fu_1558_p2                              |     |        | icmp_ln162_27           | setne     | auto                     | 0       |
+|     done_24_fu_2370_p2                                    |     |        | done_24                 | or        | auto                     | 0       |
+|     add_ln164_18_fu_2374_p2                               |     |        | add_ln164_18            | add       | fabric                   | 0       |
+|     len_36_fu_2380_p3                                     |     |        | len_36                  | select    | auto_sel                 | 0       |
+|     icmp_ln162_28_fu_1573_p2                              |     |        | icmp_ln162_28           | setne     | auto                     | 0       |
+|     or_ln162_20_fu_2388_p2                                |     |        | or_ln162_20             | or        | auto                     | 0       |
+|     len_37_fu_2393_p2                                     |     |        | len_37                  | add       | fabric                   | 0       |
+|     len_38_fu_2399_p3                                     |     |        | len_38                  | select    | auto_sel                 | 0       |
+|     icmp_ln169_4_fu_2419_p2                               |     |        | icmp_ln169_4            | setgt     | auto                     | 0       |
+|     sub_ln170_4_fu_2428_p2                                |     |        | sub_ln170_4             | sub       | fabric                   | 0       |
+|     icmp_ln170_4_fu_2444_p2                               |     |        | icmp_ln170_4            | setlt     | auto                     | 0       |
+|     add_ln171_4_fu_2454_p2                                |     |        | add_ln171_4             | add       | fabric                   | 0       |
+|     icmp_ln171_4_fu_2460_p2                               |     |        | icmp_ln171_4            | setgt     | auto                     | 0       |
+|     select_ln169_4_fu_2466_p3                             |     |        | select_ln169_4          | select    | auto_sel                 | 0       |
+|     and_ln170_8_fu_2474_p2                                |     |        | and_ln170_8             | and       | auto                     | 0       |
+|     and_ln170_9_fu_2480_p2                                |     |        | and_ln170_9             | and       | auto                     | 0       |
+|     len_52_fu_2486_p3                                     |     |        | len_52                  | select    | auto_sel                 | 0       |
+|     icmp_ln178_4_fu_2665_p2                               |     |        | icmp_ln178_4            | setgt     | auto                     | 0       |
+|     match_length_8_fu_2670_p3                             |     |        | match_length_8          | select    | auto_sel                 | 0       |
+|     len_40_fu_1588_p2                                     |     |        | len_40                  | seteq     | auto                     | 0       |
+|     done_25_fu_1593_p2                                    |     |        | done_25                 | xor       | auto                     | 0       |
+|     icmp_ln162_30_fu_1613_p2                              |     |        | icmp_ln162_30           | setne     | auto                     | 0       |
+|     done_26_fu_1618_p2                                    |     |        | done_26                 | or        | auto                     | 0       |
+|     select_ln164_5_fu_1624_p3                             |     |        | select_ln164_5          | select    | auto_sel                 | 0       |
+|     len_41_fu_1632_p3                                     |     |        | len_41                  | select    | auto_sel                 | 0       |
+|     icmp_ln162_31_fu_1650_p2                              |     |        | icmp_ln162_31           | setne     | auto                     | 0       |
+|     done_27_fu_1655_p2                                    |     |        | done_27                 | or        | auto                     | 0       |
+|     add_ln164_20_fu_1661_p2                               |     |        | add_ln164_20            | add       | fabric                   | 0       |
+|     len_42_fu_1667_p3                                     |     |        | len_42                  | select    | auto_sel                 | 0       |
+|     icmp_ln162_32_fu_1685_p2                              |     |        | icmp_ln162_32           | setne     | auto                     | 0       |
+|     done_28_fu_1690_p2                                    |     |        | done_28                 | or        | auto                     | 0       |
+|     add_ln164_21_fu_2506_p2                               |     |        | add_ln164_21            | add       | fabric                   | 0       |
+|     len_43_fu_2512_p3                                     |     |        | len_43                  | select    | auto_sel                 | 0       |
+|     icmp_ln162_33_fu_1706_p2                              |     |        | icmp_ln162_33           | setne     | auto                     | 0       |
+|     done_29_fu_2519_p2                                    |     |        | done_29                 | or        | auto                     | 0       |
+|     add_ln164_22_fu_2523_p2                               |     |        | add_ln164_22            | add       | fabric                   | 0       |
+|     len_44_fu_2529_p3                                     |     |        | len_44                  | select    | auto_sel                 | 0       |
+|     icmp_ln162_34_fu_1721_p2                              |     |        | icmp_ln162_34           | setne     | auto                     | 0       |
+|     or_ln162_25_fu_2537_p2                                |     |        | or_ln162_25             | or        | auto                     | 0       |
+|     len_45_fu_2542_p2                                     |     |        | len_45                  | add       | fabric                   | 0       |
+|     len_46_fu_2548_p3                                     |     |        | len_46                  | select    | auto_sel                 | 0       |
+|     icmp_ln169_5_fu_2568_p2                               |     |        | icmp_ln169_5            | setgt     | auto                     | 0       |
+|     sub_ln170_5_fu_2577_p2                                |     |        | sub_ln170_5             | sub       | fabric                   | 0       |
+|     icmp_ln170_5_fu_2593_p2                               |     |        | icmp_ln170_5            | setlt     | auto                     | 0       |
+|     add_ln171_5_fu_2603_p2                                |     |        | add_ln171_5             | add       | fabric                   | 0       |
+|     icmp_ln171_5_fu_2609_p2                               |     |        | icmp_ln171_5            | setgt     | auto                     | 0       |
+|     select_ln169_5_fu_2615_p3                             |     |        | select_ln169_5          | select    | auto_sel                 | 0       |
+|     and_ln170_10_fu_2623_p2                               |     |        | and_ln170_10            | and       | auto                     | 0       |
+|     and_ln170_11_fu_2629_p2                               |     |        | and_ln170_11            | and       | auto                     | 0       |
+|     len_53_fu_2635_p3                                     |     |        | len_53                  | select    | auto_sel                 | 0       |
+|     icmp_ln178_5_fu_2677_p2                               |     |        | icmp_ln178_5            | setgt     | auto                     | 0       |
+|     select_ln178_fu_2748_p3                               |     |        | select_ln178            | select    | auto_sel                 | 0       |
+|     or_ln178_fu_2755_p2                                   |     |        | or_ln178                | or        | auto                     | 0       |
+|     select_ln178_1_fu_2759_p3                             |     |        | select_ln178_1          | select    | auto_sel                 | 0       |
+|     or_ln178_1_fu_2766_p2                                 |     |        | or_ln178_1              | or        | auto                     | 0       |
+|     select_ln178_2_fu_2770_p3                             |     |        | select_ln178_2          | select    | auto_sel                 | 0       |
+|     sub_ln178_fu_2777_p2                                  |     |        | sub_ln178               | sub       | fabric                   | 0       |
+|     or_ln178_2_fu_2783_p2                                 |     |        | or_ln178_2              | or        | auto                     | 0       |
+|     select_ln178_3_fu_2787_p3                             |     |        | select_ln178_3          | select    | auto_sel                 | 0       |
+|     sub_ln178_1_fu_2795_p2                                |     |        | sub_ln178_1             | sub       | fabric                   | 0       |
+|     or_ln178_3_fu_2801_p2                                 |     |        | or_ln178_3              | or        | auto                     | 0       |
+|     select_ln178_4_fu_2807_p3                             |     |        | select_ln178_4          | select    | auto_sel                 | 0       |
+|     select_ln178_5_fu_2815_p3                             |     |        | select_ln178_5          | select    | auto_sel                 | 0       |
+|     match_length_10_fu_2682_p3                            |     |        | match_length_10         | select    | auto_sel                 | 0       |
+|     i_2_fu_615_p2                                         |     |        | i_2                     | add       | fabric                   | 0       |
+|  + lzBestMatchFilter_6_65536_s                            | 0   |        |                         |           |                          |         |
+|    icmp_ln326_fu_122_p2                                   |     |        | icmp_ln326              | seteq     | auto                     | 0       |
+|   + lzBestMatchFilter_6_65536_Pipeline_lz_bestMatchFilter | 0   |        |                         |           |                          |         |
+|     icmp_ln339_fu_249_p2                                  |     |        | icmp_ln339              | setlt     | auto                     | 0       |
+|     icmp_ln367_fu_349_p2                                  |     |        | icmp_ln367              | setlt     | auto                     | 0       |
+|     add_ln367_fu_355_p2                                   |     |        | add_ln367               | add       | fabric                   | 0       |
+|     icmp_ln367_1_fu_365_p2                                |     |        | icmp_ln367_1            | setlt     | auto                     | 0       |
+|     add_ln367_1_fu_371_p2                                 |     |        | add_ln367_1             | add       | fabric                   | 0       |
+|     icmp_ln367_2_fu_381_p2                                |     |        | icmp_ln367_2            | setlt     | auto                     | 0       |
+|     add_ln367_2_fu_387_p2                                 |     |        | add_ln367_2             | add       | fabric                   | 0       |
+|     icmp_ln367_3_fu_397_p2                                |     |        | icmp_ln367_3            | setlt     | auto                     | 0       |
+|     add_ln367_3_fu_403_p2                                 |     |        | add_ln367_3             | add       | fabric                   | 0       |
+|     icmp_ln367_4_fu_413_p2                                |     |        | icmp_ln367_4            | setlt     | auto                     | 0       |
+|     add_ln367_4_fu_419_p2                                 |     |        | add_ln367_4             | add       | fabric                   | 0       |
+|     icmp_ln367_5_fu_429_p2                                |     |        | icmp_ln367_5            | setlt     | auto                     | 0       |
+|     or_ln371_fu_435_p2                                    |     |        | or_ln371                | or        | auto                     | 0       |
+|     or_ln371_1_fu_441_p2                                  |     |        | or_ln371_1              | or        | auto                     | 0       |
+|     or_ln371_2_fu_447_p2                                  |     |        | or_ln371_2              | or        | auto                     | 0       |
+|     or_ln371_3_fu_453_p2                                  |     |        | or_ln371_3              | or        | auto                     | 0       |
+|     or_ln371_4_fu_459_p2                                  |     |        | or_ln371_4              | or        | auto                     | 0       |
+|     bestMatchStream_din                                   |     |        | outValue_71             | select    | auto_sel                 | 0       |
+|     i_7_fu_255_p2                                         |     |        | i_7                     | add       | fabric                   | 0       |
+|  + lzBooster_255_16384_64_s                               | 0   |        |                         |           |                          |         |
+|    icmp_ln596_fu_94_p2                                    |     |        | icmp_ln596              | seteq     | auto                     | 0       |
+|    sub_fu_100_p2                                          |     |        | sub                     | add       | fabric                   | 0       |
+|   + lzBooster_255_16384_64_Pipeline_lz_booster            | 0   |        |                         |           |                          |         |
+|     icmp_ln610_fu_244_p2                                  |     |        | icmp_ln610              | seteq     | auto                     | 0       |
+|     i_5_fu_250_p2                                         |     |        | i_5                     | add       | fabric                   | 0       |
+|     boostFlag_fu_295_p2                                   |     |        | boostFlag               | seteq     | auto                     | 0       |
+|     is_skip_fu_325_p2                                     |     |        | is_skip                 | seteq     | auto                     | 0       |
+|     icmp_ln631_fu_331_p2                                  |     |        | icmp_ln631              | setlt     | auto                     | 0       |
+|     icmp_ln631_1_fu_337_p2                                |     |        | icmp_ln631_1            | seteq     | auto                     | 0       |
+|     and_ln631_fu_342_p2                                   |     |        | and_ln631               | and       | auto                     | 0       |
+|     is_extend_fu_348_p2                                   |     |        | is_extend               | and       | auto                     | 0       |
+|     skip_len_4_fu_354_p2                                  |     |        | skip_len_4              | add       | fabric                   | 0       |
+|     match_loc_5_fu_373_p2                                 |     |        | match_loc_5             | sub       | fabric                   | 0       |
+|     outFlag_fu_382_p2                                     |     |        | outFlag                 | setne     | auto                     | 0       |
+|     icmp_ln646_fu_387_p2                                  |     |        | icmp_ln646              | seteq     | auto                     | 0       |
+|     add_ln648_fu_397_p2                                   |     |        | add_ln648               | add       | fabric                   | 0       |
+|     skip_len_5_fu_402_p3                                  |     |        | skip_len_5              | select    | auto_sel                 | 0       |
+|     match_len_3_fu_489_p2                                 |     |        | match_len_3             | add       | fabric                   | 0       |
+|     match_loc_4_fu_495_p2                                 |     |        | match_loc_4             | add       | fabric                   | 0       |
+|  + lz4Compress_4096_1_s                                   | 0   |        |                         |           |                          |         |
+|   + lz4CompressPart1_4096_1_s                             | 0   |        |                         |           |                          |         |
+|     icmp_ln51_fu_153_p2                                   |     |        | icmp_ln51               | seteq     | auto                     | 0       |
+|     sub_fu_159_p2                                         |     |        | sub                     | add       | fabric                   | 0       |
+|    + lz4CompressPart1_4096_1_Pipeline_lz4_divide          | 0   |        |                         |           |                          |         |
+|      icmp_ln61_fu_180_p2                                  |     |        | icmp_ln61               | setlt     | auto                     | 0       |
+|      icmp_ln68_fu_185_p2                                  |     |        | icmp_ln68               | setlt     | auto                     | 0       |
+|      icmp_ln77_fu_225_p2                                  |     |        | icmp_ln77               | seteq     | auto                     | 0       |
+|      icmp_ln92_fu_231_p2                                  |     |        | icmp_ln92               | setne     | auto                     | 0       |
+|      lit_count_3_fu_242_p2                                |     |        | lit_count_3             | add       | fabric                   | 0       |
+|      match_len_fu_281_p2                                  |     |        | match_len               | add       | fabric                   | 0       |
+|      select_ln92_fu_258_p3                                |     |        | select_ln92             | select    | auto_sel                 | 0       |
+|      i_9_fu_270_p2                                        |     |        | i_9                     | add       | fabric                   | 0       |
+|   + lz4CompressPart2                                      | 0   |        |                         |           |                          |         |
+|    + lz4CompressPart2_Pipeline_lz4_compress               | 0   |        |                         |           |                          |         |
+|      icmp_ln144_fu_343_p2                                 |     |        | icmp_ln144              | setlt     | auto                     | 0       |
+|      xor_ln144_fu_348_p2                                  |     |        | xor_ln144               | xor       | auto                     | 0       |
+|      or_ln144_fu_354_p2                                   |     |        | or_ln144                | or        | auto                     | 0       |
+|      match_len_ge_255_fu_393_p2                           |     |        | match_len_ge_255        | setgt     | auto                     | 0       |
+|      outValue_76_fu_403_p3                                |     |        | outValue_76             | select    | auto_sel                 | 0       |
+|      match_length_19_fu_411_p2                            |     |        | match_length_19         | add       | fabric                   | 0       |
+|      match_length_20_fu_417_p3                            |     |        | match_length_20         | select    | auto_sel                 | 0       |
+|      select_ln251_1_fu_425_p3                             |     |        | select_ln251_1          | select    | auto_sel                 | 0       |
+|      readOffsetFlag_3_fu_433_p2                           |     |        | readOffsetFlag_3        | xor       | auto                     | 0       |
+|      select_ln245_fu_458_p3                               |     |        | select_ln245            | select    | auto_sel                 | 0       |
+|      readOffsetFlag_2_fu_466_p2                           |     |        | readOffsetFlag_2        | xor       | auto                     | 0       |
+|      write_lit_length_4_fu_487_p2                         |     |        | write_lit_length_4      | add       | fabric                   | 0       |
+|      icmp_ln232_fu_493_p2                                 |     |        | icmp_ln232              | seteq     | auto                     | 0       |
+|      select_ln233_fu_499_p3                               |     |        | select_ln233            | select    | auto_sel                 | 0       |
+|      next_state_2_fu_507_p3                               |     |        | next_state_2            | select    | auto_sel                 | 0       |
+|      readOffsetFlag_1_fu_519_p2                           |     |        | readOffsetFlag_1        | and       | auto                     | 0       |
+|      lit_len_ge_255_fu_539_p2                             |     |        | lit_len_ge_255          | setgt     | auto                     | 0       |
+|      outValue_72_fu_549_p3                                |     |        | outValue_72             | select    | auto_sel                 | 0       |
+|      lit_length_4_fu_557_p2                               |     |        | lit_length_4            | add       | fabric                   | 0       |
+|      lit_length_5_fu_563_p3                               |     |        | lit_length_5            | select    | auto_sel                 | 0       |
+|      select_ln132_fu_571_p3                               |     |        | select_ln132            | select    | auto_sel                 | 0       |
+|      add_ln169_1_fu_603_p2                                |     |        | add_ln169_1             | add       | fabric                   | 0       |
+|      icmp_ln171_fu_615_p2                                 |     |        | icmp_ln171              | seteq     | auto                     | 0       |
+|      icmp_ln171_6_fu_621_p2                               |     |        | icmp_ln171_6            | seteq     | auto                     | 0       |
+|      is_special_end_fu_627_p2                             |     |        | is_special_end          | and       | auto                     | 0       |
+|      or_ln172_fu_633_p2                                   |     |        | or_ln172                | or        | auto                     | 0       |
+|      is_normal_end_fu_639_p2                              |     |        | is_normal_end           | seteq     | auto                     | 0       |
+|      inIdx_5_fu_645_p3                                    |     |        | inIdx_5                 | select    | auto_sel                 | 0       |
+|      or_ln181_fu_652_p2                                   |     |        | or_ln181                | or        | auto                     | 0       |
+|      lit_ending_3_fu_658_p2                               |     |        | lit_ending_3            | or        | auto                     | 0       |
+|      lit_len_ge_15_fu_664_p2                              |     |        | lit_len_ge_15           | setgt     | auto                     | 0       |
+|      lit_len_gt_0_fu_670_p2                               |     |        | lit_len_gt_0            | setne     | auto                     | 0       |
+|      select_ln187_fu_686_p3                               |     |        | select_ln187            | select    | auto_sel                 | 0       |
+|      select_ln186_fu_694_p3                               |     |        | select_ln186            | select    | auto_sel                 | 0       |
+|      lit_length_2_fu_702_p2                               |     |        | lit_length_2            | add       | fabric                   | 0       |
+|      lit_length_3_fu_708_p3                               |     |        | lit_length_3            | select    | auto_sel                 | 0       |
+|      select_ln190_1_fu_716_p3                             |     |        | select_ln190_1          | select    | auto_sel                 | 0       |
+|      next_state_1_fu_724_p3                               |     |        | next_state_1            | select    | auto_sel                 | 0       |
+|      match_len_ge_15_fu_736_p2                            |     |        | match_len_ge_15         | setgt     | auto                     | 0       |
+|      select_ln205_fu_746_p3                               |     |        | select_ln205            | select    | auto_sel                 | 0       |
+|      match_length_17_fu_762_p2                            |     |        | match_length_17         | add       | fabric                   | 0       |
+|      match_length_18_fu_768_p3                            |     |        | match_length_18         | select    | auto_sel                 | 0       |
+|      match_offset_plus_one_1_fu_776_p2                    |     |        | match_offset_plus_one_1 | add       | fabric                   | 0       |
+|      should_write_fu_826_p2                               |     |        | should_write            | setlt     | auto                     | 0       |
+|      compressedSize_2_fu_831_p2                           |     |        | compressedSize_2        | add       | fabric                   | 0       |
++-----------------------------------------------------------+-----+--------+-------------------------+-----------+--------------------------+---------+
+
+
+================================================================
+== Storage Report
+================================================================
++--------------------------------------------------------------------------------+---------------+-------------+------+------+--------+--------------------------------------------------------------------------+------+---------+------------------+
+| Name                                                                           | Usage         | Type        | BRAM | URAM | Pragma | Variable                                                                 | Impl | Latency | Bitwidth, Depth, |
+|                                                                                |               |             |      |      |        |                                                                          |      |         | Banks            |
++--------------------------------------------------------------------------------+---------------+-------------+------+------+--------+--------------------------------------------------------------------------+------+---------+------------------+
+| + lz4CompressEngineRun                                                         |               |             | 104  | 0    |        |                                                                          |      |         |                  |
+|   compressdStream_U                                                            | fifo channel  | stream      |      |      |        | compressdStream                                                          | srl  | 0       | 32, 8, 1         |
+|   input_size_c2_U                                                              | fifo channel  | scalar prop |      |      |        | input_size_c2                                                            | srl  | 0       | 32, 2, 1         |
+|   bestMatchStream_U                                                            | fifo channel  | stream      |      |      |        | bestMatchStream                                                          | srl  | 0       | 32, 8, 1         |
+|   input_size_c1_U                                                              | fifo channel  | scalar prop |      |      |        | input_size_c1                                                            | srl  | 0       | 32, 2, 1         |
+|   boosterStream_U                                                              | fifo channel  | stream      |      |      |        | boosterStream                                                            | srl  | 0       | 32, 8, 1         |
+|   input_size_c_U                                                               | fifo channel  | scalar prop |      |      |        | input_size_c                                                             | srl  | 0       | 32, 2, 1         |
+|  + lzCompress_6_4_65536_6_1_1024_64_s                                          |               |             | 96   | 0    |        |                                                                          |      |         |                  |
+|   + lzCompress_6_4_65536_6_1_1024_64_Pipeline_lz_compress                      |               |             | 96   | 0    |        |                                                                          |      |         |                  |
+|     void_lzCompress_stream_ap_uint_0_stream_ap_uint_32_0_unsigned_int_dict_7_U | ram_t2p       |             | 12   |      | pragma | void_lzCompress_stream_ap_uint_0_stream_ap_uint_32_0_unsigned_int_dict_7 | bram | 1       | 432, 128, 1      |
+|     void_lzCompress_stream_ap_uint_0_stream_ap_uint_32_0_unsigned_int_dict_6_U | ram_t2p       |             | 12   |      | pragma | void_lzCompress_stream_ap_uint_0_stream_ap_uint_32_0_unsigned_int_dict_6 | bram | 1       | 432, 128, 1      |
+|     void_lzCompress_stream_ap_uint_0_stream_ap_uint_32_0_unsigned_int_dict_5_U | ram_t2p       |             | 12   |      | pragma | void_lzCompress_stream_ap_uint_0_stream_ap_uint_32_0_unsigned_int_dict_5 | bram | 1       | 432, 128, 1      |
+|     void_lzCompress_stream_ap_uint_0_stream_ap_uint_32_0_unsigned_int_dict_4_U | ram_t2p       |             | 12   |      | pragma | void_lzCompress_stream_ap_uint_0_stream_ap_uint_32_0_unsigned_int_dict_4 | bram | 1       | 432, 128, 1      |
+|     void_lzCompress_stream_ap_uint_0_stream_ap_uint_32_0_unsigned_int_dict_3_U | ram_t2p       |             | 12   |      | pragma | void_lzCompress_stream_ap_uint_0_stream_ap_uint_32_0_unsigned_int_dict_3 | bram | 1       | 432, 128, 1      |
+|     void_lzCompress_stream_ap_uint_0_stream_ap_uint_32_0_unsigned_int_dict_2_U | ram_t2p       |             | 12   |      | pragma | void_lzCompress_stream_ap_uint_0_stream_ap_uint_32_0_unsigned_int_dict_2 | bram | 1       | 432, 128, 1      |
+|     void_lzCompress_stream_ap_uint_0_stream_ap_uint_32_0_unsigned_int_dict_1_U | ram_t2p       |             | 12   |      | pragma | void_lzCompress_stream_ap_uint_0_stream_ap_uint_32_0_unsigned_int_dict_1 | bram | 1       | 432, 128, 1      |
+|     void_lzCompress_stream_ap_uint_0_stream_ap_uint_32_0_unsigned_int_dict_U   | ram_t2p       |             | 12   |      | pragma | void_lzCompress_stream_ap_uint_0_stream_ap_uint_32_0_unsigned_int_dict   | bram | 1       | 432, 128, 1      |
+|  + lzBooster_255_16384_64_s                                                    |               |             | 8    | 0    |        |                                                                          |      |         |                  |
+|   + lzBooster_255_16384_64_Pipeline_lz_booster                                 |               |             | 8    | 0    |        |                                                                          |      |         |                  |
+|     local_mem_U                                                                | ram_s2p array |             | 8    |      |        | local_mem                                                                | auto | 1       | 8, 16384, 1      |
+|  + lz4Compress_4096_1_s                                                        |               |             | 0    | 0    |        |                                                                          |      |         |                  |
+|    lit_outStream_U                                                             | fifo channel  | stream      |      |      |        | lit_outStream                                                            | srl  | 0       | 8, 512, 1        |
+|    lenOffset_Stream_U                                                          | fifo channel  | stream      |      |      |        | lenOffset_Stream                                                         | srl  | 0       | 64, 64, 1        |
+|    input_size_c_U                                                              | fifo channel  | scalar prop |      |      |        | input_size_c                                                             | srl  | 0       | 32, 2, 1         |
++--------------------------------------------------------------------------------+---------------+-------------+------+------+--------+--------------------------------------------------------------------------+------+---------+------------------+
+
+
+================================================================
+== Pragma Report
+================================================================
+* Pragmas with Warnings
++-------------+---------------+-----------------------------------------------------------+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| Type        | Options       | Location                                                  | Messages                                                                                                                                                                                                                                                                                              |
++-------------+---------------+-----------------------------------------------------------+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| performance | target_ti = 1 | ../../include/hw/lz4_compress.hpp:64 in lz4compresspart1  | Cannot apply performance pragma for loop 'lz4_divide' (/home/fermata/Development/FPGA/hlstrack2025/data_compression/L1/include/hw/lz4_compress.hpp:61:3) in function 'xf::compression::details::lz4CompressPart1<4096, 1>'due to variable loop trip count. Please add pragma loop_tripcount max value |
+| performance | target_tl = 1 | ../../include/hw/lz4_compress.hpp:65 in lz4compresspart1  | there are more than one pragma performance in the loop scope, ignore the pragma                                                                                                                                                                                                                       |
+| performance | target_ti = 1 | ../../include/hw/lz4_compress.hpp:147 in lz4compresspart2 | Cannot apply performance pragma for loop 'lz4_compress' (/home/fermata/Development/FPGA/hlstrack2025/data_compression/L1/include/hw/lz4_compress.hpp:144:3) in function 'xf::compression::details::lz4CompressPart2'due to variable loop trip count. Please add pragma loop_tripcount max value       |
+| performance | target_tl = 2 | ../../include/hw/lz4_compress.hpp:148 in lz4compresspart2 | there are more than one pragma performance in the loop scope, ignore the pragma                                                                                                                                                                                                                       |
++-------------+---------------+-----------------------------------------------------------+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+
+* Valid Pragma Syntax
++-----------------+--------------------------------------------------------+---------------------------------------------------------------------+
+| Type            | Options                                                | Location                                                            |
++-----------------+--------------------------------------------------------+---------------------------------------------------------------------+
+| unroll          |                                                        | ../../include/hw/compress_utils.hpp:42 in countsetbits              |
+| pipeline        | II = 1                                                 | ../../include/hw/lz4_compress.hpp:62 in lz4compresspart1            |
+| pipeline        | II = 1                                                 | ../../include/hw/lz4_compress.hpp:145 in lz4compresspart2           |
+| stream          | variable = lit_outStream depth = 512                   | ../../include/hw/lz4_compress.hpp:311 in lz4compress                |
+| bind_storage    | variable = lit_outStream type = FIFO impl = SRL        | ../../include/hw/lz4_compress.hpp:312 in lz4compress                |
+| stream          | variable = lenOffset_Stream depth = 64                 | ../../include/hw/lz4_compress.hpp:316 in lz4compress                |
+| bind_storage    | variable = lenOffset_Stream type = FIFO impl = SRL     | ../../include/hw/lz4_compress.hpp:317 in lz4compress                |
+| dataflow        |                                                        | ../../include/hw/lz4_compress.hpp:319 in lz4compress                |
+| stream          | variable = compressdStream depth = 8                   | ../../include/hw/lz4_compress.hpp:339 in hlslz4core                 |
+| stream          | variable = bestMatchStream depth = 8                   | ../../include/hw/lz4_compress.hpp:340 in hlslz4core                 |
+| stream          | variable = boosterStream depth = 8                     | ../../include/hw/lz4_compress.hpp:341 in hlslz4core                 |
+| bind_storage    | variable = compressdStream type = FIFO impl = SRL      | ../../include/hw/lz4_compress.hpp:343 in hlslz4core                 |
+| bind_storage    | variable = boosterStream type = FIFO impl = SRL        | ../../include/hw/lz4_compress.hpp:344 in hlslz4core                 |
+| dataflow        |                                                        | ../../include/hw/lz4_compress.hpp:346 in hlslz4core                 |
+| stream          | variable = outStreamEos depth = 2                      | ../../include/hw/lz4_compress.hpp:370 in hlslz4                     |
+| stream          | variable = inStream depth = c_gmemBurstSize            | ../../include/hw/lz4_compress.hpp:371 in hlslz4                     |
+| stream          | variable = outStream depth = c_gmemBurstSize           | ../../include/hw/lz4_compress.hpp:372 in hlslz4                     |
+| bind_storage    | variable = outStreamEos type = FIFO impl = SRL         | ../../include/hw/lz4_compress.hpp:374 in hlslz4                     |
+| bind_storage    | variable = inStream type = FIFO impl = SRL             | ../../include/hw/lz4_compress.hpp:375 in hlslz4                     |
+| bind_storage    | variable = outStream type = FIFO impl = SRL            | ../../include/hw/lz4_compress.hpp:376 in hlslz4                     |
+| dataflow        |                                                        | ../../include/hw/lz4_compress.hpp:380 in hlslz4                     |
+| unroll          |                                                        | ../../include/hw/lz4_compress.hpp:386 in hlslz4                     |
+| array_partition | variable = input_block_size dim = 0 complete           | ../../include/hw/lz4_compress.hpp:416 in lz4compressmm              |
+| array_partition | variable = input_idx dim = 0 complete                  | ../../include/hw/lz4_compress.hpp:417 in lz4compressmm              |
+| array_partition | variable = output_idx dim = 0 complete                 | ../../include/hw/lz4_compress.hpp:418 in lz4compressmm              |
+| array_partition | variable = output_block_size dim = 0 complete          | ../../include/hw/lz4_compress.hpp:419 in lz4compressmm              |
+| array_partition | variable = max_lit_limit dim = 0 complete              | ../../include/hw/lz4_compress.hpp:420 in lz4compressmm              |
+| bind_storage    | variable = dict type = RAM_T2P impl = BRAM             | ../../include/hw/lz_compress.hpp:77 in lzcompress                   |
+| array_partition | variable = dict cyclic factor = 8                      | ../../include/hw/lz_compress.hpp:78 in lzcompress                   |
+| unroll          |                                                        | ../../include/hw/lz_compress.hpp:92 in lzcompress                   |
+| unroll          |                                                        | ../../include/hw/lz_compress.hpp:101 in lzcompress                  |
+| array_partition | variable = present_window complete                     | ../../include/hw/lz_compress.hpp:110 in lzcompress                  |
+| pipeline        | off                                                    | ../../include/hw/lz_compress.hpp:112 in lzcompress                  |
+| pipeline        | II = 1                                                 | ../../include/hw/lz_compress.hpp:117 in lzcompress                  |
+| dependence      | variable = dict inter false                            | ../../include/hw/lz_compress.hpp:118 in lzcompress                  |
+| unroll          |                                                        | ../../include/hw/lz_compress.hpp:122 in lzcompress                  |
+| unroll          |                                                        | ../../include/hw/lz_compress.hpp:139 in lzcompress                  |
+| unroll          |                                                        | ../../include/hw/lz_compress.hpp:152 in lzcompress                  |
+| unroll          |                                                        | ../../include/hw/lz_compress.hpp:161 in lzcompress                  |
+| unroll          |                                                        | ../../include/hw/lz_compress.hpp:192 in lzcompress                  |
+| unroll          |                                                        | ../../include/hw/lz_compress.hpp:201 in lzcompress                  |
+| bind_storage    | variable = dict type = RAM_T2P impl = BRAM latency = 1 | ../../include/hw/lz_compress.hpp:256 in lzcompress                  |
+| array_partition | variable = dict cyclic factor = 4                      | ../../include/hw/lz_compress.hpp:257 in lzcompress                  |
+| array_partition | variable = present_window complete                     | ../../include/hw/lz_compress.hpp:261 in lzcompress                  |
+| stream          | variable = lclBufStream depth = c_fifo_depth           | ../../include/hw/lz_compress.hpp:263 in lzcompress                  |
+| bind_storage    | variable = lclBufStream type = fifo impl = srl         | ../../include/hw/lz_compress.hpp:264 in lzcompress                  |
+| unroll          |                                                        | ../../include/hw/lz_compress.hpp:278 in lzcompress                  |
+| pipeline        | II = 1                                                 | ../../include/hw/lz_compress.hpp:285 in lzcompress                  |
+| unroll          | FACTOR = 128                                           | ../../include/hw/lz_compress.hpp:286 in lzcompress                  |
+| pipeline        | II = 1                                                 | ../../include/hw/lz_compress.hpp:304 in lzcompress                  |
+| pipeline        | II = 1                                                 | ../../include/hw/lz_compress.hpp:313 in lzcompress                  |
+| pipeline        | II = 1                                                 | ../../include/hw/lz_compress.hpp:323 in lzcompress                  |
+| dependence      | variable = dict inter false                            | ../../include/hw/lz_compress.hpp:325 in lzcompress                  |
+| unroll          |                                                        | ../../include/hw/lz_compress.hpp:336 in lzcompress                  |
+| unroll          |                                                        | ../../include/hw/lz_compress.hpp:354 in lzcompress                  |
+| unroll          |                                                        | ../../include/hw/lz_compress.hpp:367 in lzcompress                  |
+| unroll          |                                                        | ../../include/hw/lz_compress.hpp:376 in lzcompress                  |
+| unroll          |                                                        | ../../include/hw/lz_compress.hpp:409 in lzcompress                  |
+| unroll          |                                                        | ../../include/hw/lz_compress.hpp:417 in lzcompress                  |
+| unroll          |                                                        | ../../include/hw/lz_optional.hpp:69 in lz77divide                   |
+| unroll          |                                                        | ../../include/hw/lz_optional.hpp:75 in lz77divide                   |
+| loop_tripcount  | min = 1048576 max = 1048576                            | ../../include/hw/lz_optional.hpp:90 in lz77divide                   |
+| pipeline        | II = 1                                                 | ../../include/hw/lz_optional.hpp:91 in lz77divide                   |
+| dependence      | variable = lcl_dyn_ltree inter false                   | ../../include/hw/lz_optional.hpp:92 in lz77divide                   |
+| dependence      | variable = lcl_dyn_dtree inter false                   | ../../include/hw/lz_optional.hpp:93 in lz77divide                   |
+| unroll          |                                                        | ../../include/hw/lz_optional.hpp:126 in lz77divide                  |
+| unroll          |                                                        | ../../include/hw/lz_optional.hpp:131 in lz77divide                  |
+| bind_storage    | variable = lcl_dyn_ltree type = ram_2p impl = LUTRAM   | ../../include/hw/lz_optional.hpp:156 in lz77dividestream            |
+| bind_storage    | variable = lcl_dyn_dtree type = ram_2p impl = LUTRAM   | ../../include/hw/lz_optional.hpp:157 in lz77dividestream            |
+| loop_tripcount  | min = 1048576 max = 1048576                            | ../../include/hw/lz_optional.hpp:177 in lz77dividestream            |
+| pipeline        | II = 1                                                 | ../../include/hw/lz_optional.hpp:178 in lz77dividestream            |
+| dependence      | variable = lcl_dyn_ltree inter false                   | ../../include/hw/lz_optional.hpp:179 in lz77dividestream            |
+| dependence      | variable = lcl_dyn_dtree inter false                   | ../../include/hw/lz_optional.hpp:180 in lz77dividestream            |
+| pipeline        | II = 1                                                 | ../../include/hw/lz_optional.hpp:228 in lz77dividestream            |
+| pipeline        | II = 1                                                 | ../../include/hw/lz_optional.hpp:235 in lz77dividestream            |
+| loop_tripcount  | min = 1048576 max = 1048576                            | ../../include/hw/lz_optional.hpp:267 in lz77dividestatic            |
+| pipeline        | II = 1                                                 | ../../include/hw/lz_optional.hpp:268 in lz77dividestatic            |
+| array_partition | variable = compare_window complete                     | ../../include/hw/lz_optional.hpp:330 in lzbestmatchfilter           |
+| unroll          |                                                        | ../../include/hw/lz_optional.hpp:334 in lzbestmatchfilter           |
+| pipeline        | II = 1                                                 | ../../include/hw/lz_optional.hpp:340 in lzbestmatchfilter           |
+| unroll          |                                                        | ../../include/hw/lz_optional.hpp:344 in lzbestmatchfilter           |
+| array_partition | variable = compareLen complete                         | ../../include/hw/lz_optional.hpp:354 in lzbestmatchfilter           |
+| array_partition | variable = invalidate complete                         | ../../include/hw/lz_optional.hpp:356 in lzbestmatchfilter           |
+| unroll          |                                                        | ../../include/hw/lz_optional.hpp:360 in lzbestmatchfilter           |
+| unroll          |                                                        | ../../include/hw/lz_optional.hpp:366 in lzbestmatchfilter           |
+| unroll          |                                                        | ../../include/hw/lz_optional.hpp:384 in lzbestmatchfilter           |
+| pipeline        | II = 1                                                 | ../../include/hw/lz_optional.hpp:411 in lzbestmatchfilter           |
+| stream          | variable = lclBufStream depth = c_fifo_depth           | ../../include/hw/lz_optional.hpp:469 in lzbooster                   |
+| bind_storage    | variable = lclBufStream type = fifo impl = srl         | ../../include/hw/lz_optional.hpp:470 in lzbooster                   |
+| pipeline        | II = 1                                                 | ../../include/hw/lz_optional.hpp:495 in lzbooster                   |
+| pipeline        | II = 1                                                 | ../../include/hw/lz_optional.hpp:503 in lzbooster                   |
+| dependence      | variable = local_mem inter false                       | ../../include/hw/lz_optional.hpp:505 in lzbooster                   |
+| pipeline        | II = 1                                                 | ../../include/hw/lz_optional.hpp:564 in lzbooster                   |
+| pipeline        | II = 1                                                 | ../../include/hw/lz_optional.hpp:611 in lzbooster                   |
+| dependence      | variable = local_mem inter false                       | ../../include/hw/lz_optional.hpp:612 in lzbooster                   |
+| unroll          |                                                        | ../../include/hw/lz_optional.hpp:661 in lzbooster                   |
+| pipeline        | II = 1                                                 | ../../include/hw/lz_optional.hpp:688 in lzfilter                    |
+| unroll          |                                                        | ../../include/hw/lz_optional.hpp:701 in lzfilter                    |
+| array_partition | variable = local_buffer dim = 1 complete               | ../../include/hw/mm2s.hpp:79 in mm2snb                              |
+| bind_storage    | variable = local_buffer type = RAM_2P impl = LUTRAM    | ../../include/hw/mm2s.hpp:80 in mm2snb                              |
+| array_partition | variable = read_idx dim = 0 complete                   | ../../include/hw/mm2s.hpp:86 in mm2snb                              |
+| array_partition | variable = write_idx dim = 0 complete                  | ../../include/hw/mm2s.hpp:87 in mm2snb                              |
+| array_partition | variable = read_size dim = 0 complete                  | ../../include/hw/mm2s.hpp:88 in mm2snb                              |
+| unroll          |                                                        | ../../include/hw/mm2s.hpp:92 in mm2snb                              |
+| pipeline        | II = 1                                                 | ../../include/hw/mm2s.hpp:111 in mm2snb                             |
+| pipeline        | II = 1                                                 | ../../include/hw/mm2s.hpp:125 in mm2snb                             |
+| unroll          |                                                        | ../../include/hw/mm2s.hpp:127 in mm2snb                             |
+| unroll          |                                                        | ../../include/hw/mm2s.hpp:136 in mm2snb                             |
+| array_partition | variable = read_idx dim = 0 complete                   | ../../include/hw/mm2s.hpp:179 in mm2multstreamsimple                |
+| array_partition | variable = read_size dim = 0 complete                  | ../../include/hw/mm2s.hpp:180 in mm2multstreamsimple                |
+| array_partition | variable = input_size dim = 0 complete                 | ../../include/hw/mm2s.hpp:181 in mm2multstreamsimple                |
+| unroll          |                                                        | ../../include/hw/mm2s.hpp:184 in mm2multstreamsimple                |
+| pipeline        | off                                                    | ../../include/hw/mm2s.hpp:194 in mm2multstreamsimple                |
+| unroll          |                                                        | ../../include/hw/mm2s.hpp:222 in mm2multstreamsimple                |
+| pipeline        | II = 1                                                 | ../../include/hw/mm2s.hpp:254 in mm2multstreamdownsizer             |
+| stream          | variable = outStreamV depth = c_depthOutStreamV        | ../../include/hw/mm2s.hpp:289 in mm2multstreamsize                  |
+| stream          | variable = outStreamVSize depth = 3                    | ../../include/hw/mm2s.hpp:290 in mm2multstreamsize                  |
+| bind_storage    | variable = outStreamV type = FIFO impl = SRL           | ../../include/hw/mm2s.hpp:291 in mm2multstreamsize                  |
+| dataflow        |                                                        | ../../include/hw/mm2s.hpp:293 in mm2multstreamsize                  |
+| unroll          |                                                        | ../../include/hw/mm2s.hpp:298 in mm2multstreamsize                  |
+| pipeline        | II = 1                                                 | ../../include/hw/mm2s.hpp:346 in mm2singlestream                    |
+| pipeline        | II = 1                                                 | ../../include/hw/mm2s.hpp:381 in mm2streamdownsizer                 |
+| stream          | variable = outStreamV depth = c_depthOutStreamV        | ../../include/hw/mm2s.hpp:416 in mm2stream                          |
+| stream          | variable = outStreamVSize depth = 2                    | ../../include/hw/mm2s.hpp:417 in mm2stream                          |
+| bind_storage    | variable = outStreamV type = FIFO impl = SRL           | ../../include/hw/mm2s.hpp:418 in mm2stream                          |
+| dataflow        |                                                        | ../../include/hw/mm2s.hpp:420 in mm2stream                          |
+| array_partition | variable = local_buffer dim = 1 complete               | ../../include/hw/mm2s.hpp:448 in mm2snbroundoff                     |
+| bind_storage    | variable = local_buffer type = RAM_2P impl = LUTRAM    | ../../include/hw/mm2s.hpp:449 in mm2snbroundoff                     |
+| array_partition | variable = read_idx dim = 0 complete                   | ../../include/hw/mm2s.hpp:455 in mm2snbroundoff                     |
+| array_partition | variable = write_idx dim = 0 complete                  | ../../include/hw/mm2s.hpp:456 in mm2snbroundoff                     |
+| array_partition | variable = read_size dim = 0 complete                  | ../../include/hw/mm2s.hpp:457 in mm2snbroundoff                     |
+| unroll          |                                                        | ../../include/hw/mm2s.hpp:461 in mm2snbroundoff                     |
+| pipeline        | II = 1                                                 | ../../include/hw/mm2s.hpp:486 in mm2snbroundoff                     |
+| pipeline        | II = 1                                                 | ../../include/hw/mm2s.hpp:500 in mm2snbroundoff                     |
+| unroll          |                                                        | ../../include/hw/mm2s.hpp:502 in mm2snbroundoff                     |
+| unroll          |                                                        | ../../include/hw/mm2s.hpp:511 in mm2snbroundoff                     |
+| pipeline        | II = 1                                                 | ../../include/hw/mm2s.hpp:545 in mm2ssimple                         |
+| pipeline        | II = 1                                                 | ../../include/hw/mm2s.hpp:579 in mm2ssimple                         |
+| pipeline        | II = 1                                                 | ../../include/hw/mm2s.hpp:612 in mm2ssimple                         |
+| pipeline        | II = 1                                                 | ../../include/hw/mm2s.hpp:651 in mm2ssimple                         |
+| pipeline        | II = 1                                                 | ../../include/hw/mm2s.hpp:698 in mm2stream                          |
+| pipeline        | II = 1                                                 | ../../include/hw/s2mm.hpp:89 in s2mmaxi                             |
+| pipeline        | II = 1                                                 | ../../include/hw/s2mm.hpp:129 in stream2mm                          |
+| array_partition | variable = write_size dim = 0 complete                 | ../../include/hw/s2mm.hpp:171 in multstream2mmsize                  |
+| array_partition | variable = base_addr dim = 0 complete                  | ../../include/hw/s2mm.hpp:172 in multstream2mmsize                  |
+| unroll          |                                                        | ../../include/hw/s2mm.hpp:176 in multstream2mmsize                  |
+| pipeline        | II = 1                                                 | ../../include/hw/s2mm.hpp:194 in multstream2mmsize                  |
+| pipeline        | II = 1                                                 | ../../include/hw/s2mm.hpp:203 in multstream2mmsize                  |
+| pipeline        | II = 1                                                 | ../../include/hw/s2mm.hpp:239 in stream2mmupsizer                   |
+| stream          | variable = outStreamV depth = c_depthOutStreamV        | ../../include/hw/s2mm.hpp:290 in multstream2mm                      |
+| stream          | variable = outStreamVSize depth = 2                    | ../../include/hw/s2mm.hpp:291 in multstream2mm                      |
+| bind_storage    | variable = outStreamV type = FIFO impl = SRL           | ../../include/hw/s2mm.hpp:292 in multstream2mm                      |
+| dataflow        |                                                        | ../../include/hw/s2mm.hpp:294 in multstream2mm                      |
+| unroll          |                                                        | ../../include/hw/s2mm.hpp:297 in multstream2mm                      |
+| array_partition | variable = input_size dim = 0 complete                 | ../../include/hw/s2mm.hpp:337 in s2mmnb                             |
+| array_partition | variable = read_size dim = 0 complete                  | ../../include/hw/s2mm.hpp:338 in s2mmnb                             |
+| array_partition | variable = write_size dim = 0 complete                 | ../../include/hw/s2mm.hpp:339 in s2mmnb                             |
+| array_partition | variable = write_idx dim = 0 complete                  | ../../include/hw/s2mm.hpp:340 in s2mmnb                             |
+| array_partition | variable = burst_size dim = 0 complete                 | ../../include/hw/s2mm.hpp:341 in s2mmnb                             |
+| array_partition | variable = local_buffer dim = 1 complete               | ../../include/hw/s2mm.hpp:345 in s2mmnb                             |
+| bind_storage    | variable = local_buffer type = RAM_2P impl = LUTRAM    | ../../include/hw/s2mm.hpp:346 in s2mmnb                             |
+| unroll          |                                                        | ../../include/hw/s2mm.hpp:350 in s2mmnb                             |
+| pipeline        | II = 1                                                 | ../../include/hw/s2mm.hpp:362 in s2mmnb                             |
+| unroll          |                                                        | ../../include/hw/s2mm.hpp:364 in s2mmnb                             |
+| pipeline        | II = 1                                                 | ../../include/hw/s2mm.hpp:394 in s2mmnb                             |
+| unroll          |                                                        | ../../include/hw/s2mm.hpp:403 in s2mmnb                             |
+| array_partition | variable = input_size dim = 0 complete                 | ../../include/hw/s2mm.hpp:442 in s2mmnb                             |
+| array_partition | variable = read_size dim = 0 complete                  | ../../include/hw/s2mm.hpp:443 in s2mmnb                             |
+| array_partition | variable = write_size dim = 0 complete                 | ../../include/hw/s2mm.hpp:444 in s2mmnb                             |
+| array_partition | variable = write_idx dim = 0 complete                  | ../../include/hw/s2mm.hpp:445 in s2mmnb                             |
+| array_partition | variable = burst_size dim = 0 complete                 | ../../include/hw/s2mm.hpp:446 in s2mmnb                             |
+| array_partition | variable = local_buffer dim = 1 complete               | ../../include/hw/s2mm.hpp:450 in s2mmnb                             |
+| bind_storage    | variable = local_buffer type = RAM_2P impl = LUTRAM    | ../../include/hw/s2mm.hpp:451 in s2mmnb                             |
+| unroll          |                                                        | ../../include/hw/s2mm.hpp:455 in s2mmnb                             |
+| pipeline        | II = 1                                                 | ../../include/hw/s2mm.hpp:467 in s2mmnb                             |
+| unroll          |                                                        | ../../include/hw/s2mm.hpp:469 in s2mmnb                             |
+| pipeline        | II = 1                                                 | ../../include/hw/s2mm.hpp:500 in s2mmnb                             |
+| unroll          |                                                        | ../../include/hw/s2mm.hpp:509 in s2mmnb                             |
+| pipeline        |                                                        | ../../include/hw/s2mm.hpp:531 in s2mmsizewrite                      |
+| pipeline        |                                                        | ../../include/hw/s2mm.hpp:537 in s2mmsizewrite                      |
+| pipeline        | II = 1                                                 | ../../include/hw/s2mm.hpp:574 in s2mmeossimple                      |
+| pipeline        | II = 1                                                 | ../../include/hw/s2mm.hpp:585 in s2mmeossimple                      |
+| pipeline        | II = 1                                                 | ../../include/hw/s2mm.hpp:616 in s2mmeosstreamsimple                |
+| pipeline        | II = 1                                                 | ../../include/hw/s2mm.hpp:649 in s2mmwithsize                       |
+| pipeline        | II = 1                                                 | ../../include/hw/s2mm.hpp:685 in s2mmeossimple                      |
+| pipeline        | II = 1                                                 | ../../include/hw/s2mm.hpp:722 in s2mmeossimple                      |
+| pipeline        | II = 1                                                 | ../../include/hw/s2mm.hpp:751 in s2mmsimple                         |
+| pipeline        | II = 1                                                 | ../../include/hw/s2mm.hpp:775 in s2mmstreamsimple                   |
+| pipeline        | II = 1                                                 | ../../include/hw/s2mm.hpp:794 in s2mm                               |
+| pipeline        | II = 1                                                 | ../../include/hw/stream_downsizer.hpp:53 in receivebuffer           |
+| pipeline        | II = 1                                                 | ../../include/hw/stream_downsizer.hpp:86 in bufferdownsizer         |
+| pipeline        | II = 1                                                 | ../../include/hw/stream_downsizer.hpp:149 in bufferdownsizer        |
+| pipeline        | II = 1                                                 | ../../include/hw/stream_downsizer.hpp:187 in bufferdownsizer        |
+| pipeline        | II = 1                                                 | ../../include/hw/stream_downsizer.hpp:224 in bufferdownsizervec     |
+| unroll          |                                                        | ../../include/hw/stream_downsizer.hpp:229 in bufferdownsizervec     |
+| pipeline        | II = 1                                                 | ../../include/hw/stream_downsizer.hpp:263 in streamdownsizereos     |
+| pipeline        | II = 1                                                 | ../../include/hw/stream_downsizer.hpp:289 in simplestreamdownsizer  |
+| pipeline        | II = 1                                                 | ../../include/hw/stream_downsizer.hpp:315 in streamdownsizersize    |
+| pipeline        | II = 1                                                 | ../../include/hw/stream_downsizer.hpp:341 in streamdownsizersize    |
+| pipeline        | II = 1                                                 | ../../include/hw/stream_downsizer.hpp:386 in streamdownsizer        |
+| pipeline        | II = 1                                                 | ../../include/hw/stream_downsizer.hpp:422 in streamdownsizerp2p     |
+| pipeline        | II = 1                                                 | ../../include/hw/stream_downsizer.hpp:452 in streamdownsizerp2pcomp |
+| pipeline        | II = 1                                                 | ../../include/hw/stream_upsizer.hpp:52 in sendbuffer                |
+| pipeline        | II = 1                                                 | ../../include/hw/stream_upsizer.hpp:86 in bufferupsizer             |
+| pipeline        | II = 1                                                 | ../../include/hw/stream_upsizer.hpp:129 in simpleupsizer            |
+| pipeline        | II = 1                                                 | ../../include/hw/stream_upsizer.hpp:179 in simplestreamupsizer      |
+| pipeline        | II = 1                                                 | ../../include/hw/stream_upsizer.hpp:231 in simplestreamupsizer      |
+| unroll          |                                                        | ../../include/hw/stream_upsizer.hpp:244 in simplestreamupsizer      |
+| loop_tripcount  | min = 0 max = c_inBytes                                | ../../include/hw/stream_upsizer.hpp:245 in simplestreamupsizer      |
+| pipeline        | II = 1                                                 | ../../include/hw/stream_upsizer.hpp:286 in streamupsizer            |
+| array_partition | variable = outBuffer_int dim = 1 complete              | ../../include/hw/stream_upsizer.hpp:327 in upsizereos               |
+| pipeline        | II = 1                                                 | ../../include/hw/stream_upsizer.hpp:334 in upsizereos               |
+| unroll          |                                                        | ../../include/hw/stream_upsizer.hpp:336 in upsizereos               |
+| pipeline        | II = 1                                                 | ../../include/hw/stream_upsizer.hpp:382 in upsizer_sizestream       |
+| pipeline        | II = 1                                                 | ../../include/hw/stream_upsizer.hpp:428 in streamupsizerp2p         |
+| stream          | variable = compressdStream depth = 8                   | lz4_compress_test.cpp:58 in lz4compressenginerun                    |
+| stream          | variable = bestMatchStream depth = 8                   | lz4_compress_test.cpp:59 in lz4compressenginerun                    |
+| stream          | variable = boosterStream depth = 8                     | lz4_compress_test.cpp:60 in lz4compressenginerun                    |
+| bind_storage    | variable = compressdStream type = FIFO impl = SRL      | lz4_compress_test.cpp:62 in lz4compressenginerun                    |
+| bind_storage    | variable = boosterStream type = FIFO impl = SRL        | lz4_compress_test.cpp:63 in lz4compressenginerun                    |
+| dataflow        |                                                        | lz4_compress_test.cpp:65 in lz4compressenginerun                    |
++-----------------+--------------------------------------------------------+---------------------------------------------------------------------+
+
+

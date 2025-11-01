@@ -1,0 +1,435 @@
+  **** HLS Build v2024.2 5238294
+INFO: [HLS 200-2005] Using work_dir /home/fermata/Development/FPGA/hlstrack2025/data_compression/L1/tests/lz4_compress/hls 
+INFO: [HLS 200-1505] Using default flow_target 'vivado'
+Resolution: For help on HLS 200-1505 see docs.xilinx.com/access/sources/dita/topic?Doc_Version=2024.2%20English&url=ug1448-hls-guidance&resourceid=200-1505.html
+INFO: [HLS 200-1465] Applying ini 'syn.file=lz4_compress_test.cpp' from /home/fermata/Development/FPGA/hlstrack2025/data_compression/L1/tests/lz4_compress/hls_config.cfg(6)
+INFO: [HLS 200-10] Adding design file '/home/fermata/Development/FPGA/hlstrack2025/data_compression/L1/tests/lz4_compress/lz4_compress_test.cpp' to the project
+INFO: [HLS 200-1465] Applying ini 'syn.file_cflags=lz4_compress_test.cpp,-I/home/fermata/Development/FPGA/hlstrack2025/data_compression/L1/include/hw' from /home/fermata/Development/FPGA/hlstrack2025/data_compression/L1/tests/lz4_compress/hls_config.cfg(7)
+INFO: [HLS 200-1465] Applying ini 'tb.file=lz4_compress_test.cpp' from /home/fermata/Development/FPGA/hlstrack2025/data_compression/L1/tests/lz4_compress/hls_config.cfg(9)
+INFO: [HLS 200-10] Adding test bench file '/home/fermata/Development/FPGA/hlstrack2025/data_compression/L1/tests/lz4_compress/lz4_compress_test.cpp' to the project
+INFO: [HLS 200-1465] Applying ini 'tb.file_cflags=lz4_compress_test.cpp,-I/home/fermata/Development/FPGA/hlstrack2025/data_compression/L1/include/hw' from /home/fermata/Development/FPGA/hlstrack2025/data_compression/L1/tests/lz4_compress/hls_config.cfg(10)
+INFO: [HLS 200-1465] Applying ini 'syn.top=lz4CompressEngineRun' from /home/fermata/Development/FPGA/hlstrack2025/data_compression/L1/tests/lz4_compress/hls_config.cfg(8)
+INFO: [HLS 200-1465] Applying ini 'flow_target=vivado' from /home/fermata/Development/FPGA/hlstrack2025/data_compression/L1/tests/lz4_compress/hls_config.cfg(5)
+INFO: [HLS 200-1505] Using flow_target 'vivado'
+Resolution: For help on HLS 200-1505 see docs.xilinx.com/access/sources/dita/topic?Doc_Version=2024.2%20English&url=ug1448-hls-guidance&resourceid=200-1505.html
+INFO: [HLS 200-1465] Applying ini 'clock=13.5' from /home/fermata/Development/FPGA/hlstrack2025/data_compression/L1/tests/lz4_compress/hls_config.cfg(3)
+INFO: [SYN 201-201] Setting up clock 'default' with a period of 13.5ns.
+INFO: [HLS 200-1465] Applying ini 'clock_uncertainty=10%' from /home/fermata/Development/FPGA/hlstrack2025/data_compression/L1/tests/lz4_compress/hls_config.cfg(4)
+INFO: [SYN 201-201] Setting up clock 'default' with an uncertainty of 1.35ns.
+INFO: [HLS 200-1465] Applying ini 'cosim.argv=/home/fermata/Development/FPGA/hlstrack2025/data_compression/L1/tests/lz4_compress/sample.txt /home/fermata/Development/FPGA/hlstrack2025/data_compression/L1/tests/lz4_compress/sample.txt.encoded' from /home/fermata/Development/FPGA/hlstrack2025/data_compression/L1/tests/lz4_compress/hls_config.cfg(16)
+INFO: [HLS 200-1465] Applying ini 'cosim.disable_dependency_check=true' from /home/fermata/Development/FPGA/hlstrack2025/data_compression/L1/tests/lz4_compress/hls_config.cfg(13)
+INFO: [HLS 200-1465] Applying ini 'csim.argv=/home/fermata/Development/FPGA/hlstrack2025/data_compression/L1/tests/lz4_compress/sample.txt /home/fermata/Development/FPGA/hlstrack2025/data_compression/L1/tests/lz4_compress/sample.txt.encoded' from /home/fermata/Development/FPGA/hlstrack2025/data_compression/L1/tests/lz4_compress/hls_config.cfg(14)
+INFO: [HLS 200-1465] Applying ini 'syn.compile.pragma_strict_mode=1' from /home/fermata/Development/FPGA/hlstrack2025/data_compression/L1/tests/lz4_compress/hls_config.cfg(12)
+INFO: [HLS 200-1465] Applying ini 'vivado.flow=impl' from /home/fermata/Development/FPGA/hlstrack2025/data_compression/L1/tests/lz4_compress/hls_config.cfg(20)
+INFO: [HLS 200-1465] Applying ini 'vivado.rtl=verilog' from /home/fermata/Development/FPGA/hlstrack2025/data_compression/L1/tests/lz4_compress/hls_config.cfg(21)
+INFO: [HLS 200-1465] Applying ini 'part=xc7z020-clg484-1' from /home/fermata/Development/FPGA/hlstrack2025/data_compression/L1/tests/lz4_compress/hls/hls/config.cmdline(1)
+INFO: [HLS 200-1611] Setting target device to 'xc7z020-clg484-1'
+INFO: [HLS 200-111] Finished File checks and directory preparation: CPU user time: 4.43 seconds. CPU system time: 0.49 seconds. Elapsed time: 4.61 seconds; current allocated memory: 660.121 MB.
+INFO: [HLS 200-10] Analyzing design file 'lz4_compress_test.cpp' ... 
+WARNING: [HLS 207-910] 'PARALLEL_BLOCK' macro redefined (lz4_compress_test.cpp:32:9)
+INFO: [HLS 207-71] previous definition is here (/home/fermata/Development/FPGA/hlstrack2025/data_compression/L1/include/hw/s2mm.hpp:306:9)
+WARNING: [HLS 207-5292] unused parameter 'no_blocks' (/home/fermata/Development/FPGA/hlstrack2025/data_compression/L1/include/hw/stream_downsizer.hpp:435:38)
+WARNING: [HLS 207-5292] unused parameter 'argc' (lz4_compress_test.cpp:74:14)
+WARNING: [HLS 207-5584] there are more than one pragma performance in the loop scope, ignore the pragma  (/home/fermata/Development/FPGA/hlstrack2025/data_compression/L1/include/hw/lz4_compress.hpp:65:9)
+WARNING: [HLS 207-5584] there are more than one pragma performance in the loop scope, ignore the pragma  (/home/fermata/Development/FPGA/hlstrack2025/data_compression/L1/include/hw/lz4_compress.hpp:148:9)
+INFO: [HLS 200-111] Finished Source Code Analysis and Preprocessing: CPU user time: 6.07 seconds. CPU system time: 0.7 seconds. Elapsed time: 6.79 seconds; current allocated memory: 666.203 MB.
+INFO: [HLS 200-777] Using interface defaults for 'Vivado' flow target.
+INFO: [HLS 200-1995] There were 5,936 instructions in the design after the 'Compile/Link' phase of compilation. See the Design Size Report for more details: /home/fermata/Development/FPGA/hlstrack2025/data_compression/L1/tests/lz4_compress/hls/hls/syn/report/csynth_design_size.rpt
+INFO: [HLS 200-1995] There were 1,831 instructions in the design after the 'Unroll/Inline (step 1)' phase of compilation. See the Design Size Report for more details: /home/fermata/Development/FPGA/hlstrack2025/data_compression/L1/tests/lz4_compress/hls/hls/syn/report/csynth_design_size.rpt
+INFO: [HLS 200-1995] There were 1,218 instructions in the design after the 'Unroll/Inline (step 2)' phase of compilation. See the Design Size Report for more details: /home/fermata/Development/FPGA/hlstrack2025/data_compression/L1/tests/lz4_compress/hls/hls/syn/report/csynth_design_size.rpt
+INFO: [HLS 200-1995] There were 1,170 instructions in the design after the 'Unroll/Inline (step 3)' phase of compilation. See the Design Size Report for more details: /home/fermata/Development/FPGA/hlstrack2025/data_compression/L1/tests/lz4_compress/hls/hls/syn/report/csynth_design_size.rpt
+INFO: [HLS 200-1995] There were 1,169 instructions in the design after the 'Unroll/Inline (step 4)' phase of compilation. See the Design Size Report for more details: /home/fermata/Development/FPGA/hlstrack2025/data_compression/L1/tests/lz4_compress/hls/hls/syn/report/csynth_design_size.rpt
+INFO: [HLS 200-1995] There were 1,209 instructions in the design after the 'Array/Struct (step 1)' phase of compilation. See the Design Size Report for more details: /home/fermata/Development/FPGA/hlstrack2025/data_compression/L1/tests/lz4_compress/hls/hls/syn/report/csynth_design_size.rpt
+INFO: [HLS 200-1995] There were 1,174 instructions in the design after the 'Array/Struct (step 2)' phase of compilation. See the Design Size Report for more details: /home/fermata/Development/FPGA/hlstrack2025/data_compression/L1/tests/lz4_compress/hls/hls/syn/report/csynth_design_size.rpt
+INFO: [HLS 200-1995] There were 1,174 instructions in the design after the 'Array/Struct (step 3)' phase of compilation. See the Design Size Report for more details: /home/fermata/Development/FPGA/hlstrack2025/data_compression/L1/tests/lz4_compress/hls/hls/syn/report/csynth_design_size.rpt
+INFO: [HLS 200-1995] There were 1,174 instructions in the design after the 'Array/Struct (step 4)' phase of compilation. See the Design Size Report for more details: /home/fermata/Development/FPGA/hlstrack2025/data_compression/L1/tests/lz4_compress/hls/hls/syn/report/csynth_design_size.rpt
+INFO: [HLS 200-1995] There were 1,197 instructions in the design after the 'Array/Struct (step 5)' phase of compilation. See the Design Size Report for more details: /home/fermata/Development/FPGA/hlstrack2025/data_compression/L1/tests/lz4_compress/hls/hls/syn/report/csynth_design_size.rpt
+INFO: [HLS 200-1995] There were 1,197 instructions in the design after the 'Performance (step 1)' phase of compilation. See the Design Size Report for more details: /home/fermata/Development/FPGA/hlstrack2025/data_compression/L1/tests/lz4_compress/hls/hls/syn/report/csynth_design_size.rpt
+INFO: [HLS 200-1995] There were 1,177 instructions in the design after the 'Performance (step 2)' phase of compilation. See the Design Size Report for more details: /home/fermata/Development/FPGA/hlstrack2025/data_compression/L1/tests/lz4_compress/hls/hls/syn/report/csynth_design_size.rpt
+INFO: [HLS 200-1995] There were 1,174 instructions in the design after the 'Performance (step 3)' phase of compilation. See the Design Size Report for more details: /home/fermata/Development/FPGA/hlstrack2025/data_compression/L1/tests/lz4_compress/hls/hls/syn/report/csynth_design_size.rpt
+INFO: [HLS 200-1995] There were 1,174 instructions in the design after the 'Performance (step 4)' phase of compilation. See the Design Size Report for more details: /home/fermata/Development/FPGA/hlstrack2025/data_compression/L1/tests/lz4_compress/hls/hls/syn/report/csynth_design_size.rpt
+INFO: [HLS 200-1995] There were 1,196 instructions in the design after the 'HW Transforms (step 1)' phase of compilation. See the Design Size Report for more details: /home/fermata/Development/FPGA/hlstrack2025/data_compression/L1/tests/lz4_compress/hls/hls/syn/report/csynth_design_size.rpt
+INFO: [HLS 200-1995] There were 1,774 instructions in the design after the 'HW Transforms (step 2)' phase of compilation. See the Design Size Report for more details: /home/fermata/Development/FPGA/hlstrack2025/data_compression/L1/tests/lz4_compress/hls/hls/syn/report/csynth_design_size.rpt
+INFO: [HLS 214-291] Loop 'VITIS_LOOP_343_2' is marked as complete unroll implied by the pipeline pragma (/home/fermata/Development/FPGA/hlstrack2025/data_compression/L1/include/hw/lz_optional.hpp:343:23)
+INFO: [HLS 214-291] Loop 'VITIS_LOOP_359_3' is marked as complete unroll implied by the pipeline pragma (/home/fermata/Development/FPGA/hlstrack2025/data_compression/L1/include/hw/lz_optional.hpp:359:20)
+INFO: [HLS 214-291] Loop 'VITIS_LOOP_365_4' is marked as complete unroll implied by the pipeline pragma (/home/fermata/Development/FPGA/hlstrack2025/data_compression/L1/include/hw/lz_optional.hpp:365:23)
+INFO: [HLS 214-291] Loop 'VITIS_LOOP_121_3' is marked as complete unroll implied by the pipeline pragma (/home/fermata/Development/FPGA/hlstrack2025/data_compression/L1/include/hw/lz_compress.hpp:121:23)
+INFO: [HLS 214-291] Loop 'VITIS_LOOP_138_4' is marked as complete unroll implied by the pipeline pragma (/home/fermata/Development/FPGA/hlstrack2025/data_compression/L1/include/hw/lz_compress.hpp:138:23)
+INFO: [HLS 214-291] Loop 'VITIS_LOOP_151_5' is marked as complete unroll implied by the pipeline pragma (/home/fermata/Development/FPGA/hlstrack2025/data_compression/L1/include/hw/lz_compress.hpp:151:23)
+INFO: [HLS 214-291] Loop 'VITIS_LOOP_160_6' is marked as complete unroll implied by the pipeline pragma (/home/fermata/Development/FPGA/hlstrack2025/data_compression/L1/include/hw/lz_compress.hpp:160:25)
+INFO: [HLS 214-186] Unrolling loop 'lz_booster_left_bytes' (/home/fermata/Development/FPGA/hlstrack2025/data_compression/L1/include/hw/lz_optional.hpp:659:3) in function 'xf::compression::lzBooster<255, 16384, 64>' completely with a factor of 64 (/home/fermata/Development/FPGA/hlstrack2025/data_compression/L1/include/hw/lz_optional.hpp:595:0)
+INFO: [HLS 214-186] Unrolling loop 'lz_bestMatchFilter_left_over' (/home/fermata/Development/FPGA/hlstrack2025/data_compression/L1/include/hw/lz_optional.hpp:382:3) in function 'xf::compression::lzBestMatchFilter<6, 65536>' completely with a factor of 6 (/home/fermata/Development/FPGA/hlstrack2025/data_compression/L1/include/hw/lz_optional.hpp:324:0)
+INFO: [HLS 214-186] Unrolling loop 'VITIS_LOOP_343_2' (/home/fermata/Development/FPGA/hlstrack2025/data_compression/L1/include/hw/lz_optional.hpp:343:23) in function 'xf::compression::lzBestMatchFilter<6, 65536>' completely with a factor of 5 (/home/fermata/Development/FPGA/hlstrack2025/data_compression/L1/include/hw/lz_optional.hpp:324:0)
+INFO: [HLS 214-186] Unrolling loop 'VITIS_LOOP_359_3' (/home/fermata/Development/FPGA/hlstrack2025/data_compression/L1/include/hw/lz_optional.hpp:359:20) in function 'xf::compression::lzBestMatchFilter<6, 65536>' completely with a factor of 6 (/home/fermata/Development/FPGA/hlstrack2025/data_compression/L1/include/hw/lz_optional.hpp:324:0)
+INFO: [HLS 214-186] Unrolling loop 'VITIS_LOOP_365_4' (/home/fermata/Development/FPGA/hlstrack2025/data_compression/L1/include/hw/lz_optional.hpp:365:23) in function 'xf::compression::lzBestMatchFilter<6, 65536>' completely with a factor of 6 (/home/fermata/Development/FPGA/hlstrack2025/data_compression/L1/include/hw/lz_optional.hpp:324:0)
+INFO: [HLS 214-186] Unrolling loop 'VITIS_LOOP_333_1' (/home/fermata/Development/FPGA/hlstrack2025/data_compression/L1/include/hw/lz_optional.hpp:333:20) in function 'xf::compression::lzBestMatchFilter<6, 65536>' completely with a factor of 6 (/home/fermata/Development/FPGA/hlstrack2025/data_compression/L1/include/hw/lz_optional.hpp:324:0)
+INFO: [HLS 214-186] Unrolling loop 'lz_left_bytes' (/home/fermata/Development/FPGA/hlstrack2025/data_compression/L1/include/hw/lz_compress.hpp:198:3) in function 'xf::compression::lzCompress<6, 4, 65536, 6, 1, 1024, 64>' completely with a factor of 64 (/home/fermata/Development/FPGA/hlstrack2025/data_compression/L1/include/hw/lz_compress.hpp:56:0)
+INFO: [HLS 214-186] Unrolling loop 'lz_compress_leftover' (/home/fermata/Development/FPGA/hlstrack2025/data_compression/L1/include/hw/lz_compress.hpp:191:3) in function 'xf::compression::lzCompress<6, 4, 65536, 6, 1, 1024, 64>' completely with a factor of 5 (/home/fermata/Development/FPGA/hlstrack2025/data_compression/L1/include/hw/lz_compress.hpp:56:0)
+INFO: [HLS 214-186] Unrolling loop 'VITIS_LOOP_121_3' (/home/fermata/Development/FPGA/hlstrack2025/data_compression/L1/include/hw/lz_compress.hpp:121:23) in function 'xf::compression::lzCompress<6, 4, 65536, 6, 1, 1024, 64>' completely with a factor of 5 (/home/fermata/Development/FPGA/hlstrack2025/data_compression/L1/include/hw/lz_compress.hpp:56:0)
+INFO: [HLS 214-186] Unrolling loop 'VITIS_LOOP_138_4' (/home/fermata/Development/FPGA/hlstrack2025/data_compression/L1/include/hw/lz_compress.hpp:138:23) in function 'xf::compression::lzCompress<6, 4, 65536, 6, 1, 1024, 64>' completely with a factor of 6 (/home/fermata/Development/FPGA/hlstrack2025/data_compression/L1/include/hw/lz_compress.hpp:56:0)
+INFO: [HLS 214-186] Unrolling loop 'VITIS_LOOP_151_5' (/home/fermata/Development/FPGA/hlstrack2025/data_compression/L1/include/hw/lz_compress.hpp:151:23) in function 'xf::compression::lzCompress<6, 4, 65536, 6, 1, 1024, 64>' completely with a factor of 6 (/home/fermata/Development/FPGA/hlstrack2025/data_compression/L1/include/hw/lz_compress.hpp:56:0)
+INFO: [HLS 214-186] Unrolling loop 'VITIS_LOOP_160_6' (/home/fermata/Development/FPGA/hlstrack2025/data_compression/L1/include/hw/lz_compress.hpp:160:25) in function 'xf::compression::lzCompress<6, 4, 65536, 6, 1, 1024, 64>' completely with a factor of 6 (/home/fermata/Development/FPGA/hlstrack2025/data_compression/L1/include/hw/lz_compress.hpp:56:0)
+INFO: [HLS 214-248] Applying array_partition to '_ZZN2xf11compression10lzCompressILi6ELi4ELi65536ELi6ELi1ELi1024ELi64EEEvRN3hls6streamI7ap_uintILi8EELi0EEERNS3_IS4_ILi32EELi0EEEjE4dict': Cyclic partitioning with factor 8 on dimension 1. (/home/fermata/Development/FPGA/hlstrack2025/data_compression/L1/include/hw/lz_compress.hpp:75:0)
+INFO: [HLS 214-248] Applying array_partition to 'present_window': Complete partitioning on dimension 1. (/home/fermata/Development/FPGA/hlstrack2025/data_compression/L1/include/hw/lz_compress.hpp:109:11)
+WARNING: [HLS 214-358] Array transformation on index using bit extension logic may lead to poor performance. Please use int or long for array index computation to benefit from optimizations. (/home/fermata/Development/FPGA/hlstrack2025/data_compression/L1/include/hw/lz_compress.hpp:136:33)
+WARNING: [HLS 214-391] Cannot evaluate the performance of loop 'lz4_compress' in function 'xf::compression::details::lz4CompressPart2' due to unknown trip count. Please add LOOP_TRIPCOUNT max pragma value (/home/fermata/Development/FPGA/hlstrack2025/data_compression/L1/include/hw/lz4_compress.hpp:144:3)
+WARNING: [HLS 214-391] Cannot evaluate the performance of loop 'lz_booster' in function 'xf::compression::lzBooster<255, 16384, 64>' due to unknown trip count. Please add LOOP_TRIPCOUNT max pragma value (/home/fermata/Development/FPGA/hlstrack2025/data_compression/L1/include/hw/lz_optional.hpp:610:3)
+WARNING: [HLS 214-391] Cannot evaluate the performance of loop 'lz_bestMatchFilter' in function 'xf::compression::lzBestMatchFilter<6, 65536>' due to unknown trip count. Please add LOOP_TRIPCOUNT max pragma value (/home/fermata/Development/FPGA/hlstrack2025/data_compression/L1/include/hw/lz_optional.hpp:339:3)
+WARNING: [HLS 214-391] Cannot evaluate the performance of loop 'lz_compress' in function 'xf::compression::lzCompress<6, 4, 65536, 6, 1, 1024, 64>' due to unknown trip count. Please add LOOP_TRIPCOUNT max pragma value (/home/fermata/Development/FPGA/hlstrack2025/data_compression/L1/include/hw/lz_compress.hpp:116:3)
+WARNING: [HLS 214-391] Cannot evaluate the performance of loop 'lz4_divide' in function 'xf::compression::details::lz4CompressPart1<4096, 1>' due to unknown trip count. Please add LOOP_TRIPCOUNT max pragma value (/home/fermata/Development/FPGA/hlstrack2025/data_compression/L1/include/hw/lz4_compress.hpp:61:3)
+WARNING: [HLS 214-343] Cannot apply performance pragma for loop 'lz4_compress' (/home/fermata/Development/FPGA/hlstrack2025/data_compression/L1/include/hw/lz4_compress.hpp:144:3) in function 'xf::compression::details::lz4CompressPart2'due to variable loop trip count. Please add pragma loop_tripcount max value (/home/fermata/Development/FPGA/hlstrack2025/data_compression/L1/include/hw/lz4_compress.hpp:147:9)
+WARNING: [HLS 214-343] Cannot apply performance pragma for loop 'lz4_divide' (/home/fermata/Development/FPGA/hlstrack2025/data_compression/L1/include/hw/lz4_compress.hpp:61:3) in function 'xf::compression::details::lz4CompressPart1<4096, 1>'due to variable loop trip count. Please add pragma loop_tripcount max value (/home/fermata/Development/FPGA/hlstrack2025/data_compression/L1/include/hw/lz4_compress.hpp:64:9)
+INFO: [HLS 200-111] Finished Compiling Optimization and Transform: CPU user time: 3.77 seconds. CPU system time: 0.6 seconds. Elapsed time: 8.07 seconds; current allocated memory: 667.438 MB.
+INFO: [HLS 200-111] Finished Checking Pragmas: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0 seconds; current allocated memory: 667.438 MB.
+INFO: [HLS 200-10] Starting code transformations ...
+INFO: [HLS 200-111] Finished Standard Transforms: CPU user time: 0.09 seconds. CPU system time: 0 seconds. Elapsed time: 0.1 seconds; current allocated memory: 669.363 MB.
+INFO: [HLS 200-10] Checking synthesizability ...
+INFO: [HLS 200-111] Finished Checking Synthesizability: CPU user time: 0.1 seconds. CPU system time: 0 seconds. Elapsed time: 0.1 seconds; current allocated memory: 672.379 MB.
+INFO: [XFORM 203-712] Applying dataflow to function 'xf::compression::lz4Compress<4096, 1>' (/home/fermata/Development/FPGA/hlstrack2025/data_compression/L1/include/hw/lz4_compress.hpp:305:1), detected/extracted 2 process function(s): 
+	 'xf::compression::details::lz4CompressPart1<4096, 1>'
+	 'xf::compression::details::lz4CompressPart2'.
+INFO: [XFORM 203-712] Applying dataflow to function 'lz4CompressEngineRun' (lz4_compress_test.cpp:47:1), detected/extracted 4 process function(s): 
+	 'xf::compression::lzCompress<6, 4, 65536, 6, 1, 1024, 64>'
+	 'xf::compression::lzBestMatchFilter<6, 65536>'
+	 'xf::compression::lzBooster<255, 16384, 64>'
+	 'xf::compression::lz4Compress<4096, 1>'.
+INFO: [XFORM 203-401] Performing if-conversion on hyperblock to (/home/fermata/Development/FPGA/hlstrack2025/data_compression/L1/include/hw/lz_compress.hpp:116:3) in function 'xf::compression::lzCompress<6, 4, 65536, 6, 1, 1024, 64>'... converting 19 basic blocks.
+INFO: [XFORM 203-401] Performing if-conversion on hyperblock from (/home/fermata/Development/FPGA/hlstrack2025/data_compression/L1/include/hw/lz_optional.hpp:610:26) to (/home/fermata/Development/FPGA/hlstrack2025/data_compression/L1/include/hw/lz_optional.hpp:633:9) in function 'xf::compression::lzBooster<255, 16384, 64>'... converting 3 basic blocks.
+INFO: [XFORM 203-401] Performing if-conversion on hyperblock from (/home/fermata/Development/FPGA/hlstrack2025/data_compression/L1/include/hw/lz_optional.hpp:340:9) to (/home/fermata/Development/FPGA/hlstrack2025/data_compression/L1/include/hw/lz_optional.hpp:339:3) in function 'xf::compression::lzBestMatchFilter<6, 65536>'... converting 3 basic blocks.
+INFO: [XFORM 203-11] Balancing expressions in function 'xf::compression::lzCompress<6, 4, 65536, 6, 1, 1024, 64>' (/home/fermata/Development/FPGA/hlstrack2025/data_compression/L1/include/hw/lz_compress.hpp:55:3)...3 expression(s) balanced.
+INFO: [XFORM 203-11] Balancing expressions in function 'xf::compression::lzBestMatchFilter<6, 65536>' (/home/fermata/Development/FPGA/hlstrack2025/data_compression/L1/include/hw/lz_optional.hpp:322:1)...5 expression(s) balanced.
+INFO: [XFORM 203-11] Balancing expressions in function 'xf::compression::details::lz4CompressPart2' (/home/fermata/Development/FPGA/hlstrack2025/data_compression/L1/include/hw/lz4_compress.hpp:113:3)...3 expression(s) balanced.
+INFO: [HLS 200-111] Finished Loop, function and other optimizations: CPU user time: 0.44 seconds. CPU system time: 0.01 seconds. Elapsed time: 0.45 seconds; current allocated memory: 696.449 MB.
+WARNING: [ANALYSIS 214-52] Found false inter dependency for variable 'void lzCompress(stream<ap_uint,0>&,stream<ap_uint<32>,0>&,unsigned int)dict'.
+WARNING: [ANALYSIS 214-52] Found false inter dependency for variable 'void lzCompress(stream<ap_uint,0>&,stream<ap_uint<32>,0>&,unsigned int)dict.1'.
+WARNING: [ANALYSIS 214-52] Found false inter dependency for variable 'void lzCompress(stream<ap_uint,0>&,stream<ap_uint<32>,0>&,unsigned int)dict.2'.
+WARNING: [ANALYSIS 214-52] Found false inter dependency for variable 'void lzCompress(stream<ap_uint,0>&,stream<ap_uint<32>,0>&,unsigned int)dict.3'.
+WARNING: [ANALYSIS 214-52] Found false inter dependency for variable 'void lzCompress(stream<ap_uint,0>&,stream<ap_uint<32>,0>&,unsigned int)dict.4'.
+WARNING: [ANALYSIS 214-52] Found false inter dependency for variable 'void lzCompress(stream<ap_uint,0>&,stream<ap_uint<32>,0>&,unsigned int)dict.5'.
+WARNING: [ANALYSIS 214-52] Found false inter dependency for variable 'void lzCompress(stream<ap_uint,0>&,stream<ap_uint<32>,0>&,unsigned int)dict.6'.
+WARNING: [ANALYSIS 214-52] Found false inter dependency for variable 'void lzCompress(stream<ap_uint,0>&,stream<ap_uint<32>,0>&,unsigned int)dict.7'.
+WARNING: [ANALYSIS 214-52] Found false inter dependency for variable 'local_mem' (/home/fermata/Development/FPGA/hlstrack2025/data_compression/L1/include/hw/lz_optional.hpp:598).
+WARNING: [ANALYSIS 214-52] Found false inter dependency for variable 'void lzCompress(stream<ap_uint,0>&,stream<ap_uint<32>,0>&,unsigned int)dict'.
+WARNING: [ANALYSIS 214-52] Found false inter dependency for variable 'void lzCompress(stream<ap_uint,0>&,stream<ap_uint<32>,0>&,unsigned int)dict.1'.
+WARNING: [ANALYSIS 214-52] Found false inter dependency for variable 'void lzCompress(stream<ap_uint,0>&,stream<ap_uint<32>,0>&,unsigned int)dict.2'.
+WARNING: [ANALYSIS 214-52] Found false inter dependency for variable 'void lzCompress(stream<ap_uint,0>&,stream<ap_uint<32>,0>&,unsigned int)dict.3'.
+WARNING: [ANALYSIS 214-52] Found false inter dependency for variable 'void lzCompress(stream<ap_uint,0>&,stream<ap_uint<32>,0>&,unsigned int)dict.4'.
+WARNING: [ANALYSIS 214-52] Found false inter dependency for variable 'void lzCompress(stream<ap_uint,0>&,stream<ap_uint<32>,0>&,unsigned int)dict.5'.
+WARNING: [ANALYSIS 214-52] Found false inter dependency for variable 'void lzCompress(stream<ap_uint,0>&,stream<ap_uint<32>,0>&,unsigned int)dict.6'.
+WARNING: [ANALYSIS 214-52] Found false inter dependency for variable 'void lzCompress(stream<ap_uint,0>&,stream<ap_uint<32>,0>&,unsigned int)dict.7'.
+WARNING: [ANALYSIS 214-52] Found false inter dependency for variable 'local_mem' (/home/fermata/Development/FPGA/hlstrack2025/data_compression/L1/include/hw/lz_optional.hpp:598).
+WARNING: [HLS 200-1450] Process lz4CompressPart1<4096, 1> has both a successor and writes an output to its caller (see the GUI dataflow viewer). This may lead to lower throughput. Consider copying this output via a successor process.
+Resolution: For help on HLS 200-1450 see docs.xilinx.com/access/sources/dita/topic?Doc_Version=2024.2%20English&url=ug1448-hls-guidance&resourceid=200-1450.html
+INFO: [HLS 200-111] Finished Architecture Synthesis: CPU user time: 0.57 seconds. CPU system time: 0.04 seconds. Elapsed time: 0.62 seconds; current allocated memory: 800.207 MB.
+INFO: [HLS 200-10] Starting hardware synthesis ...
+INFO: [HLS 200-10] Synthesizing 'lz4CompressEngineRun' ...
+WARNING: [SYN 201-103] Legalizing function name 'lzCompress<6, 4, 65536, 6, 1, 1024, 64>_Pipeline_lz_compress' to 'lzCompress_6_4_65536_6_1_1024_64_Pipeline_lz_compress'.
+WARNING: [SYN 201-103] Legalizing function name 'lzCompress<6, 4, 65536, 6, 1, 1024, 64>' to 'lzCompress_6_4_65536_6_1_1024_64_s'.
+WARNING: [SYN 201-103] Legalizing function name 'lzBestMatchFilter<6, 65536>_Pipeline_lz_bestMatchFilter' to 'lzBestMatchFilter_6_65536_Pipeline_lz_bestMatchFilter'.
+WARNING: [SYN 201-103] Legalizing function name 'lzBestMatchFilter<6, 65536>' to 'lzBestMatchFilter_6_65536_s'.
+WARNING: [SYN 201-103] Legalizing function name 'lzBooster<255, 16384, 64>_Pipeline_lz_booster' to 'lzBooster_255_16384_64_Pipeline_lz_booster'.
+WARNING: [SYN 201-103] Legalizing function name 'lzBooster<255, 16384, 64>' to 'lzBooster_255_16384_64_s'.
+WARNING: [SYN 201-103] Legalizing function name 'lz4CompressPart1<4096, 1>_Pipeline_lz4_divide' to 'lz4CompressPart1_4096_1_Pipeline_lz4_divide'.
+WARNING: [SYN 201-103] Legalizing function name 'lz4CompressPart1<4096, 1>' to 'lz4CompressPart1_4096_1_s'.
+WARNING: [SYN 201-103] Legalizing function name 'lz4Compress<4096, 1>' to 'lz4Compress_4096_1_s'.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'lzCompress_6_4_65536_6_1_1024_64_Pipeline_lz_compress' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [SCHED 204-61] Pipelining loop 'lz_compress'.
+INFO: [HLS 200-1470] Pipelining result : Target II = 1, Final II = 1, Depth = 6, loop 'lz_compress'
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0.43 seconds. CPU system time: 0.04 seconds. Elapsed time: 0.48 seconds; current allocated memory: 808.836 MB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0.08 seconds. CPU system time: 0.01 seconds. Elapsed time: 0.09 seconds; current allocated memory: 808.836 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'lzCompress_6_4_65536_6_1_1024_64_s' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0.19 seconds. CPU system time: 0.01 seconds. Elapsed time: 0.21 seconds; current allocated memory: 808.836 MB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0.05 seconds. CPU system time: 0.01 seconds. Elapsed time: 0.05 seconds; current allocated memory: 808.836 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'lzBestMatchFilter_6_65536_Pipeline_lz_bestMatchFilter' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [SCHED 204-61] Pipelining loop 'lz_bestMatchFilter'.
+INFO: [HLS 200-1470] Pipelining result : Target II = 1, Final II = 1, Depth = 2, loop 'lz_bestMatchFilter'
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0.09 seconds. CPU system time: 0 seconds. Elapsed time: 0.09 seconds; current allocated memory: 808.836 MB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0.03 seconds. CPU system time: 0 seconds. Elapsed time: 0.03 seconds; current allocated memory: 808.836 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'lzBestMatchFilter_6_65536_s' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0.05 seconds. CPU system time: 0 seconds. Elapsed time: 0.04 seconds; current allocated memory: 808.836 MB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0.03 seconds. CPU system time: 0 seconds. Elapsed time: 0.03 seconds; current allocated memory: 808.836 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'lzBooster_255_16384_64_Pipeline_lz_booster' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [SCHED 204-61] Pipelining loop 'lz_booster'.
+INFO: [HLS 200-1470] Pipelining result : Target II = 1, Final II = 1, Depth = 4, loop 'lz_booster'
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0.07 seconds. CPU system time: 0.01 seconds. Elapsed time: 0.09 seconds; current allocated memory: 810.078 MB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0.04 seconds. CPU system time: 0 seconds. Elapsed time: 0.04 seconds; current allocated memory: 810.078 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'lzBooster_255_16384_64_s' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0.1 seconds. CPU system time: 0.01 seconds. Elapsed time: 0.11 seconds; current allocated memory: 810.930 MB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0.05 seconds. CPU system time: 0 seconds. Elapsed time: 0.05 seconds; current allocated memory: 810.930 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'lz4CompressPart1_4096_1_Pipeline_lz4_divide' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [SCHED 204-61] Pipelining loop 'lz4_divide'.
+INFO: [HLS 200-1470] Pipelining result : Target II = 1, Final II = 1, Depth = 3, loop 'lz4_divide'
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0.06 seconds. CPU system time: 0 seconds. Elapsed time: 0.07 seconds; current allocated memory: 811.074 MB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0.03 seconds. CPU system time: 0 seconds. Elapsed time: 0.03 seconds; current allocated memory: 811.074 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'lz4CompressPart1_4096_1_s' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0.03 seconds. CPU system time: 0 seconds. Elapsed time: 0.04 seconds; current allocated memory: 811.375 MB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0.02 seconds. CPU system time: 0.01 seconds. Elapsed time: 0.03 seconds; current allocated memory: 811.375 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'lz4CompressPart2_Pipeline_lz4_compress' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [SCHED 204-61] Pipelining loop 'lz4_compress'.
+INFO: [HLS 200-1470] Pipelining result : Target II = 1, Final II = 1, Depth = 3, loop 'lz4_compress'
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0.09 seconds. CPU system time: 0 seconds. Elapsed time: 0.09 seconds; current allocated memory: 813.238 MB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0.03 seconds. CPU system time: 0 seconds. Elapsed time: 0.04 seconds; current allocated memory: 813.238 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'lz4CompressPart2' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0.04 seconds. CPU system time: 0.01 seconds. Elapsed time: 0.04 seconds; current allocated memory: 813.238 MB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0.02 seconds. CPU system time: 0 seconds. Elapsed time: 0.02 seconds; current allocated memory: 813.238 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'lz4Compress_4096_1_s' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0.02 seconds. CPU system time: 0.01 seconds. Elapsed time: 0.03 seconds; current allocated memory: 813.238 MB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0.02 seconds. CPU system time: 0 seconds. Elapsed time: 0.02 seconds; current allocated memory: 813.238 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'lz4CompressEngineRun' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0.06 seconds. CPU system time: 0 seconds. Elapsed time: 0.05 seconds; current allocated memory: 813.398 MB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0.03 seconds. CPU system time: 0 seconds. Elapsed time: 0.03 seconds; current allocated memory: 813.398 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'lzCompress_6_4_65536_6_1_1024_64_Pipeline_lz_compress' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SYN 201-210] Renamed object name 'lzCompress_6_4_65536_6_1_1024_64_Pipeline_lz_compress_void_lzCompress_stream_ap_uint_0_stream_ap_uint_32_0_unsigned_int_dict_7_RAM_T2P_BRAM_1R1W' to 'lzCompress_6_4_65536_6_1_1024_64_Pipeline_lz_compress_void_lzCompress_stream_bkb' due to the length limit 80
+INFO: [SYN 201-210] Renamed object name 'lzCompress_6_4_65536_6_1_1024_64_Pipeline_lz_compress_void_lzCompress_stream_ap_uint_0_stream_ap_uint_32_0_unsigned_int_dict_6_RAM_T2P_BRAM_1R1W' to 'lzCompress_6_4_65536_6_1_1024_64_Pipeline_lz_compress_void_lzCompress_stream_cud' due to the length limit 80
+INFO: [SYN 201-210] Renamed object name 'lzCompress_6_4_65536_6_1_1024_64_Pipeline_lz_compress_void_lzCompress_stream_ap_uint_0_stream_ap_uint_32_0_unsigned_int_dict_5_RAM_T2P_BRAM_1R1W' to 'lzCompress_6_4_65536_6_1_1024_64_Pipeline_lz_compress_void_lzCompress_stream_dEe' due to the length limit 80
+INFO: [SYN 201-210] Renamed object name 'lzCompress_6_4_65536_6_1_1024_64_Pipeline_lz_compress_void_lzCompress_stream_ap_uint_0_stream_ap_uint_32_0_unsigned_int_dict_4_RAM_T2P_BRAM_1R1W' to 'lzCompress_6_4_65536_6_1_1024_64_Pipeline_lz_compress_void_lzCompress_stream_eOg' due to the length limit 80
+INFO: [SYN 201-210] Renamed object name 'lzCompress_6_4_65536_6_1_1024_64_Pipeline_lz_compress_void_lzCompress_stream_ap_uint_0_stream_ap_uint_32_0_unsigned_int_dict_3_RAM_T2P_BRAM_1R1W' to 'lzCompress_6_4_65536_6_1_1024_64_Pipeline_lz_compress_void_lzCompress_stream_fYi' due to the length limit 80
+INFO: [SYN 201-210] Renamed object name 'lzCompress_6_4_65536_6_1_1024_64_Pipeline_lz_compress_void_lzCompress_stream_ap_uint_0_stream_ap_uint_32_0_unsigned_int_dict_2_RAM_T2P_BRAM_1R1W' to 'lzCompress_6_4_65536_6_1_1024_64_Pipeline_lz_compress_void_lzCompress_stream_g8j' due to the length limit 80
+INFO: [SYN 201-210] Renamed object name 'lzCompress_6_4_65536_6_1_1024_64_Pipeline_lz_compress_void_lzCompress_stream_ap_uint_0_stream_ap_uint_32_0_unsigned_int_dict_1_RAM_T2P_BRAM_1R1W' to 'lzCompress_6_4_65536_6_1_1024_64_Pipeline_lz_compress_void_lzCompress_stream_hbi' due to the length limit 80
+INFO: [SYN 201-210] Renamed object name 'lzCompress_6_4_65536_6_1_1024_64_Pipeline_lz_compress_void_lzCompress_stream_ap_uint_0_stream_ap_uint_32_0_unsigned_int_dict_RAM_T2P_BRAM_1R1W' to 'lzCompress_6_4_65536_6_1_1024_64_Pipeline_lz_compress_void_lzCompress_stream_ibs' due to the length limit 80
+INFO: [HLS 200-1030] Apply Unified Pipeline Control on module 'lzCompress_6_4_65536_6_1_1024_64_Pipeline_lz_compress' pipeline 'lz_compress' pipeline type 'loop pipeline'
+INFO: [RTGEN 206-100] Generating core module 'sparsemux_17_3_432_1_1': 1 instance(s).
+INFO: [RTGEN 206-100] Finished creating RTL model for 'lzCompress_6_4_65536_6_1_1024_64_Pipeline_lz_compress'.
+INFO: [RTMG 210-278] Implementing memory 'lz4CompressEngineRun_lzCompress_6_4_65536_6_1_1024_64_Pipeline_lz_compress_void_lzCompress_stream_bkb' using block RAMs.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0.15 seconds. CPU system time: 0 seconds. Elapsed time: 0.17 seconds; current allocated memory: 816.961 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'lzCompress_6_4_65536_6_1_1024_64_s' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [RTGEN 206-100] Finished creating RTL model for 'lzCompress_6_4_65536_6_1_1024_64_s'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0.29 seconds. CPU system time: 0.01 seconds. Elapsed time: 0.3 seconds; current allocated memory: 826.844 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'lzBestMatchFilter_6_65536_Pipeline_lz_bestMatchFilter' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-1030] Apply Unified Pipeline Control on module 'lzBestMatchFilter_6_65536_Pipeline_lz_bestMatchFilter' pipeline 'lz_bestMatchFilter' pipeline type 'loop pipeline'
+INFO: [RTGEN 206-100] Finished creating RTL model for 'lzBestMatchFilter_6_65536_Pipeline_lz_bestMatchFilter'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0.16 seconds. CPU system time: 0 seconds. Elapsed time: 0.16 seconds; current allocated memory: 830.980 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'lzBestMatchFilter_6_65536_s' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [RTGEN 206-100] Finished creating RTL model for 'lzBestMatchFilter_6_65536_s'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0.08 seconds. CPU system time: 0.01 seconds. Elapsed time: 0.09 seconds; current allocated memory: 833.043 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'lzBooster_255_16384_64_Pipeline_lz_booster' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-1030] Apply Unified Pipeline Control on module 'lzBooster_255_16384_64_Pipeline_lz_booster' pipeline 'lz_booster' pipeline type 'loop pipeline'
+INFO: [RTGEN 206-100] Finished creating RTL model for 'lzBooster_255_16384_64_Pipeline_lz_booster'.
+INFO: [RTMG 210-278] Implementing memory 'lz4CompressEngineRun_lzBooster_255_16384_64_Pipeline_lz_booster_local_mem_RAM_AUTO_1R1W' using auto RAMs.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0.09 seconds. CPU system time: 0 seconds. Elapsed time: 0.09 seconds; current allocated memory: 834.664 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'lzBooster_255_16384_64_s' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [RTGEN 206-100] Finished creating RTL model for 'lzBooster_255_16384_64_s'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0.13 seconds. CPU system time: 0.01 seconds. Elapsed time: 0.14 seconds; current allocated memory: 838.621 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'lz4CompressPart1_4096_1_Pipeline_lz4_divide' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-1030] Apply Unified Pipeline Control on module 'lz4CompressPart1_4096_1_Pipeline_lz4_divide' pipeline 'lz4_divide' pipeline type 'loop pipeline'
+INFO: [RTGEN 206-100] Finished creating RTL model for 'lz4CompressPart1_4096_1_Pipeline_lz4_divide'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0.12 seconds. CPU system time: 0 seconds. Elapsed time: 0.12 seconds; current allocated memory: 841.418 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'lz4CompressPart1_4096_1_s' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [RTGEN 206-100] Finished creating RTL model for 'lz4CompressPart1_4096_1_s'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0.08 seconds. CPU system time: 0 seconds. Elapsed time: 0.08 seconds; current allocated memory: 842.957 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'lz4CompressPart2_Pipeline_lz4_compress' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-1030] Apply Unified Pipeline Control on module 'lz4CompressPart2_Pipeline_lz4_compress' pipeline 'lz4_compress' pipeline type 'loop pipeline'
+INFO: [RTGEN 206-100] Finished creating RTL model for 'lz4CompressPart2_Pipeline_lz4_compress'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0.09 seconds. CPU system time: 0.01 seconds. Elapsed time: 0.09 seconds; current allocated memory: 844.672 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'lz4CompressPart2' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [RTGEN 206-100] Finished creating RTL model for 'lz4CompressPart2'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0.11 seconds. CPU system time: 0.01 seconds. Elapsed time: 0.12 seconds; current allocated memory: 847.645 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'lz4Compress_4096_1_s' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [RTGEN 206-100] Finished creating RTL model for 'lz4Compress_4096_1_s'.
+INFO: [RTMG 210-285] Implementing FIFO 'lit_outStream_U(lz4CompressEngineRun_fifo_w8_d512_S)' using Shift Registers.
+INFO: [RTMG 210-285] Implementing FIFO 'lenOffset_Stream_U(lz4CompressEngineRun_fifo_w64_d64_S)' using Shift Registers.
+INFO: [RTMG 210-285] Implementing FIFO 'input_size_c_U(lz4CompressEngineRun_fifo_w32_d2_S)' using Shift Registers.
+INFO: [RTMG 210-285] Implementing FIFO 'start_for_lz4CompressPart2_U0_U(lz4CompressEngineRun_start_for_lz4CompressPart2_U0)' using Shift Registers.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0.07 seconds. CPU system time: 0 seconds. Elapsed time: 0.07 seconds; current allocated memory: 849.336 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'lz4CompressEngineRun' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [RTGEN 206-500] Setting interface mode on port 'lz4CompressEngineRun/inStream' to 'ap_fifo'.
+INFO: [RTGEN 206-500] Setting interface mode on port 'lz4CompressEngineRun/lz4Out' to 'ap_fifo'.
+INFO: [RTGEN 206-500] Setting interface mode on port 'lz4CompressEngineRun/lz4Out_eos' to 'ap_fifo'.
+INFO: [RTGEN 206-500] Setting interface mode on port 'lz4CompressEngineRun/lz4OutSize' to 'ap_fifo'.
+INFO: [RTGEN 206-500] Setting interface mode on port 'lz4CompressEngineRun/max_lit_limit' to 'ap_vld'.
+INFO: [RTGEN 206-500] Setting interface mode on port 'lz4CompressEngineRun/input_size' to 'ap_none'.
+INFO: [RTGEN 206-500] Setting interface mode on port 'lz4CompressEngineRun/core_idx' to 'ap_none'.
+INFO: [RTGEN 206-500] Setting interface mode on function 'lz4CompressEngineRun' to 'ap_ctrl_hs'.
+WARNING: [RTGEN 206-101] RTL name 'fifo_w32_d2_S' is changed to 'fifo_w32_d2_S_x' due to conflict.
+WARNING: [RTGEN 206-101] Port 'lz4CompressEngineRun/core_idx' has no fanin or fanout and is left dangling.
+               Please use C simulation to confirm this function argument can be read from or written to.
+INFO: [RTGEN 206-100] Finished creating RTL model for 'lz4CompressEngineRun'.
+INFO: [RTMG 210-285] Implementing FIFO 'compressdStream_U(lz4CompressEngineRun_fifo_w32_d8_S)' using Shift Registers.
+INFO: [RTMG 210-285] Implementing FIFO 'input_size_c2_U(lz4CompressEngineRun_fifo_w32_d2_S_x)' using Shift Registers.
+INFO: [RTMG 210-285] Implementing FIFO 'bestMatchStream_U(lz4CompressEngineRun_fifo_w32_d8_S)' using Shift Registers.
+INFO: [RTMG 210-285] Implementing FIFO 'input_size_c1_U(lz4CompressEngineRun_fifo_w32_d2_S_x)' using Shift Registers.
+INFO: [RTMG 210-285] Implementing FIFO 'boosterStream_U(lz4CompressEngineRun_fifo_w32_d8_S)' using Shift Registers.
+INFO: [RTMG 210-285] Implementing FIFO 'input_size_c_U(lz4CompressEngineRun_fifo_w32_d2_S_x)' using Shift Registers.
+INFO: [RTMG 210-285] Implementing FIFO 'start_for_lzBestMatchFilter_6_65536_U0_U(lz4CompressEngineRun_start_for_lzBestMatchFilter_6_65536_U0)' using Shift Registers.
+INFO: [RTMG 210-285] Implementing FIFO 'start_for_lzBooster_255_16384_64_U0_U(lz4CompressEngineRun_start_for_lzBooster_255_16384_64_U0)' using Shift Registers.
+INFO: [RTMG 210-285] Implementing FIFO 'start_for_lz4Compress_4096_1_U0_U(lz4CompressEngineRun_start_for_lz4Compress_4096_1_U0)' using Shift Registers.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0.1 seconds. CPU system time: 0.02 seconds. Elapsed time: 0.11 seconds; current allocated memory: 850.355 MB.
+INFO: [HLS 200-1957] Successfully applied performance pragma with Target TI='1' on loop 'lz4_divide'.
+INFO: [HLS 200-1957] Successfully applied performance pragma with Target TI='1' on loop 'lz4_compress'.
+INFO: [HLS 200-111] Finished Generating all RTL models: CPU user time: 0.25 seconds. CPU system time: 0.04 seconds. Elapsed time: 0.29 seconds; current allocated memory: 852.520 MB.
+INFO: [HLS 200-111] Finished Updating report files: CPU user time: 0.65 seconds. CPU system time: 0.04 seconds. Elapsed time: 0.69 seconds; current allocated memory: 864.812 MB.
+INFO: [VHDL 208-304] Generating VHDL RTL for lz4CompressEngineRun.
+INFO: [VLOG 209-307] Generating Verilog RTL for lz4CompressEngineRun.
+INFO: [HLS 200-790] **** Loop Constraint Status: All loop constraints were satisfied.
+INFO: [HLS 200-789] **** Estimated Fmax: 82.75 MHz
+INFO: [IMPL 213-8] Exporting RTL as a Vivado IP.
+
+****** Vivado v2024.2 (64-bit)
+  **** SW Build 5239630 on Fri Nov 08 22:34:34 MST 2024
+  **** IP Build 5239520 on Sun Nov 10 16:12:51 MST 2024
+  **** SharedData Build 5239561 on Fri Nov 08 14:39:27 MST 2024
+  **** Start of session at: Sat Nov  1 11:33:29 2025
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2024 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source run_ippack.tcl -notrace
+INFO: calling package_hls_ip ip_types=vitis sysgen json_file=/home/fermata/Development/FPGA/hlstrack2025/data_compression/L1/tests/lz4_compress/hls/hls/hls_data.json outdir=/home/fermata/Development/FPGA/hlstrack2025/data_compression/L1/tests/lz4_compress/hls/hls/impl/ip srcdir=/home/fermata/Development/FPGA/hlstrack2025/data_compression/L1/tests/lz4_compress/hls/hls sort_interfaces_ports=false
+INFO: Copied 1 ipmisc file(s) to /home/fermata/Development/FPGA/hlstrack2025/data_compression/L1/tests/lz4_compress/hls/hls/impl/ip/misc
+INFO: Copied 29 verilog file(s) to /home/fermata/Development/FPGA/hlstrack2025/data_compression/L1/tests/lz4_compress/hls/hls/impl/ip/hdl/verilog
+INFO: Copied 25 vhdl file(s) to /home/fermata/Development/FPGA/hlstrack2025/data_compression/L1/tests/lz4_compress/hls/hls/impl/ip/hdl/vhdl
+ipx::create_core: Time (s): cpu = 00:00:08 ; elapsed = 00:00:08 . Memory (MB): peak = 1531.492 ; gain = 16.867 ; free physical = 1365 ; free virtual = 57246
+INFO: Import ports from HDL: /home/fermata/Development/FPGA/hlstrack2025/data_compression/L1/tests/lz4_compress/hls/hls/impl/ip/hdl/vhdl/lz4CompressEngineRun.vhd (lz4CompressEngineRun)
+INFO: Add ap_fifo interface inStream
+INFO: [IP_Flow 19-234] Refreshing IP repositories
+INFO: [IP_Flow 19-1704] No user IP repositories specified
+INFO: [IP_Flow 19-2313] Loaded Vivado IP repository '/home/fermata/Development/Software/Xilinx/Vivado/2024.2/data/ip'.
+INFO: Add ap_fifo interface lz4Out
+INFO: Add ap_fifo interface lz4Out_eos
+INFO: Add ap_fifo interface lz4OutSize
+INFO: Add data interface max_lit_limit
+INFO: Add data interface input_size
+INFO: Add data interface core_idx
+INFO: Add clock interface ap_clk
+INFO: Add reset interface ap_rst
+INFO: Add ap_ctrl interface ap_ctrl
+INFO: Calling post_process_vitis to specialize IP
+INFO: Calling post_process_sysgen to specialize IP
+Generating sysgen info xml from json file
+INFO: Created IP /home/fermata/Development/FPGA/hlstrack2025/data_compression/L1/tests/lz4_compress/hls/hls/impl/ip/component.xml
+INFO: Created IP archive /home/fermata/Development/FPGA/hlstrack2025/data_compression/L1/tests/lz4_compress/hls/hls/impl/ip/xilinx_com_hls_lz4CompressEngineRun_1_0.zip
+INFO: [Common 17-206] Exiting Vivado at Sat Nov  1 11:33:41 2025...
+INFO: [HLS 200-802] Generated output file hls/lz4CompressEngineRun.zip
+INFO: [HLS 200-112] Total CPU user time: 36.07 seconds. Total CPU system time: 2.85 seconds. Total elapsed time: 50.9 seconds; peak allocated memory: 869.129 MB.
+INFO: [v++ 60-791] Total elapsed time: 0h 0m 55s

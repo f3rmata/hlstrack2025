@@ -1,0 +1,54 @@
+  **** HLS Build v2024.2 5238294
+INFO: [HLS 200-2005] Using work_dir /home/fermata/Development/FPGA/hlstrack2025/security/L1/tests/hmac/sha256/hls 
+INFO: [HLS 200-1505] Using default flow_target 'vivado'
+Resolution: For help on HLS 200-1505 see docs.xilinx.com/access/sources/dita/topic?Doc_Version=2024.2%20English&url=ug1448-hls-guidance&resourceid=200-1505.html
+INFO: [HLS 200-1465] Applying ini 'syn.file=test.cpp' from /home/fermata/Development/FPGA/hlstrack2025/security/L1/tests/hmac/sha256/hls_config.cfg(6)
+INFO: [HLS 200-10] Adding design file '/home/fermata/Development/FPGA/hlstrack2025/security/L1/tests/hmac/sha256/test.cpp' to the project
+INFO: [HLS 200-1465] Applying ini 'syn.file_cflags=test.cpp,-I/home/fermata/Development/FPGA/hlstrack2025/security/L1/include' from /home/fermata/Development/FPGA/hlstrack2025/security/L1/tests/hmac/sha256/hls_config.cfg(7)
+INFO: [HLS 200-1465] Applying ini 'tb.file=test.cpp' from /home/fermata/Development/FPGA/hlstrack2025/security/L1/tests/hmac/sha256/hls_config.cfg(9)
+INFO: [HLS 200-10] Adding test bench file '/home/fermata/Development/FPGA/hlstrack2025/security/L1/tests/hmac/sha256/test.cpp' to the project
+INFO: [HLS 200-1465] Applying ini 'tb.file=gld.dat' from /home/fermata/Development/FPGA/hlstrack2025/security/L1/tests/hmac/sha256/hls_config.cfg(11)
+INFO: [HLS 200-10] Adding test bench file '/home/fermata/Development/FPGA/hlstrack2025/security/L1/tests/hmac/sha256/gld.dat' to the project
+INFO: [HLS 200-1465] Applying ini 'tb.file_cflags=test.cpp,-I/home/fermata/Development/FPGA/hlstrack2025/security/L1/include' from /home/fermata/Development/FPGA/hlstrack2025/security/L1/tests/hmac/sha256/hls_config.cfg(10)
+INFO: [HLS 200-1465] Applying ini 'tb.file_cflags=gld.dat,-I/home/fermata/Development/FPGA/hlstrack2025/security/L1/include' from /home/fermata/Development/FPGA/hlstrack2025/security/L1/tests/hmac/sha256/hls_config.cfg(12)
+INFO: [HLS 200-1465] Applying ini 'syn.top=test_hmac_sha256' from /home/fermata/Development/FPGA/hlstrack2025/security/L1/tests/hmac/sha256/hls_config.cfg(8)
+INFO: [HLS 200-1465] Applying ini 'flow_target=vivado' from /home/fermata/Development/FPGA/hlstrack2025/security/L1/tests/hmac/sha256/hls_config.cfg(5)
+INFO: [HLS 200-1505] Using flow_target 'vivado'
+Resolution: For help on HLS 200-1505 see docs.xilinx.com/access/sources/dita/topic?Doc_Version=2024.2%20English&url=ug1448-hls-guidance&resourceid=200-1505.html
+INFO: [HLS 200-1465] Applying ini 'clock=13.5' from /home/fermata/Development/FPGA/hlstrack2025/security/L1/tests/hmac/sha256/hls_config.cfg(3)
+INFO: [SYN 201-201] Setting up clock 'default' with a period of 13.5ns.
+INFO: [HLS 200-1465] Applying ini 'clock_uncertainty=10%' from /home/fermata/Development/FPGA/hlstrack2025/security/L1/tests/hmac/sha256/hls_config.cfg(4)
+INFO: [SYN 201-201] Setting up clock 'default' with an uncertainty of 1.35ns.
+INFO: [HLS 200-1465] Applying ini 'vivado.flow=impl' from /home/fermata/Development/FPGA/hlstrack2025/security/L1/tests/hmac/sha256/hls_config.cfg(18)
+INFO: [HLS 200-1465] Applying ini 'vivado.rtl=verilog' from /home/fermata/Development/FPGA/hlstrack2025/security/L1/tests/hmac/sha256/hls_config.cfg(19)
+INFO: [HLS 200-1465] Applying ini 'part=xc7z020-clg484-1' from /home/fermata/Development/FPGA/hlstrack2025/security/L1/tests/hmac/sha256/hls/hls/config.cmdline(1)
+INFO: [HLS 200-1611] Setting target device to 'xc7z020-clg484-1'
+INFO: [SIM 211-2] *************** CSIM start ***************
+INFO: [SIM 211-4] CSIM will launch CLANG as the compiler.
+INFO: [HLS 200-2036] Building debug C Simulation binaries
+make[1]: Entering directory '/home/fermata/Development/FPGA/hlstrack2025/security/L1/tests/hmac/sha256/hls/hls/csim/build'
+   Compiling ../../../../test.cpp in debug mode
+   Generating csim.exe
+make[1]: Leaving directory '/home/fermata/Development/FPGA/hlstrack2025/security/L1/tests/hmac/sha256/hls/hls/csim/build'
+********************************
+   Testing hmac+SHA256 on HLS project   
+********************************
+key = key00000000000000000000000000000   len=32
+0x3079656b0x303030300x303030300x303030300x303030300x303030300x303030300x30303030
+msg = The quick brown fox jumps over the lazy dog. Its hmac is 80070713463e7749b90c2dc   len=50
+0x206568540x636975710x7262206b0x206e776f0x20786f660x706d756a0x766f20730x742072650x6c2065680x20797a610x2e676f640x737449200x616d68200x736920630x303038200x313730370x333634330x343737650x303962390x63643263
+key = key00000000000000000000000000000   len=20
+0x3079656b0x303030300x303030300x303030300x303030300x303030300x303030300x30303030
+msg = The quick brown fox jumps over the lazy dog. Its hmac is 80070713463e7749b90c2dc2   len=51
+0x206568540x636975710x7262206b0x206e776f0x20786f660x706d756a0x766f20730x742072650x6c2065680x20797a610x2e676f640x737449200x616d68200x736920630x303038200x313730370x333634330x343737650x303962390x636432630x32
+output:   
+cfe02059a070abd71b5f41f0d06bf644975c061095ca363608957f3ceb112688
+output:   
+21e10b27d582d0103c3e07972d9ea5a9029520f328360922e72f02219bafb260
+
+PASS: 2 inputs verified, no error found.
+INFO [HLS SIM]: The maximum depth reached by any hls::stream() instance in the design is 384
+INFO: [SIM 211-1] CSim done with 0 errors.
+INFO: [SIM 211-3] *************** CSIM finish ***************
+INFO: [HLS 200-112] Total CPU user time: 8.96 seconds. Total CPU system time: 1.25 seconds. Total elapsed time: 9.88 seconds; peak allocated memory: 660.027 MB.
+INFO: [vitis-run 60-791] Total elapsed time: 0h 0m 14s
