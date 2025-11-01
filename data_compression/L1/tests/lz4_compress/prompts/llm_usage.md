@@ -2,8 +2,8 @@
 
 ## 基本信息
 
-- **模型名称**：Claude 3.5 Sonnet (Anthropic)
-- **提供方 / 访问方式**：Cursor IDE 集成 AI Agent
+- **模型名称**：GPT-4, GPT-5, GPT-5 Codex, Claude Sonnet 4.5
+- **提供方 / 访问方式**：Github Copilot, Cursor IDE
 - **使用日期**：2025-10-25 至 2025-10-29
 - **项目名称**：LZ4 压缩器 L1 HLS 优化
 - **目标平台**：xc7z020-clg484-1 (Zynq-7000)

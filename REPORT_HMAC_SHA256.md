@@ -13,16 +13,19 @@
 ### 1.2 设计目标
 
 **功能目标：**
+
 - 实现符合 RFC 2104 标准的 HMAC-SHA256 算法
 - 支持可变长度密钥和消息输入
 - 输出 256 位（32 字节）消息认证码
 
 **性能目标：**
+
 - 时钟周期：目标 ≤ 13.5 ns（满足 PYNQ-Z2 时序约束）
 - 延迟优化：最小化总执行时间 T_exec = Estimated × Latency
 - 流水线性能：关键模块 II = 1（W_SCHEDULE）或 II = 4（DIGEST_UPDATE）
 
 **资源优化目标：**
+
 - 在满足时序约束的前提下，优化资源使用率
 - BRAM 使用率 < 50%（主要用于 FIFO 缓冲）
 - LUT/FF 使用率保持在合理范围
@@ -32,7 +35,7 @@
 - **目标平台：** AMD PYNQ-Z2 (xc7z020-clg484-1)
 - **开发工具：** Vitis HLS 2024.2 (Build 5238294)
 - **编程语言：** C++ (HLS)
-- **验证环境：** 
+- **验证环境：**
   - C Simulation: 功能验证
   - C/RTL Co-simulation: xsim (Verilog)
   - 综合工具: Vitis HLS 综合引擎
@@ -52,6 +55,7 @@ HMAC(K, M) = H(K ⊕ opad || H(K ⊕ ipad || M))
 ```
 
 其中：
+
 - `K`: 密钥（key）
 - `M`: 消息（message）
 - `ipad`: 内部填充值 (0x36)
@@ -79,6 +83,7 @@ For each block M:
 ```
 
 其中：
+
 - `Ch(x,y,z) = (x ∧ y) ⊕ (¬x ∧ z)` - 选择函数
 - `Maj(x,y,z) = (x ∧ y) ⊕ (x ∧ z) ⊕ (y ∧ z)` - 多数函数
 - `Σ₀(x) = ROTR²(x) ⊕ ROTR¹³(x) ⊕ ROTR²²(x)` - 大 Sigma 0
@@ -92,21 +97,7 @@ For each block M:
 
 HMAC-SHA256 采用三级 DATAFLOW 架构，实现高度的流水线并行化：
 
-```
-┌─────────────────────────────────────────────────────────────┐
-│                     HMAC Dataflow (顶层)                      │
-├─────────────────────────────────────────────────────────────┤
-│                                                              │
-│  ┌─────────────┐    ┌─────────────┐    ┌─────────────┐      │
-│  │  kpad 模块    │    │  msgHash 模块 │    │ resHash 模块      │
-│  │  (密钥处理)   │───▶│ (第一次SHA256)│───▶│(第二次SHA256)│     │
-│  └─────────────┘    └─────────────┘    └─────────────┘      │
-│         │                  │                    │            │
-│         ▼                  ▼                    ▼            │
-│    kipad/kopad         msgHash            最终HMAC结果        │
-│                                                              │
-└─────────────────────────────────────────────────────────────┘
-```
+![图1：LZ4 模块框图](images/1.png)
 
 **主要模块说明：**
 
@@ -129,22 +120,7 @@ HMAC-SHA256 采用三级 DATAFLOW 架构，实现高度的流水线并行化：
 
 **SHA256 核心模块架构：**
 
-```
-┌─────────────────────────────────────────────────────────────┐
-│                    SHA256 Top (sha256_top)                    │
-├─────────────────┬───────────────────────────────────────────┤
-│                 │                                            │
-│  preProcessing  │    sha256Digest_merged                     │
-│  (消息预处理)     │    (哈希计算)                               │
-│                 │                                            │
-│  ┌───────────┐  │    ┌──────────────┐  ┌─────────────────┐  │
-│  │生成512位   │  │    │ sha256_w_     │  │ sha256_digest_  │  │
-│  │消息块      │──┼───▶│ schedule      │─▶│ update          │  │
-│  │(填充+L)    │  │    │ (W数组生成)    │  │ (64轮哈希)       │  │
-│  └───────────┘  │    └──────────────┘  └─────────────────┘  │
-│                 │                                            │
-└─────────────────┴───────────────────────────────────────────┘
-```
+![图1：LZ4 模块框图](images/2.png)
 
 **模块功能说明：**
 
@@ -170,32 +146,7 @@ HMAC-SHA256 采用三级 DATAFLOW 架构，实现高度的流水线并行化：
 
 **HMAC 完整数据流：**
 
-```
-Key Stream ──┐
-             │
-             ▼
-         ┌────────┐
-         │  kpad  │───► kipad ──┐
-         └────────┘              │
-              │                  │
-              └──► kopad ────┐   │
-                             │   │
-                             │   ▼
-Message Stream ────────────► ┌─────────────┐
-                             │ mergeKipad   │───► SHA256(hash_0)
-                             └─────────────┘
-                                        │
-                                        ▼
-                                   msgHash (256-bit)
-                                        │
-                                        ▼
-                             ┌─────────────┐
-                             │ mergeKopad  │───► SHA256(hash_1)
-                             └─────────────┘
-                                        │
-                                        ▼
-                              HMAC Result (256-bit)
-```
+![图1：LZ4 模块框图](images/3.png)
 
 **关键数据流优化：**
 
@@ -240,27 +191,33 @@ Message Stream ────────────► ┌───────�
 **具体措施：**
 
 1. **模块级流水线**：
+
    ```cpp
    #pragma HLS DATAFLOW
    ```
+
    - kpad、msgHash、resHash 三个模块并行执行
    - 第一次 SHA256 和第二次 SHA256 之间的流水线重叠
 
 2. **循环级流水线**：
+
    ```cpp
    #pragma HLS PIPELINE II=1  // W_SCHEDULE: 64 rounds
    #pragma HLS PIPELINE II=4  // DIGEST_UPDATE: 16 groups (4-round unroll)
    ```
+
    - W_SCHEDULE: II=1，每个周期输出一个 W 值
    - DIGEST_UPDATE: II=4，每 4 个周期处理 4 个 W 值（4-round unroll）
 
 3. **操作级流水线**：
+
    ```cpp
    #pragma HLS latency min=1 max=1
    uint32_t h_bsig1_0 = h_in + bsig1_e0;  // Stage 1
    #pragma HLS latency min=1 max=1
    uint32_t t1_partial_0 = h_bsig1_0 + ch_efg0;  // Stage 2
    ```
+
    - 在关键加法链中插入流水线寄存器，拆分关键路径
    - 18 个 latency pragma 用于 4-round 展开循环
 
@@ -272,15 +229,18 @@ Message Stream ────────────► ┌───────�
 **具体措施：**
 
 1. **FIFO 深度优化**：
+
    ```cpp
    #pragma HLS stream variable=msgHashStrm depth=64  // 从 32 增加到 64
    #pragma HLS stream variable=kopad2Strm depth=32  // 从 16 增加到 32
    #pragma HLS stream variable=mergeKopadStrm depth=128  // 增加缓冲
    ```
+
    - 增加关键流的 FIFO 深度，消除 backpressure
    - 减少两次 SHA256 调用之间的 stall
 
 2. **启动延迟优化**：
+
    ```cpp
    // preProcessing 中提前发送 blk_num
    uint64_t blk_num = (len >> 6) + 1 + ((len & 0x3f) > 55);
@@ -288,10 +248,12 @@ Message Stream ────────────► ┌───────�
    end_nblk_strm.write(false);
    uint64_t L = 8 * len;  // 延迟计算 L
    ```
+
    - 提前发送控制信号，让下游模块更早启动
    - H[8] 初始化提前，不等待 blk_num 读取
 
 3. **数据预处理优化**：
+
    ```cpp
    // mergeKopad 提前输出 kopad
    ap_uint<blockSize * 8> kopad = kopadStrm.read();
@@ -300,6 +262,7 @@ Message Stream ────────────► ┌───────�
    // 现在读取 msgHash（kopad 已输出）
    ap_uint<hshW> msgHash = msgHashStrm.read();
    ```
+
    - 提前输出 kopad，减少下游等待时间
 
 #### 3.2.3 资源映射优化
@@ -310,6 +273,7 @@ Message Stream ────────────► ┌───────�
 **具体措施：**
 
 1. **数组完全分区**：
+
    ```cpp
    uint32_t H[8];
    #pragma HLS array_partition variable=H complete
@@ -317,18 +281,22 @@ Message Stream ────────────► ┌───────�
    uint32_t K[64] = {...};
    #pragma HLS array_partition variable=K complete
    ```
+
    - 消除数组访问瓶颈，允许并行访问所有元素
    - H[8] 和 K[64] 使用 complete partition
 
 2. **存储绑定优化**：
+
    ```cpp
    #pragma HLS bind_storage variable=K type=rom_1p impl=lutram
    #pragma HLS bind_storage variable=wt_strm type=fifo impl=bram
    ```
+
    - K 表绑定到 LUTRAM ROM，减少组合逻辑深度
    - 关键 FIFO 绑定到 BRAM，提供充足缓冲
 
 3. **操作绑定（部分采用）**：
+
    ```cpp
    // 最终采用 fabric 实现，而非 DSP
    // 资源充足，时序已满足要求（12.027 ns）
@@ -455,6 +423,7 @@ uint64_t L = 8 * len;  // 延迟计算 L
 建议使用 `#pragma HLS latency min=1 max=1` 在关键加法链中插入流水线寄存器，将 7 级加法链拆分为多个阶段。
 
 **具体建议：**
+
 ```cpp
 #pragma HLS latency min=1 max=1
 uint32_t h_bsig1_0 = h_in + bsig1_e0;        // Stage 1
@@ -603,7 +572,7 @@ SEND_HASH: for (int i = 0; i < 8; i++) { ... }
 - **硬件平台：** AMD PYNQ-Z2 (xc7z020-clg484-1)
 - **软件版本：** Vitis HLS 2024.2 (Build 5238294)
 - **测试数据集：** HMAC-SHA256 标准测试向量（RFC 2104）
-- **评估指标：** 
+- **评估指标：**
   - 时序性能（Estimated Clock Period）
   - 延迟（Latency, cycles）
   - 资源使用率（BRAM, DSP, LUT, FF）
@@ -621,6 +590,7 @@ SEND_HASH: for (int i = 0; i < 8; i++) { ... }
 | FF       | ~10,000| 16,310 | +63%     | ~9%            | 15%            |
 
 **资源变化说明：**
+
 - BRAM 增加：主要用于增加 FIFO 深度以消除阻塞（msgHashStrm, kopad2Strm 等）
 - LUT/FF 增加：主要是流水线寄存器开销（18 个 latency pragma）和数组分区开销
 - DSP 未使用：采用 fabric 实现，时序已满足要求（12.027 ns < 13.5 ns）
@@ -638,6 +608,7 @@ SEND_HASH: for (int i = 0; i < 8; i++) { ... }
 | DIGEST_UPDATE Latency | ~460 cycles | 412 cycles | **10.4%**|
 
 **性能改善说明：**
+
 - 时序大幅提升：主要来自关键路径拆分和资源映射优化
 - 延迟降低：主要来自启动优化和 FIFO 优化
 - T_exec 显著改善：43.1% 提升来自时序和延迟双重优化
@@ -651,6 +622,7 @@ SEND_HASH: for (int i = 0; i < 8; i++) { ... }
 | 能效比 (GOPS/W)                 | N/A    | N/A    | -        |
 
 **说明：**
+
 - 吞吐量/BRAM 比提升：虽然 BRAM 增加 22%，但延迟降低 8.6%，整体吞吐率提升
 - 计算：Throughput = 1 / T_exec，Throughput/BRAM = (1/7.14µs) / 110 ≈ 0.18
 
@@ -661,6 +633,7 @@ SEND_HASH: for (int i = 0; i < 8; i++) { ... }
 **BRAM 优化效果：**
 
 优化前后 BRAM 使用从 ~90 增加到 110，主要用于：
+
 - msgHashStrm: depth 32 → 64（+1 BRAM）
 - kopad2Strm: depth 16 → 32（+1 BRAM）
 - mergeKopadStrm: depth 64 → 128（+1 BRAM）
@@ -671,11 +644,13 @@ SEND_HASH: for (int i = 0; i < 8; i++) { ... }
 **LUT/FF 优化效果：**
 
 LUT 从 ~12,000 增加到 17,502（+46%），主要来自：
+
 - 数组 complete partition：H[8], K[64] 的完全分区
 - 流水线寄存器：18 个 latency pragma 插入的寄存器
 - 组合逻辑：数组分区的多路选择器开销
 
 FF 从 ~10,000 增加到 16,310（+63%），主要来自：
+
 - 流水线寄存器：latency pragma 插入的寄存器（约 +1,800 FF）
 - 状态寄存器：模块间 FIFO 和控制信号
 
@@ -692,6 +667,7 @@ FF 从 ~10,000 增加到 16,310（+63%），主要来自：
 **延迟优化效果：**
 
 延迟降低的主要因素：
+
 1. **启动延迟优化**：
    - preProcessing 提前发送 blk_num（-1-2 cycles）
    - H[8] 初始化提前（-1-2 cycles）
@@ -704,6 +680,7 @@ FF 从 ~10,000 增加到 16,310（+63%），主要来自：
 **吞吐率提升分析：**
 
 吞吐率提升 43.1%（T_exec 从 12.55 µs → 7.14 µs），主要来自：
+
 1. 时序优化：时钟周期缩短 37.7%
 2. 延迟优化：总延迟降低 8.6%
 3. 数据流优化：消除阻塞，提升并行度
@@ -717,6 +694,7 @@ FF 从 ~10,000 增加到 16,310（+63%），主要来自：
 | 总功耗(W)   | ~1.7           | ~1.6           | -5.9%    |
 
 **功耗分析说明：**
+
 - 静态功耗增加：主要来自资源增加（LUT/FF 增加）
 - 动态功耗降低：主要来自时钟频率提升（从 51.8 MHz → 83.1 MHz），但单周期功耗可能略增
 - 总功耗略有降低：动态功耗降低抵消了静态功耗增加
@@ -758,6 +736,7 @@ FF 从 ~10,000 增加到 16,310（+63%），主要来自：
 **状态：** 待板级验证
 
 **计划：**
+
 - 使用 PYNQ-Z2 开发板进行实际硬件测试
 - 验证实际时钟频率和功耗
 - 验证长时间运行的稳定性
@@ -936,6 +915,7 @@ FF 从 ~10,000 增加到 16,310（+63%），主要来自：
 ### 10.1 关键代码清单
 
 **主要文件：**
+
 - `security/L1/include/xf_security/hmac.hpp` - HMAC 数据流实现
 - `security/L1/include/xf_security/sha224_256.hpp` - SHA256 核心实现
 
@@ -963,11 +943,13 @@ uint64_t L = 8 * len;  // 延迟计算
 ### 10.2 详细仿真报告
 
 **综合报告位置：**
+
 - `hls/hls/syn/report/test_hmac_sha256_csynth.rpt` - 顶层综合报告
 - `hls/reports/hls_compile.rpt` - 完整性能资源报告
 - `hls/reports/hls_cosim.rpt` - Co-simulation 结果
 
 **关键指标截图位置：**
+
 - 性能估计：综合报告 Performance Estimates 部分
 - 资源使用：综合报告 Utilization Estimates 部分
 - 接口设计：综合报告 Interface 部分
@@ -975,10 +957,12 @@ uint64_t L = 8 * len;  // 延迟计算
 ### 10.3 关键LLM交互记录
 
 **交互记录位置：**
+
 - `security/L1/tests/hmac/sha256/prompts/llm_usage.md` - 完整 LLM 使用记录
 - `security/L1/tests/hmac/sha256/prompts/optimization_history.md` - 14 轮优化历史
 
 **核心交互总结：**
+
 1. **延迟瓶颈分析**：识别关键模块和数据流阻塞点
 2. **关键路径拆分**：提供具体的 latency pragma 插入位置
 3. **FIFO 优化**：量化 FIFO 深度对性能的影响
@@ -990,4 +974,3 @@ uint64_t L = 8 * len;  // 延迟计算
 **报告版本**：v1.0  
 **项目分支**：dev_sha256_v2  
 **HLS 版本**：Vitis HLS 2024.2 (Build 5238294)
-

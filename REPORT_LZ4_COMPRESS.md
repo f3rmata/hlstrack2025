@@ -13,17 +13,20 @@
 ### 1.2 设计目标
 
 **功能目标：**
+
 - 实现符合LZ4格式标准的压缩算法
 - 支持可变长度输入数据（最大64KB块）
 - 输出标准LZ4压缩格式，兼容标准解压器
 
 **性能目标：**
+
 - 时钟周期：目标 ≤ 13.5 ns（满足PYNQ-Z2时序约束）
 - 延迟优化：最小化总执行时间 T_exec = Estimated Clock Period × Cosim Latency
 - 流水线性能：关键模块 II = 1（lz_compress主循环）
 - 压缩比：保持 ≥ 2.09396（基线）
 
 **资源优化目标：**
+
 - 在满足时序约束的前提下，优化资源使用率
 - BRAM使用率控制在合理范围（< 50%）
 - LUT/FF使用率保持在合理范围
@@ -33,7 +36,7 @@
 - **目标平台：** AMD PYNQ-Z2 (xc7z020-clg484-1)
 - **开发工具：** Vitis HLS 2024.2 (Build 5238294)
 - **编程语言：** C++ (HLS)
-- **验证环境：** 
+- **验证环境：**
   - C Simulation: 功能验证
   - C/RTL Co-simulation: xsim (Verilog)
   - 综合工具: Vitis HLS 综合引擎
@@ -94,29 +97,7 @@ hash = (w[0] << 4) ^ (w[1] << 3) ^ (w[2] << 2) ^ (w[0] << 1) ^ w[1]
 
 LZ4压缩器采用四级DATAFLOW架构，实现高度的流水线并行化：
 
-```
-┌─────────────────────────────────────────────────────────────┐
-│                  LZ4 Compress Dataflow (顶层)                 │
-├─────────────────────────────────────────────────────────────┤
-│                                                              │
-│  ┌─────────────┐  ┌──────────────┐  ┌──────────────┐       │
-│  │ lzCompress  │──▶│ lzBestMatch  │──▶│ lzBooster    │       │
-│  │  (字典匹配)   │  │ Filter       │  │ (匹配增强)     │       │
-│  └─────────────┘  └──────────────┘  └──────────────┘       │
-│         │                 │                    │            │
-│         └─────────────────┴────────────────────┘          │
-│                            │                                 │
-│                            ▼                                 │
-│                   ┌─────────────────┐                        │
-│                   │ lz4Compress     │                        │
-│                   │ (LZ4编码)        │                        │
-│                   └─────────────────┘                        │
-│                            │                                 │
-│                            ▼                                 │
-│                     压缩输出流                                 │
-│                                                              │
-└─────────────────────────────────────────────────────────────┘
-```
+![图1：LZ4 模块框图](images/4.png)
 
 **主要模块说明：**
 
@@ -145,22 +126,7 @@ LZ4压缩器采用四级DATAFLOW架构，实现高度的流水线并行化：
 
 **lzCompress核心模块架构：**
 
-```
-┌─────────────────────────────────────────────────────────────┐
-│                    lzCompress Core                          │
-├─────────────────┬────────────────────────────────────────┤
-│                 │                                            │
-│  dict_flush     │    lz_compress (主循环)                      │
-│  (字典初始化)     │    (字典匹配搜索)                           │
-│                 │                                            │
-│  ┌───────────┐  │    ┌──────────────┐  ┌─────────────────┐  │
-│  │1024条目   │  │    │ 哈希计算      │  │ 匹配比较         │  │
-│  │初始化     │──┼───▶│ (10-bit)     │─▶│ (2候选×6字节)    │  │
-│  │UNROLL=128 │  │    │ 字典查询     │  │ 最优选择         │  │
-│  └───────────┘  │    └──────────────┘  └─────────────────┘  │
-│                 │                                            │
-└─────────────────┴───────────────────────────────────────────┘
-```
+![图1：LZ4 模块框图](images/5.png)
 
 **模块功能说明：**
 
@@ -195,39 +161,7 @@ ap_uint<10> hash;  // log2(1024) = 10 bits
 
 **LZ4完整数据流：**
 
-```
-Input Stream (8-bit)
-    │
-    ▼
-┌──────────────┐
-│ lzCompress   │──► (literal, len, offset) 32-bit
-│ 字典匹配      │
-└──────────────┘
-    │
-    ▼
-┌──────────────┐
-│lzBestMatch   │──► (literal, len, offset) 32-bit
-│最优匹配过滤   │
-└──────────────┘
-    │
-    ▼
-┌──────────────┐
-│ lzBooster    │──► (literal, len, offset) 32-bit
-│匹配长度增强   │
-└──────────────┘
-    │
-    ▼
-┌─────────────────────────────────┐
-│ lz4Compress (dataflow)          │
-│  ┌──────────────┐  ┌──────────┐│
-│  │Part1: divide │─▶│Part2:    ││
-│  │literal/match │  │LZ4编码   ││
-│  └──────────────┘  └──────────┘│
-└─────────────────────────────────┘
-    │
-    ▼
-Output Stream (8-bit LZ4格式)
-```
+![图1：LZ4 模块框图](images/6.png)
 
 **关键数据流优化：**
 
@@ -272,6 +206,7 @@ Output Stream (8-bit LZ4格式)
 **具体措施：**
 
 1. **字典大小缩减**：
+
    ```cpp
    // 优化前
    int LZ_DICT_SIZE = 1 << 12;  // 4096 entries
@@ -279,22 +214,27 @@ Output Stream (8-bit LZ4格式)
    // 优化后
    int LZ_DICT_SIZE = 1 << 10;  // 1024 entries
    ```
+
    - 效果：dict_flush延迟从2050 → 66 cycles (-96.8%)
    - 总延迟：3390 → 1344 cycles (-60.4%)
    - 压缩比：2.094 → 2.094 (无损失) ✅
 
 2. **动态哈希位宽**：
+
    ```cpp
    constexpr int c_dictLog2 = __builtin_ctz(LZ_DICT_SIZE);
    constexpr int c_hashWidth = c_dictLog2;  // 自适应位宽
    ap_uint<c_hashWidth> hash;  // 10-bit for 1024 entries
    ```
+
    - 效果：LUT节省~100，延迟改善~0.1 ns
 
 3. **字典分区优化**：
+
    ```cpp
    #pragma HLS ARRAY_PARTITION variable=dict cyclic factor=8
    ```
+
    - 8个独立BRAM banks，支持并行访问
    - 优化BRAM读延迟
 
@@ -317,6 +257,7 @@ for (int l = 0; l < REDUCED_MATCH_LEVEL; l++) {
 ```
 
 **效果：**
+
 - 候选数：6 → 2 (-67%)
 - 时钟改善：13.220 → 12.085 ns (-8.6%)
 - 压缩比：2.094 (保持)
@@ -330,16 +271,19 @@ for (int l = 0; l < REDUCED_MATCH_LEVEL; l++) {
 **具体措施：**
 
 1. **UNROLL FACTOR优化**：
+
    ```cpp
    #pragma HLS UNROLL FACTOR = 128
    for (int i = 0; i < LZ_DICT_SIZE; i++) {
        dict[i] = resetValue;
    }
    ```
+
    - 迭代次数：1024/128 = 8次
    - 总延迟：66 cycles
 
 2. **静态字典**：
+
    ```cpp
    static uintDictV_t dict[LZ_DICT_SIZE];
    static bool dict_initialized = false;
@@ -350,6 +294,7 @@ for (int l = 0; l < REDUCED_MATCH_LEVEL; l++) {
    }
    // 后续块跳过初始化
    ```
+
    - 首次：66 cycles初始化
    - 后续：0 cycles（跳过）
    - 多64KB块：显著加速
@@ -362,6 +307,7 @@ for (int l = 0; l < REDUCED_MATCH_LEVEL; l++) {
 **具体措施：**
 
 1. **哈希位宽**：
+
    ```cpp
    // 优化前
    uint32_t hash;
@@ -369,9 +315,11 @@ for (int l = 0; l < REDUCED_MATCH_LEVEL; l++) {
    // 优化后
    ap_uint<10> hash;  // 精确匹配1024字典
    ```
+
    - LUT节省：~100
 
 2. **偏移位宽**：
+
    ```cpp
    // 优化前
    uint32_t match_offset;
@@ -379,12 +327,15 @@ for (int l = 0; l < REDUCED_MATCH_LEVEL; l++) {
    // 优化后
    ap_uint<24> match_offset;  // LZ4最大偏移65536
    ```
+
    - LUT节省：~50
 
 3. **索引位宽**：
+
    ```cpp
    ap_uint<17> inIdx;  // 从uint32_t优化
    ```
+
    - 减少信号扇出，改善时序
 
 #### 3.2.5 流水线优化
@@ -395,16 +346,19 @@ for (int l = 0; l < REDUCED_MATCH_LEVEL; l++) {
 **具体措施：**
 
 1. **循环流水线**：
+
    ```cpp
    #pragma HLS PIPELINE II = 1
    #pragma HLS PERFORMANCE target_ti = 1
    #pragma HLS PERFORMANCE target_tl = 1  // Part1
    #pragma HLS PERFORMANCE target_tl = 2  // Part2
    ```
+
    - 关键循环达到II=1
    - Iteration Latency最小化
 
 2. **FIFO深度和实现优化**：
+
    ```cpp
    // 优化前
    #pragma HLS STREAM variable=lit_outStream depth=MAX_LIT_COUNT  // 4096, BRAM
@@ -413,16 +367,19 @@ for (int l = 0; l < REDUCED_MATCH_LEVEL; l++) {
    #pragma HLS STREAM variable=lit_outStream depth=512
    #pragma HLS BIND_STORAGE variable=lit_outStream type=FIFO impl=SRL
    ```
+
    - 延迟降低：BRAM (2-3 cycles) → SRL (1 cycle)
    - 停顿时间：预计降低45-50%
 
 3. **完全展开比较循环**：
+
    ```cpp
    for (int m = 0; m < MATCH_LEN; m++) {
    #pragma HLS UNROLL  // 6字节完全并行
        // 比较逻辑
    }
    ```
+
    - 最小化组合逻辑延迟
    - 完全并行比较
 
@@ -502,11 +459,13 @@ static uintDictV_t dict[LZ_DICT_SIZE];  // 多块复用
 #### 4.1.4 优化实施
 
 **采用的建议：**
+
 - ✅ 采纳分阶段优化策略
 - ✅ Phase 1 pragma优化实施（效果有限）
 - ⚠️ Phase 2架构建议后续因仿真问题回滚
 
 **实施效果：**
+
 - Phase 1: 无明显性能改善（编译器已自动优化）
 - Phase 3: T_exec改善-7.55%
 
@@ -549,6 +508,7 @@ static uintDictV_t dict[LZ_DICT_SIZE];  // 多块复用
 #### 4.2.4 优化实施
 
 **采用的建议：**
+
 - ✅ 位宽优化实施
 - ✅ UNROLL调整实施
 - ✅ MATCH_LEVEL降至2
@@ -556,6 +516,7 @@ static uintDictV_t dict[LZ_DICT_SIZE];  // 多块复用
 - ❌ 10ns目标验证失败（Slack -1.3 ns）
 
 **实施效果：**
+
 - 时钟周期：13.220 → 12.085 ns (-8.6%)
 - 延迟：3390 → 1344 cycles (-60.4%)
 - T_exec：44,815.8 → 16,242.2 ns (-63.7%)
@@ -596,11 +557,13 @@ static uintDictV_t dict[LZ_DICT_SIZE];  // 多块复用
 #### 4.3.4 优化实施
 
 **采用的建议：**
+
 - ✅ 全部采纳并实施
 - ✅ 代码修改完成
 - ⏳ 待验证：需运行cosim确认停顿时间改善
 
 **预期效果：**
+
 - 停顿时间降低：45-50%
 - 吞吐量提升：15-25%
 - BRAM节省：-2块
@@ -651,7 +614,7 @@ static uintDictV_t dict[LZ_DICT_SIZE];  // 多块复用
 - **硬件平台：** AMD PYNQ-Z2 (xc7z020-clg484-1)
 - **软件版本：** Vitis HLS 2024.2 (Build 5238294)
 - **测试数据集：** LZ4标准测试数据（sample.txt）
-- **评估指标：** 
+- **评估指标：**
   - 时序性能（Estimated Clock Period）
   - 延迟（Latency, cycles）
   - 资源使用率（BRAM, DSP, LUT, FF）
@@ -669,6 +632,7 @@ static uintDictV_t dict[LZ_DICT_SIZE];  // 多块复用
 | FF       | 3,581  | 3,984   | +11.3%   | 3.4%           | 3.7%           |
 
 **资源变化说明：**
+
 - BRAM减少：虽然绝对数量仅-2，但字典初始化延迟降低96.8%
 - LUT/FF增加：主要来自数组分区（cyclic=8）和流水线寄存器
 - 所有资源使用率均在安全范围内（< 50%）
@@ -686,6 +650,7 @@ static uintDictV_t dict[LZ_DICT_SIZE];  // 多块复用
 | lz_compress Iter Latency | 5 cycles | 6 cycles | +20%   |
 
 **性能改善说明：**
+
 - 时序提升：主要来自MATCH_LEVEL降低和位宽优化
 - 延迟大幅降低：主要来自字典缩减（dict_flush: -96.8%）
 - T_exec显著改善：63.7%提升来自时序和延迟双重优化
@@ -700,6 +665,7 @@ static uintDictV_t dict[LZ_DICT_SIZE];  // 多块复用
 | 性能提升倍数                    | 1.0×   | 2.76×  | **176%** |
 
 **说明：**
+
 - 吞吐率大幅提升：176%（2.76倍加速）
 - 吞吐量/BRAM比提升：虽然BRAM减少有限，但延迟大幅降低，整体效率提升192%
 - 计算：Throughput = Input_Size / T_exec
@@ -711,6 +677,7 @@ static uintDictV_t dict[LZ_DICT_SIZE];  // 多块复用
 **BRAM优化效果：**
 
 优化前后BRAM使用从106减少到104，主要来自：
+
 - 字典大小：4096 → 1024（字典条目减少75%）
 - 但每个条目需要更多BRAM（cyclic=8分区）
 - 净效果：-1.9%，但初始化延迟-96.8%
@@ -718,11 +685,13 @@ static uintDictV_t dict[LZ_DICT_SIZE];  // 多块复用
 **LUT/FF优化效果：**
 
 LUT从7,428增加到8,364（+12.6%），主要来自：
+
 - 数组cyclic分区：8个banks的多路选择器开销
 - 完全展开比较循环：6字节并行比较的组合逻辑
 - 位宽精确化：部分节省但被其他优化抵消
 
 FF从3,581增加到3,984（+11.3%），主要来自：
+
 - 流水线寄存器：关键路径的流水线级数
 - 状态寄存器：模块间FIFO和控制信号
 
@@ -733,6 +702,7 @@ FF从3,581增加到3,984（+11.3%），主要来自：
 **延迟优化效果：**
 
 延迟降低的主要因素：
+
 1. **字典初始化优化**：
    - dict_flush: 2050 → 66 cycles (-96.8%)
    - 来自：字典大小4096→1024，UNROLL FACTOR=128
@@ -747,6 +717,7 @@ FF从3,581增加到3,984（+11.3%），主要来自：
 **时序优化效果：**
 
 时序改善的主要因素：
+
 1. **匹配比较简化**：
    - 候选数：6 → 2 (-67%)
    - 比较逻辑延迟：-2.0 ns
@@ -763,6 +734,7 @@ FF从3,581增加到3,984（+11.3%），主要来自：
 **吞吐率提升分析：**
 
 吞吐率提升176%（T_exec从44.82 µs → 16.24 µs），主要来自：
+
 1. 时序优化：时钟周期缩短8.6%
 2. 延迟优化：总延迟降低60.4%
 3. 字典初始化优化：多块处理时显著加速
@@ -776,6 +748,7 @@ FF从3,581增加到3,984（+11.3%），主要来自：
 | 总功耗(W)   | ~1.9           | ~1.65          | -13.2%   |
 
 **功耗分析说明：**
+
 - 静态功耗增加：主要来自资源增加（LUT/FF增加）
 - 动态功耗降低：主要来自时钟频率提升（从75.6 MHz → 82.7 MHz）和执行时间缩短
 - 总功耗降低：动态功耗降低抵消了静态功耗增加
@@ -817,6 +790,7 @@ FF从3,581增加到3,984（+11.3%），主要来自：
 **状态：** 待板级验证
 
 **计划：**
+
 - 使用PYNQ-Z2开发板进行实际硬件测试
 - 验证实际时钟频率和功耗
 - 验证长时间运行的稳定性
@@ -1005,6 +979,7 @@ FF从3,581增加到3,984（+11.3%），主要来自：
 ### 10.1 关键代码清单
 
 **主要文件：**
+
 - `data_compression/L1/include/hw/lz_compress.hpp` - LZ压缩核心实现
 - `data_compression/L1/include/hw/lz4_compress.hpp` - LZ4格式编码实现
 - `data_compression/L1/include/hw/lz_optional.hpp` - LZ优化模块
@@ -1039,11 +1014,13 @@ for (int i = 0; i < LZ_DICT_SIZE; i++) {
 ### 10.2 详细仿真报告
 
 **综合报告位置：**
+
 - `hls/reports/hls_compile.rpt` - 完整性能资源报告（750行）
 - `hls/reports/hls_cosim.rpt` - Co-simulation结果
 - `hls/hls/syn/report/lzCompress_6_4_65536_6_1_1024_64_Pipeline_lz_compress_csynth.rpt` - 关键模块详细报告
 
 **关键指标截图位置：**
+
 - 性能估计：综合报告 Performance Estimates 部分
 - 资源使用：综合报告 Utilization Estimates 部分
 - 接口设计：综合报告 Interface 部分
@@ -1051,10 +1028,12 @@ for (int i = 0; i < LZ_DICT_SIZE; i++) {
 ### 10.3 关键LLM交互记录
 
 **交互记录位置：**
+
 - `data_compression/L1/tests/lz4_compress/prompts/llm_usage.md` - 完整LLM使用记录
 - `data_compression/L1/tests/lz4_compress/prompts/OPTIMIZATION_HISTORY_COMPLETE.md` - 完整优化历史
 
 **核心交互总结：**
+
 1. **初始代码分析**：识别关键瓶颈和优化路线图
 2. **时序瓶颈分析**：提供具体的优化方案和参数选择
 3. **停顿时间优化**：分析数据流瓶颈，提供FIFO配置建议
@@ -1066,4 +1045,3 @@ for (int i = 0; i < LZ_DICT_SIZE; i++) {
 **报告版本**：v1.0  
 **项目分支**：dev_lz4  
 **HLS版本**：Vitis HLS 2024.2 (Build 5238294)
-

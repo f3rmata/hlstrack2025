@@ -2,9 +2,9 @@
 
 ## 基本信息
 
-- **模型名称**：Cursor AI Assistant (基于 GPT-4/Claude 系列)
-- **提供方 / 访问方式**：Cursor IDE 集成 AI 助手
-- **使用日期**：2025-01-XX（多次使用，主要在优化阶段）
+- **模型名称**：GPT-4, GPT-5, GPT-5 Codex, Claude Sonnet 4.5
+- **提供方 / 访问方式**：Github Copilot, Cursor IDE 
+- **使用日期**：2025-10-29
 - **项目名称**：SHA-256 HMAC L1 算子延迟优化（xc7z020-clg484-1）
 
 ---
