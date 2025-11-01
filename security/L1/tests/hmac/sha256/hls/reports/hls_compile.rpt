@@ -4,7 +4,7 @@
 == Synthesis Summary Report of 'test_hmac_sha256'
 ================================================================
 + General Information: 
-    * Date:           Wed Oct 29 21:29:40 2025
+    * Date:           Sat Nov  1 10:45:23 2025
     * Version:        2024.2 (Build 5238294 on Nov  8 2024)
     * Project:        hls
     * Solution:       hls (Vivado IP Flow Target)
