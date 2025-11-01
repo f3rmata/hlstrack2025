@@ -226,8 +226,8 @@ Message Stream ────────────► ┌───────�
 
 根据赛题要求，本设计主要关注以下优化方向：
 
-- [x] 提升流水线性能（降低 II / 提高吞吐率）
-- [x] 减少延迟（降低 Latency）
+- [*] 提升流水线性能（降低 II / 提高吞吐率）
+- [*] 减少延迟（降低 Latency）
 - [ ] 减少片上存储（BRAM）使用（本设计采用 FIFO 深度优化以消除阻塞，BRAM 使用率 39%）
 
 ### 3.2 优化策略设计
@@ -882,17 +882,17 @@ FF 从 ~10,000 增加到 16,310（+63%），主要来自：
 
 **目标达成情况：**
 
-- [x] **功能目标**：✅ 完全达成
+- [*] **功能目标**：✅ 完全达成
   - 实现符合 RFC 2104 标准的 HMAC-SHA256
   - 支持可变长度密钥和消息
   - 输出 256 位消息认证码
 
-- [x] **性能目标**：✅ 超额达成
+- [*] **性能目标**：✅ 超额达成
   - 时钟周期：12.027 ns < 13.5 ns（超额 10.9%）
   - 延迟优化：594 cycles（较目标值优化）
   - 流水线性能：W_SCHEDULE II=1, DIGEST_UPDATE II=4
 
-- [x] **资源优化目标**：✅ 达成
+- [*] **资源优化目标**：✅ 达成
   - BRAM 使用率 39% < 50%
   - LUT/FF 使用率保持在合理范围
   - 吞吐量/BRAM 比提升 100%
@@ -925,7 +925,7 @@ FF 从 ~10,000 增加到 16,310（+63%），主要来自：
 
 [1] RFC 2104: HMAC: Keyed-Hashing for Message Authentication  
 [2] FIPS PUB 180-4: Secure Hash Standard (SHS)  
-[3] Xilinx Vitis HLS User Guide (UG1399)  
+[3] Xilinx Vitis HLS User Guide (UG139)  
 [4] AMD PYNQ-Z2 Board Reference Manual  
 [5] 优化历史记录：`security/L1/tests/hmac/sha256/prompts/optimization_history.md`
 
